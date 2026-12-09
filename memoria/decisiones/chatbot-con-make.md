@@ -11,4 +11,6 @@ El chatbot con IA de la web de OBRAWEB es el escenario de Make "Chatbot web OBRA
 - Para INVICTO se copió la misma estructura ("Chatbot web INVICTO Barber Shop"), hoy pausado.
 **Regla**: el plan gratis solo deja **2 escenarios activos**; antes de activar uno nuevo, decidir cuál se pausa.
 
+**09/12**: probado en real. Daba bien precios, IVA y cuota, pero a veces trataba de "ustedes" y decía "llamada por WhatsApp". Se añadió al prompt: trato de tú siempre, la cita se pide por WhatsApp y la muestra se enseña en una llamada, y no repetir la frase del IVA si no se pregunta. Para probarlo, pasar también las respuestas anteriores en `history` (si no, repite cosas).
+
 Relacionado: [[creditos-make]], [[chatbot-sin-ia-en-demos]], [[sin-precios-en-la-web]]
