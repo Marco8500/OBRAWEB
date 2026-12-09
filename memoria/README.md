@@ -50,7 +50,7 @@ Se puede abrir esta carpeta como bóveda de **Obsidian** para ver el gráfico, o
 - [[plantillas-de-mensajes]] — Cortos y humanos (ver [[mensajes-que-suenan-a-ia]]). Personalizar con el nombre de la persona y del negocio.
 - [[portfolio]] — Webs que se enseñan como ejemplo:
 - [[tarjeta-de-visita]] — Tamaño estándar en España: 85 × 55 mm, horizontal, con la [[paleta-de-marca]]. Se hicieron prompts de la ca…
-- [[web-obraweb]] — obratuweb.netlify.app, en primera persona ("Escríbeme", "Te preparo").
+- [[web-obraweb]] — obraweb.es: código en `web/`, se publica en Netlify al subir a `main`.
 
 ## Pendientes
 - [[pendientes-clientes]] — - [ ] ROIG 44: esperar respuesta. Pedir horario real, servicios y precios, confirmar WhatsApp del 654 53 84…

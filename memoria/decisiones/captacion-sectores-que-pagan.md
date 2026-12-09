@@ -11,7 +11,7 @@ origen: sesión principal de OBRAWEB
 - **Sí buscar**: empresas de reformas, fontaneros, electricistas, instaladores de aire acondicionado, placas solares, fisioterapia, podólogos, clínicas estéticas, talleres mecánicos, autoescuelas, academias, carpinterías, cerrajeros, pintores y casas rurales.
 - **Dónde**: ciudades medianas (20.000–100.000 habitantes), donde hay menos agencias llamando y "somos de la zona" pesa. Para el resto de España se cambian las ciudades, no los sectores.
 - **Filtro** (desde el 19/11): sin web o solo con redes (Facebook, Instagram, Linktree), cualquier teléfono español (también fijos con 9: el proceso empieza con una llamada y el closer pide el móvil después), 10 reseñas o más (los oficios tienen pocas), nota de 4 o más, abierto y en España.
-- **Salida**: filas `Negocio;Teléfono;Sector;Ciudad;Reseñas` para Importar en obratuweb.netlify.app/equipo. Los `;` del nombre se cambian por `,`.
+- **Salida**: filas `Negocio;Teléfono;Sector;Ciudad;Reseñas` para Importar en obraweb.es/equipo. Los `;` del nombre se cambian por `,`.
 
 **Escenario de Make "Captación"** (id 7968622): un iterator con líneas `Sector|Ciudad`, luego SerpApi Google Maps, el filtro y el resultado guardado por búsqueda en el almacén "Estado captación" (campo `datos`, filas separadas por ` || `).
 - Gasta unos 4 créditos de Make por búsqueda, no 25–45.

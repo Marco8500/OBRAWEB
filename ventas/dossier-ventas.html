@@ -80,6 +80,9 @@ section { padding-top: 56px; display: grid; gap: 22px; scroll-margin-top: 64px; 
 .regalo { background: var(--papel); border-radius: 12px; padding: 14px 16px; display: grid; gap: 4px; }
 .regalo b { font-family: var(--display); font-size: 19px; color: var(--naranja); }
 
+.combo.dos { grid-template-columns: 1fr auto 1fr; }
+@media (max-width: 860px) { .combo.dos { grid-template-columns: 1fr; } }
+
 /* tabla de beneficios */
 .tabla { overflow-x: auto; background: var(--papel); border: 1px solid var(--linea); border-radius: 14px; }
 table { border-collapse: collapse; width: 100%; min-width: 620px; font-size: 15px; }
@@ -131,13 +134,13 @@ html { scroll-behavior: smooth; }
     <p class="lead">Todo lo que hace falta saber para vender OBRAWEB a negocios de barrio: qué vendemos, a quién, qué problema les quitamos y cómo responder cuando dicen que no.</p>
     <div class="datos">
       <span><b>Responsable</b> Marco Moreno</span>
-      <span><b>Zona</b> València y alrededores</span>
+      <span><b>Zona</b> toda España (desde València)</span>
       <span><b>WhatsApp</b> +34 641 409 181</span>
       <span><b>Email</b> infoobraweb@gmail.com</span>
-      <span><b>Web</b> obratuweb.netlify.app</span>
+      <span><b>Web</b> obraweb.es</span>
       <span><b>Instagram</b> @obratuweb</span>
     </div>
-    <p class="aviso"><strong>Precios:</strong> se cierran en la llamada. En este dossier los huecos de precio están en blanco a propósito.</p>
+    <p class="aviso"><strong>Precios fijos, siempre + IVA:</strong> web 450 € · web + asistente 550 €. No hay presupuestos a medida.</p>
   </div>
 </header>
 
@@ -153,7 +156,7 @@ html { scroll-behavior: smooth; }
     <a href="#objeciones">Objeciones</a>
     <a href="#frases">Frases</a>
     <a href="#reglas">Reglas</a>
-    <a href="#manana">Para mañana</a>
+    <a href="#manana">Condiciones</a>
   </div>
 </nav>
 
@@ -220,57 +223,43 @@ html { scroll-behavior: smooth; }
   <section id="productos">
     <div class="cabecera">
       <span class="etiqueta">Lo que vendemos</span>
-      <h2>Web básica con mantenimiento, y el chatbot como añadido</h2>
-      <p>Propuesta de partida: la web y el mantenimiento van juntos con un pago mensual. El chatbot 24/7 se añade aparte. Lo que entra exactamente en cada uno se confirma en la llamada.</p>
+      <h2>Dos paquetes con precio fijo</h2>
+      <p>Solo vendemos esto. Los precios son siempre + IVA y no hay presupuestos ni precios a medida.</p>
     </div>
-    <div class="combo">
+    <div class="combo dos">
       <div class="ficha producto base">
-        <span class="tipo">Producto base</span>
-        <h3>Web básica</h3>
+        <span class="tipo">Paquete 1</span>
+        <h3>Página web completa</h3>
         <ul>
           <li>Una página adaptada al móvil con sus colores, logo y fotos.</li>
-          <li>Carta de servicios con precios y duración.</li>
-          <li>Botón de WhatsApp siempre visible y cita por WhatsApp con el mensaje ya escrito.</li>
-          <li>Horario con aviso de "abierto ahora / cerrado".</li>
-          <li>Mapa, dirección, teléfono e Instagram.</li>
-          <li>Galería de trabajos y antes/después.</li>
+          <li>Carta de servicios, horario, mapa, teléfono e Instagram.</li>
+          <li>Botón de WhatsApp siempre visible.</li>
           <li>Preparada para salir en Google.</li>
+          <li>Primer año de dominio y 30 días de soporte incluidos.</li>
         </ul>
-        <div class="precio"><b>Precio:</b> se decide en la llamada</div>
+        <div class="precio"><b>450 € + IVA</b> (544,50 € con IVA) · pago único, <b>sin cuota mensual</b></div>
       </div>
-      <span class="mas" aria-hidden="true">+</span>
+      <span class="mas" aria-hidden="true">o</span>
       <div class="ficha producto base">
-        <span class="tipo">Va con la web · pago mensual</span>
-        <h3>Mantenimiento</h3>
+        <span class="tipo">Paquete 2</span>
+        <h3>Web completa + asistente virtual</h3>
         <ul>
-          <li>La web publicada y funcionando, sin que el negocio se preocupe de nada técnico.</li>
-          <li>Cambios cuando lo pidan: precios, horarios, fotos, servicios nuevos.</li>
-          <li>Revisión de que todo va bien (formularios, botones, móvil).</li>
-          <li>Una persona a la que escribir por WhatsApp si algo falla.</li>
-        </ul>
-        <div class="precio"><b>Cuota mensual:</b> se decide en la llamada · <b>Qué cambios entran cada mes:</b> por definir</div>
-      </div>
-      <span class="mas" aria-hidden="true">+</span>
-      <div class="ficha producto">
-        <span class="tipo">Añadido opcional</span>
-        <h3>Chatbot 24/7</h3>
-        <ul>
-          <li>Contesta solo, de día y de noche: precios, horario, servicios, cómo llegar, tarjeta regalo.</li>
-          <li>Entiende cosas como "tengo el pelo muy encrespado" y recomienda el servicio.</li>
-          <li>Puede añadir servicios a la cita y llevar a la clienta a reservar.</li>
+          <li>Todo lo de la web completa.</li>
+          <li>Un asistente (chatbot) que contesta solo, de día y de noche: precios, horario, servicios, cómo llegar.</li>
           <li>Si no sabe algo, no se lo inventa: pasa la pregunta al WhatsApp del negocio.</li>
+          <li>Sin permanencia: se puede quitar el asistente cuando quieran y la web sigue funcionando.</li>
         </ul>
-        <div class="precio"><b>Precio:</b> se decide en la llamada</div>
+        <div class="precio"><b>550 € + IVA</b> (665,50 € con IVA) · primer mes del asistente incluido; después <b>15 € + IVA/mes</b> (18,15 €)</div>
       </div>
     </div>
     <div class="oferta">
-      <span class="etiqueta">Oferta de bienvenida · se puede decir ya</span>
-      <h3>Al contratar la web, regalamos dos cosas</h3>
+      <span class="etiqueta">Se puede decir siempre</span>
+      <h3>Lo que ayuda a cerrar</h3>
       <div class="regalos">
         <div class="regalo"><b>1.º año de dominio gratis</b><p>Su propia dirección (nombredelnegocio.es) sin coste el primer año.</p></div>
-        <div class="regalo"><b>1.º mes de mantenimiento incluido</b><p>El primer mes de cambios y soporte no se paga: empiezan a pagar la cuota a partir del segundo mes.</p></div>
+        <div class="regalo"><b>Muestra gratis antes de pagar</b><p>Preparamos una muestra de su web y se la enseñamos en una llamada de 15 minutos. Nunca se envía por escrito.</p></div>
       </div>
-      <p class="suave">Sirve para cerrar: el cliente empieza sin pagar dominio ni la primera cuota, y prueba un mes cómo trabajamos.</p>
+      <p class="suave">El cliente ve su web antes de pagar nada, y el dominio del primer año va incluido.</p>
     </div>
     <div class="rejilla">
       <div class="ficha">
@@ -302,7 +291,7 @@ html { scroll-behavior: smooth; }
           <tr><td>Chatbot 24/7</td><td>Las dudas de siempre se contestan solas, también a las once de la noche.</td><td>"Es como tener a alguien en recepción que nunca se va a casa."</td></tr>
           <tr><td>Web propia (además de Instagram)</td><td>Un sitio suyo que sale en Google, que no depende del algoritmo y donde se puede reservar.</td><td>"Instagram es alquiler. Tu web es tu casa."</td></tr>
           <tr><td>Carta con precios y horario</td><td>Menos preguntas repetidas y clientas que llegan sabiendo lo que quieren.</td><td>"La gente quiere saber cuánto cuesta antes de escribir."</td></tr>
-          <tr><td>Mantenimiento mensual</td><td>Cero preocupaciones técnicas y cambios cuando hagan falta.</td><td>"Tú me mandas un WhatsApp con el precio nuevo y yo lo cambio."</td></tr>
+          <tr><td>30 días de soporte</td><td>Ajustes tras el lanzamiento sin coste.</td><td>"El primer mes, cualquier cambio nos lo pides por WhatsApp."</td></tr>
         </tbody>
       </table>
     </div>
@@ -320,7 +309,7 @@ html { scroll-behavior: smooth; }
       <div class="ficha"><span class="etiqueta">Web publicada</span><h3>Distintivo</h3><p>Estudio creativo de marca. <a href="https://somosdistintivo.netlify.app" target="_blank" rel="noopener">somosdistintivo.netlify.app</a></p></div>
       <div class="ficha"><span class="etiqueta">Web publicada</span><h3>Entra</h3><p>Plataforma con IA que crea exámenes de práctica a partir de los apuntes. Demuestra que sabemos hacer cosas con IA. <a href="https://entra.entraia.workers.dev" target="_blank" rel="noopener">entra.entraia.workers.dev</a></p></div>
       <div class="ficha"><span class="etiqueta">Demo · artesano</span><h3>Sermak (relojes por encargo)</h3><p>Landing minimalista con test "descubre tu reloj ideal" que manda el diseño por WhatsApp, y chatbot.</p></div>
-      <div class="ficha"><span class="etiqueta">Nuestra web</span><h3>OBRAWEB</h3><p>Servicios, cómo trabajamos y asistente virtual. <a href="https://obratuweb.netlify.app" target="_blank" rel="noopener">obratuweb.netlify.app</a></p></div>
+      <div class="ficha"><span class="etiqueta">Nuestra web</span><h3>OBRAWEB</h3><p>Servicios, cómo trabajamos y asistente virtual. <a href="https://obraweb.es" target="_blank" rel="noopener">obraweb.es</a></p></div>
     </div>
   </section>
 
@@ -334,7 +323,7 @@ html { scroll-behavior: smooth; }
       <li><h3>Interés</h3><p>Solo si muestran interés: se les pide logo, fotos (vale su Instagram), servicios y horario.</p></li>
       <li><h3>Demo gratis</h3><p>Una muestra de cómo quedaría su web, sin compromiso. Lo que falta sale marcado en amarillo.</p></li>
       <li><h3>Cierre</h3><p>Se enseña desde el móvil, se ajusta lo que pidan y se cierra el precio.</p></li>
-      <li><h3>Publicación y acompañamiento</h3><p>La dejamos funcionando y el mantenimiento mensual cubre los cambios.</p></li>
+      <li><h3>Publicación y acompañamiento</h3><p>La dejamos funcionando y tiene 30 días de soporte. Pago: 50 % al empezar y 50 % al terminar.</p></li>
     </ol>
   </section>
 
@@ -346,11 +335,11 @@ html { scroll-behavior: smooth; }
     </div>
     <div class="rejilla">
       <div class="ficha objecion"><p class="dice">No estoy interesado en una web</p><p class="responde">Pasó con una barbería, después de hacerle una demo completa. No era el precio. Ofrécele una pieza suelta: "¿Y algo que conteste solo los WhatsApp, o que te ordene las citas?". Si sigue en no, despídete bien y deja la puerta abierta.</p></div>
-      <div class="ficha objecion"><p class="dice">Es mucho dinero</p><p class="responde">El pago mensual pequeño quita el miedo a una factura grande de golpe. Compáralo con lo que cobran: con 2 o 3 clientas nuevas al mes se paga. Nunca digas "es barato" sin una cifra. Y recuérdale la oferta: el primer año de dominio es gratis y el primer mes de mantenimiento va incluido.</p></div>
+      <div class="ficha objecion"><p class="dice">Es mucho dinero</p><p class="responde">Son 450 € + IVA en dos pagos (50 % al empezar, 50 % al terminar), sin cuota mensual. Con 2 o 3 clientes nuevos se paga. Y antes de pagar nada le enseñamos la muestra.</p></div>
       <div class="ficha objecion"><p class="dice">Ya tengo Instagram</p><p class="responde">Instagram es alquiler y tu web es tu casa. Si mañana te cierran la cuenta o cambia el algoritmo, pierdes a tus clientas. Y desde Instagram no se reserva cita.</p></div>
       <div class="ficha objecion"><p class="dice">No tengo tiempo para esto</p><p class="responde">Justo por eso. Nos lo pasas por WhatsApp (fotos, precios, horario) y lo hacemos nosotros. Tú solo miras la demo desde el móvil.</p></div>
       <div class="ficha objecion"><p class="dice">¿Y si el chat dice algo que no es?</p><p class="responde">Solo contesta con los datos del negocio. Lo que no sabe lo pasa a tu WhatsApp con la pregunta ya escrita. No se inventa precios ni promesas.</p></div>
-      <div class="ficha objecion"><p class="dice">¿Me quedo atado?</p><p class="responde">Se aclara en la llamada de mañana: permanencia sí o no.</p></div>
+      <div class="ficha objecion"><p class="dice">¿Me quedo atado?</p><p class="responde">No. La web es suya (dominio y contenidos incluidos). El asistente no tiene permanencia: se quita cuando quiera y la web sigue funcionando.</p></div>
     </div>
   </section>
 
@@ -364,7 +353,7 @@ html { scroll-behavior: smooth; }
       <div class="frase"><q>Tu competencia te está quitando clientas ahora mismo.</q><button class="copiar" type="button">Copiar</button></div>
       <div class="frase"><q>Esto es lo que ve una clienta cuando te busca y no tienes web.</q><button class="copiar" type="button">Copiar</button></div>
       <div class="frase"><q>Instagram es alquiler. Tu web es tu casa.</q><button class="copiar" type="button">Copiar</button></div>
-      <div class="frase"><q>El primer año de dominio te lo regalamos y el primer mes de mantenimiento va incluido. Empiezas sin pagar cuota.</q><button class="copiar" type="button">Copiar</button></div>
+      <div class="frase"><q>Antes de pagar nada te preparamos una muestra de tu web y te la enseñamos en 15 minutos.</q><button class="copiar" type="button">Copiar</button></div>
       <div class="frase"><q>Si os interesa, os preparo una demo gratis de cómo quedaría vuestra web, sin compromiso.</q><button class="copiar" type="button">Copiar</button></div>
       <div class="frase"><q>Míratela desde el móvil y dime qué cambiarías. Lo que sale en amarillo es lo que me falta.</q><button class="copiar" type="button">Copiar</button></div>
       <div class="frase"><q>¡Perfecto! Aquí me tienes para lo que necesites. Mucha suerte con el negocio.</q><button class="copiar" type="button">Copiar</button></div>
@@ -390,28 +379,23 @@ html { scroll-behavior: smooth; }
 
   <section id="manana">
     <div class="mañana">
-      <span class="etiqueta">Para la llamada de mañana</span>
-      <h2>Lo que hay que decidir juntos</h2>
+      <span class="etiqueta">Condiciones</span>
+      <h2>Lo que hay que saber de memoria</h2>
       <ul>
-        <li><strong>Web básica + mantenimiento</strong>: ¿cuota mensual sola, o un pago de alta más la cuota?</li>
-        <li><strong>Mantenimiento</strong>: qué cambios entran cada mes y cuáles se cobran aparte.</li>
-        <li><strong>Chatbot 24/7</strong>: precio del añadido. ¿Versión sencilla y versión con inteligencia artificial?</li>
-        <li><strong>Permanencia</strong>: sí o no, y cuánto tiempo.</li>
-        <li><strong>Dominio</strong> (nombredelnegocio.es): el primer año lo regalamos. ¿Y a partir del segundo, va en la cuota o lo paga el cliente?</li>
-        <li><strong>Cómo cobra el productor</strong> y quién hace qué: él capta y cierra, Marco construye y mantiene.</li>
+        <li><strong>Precios:</strong> web 450 € + IVA · web + asistente 550 € + IVA, y 15 € + IVA/mes desde el segundo mes. Fijos, sin presupuestos.</li>
+        <li><strong>Pago:</strong> 50 % al empezar y 50 % al terminar, por transferencia y con factura.</li>
+        <li><strong>Plazo:</strong> 10-15 días laborables desde que tenemos la información del negocio.</li>
+        <li><strong>Incluye:</strong> web adaptada al móvil y preparada para Google, primer año de dominio y 30 días de soporte. Todo es del cliente.</li>
+        <li><strong>Muestra gratis:</strong> la cita se pide por WhatsApp y se enseña en una llamada de 15 minutos.</li>
+        <li><strong>No hacemos</strong> automatizaciones ni otros servicios: solo esos dos paquetes.</li>
+        <li><strong>Contacto:</strong> WhatsApp +34 641 409 181 · obraweb.es</li>
       </ul>
-      <div class="costes">
-        <div class="coste"><b>Publicar la web</b>Hoy es gratis (Netlify) para webs como estas.</div>
-        <div class="coste"><b>Dominio propio</b>Unos 10–15 € al año por cliente. El primero lo pagamos nosotros (oferta).</div>
-        <div class="coste"><b>Chatbot con IA</b>Cada mensaje gasta créditos de Make (unos 3). El plan gratis da 1.000 al mes y solo 2 escenarios activos: con varios clientes hará falta un plan de pago.</div>
-        <div class="coste"><b>Referencia de mercado</b>Una web así a medida suele estar por encima de 400–600 € en España.</div>
-      </div>
     </div>
   </section>
 
   <footer>
     <p>OBRAWEB · Marco Moreno · WhatsApp +34 641 409 181 · infoobraweb@gmail.com</p>
-    <p>Documento interno para el equipo de ventas. Actualizado el 9 de noviembre de 2026.</p>
+    <p>Documento interno para el equipo de ventas. Actualizado el 9 de diciembre de 2026.</p>
   </footer>
 </main>
 
