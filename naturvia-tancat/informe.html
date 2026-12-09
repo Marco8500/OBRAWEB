@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>TANCAT de NATURVIA · Ficha 07 · Informe</title>
+<style>
+@page { size: A4; margin: 16mm 15mm 16mm 15mm; }
+:root { --teal:#0E5A57; --orange:#F28C28; --ink:#1E2326; --cream:#F4EFE6; --mist:#E6F0EE; --red:#B5481C; }
+* { box-sizing: border-box; }
+html { font-family: 'Inter', sans-serif; font-size: 9.4pt; color: var(--ink); line-height: 1.42; }
+body { margin: 0; }
+h1, h2, h3 { font-family: 'Inter Display', 'Inter', sans-serif; color: var(--teal); line-height: 1.15; }
+h1 { font-size: 21pt; margin: 0 0 4mm; }
+h2 { font-size: 12.5pt; margin: 6mm 0 2mm; padding-bottom: 1mm; border-bottom: 1.4px solid var(--orange); }
+h3 { font-size: 10.5pt; margin: 4mm 0 1.5mm; color: var(--ink); }
+p { margin: 0 0 2mm; }
+.block { page-break-before: always; }
+.blockhead { display:flex; align-items:center; gap:4mm; background: var(--teal); color:#fff; padding: 4mm 5mm; border-radius: 3mm; margin-bottom: 4mm; }
+.blockhead .n { font: 800 26pt 'Inter Display'; color: var(--orange); }
+.blockhead .t { font: 700 15pt 'Inter Display'; }
+.blockhead .s { font-size: 8.5pt; opacity: .85; }
+table { border-collapse: collapse; width: 100%; margin: 2mm 0 3mm; font-size: 8.2pt; page-break-inside: auto; }
+tr { page-break-inside: avoid; }
+th, td { border: 0.6px solid #b9c7c4; padding: 1.4mm 1.8mm; vertical-align: top; text-align: left; }
+th { background: var(--mist); color: var(--teal); font-weight: 700; }
+td.k { background: #f6f8f7; font-weight: 600; width: 23%; }
+.small { font-size: 7.6pt; color: #555; }
+.pend { color: var(--red); font-weight: 600; }
+.sim { color: #7a5b00; background: #fff6d6; padding: 0 1mm; border-radius: 1mm; }
+.note { background: #FFF4E8; border-left: 3px solid var(--orange); padding: 2mm 3mm; margin: 2mm 0 3mm; font-size: 8.4pt; }
+.ok { background: var(--mist); border-left: 3px solid var(--teal); padding: 2mm 3mm; margin: 2mm 0 3mm; font-size: 8.4pt; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; }
+.grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 3mm; }
+figure { margin: 2mm 0 3mm; text-align: center; page-break-inside: avoid; }
+figure img { max-width: 100%; border: 0.5px solid #d5dedc; }
+figcaption { font-size: 7.5pt; color: #555; margin-top: 1mm; }
+.noborder img { border: none; }
+.tag { display:inline-block; padding: .2mm 1.6mm; border-radius: 1.5mm; font-size: 7.4pt; font-weight: 700; }
+.t-obl { background:#0E5A57; color:#fff; } .t-vol { background:#F28C28; color:#fff; } .t-na { background:#bbb; color:#fff; }
+ul { margin: 0 0 2mm 4mm; padding-left: 3mm; } li { margin-bottom: .6mm; }
+a { color: var(--teal); word-break: break-all; }
+.avoid { page-break-inside: avoid; }
+/* Portada */
+.cover { height: 263mm; display:flex; flex-direction:column; justify-content:space-between; background: var(--cream); margin: -0mm; padding: 14mm 12mm; border-radius: 4mm; position: relative; overflow: hidden; }
+.cover .top { font-size: 9pt; letter-spacing: 2px; color: var(--teal); font-weight: 700; }
+.cover h1 { font-size: 34pt; color: var(--ink); margin: 0; }
+.cover .sub { font-size: 13pt; color: var(--teal); margin-top: 3mm; }
+.cover .team { font-size: 10pt; line-height: 1.7; }
+.cover .wave { position:absolute; right:-30mm; bottom:-30mm; width: 140mm; height: 140mm; border-radius: 50%; background: var(--orange); opacity: .14; }
+/* Índice */
+.toc { font-size: 10pt; }
+.toc div { display:flex; border-bottom: 0.5px dotted #aaa; padding: 1.6mm 0; }
+.toc div span:first-child { flex: 1; }
+.toc .lvl2 { padding-left: 6mm; font-size: 9pt; color: #444; }
+/* Ficha visual */
+.brandsheet { border: 1px solid #cfdad7; border-radius: 3mm; padding: 5mm; }
+.sw { display:flex; gap: 3mm; margin-top: 2mm; }
+.sw div { flex:1; border-radius: 2mm; height: 18mm; color:#fff; font-size: 7.4pt; padding: 1.5mm 2mm; display:flex; flex-direction:column; justify-content:flex-end; }
+/* Etiqueta colgante */
+.labelwrap { display:flex; gap: 6mm; justify-content:center; align-items:flex-start; }
+.collar { width: 70mm; height: 140mm; border-radius: 4mm; position: relative; overflow: hidden; border: 0.8px solid #999; font-size: 7.2pt; line-height: 1.35; }
+.collar .hole { position:absolute; left: 50%; top: 5mm; width: 16mm; height: 6mm; margin-left:-8mm; border-radius: 3mm; border: 0.8px dashed #333; background: #fff; }
+.collar .slit { position:absolute; left: 50%; top: 0; width: 0; height: 5mm; border-left: 0.8px dashed #333; }
+.collar .content { position:absolute; top: 16mm; left: 4mm; right: 4mm; bottom: 4mm; }
+.front { background: var(--teal); color: #fff; }
+.front .content { text-align: center; }
+.back { background: #fff; }
+.back b { color: var(--teal); }
+.icons { display:flex; justify-content: space-between; gap: 1.5mm; margin-top: 3mm; }
+.icons div { flex:1; background: rgba(255,255,255,.12); border-radius: 1.5mm; padding: 1.5mm 1mm; font-size: 6.2pt; }
+.icons strong { display:block; font-size: 7.6pt; color: var(--orange); }
+.callout { font-size: 7.6pt; max-width: 52mm; }
+.callout p { margin-bottom: 1.6mm; }
+.num { display:inline-block; width: 4.2mm; height: 4.2mm; border-radius: 50%; background: var(--orange); color: #fff; font-size: 6.6pt; text-align: center; line-height: 4.2mm; font-weight: 700; margin-right: 1mm; }
+.refl { border: 0.6px solid #cfdad7; border-radius: 2mm; padding: 2.5mm 3mm; margin-bottom: 2mm; }
+</style>
+</head>
+<body>
+
+<!-- =============== PORTADA =============== -->
+<section class="cover">
+  <div class="wave"></div>
+  <div>
+    <div class="top">NATURVIA · ACTIVIDADES COMERCIALES · PROYECTO DE POLÍTICA DE PRODUCTO</div>
+    <div style="margin-top:4mm;font-size:9pt;color:#555">Caso práctico «NATURVIA: reinventar el producto» · Ficha 07 · Botellas reutilizables</div>
+  </div>
+  <div>
+    <img src="assets/logo.svg" style="width:125mm;display:block;margin-bottom:8mm">
+    <h1>Relanzamiento de la botella Hydro 750 ml</h1>
+    <div class="sub">«Tanca bé. Es neteja fàcil.» · Cierra bien. Se limpia fácil.</div>
+    <div style="margin-top:8mm;max-width:120mm;font-size:9.5pt">Propuesta integral: diagnóstico, nueva marca y cobranding, propiedad industrial, innovación de producto, envase y packaging, etiquetado, certificaciones y revisión del mensaje ambiental, ficha técnica comparativa y prototipo digital.</div>
+  </div>
+  <div class="team">
+    <b>Equipo:</b> Lautaro · Joan · Marco<br>
+    <b>Curso / grupo:</b> [completar] · <b>Profesor/a:</b> [completar]<br>
+    <b>Entrega:</b> Aules, 14 de diciembre de 2026 · <b>Exposición:</b> 15 y 17 de diciembre de 2026<br>
+    <span class="small">Los datos internos de NATURVIA y de la ficha son simulados. Las búsquedas, normas, productos y registros citados son reales y se consultaron el 9 de diciembre de 2026.</span>
+  </div>
+</section>
+
+<!-- =============== ÍNDICE =============== -->
+<section class="block">
+  <h1>Índice</h1>
+  <div class="toc">
+    <div><span>Resumen ejecutivo</span><span data-toc="s0"></span></div>
+    <div><span>1. Análisis de la problemática</span><span data-toc="s1"></span></div>
+    <div class="lvl2"><span>1A. Diagnóstico · 1B. Competencia y consumidor</span><span></span></div>
+    <div><span>2. Branding y cobranding</span><span data-toc="s2"></span></div>
+    <div class="lvl2"><span>2A. Nueva identidad de marca · 2B. Cobranding con Valencia Basket (hipotético)</span><span></span></div>
+    <div><span>3. Propiedad industrial</span><span data-toc="s3"></span></div>
+    <div class="lvl2"><span>3A. Búsqueda de marcas · 3B. Patente, modelo de utilidad y diseño · 3C. Estrategia de protección</span><span></span></div>
+    <div><span>4. Innovación, envases y packaging</span><span data-toc="s4"></span></div>
+    <div class="lvl2"><span>4A. Mejora funcional · 4B. Envases y materiales · 4C. Normativa y diseño</span><span></span></div>
+    <div><span>5. Etiquetado</span><span data-toc="s5"></span></div>
+    <div class="lvl2"><span>5A. Dos etiquetas reales · 5B. Requisitos · 5C. Etiqueta definitiva</span><span></span></div>
+    <div><span>6. Certificaciones y greenwashing</span><span data-toc="s6"></span></div>
+    <div><span>7. Propuesta definitiva y conclusiones</span><span data-toc="s7"></span></div>
+    <div class="lvl2"><span>7A. Ficha técnica comparativa · 7B. Prototipo final · Conclusiones y reflexiones</span><span></span></div>
+    <div><span>Fuentes</span><span data-toc="s8"></span></div>
+    <div><span>Anexos: capturas de las búsquedas y registros</span><span data-toc="s9"></span></div>
+  </div>
+
+  <h2 id="s0">Resumen ejecutivo</h2>
+  <p>La botella <b>Hydro 750 ml</b> pierde agua (el 38 % de los clientes ha sufrido alguna fuga), no se puede limpiar bien por dentro porque tiene la boca estrecha, no informa de si admite lavavajillas ni de los límites de temperatura, pesa 160 g, usa un nombre y una gota que se confunden con los de la competencia y afirma ser «100 % ecológico» sin ninguna prueba.</p>
+  <p>Proponemos <b>TANCAT de NATURVIA</b>, una <b>marca respaldada</b>. <i>Tancat</i> significa «cerrado» en valenciano y es también el nombre de los arrozales de la Albufera, que retienen el agua. Las búsquedas en la OEPM y en TMview no muestran ninguna marca igual en la clase 21 de Niza.</p>
+  <p>El nuevo producto mantiene los <b>750 ml</b> y cambia lo siguiente:</p>
+  <ul>
+    <li>Cuerpo de <b>copoliéster sin bisfenoles</b> (tipo Eastman Tritan™), con un peso objetivo de unos 120 g.</li>
+    <li><b>Boca ancha</b> de 56 mm y una <b>base plana</b> para que se sostenga de pie en el lineal.</li>
+    <li><b>Cierre con juntas extraíbles y pestillo</b>, que se desmonta en 4 piezas aptas para lavavajillas.</li>
+    <li>La faja de cartón se sustituye por un <b>etiqueta colgante de cartón</b>, enganchada al asa del tapón, que deja el cierre a la vista sin abrir ningún embalaje.</li>
+  </ul>
+  <p>Retiramos el mensaje «100 % ecológico» y lo cambiamos por información concreta y verificable. Planteamos una edición <b>hipotética</b> con Valencia Basket. Todo lo que aún no está probado (estanqueidad, migraciones, temperatura máxima, peso real) queda señalado <span class="pend">en rojo como «pendiente»</span>, y los datos inventados aparecen <span class="sim">[simulados]</span>.</p>
+</section>
+
+<!-- =============== BLOQUE 1 =============== -->
+<section class="block" id="s1">
+  <div class="blockhead"><div class="n">1</div><div><div class="t">Análisis de la problemática</div><div class="s">Diagnóstico de la Ficha 07 y comparación con dos productos reales</div></div></div>
+
+  <h2>1A. Diagnóstico</h2>
+  <table>
+    <tr><th style="width:18%">Problema</th><th style="width:27%">Evidencia de la ficha</th><th style="width:27%">Consecuencia</th><th>Objetivo de mejora</th></tr>
+    <tr><td class="k">1. Fugas del cierre</td><td>38 % ha sufrido alguna fuga. «A veces pierde agua dentro de la mochila.»</td><td>Daños en mochilas y aparatos, desconfianza y devoluciones; la dirección exige mejorar el cierre.</td><td>Cierre con doble junta y pestillo de la boquilla. Objetivo: 0 fugas en un ensayo de inversión y agitación <span class="pend">(pendiente)</span>.</td></tr>
+    <tr><td class="k">2. Limpieza interior difícil</td><td>76 % valora una limpieza sencilla. «No puedo limpiarla bien por dentro.» Boca estrecha.</td><td>Restos, malos olores e higiene dudosa; el cliente acaba usando botellas de un solo uso.</td><td>Boca ancha (Ø interior 56 mm), interior sin esquinas y piezas desmontables sin herramientas.</td></tr>
+    <tr><td class="k">3. No se sabe si va al lavavajillas</td><td>«No sé si puedo meterla en el lavavajillas.» El envase no aclara las condiciones de limpieza.</td><td>Uso inseguro (deformación, migraciones) o renuncia a lavarla bien.</td><td>Instrucciones claras en la etiqueta y marcadas en la base, validadas con ensayos <span class="pend">(pendiente)</span>.</td></tr>
+    <tr><td class="k">4. Límites de temperatura desconocidos</td><td>El envase no aclara los límites de temperatura.</td><td>Riesgo de quemaduras, deformación o rotura si se usa con bebidas calientes o se congela llena.</td><td>Indicar el rango de uso (propuesta: 0–60 °C) según la ficha del proveedor del material <span class="pend">(pendiente)</span>.</td></tr>
+    <tr><td class="k">5. Peso elevado</td><td>Pesa 160 g vacía; el 65 % prefiere un peso reducido.</td><td>Peor experiencia en el deporte y en el transporte diario.</td><td>Peso objetivo ≤ 120 g (−25 %) sin perder resistencia; se resuelve el conflicto entre departamentos con el material y la geometría.</td></tr>
+    <tr><td class="k">6. Resistencia frente a peso y limpieza</td><td>Conflicto entre departamentos: «una botella más resistente puede ser más pesada o difícil de limpiar».</td><td>Si solo se refuerza el plástico, empeoran el peso y la limpieza.</td><td>Copoliéster de alta resistencia al impacto con pared fina y forma cilíndrica sencilla <span class="pend">(ensayo de caída pendiente)</span>.</td></tr>
+    <tr><td class="k">7. Seguridad de materiales en contacto con bebidas</td><td>La dirección exige justificarla. No hay documentación de los materiales alternativos; el expediente de materiales requiere revisión.</td><td>Incumplimiento del Reglamento (CE) 1935/2004 y del Reglamento (UE) 10/2011; riesgo legal y de retirada del producto.</td><td>Expediente técnico: declaración de conformidad del proveedor, ensayos de migración y trazabilidad por lote.</td></tr>
+    <tr><td class="k">8. Identidad de marca débil</td><td>«Nombre pequeño y símbolo de gota habitual en el sector.» Los comercios dicen que las marcas se confunden.</td><td>No se reconoce en el lineal; riesgo de perder presencia en las tiendas.</td><td>Nombre nuevo y distintivo, símbolo propio (no una gota) y ficha visual coherente.</td></tr>
+    <tr><td class="k">9. Conflictos de propiedad industrial no comprobados</td><td>No se conocen los derechos sobre cierres y formas de botellas; el nombre y el logotipo no se han comprobado.</td><td>Riesgo de infringir patentes, diseños o marcas, con demandas y retirada del producto.</td><td>Búsquedas en la OEPM, TMview, Espacenet/INVENES y eSearch, y estudio de libertad de operación antes de fabricar.</td></tr>
+    <tr><td class="k">10. Mensaje ambiental sin pruebas</td><td>El envase afirma «100 % ecológico» sin evidencias y sin certificación independiente.</td><td>Greenwashing: engaño al consumidor, posibles sanciones y pérdida de credibilidad.</td><td>Retirar la frase. Usar solo información concreta y demostrable; plantear las certificaciones como objetivo futuro.</td></tr>
+    <tr><td class="k">11. Presentación en la tienda</td><td>La tienda deportiva exige exponerla de pie y mostrar el cierre sin romper el embalaje.</td><td>Si no se cumple, el comercio no la incluye en su surtido.</td><td>Base plana estable y etiqueta colgante de cartón, sujeta al asa, que deja el tapón libre y a la vista.</td></tr>
+    <tr><td class="k">12. Residuos de envase evitables</td><td>Los comercios señalan envases con residuos evitables; la Hydro se vende con faja de cartón.</td><td>Más residuos y más costes de RAP, y peor percepción del cliente.</td><td>Envase mínimo de un solo material (papel-cartón) que se separa fácilmente.</td></tr>
+  </table>
+
+  <h2>1B. Competencia</h2>
+  <div class="grid2">
+    <figure><img src="assets/prodA_camelbak.jpg" style="height:36mm"><figcaption><b>A · CamelBak Chute Mag 750 ml (Tritan™ Renew).</b> Imagen: camelbak.com</figcaption></figure>
+    <figure><div style="display:flex;gap:2mm;justify-content:center"><img src="assets/prodB_nalgene.jpg" style="height:36mm"><img src="assets/prodB_nalgene_top.jpg" style="height:24mm;align-self:center"></div><figcaption><b>B · Nalgene Wide Mouth Sustain 1 L (32 oz).</b> Imágenes: nalgene.com</figcaption></figure>
+  </div>
+  <table>
+    <tr><th style="width:20%">Aspecto</th><th>Producto real A · CamelBak Chute Mag 750 ml</th><th>Producto real B · Nalgene Wide Mouth Sustain 1 L</th></tr>
+    <tr><td class="k">Marca y público</td><td>CamelBak (EE. UU.), especialista en hidratación para deporte y outdoor. Público deportista y urbano que quiere beber rápido y llevar la botella colgada.</td><td>Nalgene (EE. UU.), marca histórica de botellas de laboratorio y de montaña. Público excursionista, estudiantes y personas que valoran la durabilidad.</td></tr>
+    <tr><td class="k">Prestaciones y diferenciación</td><td>750 ml; tapón magnético que queda sujeto mientras bebes; boquilla de alto caudal; asa de transporte. 24,5 × 9,8 × 7,8 cm; unos 169 g.</td><td>1 L; boca ancha de 63 mm compatible con filtros; tapón de rosca con anilla; graduación en ml y oz; unos 177 g; altura 21 cm.</td></tr>
+    <tr><td class="k">Materiales y packaging</td><td>Cuerpo de Tritan™ Renew (50 % reciclado según el fabricante); tapón de polipropileno; sin BPA, BPS ni BPF según los distribuidores. Apta para lavavajillas (bandeja superior).</td><td>Tritan™ Renew con un 50 % de contenido reciclado asignado mediante balance de masas certificado ISCC; sin BPA ni BPS; apta para lavavajillas; fabricada en EE. UU.</td></tr>
+    <tr><td class="k">Etiqueta y distintivos</td><td>Logotipo serigrafiado en el cuerpo; información técnica y de cuidado en la ficha web y en la etiqueta colgante. Afirmación «Sustainability Gold» en la web (una categoría interna de la marca, no una certificación).</td><td>Logotipo y escala graduada serigrafiados; «Made in USA»; afirmación «BPA/BPS Free»; documento de la marca que explica cómo se certifica el contenido reciclado (ISCC).</td></tr>
+  </table>
+  <div class="ok" style="font-size:8pt"><b>Nuestro consumidor:</b> estudiantes, deportistas aficionados y personas que llevan agua al trabajo. Lleva la botella dentro de la mochila junto a libros, ropa o un portátil, así que necesita que <b>no se derrame</b>; la rellena varias veces al día, así que necesita <b>limpiarla rápido y bien</b>; y la carga todo el día, así que la quiere <b>ligera</b>.<br>
+  <b>Lo que aprendemos de A y B:</b> (1) la <i>boca ancha</i> (Nalgene) resuelve la limpieza; (2) un <i>tapón cautivo</i> que no se pierde (CamelBak) mejora el uso; (3) el copoliéster tipo Tritan permite pesos de 170–180 g con más capacidad, así que para 750 ml es realista bajar de 160 g; (4) las dos marcas dan información clara sobre lavavajillas y materiales, justo lo que le falta a Hydro; (5) cuando hablan de sostenibilidad lo hacen con datos concretos y verificados (porcentaje de reciclado con certificación ISCC), no con un «100 % ecológico».</div>
+</section>
+
+<!-- =============== BLOQUE 2 =============== -->
+<section class="block" id="s2">
+  <div class="blockhead"><div class="n">2</div><div><div class="t">Branding y cobranding</div><div class="s">El nombre «Hydro» desaparece; NATURVIA actúa como marca que respalda</div></div></div>
+
+  <h2>2A. Nueva identidad de marca</h2>
+  <h3>Dos nombres propuestos</h3>
+  <table>
+    <tr><th style="width:16%">Nombre</th><th style="width:42%">Qué transmite</th><th>Resultado de la búsqueda (bloque 3) y decisión</th></tr>
+    <tr><td class="k">TANCAT ✔</td><td>En valenciano, «cerrado»: comunica la ventaja principal (no se derrama). Los <i>tancats</i> de l'Albufera son campos que <b>retienen el agua</b>: conecta con el origen valenciano de NATURVIA. Corto, fácil de pronunciar en castellano e inglés y sin relación con el sector de la gota.</td><td><b>Elegido.</b> Sin coincidencias en la clase 21 (TMview: «No rows found»). Las marcas que contienen «TANCAT» en la OEPM están en clases alejadas (30, 37, 41) y son mixtas con otros elementos (por ejemplo, «BOSC TANCAT»).</td></tr>
+    <tr><td class="k">BROLLA</td><td>Del valenciano <i>brollar</i>, «manar» o «brotar» (el agua de una fuente). Sugiere frescura y origen.</td><td><b>Descartado.</b> Aunque no hay ninguna marca idéntica, existe «BROLLADOR D'AIGUA» (M4078880, clase 11, enfriadores y dispensadores de agua). Es el mismo campo semántico (agua potable) y unos productos cercanos para el consumidor, con riesgo de asociación. Además, no comunica la ventaja del cierre.</td></tr>
+  </table>
+  <p class="small">También descartamos «TANCA» (de <i>tancar</i>, «cerrar»): TMview muestra la marca idéntica TANCA registrada en la UE para la clase 28 (artículos de deporte, Tanca AB) y en varias clases de moda. Es un riesgo alto para una botella deportiva (anexo A5).</p>
+
+  <div class="grid2" style="grid-template-columns: 1.1fr 1fr">
+    <div>
+      <h3>Valores, personalidad y posicionamiento</h3>
+      <ul>
+        <li><b>Fiabilidad:</b> lo que llevas se queda dentro. Lo prometemos solo cuando el ensayo lo demuestre.</li>
+        <li><b>Sencillez:</b> se desmonta, se limpia y se entiende sin leer un manual.</li>
+        <li><b>Honestidad:</b> información clara y verificable; ningún sello que no tengamos.</li>
+      </ul>
+      <p><b>Personalidad:</b> práctica, cercana, deportiva-urbana y con raíces valencianas; habla claro y con algo de humor.</p>
+      <p><b>Cómo queremos que nos perciban:</b> frente a marcas de outdoor norteamericanas como CamelBak o Nalgene, «la botella valenciana que cierra de verdad y se limpia en un minuto», a un nivel de prestaciones comparable.</p>
+      <h3>Estrategia de marca</h3>
+      <p><b>Marca respaldada (endorsed brand):</b> «TANCAT <i>de NATURVIA</i>». TANCAT tiene identidad propia para ser reconocible en el lineal, y NATURVIA aparece como garante, aportando el responsable del producto y la confianza del fabricante. No elegimos una marca independiente porque NATURVIA quiere conservar presencia ante los comercios. Tampoco una submarca del tipo «NATURVIA Tancat», porque la marca matriz es genérica y se confunde con otras («natur-»).</p>
+    </div>
+    <div class="brandsheet avoid">
+      <div style="font-size:7.5pt;letter-spacing:2px;color:var(--teal);font-weight:700">FICHA VISUAL DE MARCA</div>
+      <img src="assets/logo.svg" style="width:100%;margin:3mm 0 2mm">
+      <div style="font:700 11pt 'Inter Display';text-align:center">«Tanca bé. Es neteja fàcil.»</div>
+      <div style="text-align:center;font-size:8.5pt;color:#555">Versión en castellano: «Cierra bien. Se limpia fácil.»</div>
+      <img src="assets/construccion.svg" style="width:100%;margin-top:3mm">
+      <div class="sw">
+        <div style="background:#0E5A57">Verd Albufera<br>#0E5A57</div>
+        <div style="background:#F28C28">Taronja<br>#F28C28</div>
+        <div style="background:#1E2326">Antracita<br>#1E2326</div>
+        <div style="background:#F4EFE6;color:#1E2326;border:0.5px solid #ccc">Crema<br>#F4EFE6</div>
+      </div>
+      <div style="margin-top:3mm;font-size:8pt"><b>Tipografía:</b> <span style="font:800 11pt 'Inter Display'">Inter Display ExtraBold</span> para el logotipo y los titulares; <span style="font-family:Inter">Inter Regular / SemiBold</span> para los textos. Licencia libre SIL OFL, muy legible en tamaños pequeños de etiqueta.</div>
+      <div style="margin-top:2mm;background:#0E5A57;border-radius:2mm;padding:3mm"><img src="assets/logo_neg.svg" style="width:70%;display:block;margin:auto"></div>
+    </div>
+  </div>
+  <h3>Justificación del logotipo</h3>
+  <p><b>Símbolo:</b> la boca de la botella vista desde arriba (círculo), un pasador en forma de <b>T</b> (de TANCAT, el cierre que bloquea) y el agua retenida (semicírculo naranja). Se aleja a propósito de la gota, el recurso habitual del sector que hoy confunde a los clientes. <b>Colores:</b> el verde Albufera evoca el agua dulce, la naturaleza y la confianza; el naranja (taronja) es Valencia, energía y deporte, y hace que el logotipo destaque en el lineal; el antracita da contraste y legibilidad. <b>Tipografía:</b> palo seco geométrica en mayúsculas y con espaciado amplio, que transmite solidez y se lee bien a distancia. <b>Tipo de marca:</b> el conjunto es una <b>marca mixta</b> (elemento denominativo «TANCAT» + elemento figurativo). Además, proponemos registrar la <b>marca denominativa</b> «TANCAT» por separado para proteger el nombre sea cual sea su grafía (bloque 3C).</p>
+
+  <h2 style="page-break-before:always">2B. Cobranding obligatorio: TANCAT × Valencia Basket <span class="pend">(propuesta hipotética)</span></h2>
+  <div class="grid2" style="grid-template-columns: 0.9fr 1.1fr">
+    <figure class="noborder"><img src="assets/cobranding.svg" style="width:100%"><figcaption>Boceto de la edición conjunta. <b>Propuesta hipotética: no existe ningún acuerdo entre NATURVIA y Valencia Basket.</b></figcaption></figure>
+    <div>
+      <p><b>¿Por qué encajan?</b> Valencia Basket es un club valenciano con una gran cantera en L'Alqueria del Basket. Sus colaboraciones reales con marcas se apoyan en la «cultura del esfuerzo», la salud y el arraigo al territorio (por ejemplo, Quirónsalud trabaja con el club en hábitos de vida saludable). TANCAT comparte el origen valenciano, el color naranja y un público deportista y joven.</p>
+      <p><b>Qué aporta cada una.</b> <i>El club:</i> notoriedad, credibilidad deportiva, acceso a miles de jugadores y familias, y la tienda oficial. <i>NATURVIA:</i> un producto útil para el día a día de sus equipos, que fomenta la hidratación y la reutilización, y un socio que se encarga de fabricarlo y cumplir la normativa.</p>
+      <p><b>La colaboración:</b> una edición limitada «Edició L'Alqueria», con los dos logotipos en la botella y en la etiqueta colgante, que se vende en la tienda del club y en los comercios de NATURVIA. Incluye una entrega a los equipos de cantera y contenidos sobre hidratación preparados con el área médica del club. <b>Beneficios:</b> NATURVIA entra en tiendas deportivas con una marca nueva pero respaldada y gana visibilidad; el club obtiene un producto con su marca alineado con sus valores y una acción de salud y reducción de residuos medible (por ejemplo, contar las botellas reutilizables entregadas).</p>
+      <p><b>Autorización necesaria:</b> un <b>contrato de licencia de marca</b> por escrito (Ley 17/2001 de Marcas, art. 48) en el que el club autorice a NATURVIA a usar su denominación y su escudo en productos de la clase 21, y viceversa. <b>Condiciones propuestas:</b> 2 temporadas renovables; solo en España; el club aprueba previamente cada diseño (manual de uso de logotipos, tamaños y colores); <b>NATURVIA responde de la seguridad y la conformidad del producto</b> (materiales en contacto con alimentos, etiquetado y retirada del mercado si hiciera falta); el club responde de su imagen y de los contenidos; tirada limitada y numerada; cláusulas de calidad, de salida y de reputación; la contraprestación se negociaría (no calculamos importes).</p>
+      <p><b>Riesgos y cómo evitarlos:</b> (1) <i>Exclusividades</i> del club con otros patrocinadores de bebidas o hidratación: revisar los contratos vigentes antes de firmar. (2) <i>Un fallo del producto</i> (una fuga, un defecto) dañaría a las dos marcas: no lanzar la edición hasta superar los ensayos del bloque 4 y tener un plan de retirada. (3) <i>Una crisis de reputación</i> de cualquiera de las partes: cláusula de resolución anticipada. (4) <i>Mensajes ambientales exagerados</i> en la campaña: revisarlos con los criterios del bloque 6.</p>
+    </div>
+  </div>
+</section>
+
+<!-- =============== BLOQUE 3 =============== -->
+<section class="block" id="s3">
+  <div class="blockhead"><div class="n">3</div><div><div class="t">Propiedad industrial</div><div class="s">Búsquedas reales en la OEPM, TMview, Espacenet/Google Patents y eSearch plus (EUIPO), 9-12-2026</div></div></div>
+
+  <h2>3A. Búsqueda de marcas</h2>
+  <p><b>Clase de Niza:</b> el producto pertenece a la <b>clase 21</b> (utensilios y recipientes para uso doméstico; botellas; cantimploras; cepillos de limpieza de botellas). Para la tienda online o la venta del cobranding podría añadirse más adelante la <b>clase 35</b> (venta al por menor). Clasificación de Niza, OMPI, 12.ª edición.</p>
+  <table>
+    <tr><th style="width:13%">Nombre</th><th style="width:24%">Búsqueda realizada</th><th>Resultados relevantes</th><th style="width:20%">Valoración</th></tr>
+    <tr><td class="k">TANCAT</td><td>TMview (oficinas ES, UE y OMPI), «contiene», clase 21<br>TMview, todas las clases<br>OEPM, localizador nacional, «contiene»</td><td>Clase 21: <b>0 resultados</b>.<br>Todas las clases: 7 resultados, ninguno idéntico; por ejemplo BOSC TANCAT (M3588422, cl. 41), «X XE QUE BO ARROS DE TANCAT» (N0458465, cl. 30), AMBTOTTANCAT (M4206318, cl. 37) y «Masia Duch el Tancat» (UE, cl. 33, caducada).<br>OEPM: 6 resultados en las clases 06, 19, 30, 37 y 41.</td><td>Riesgo <b>bajo</b>: productos distintos y signos compuestos. <b>Elegido.</b></td></tr>
+    <tr><td class="k">BROLLA</td><td>TMview, clase 21 y todas<br>OEPM, localizador nacional</td><td>Clase 21: 0 resultados. Todas: BROLLACHAN (cl. 33), THE BROLLACH (cl. 32, 33, 35), BROLLADOR D'AIGUA (M4078880, cl. 11, enfriadores y dispensadores de agua).</td><td>Riesgo <b>medio</b> de asociación por el agua potable. Descartado.</td></tr>
+  </table>
+  <div class="grid2">
+    <figure><img src="assets/tmview_tancat_c21.png"><figcaption>TMview · «TANCAT» · ES, EM, WO · clase 21 → «No rows found»</figcaption></figure>
+    <figure><img src="assets/oepm_tancat.png" style="max-height:62mm"><figcaption>OEPM, localizador de marcas · «TANCAT» → 6 resultados (clases 06, 19, 30, 37, 41)</figcaption></figure>
+  </div>
+  <p class="small">Más capturas en los anexos A1 a A5. Como recuerdan las instrucciones, la búsqueda no garantiza que la marca sea registrable: la OEPM examina las prohibiciones absolutas, y los titulares de marcas anteriores pueden oponerse.</p>
+
+  <h2>3B. Patente, modelo de utilidad y diseño industrial</h2>
+  <table>
+    <tr><th style="width:15%">Dato</th><th>Patente</th><th>Modelo de utilidad</th><th>Diseño industrial</th></tr>
+    <tr><td class="k">Título y referencia</td><td><b>EP 3 741 268 B1</b> «Drink container and leak proof plug lid for use therewith» (recipiente para bebida y tapón-tapa antifugas). Solicitud EP20174334.1.</td><td><b>ES 1 173 533 U / Y</b> «Sistema de hidratación personal fijo con boquilla extraíble». Solicitud ES201600664U.</td><td><b>Diseño UE 003797091-0001</b>, «Beverage bottles» (botellas para bebidas). Clase de Locarno 09.01.</td></tr>
+    <tr><td class="k">Titular y estado</td><td>Pacific Market International, LLC (EE. UU.). Solicitada el 13-05-2020; solicitud publicada (A1) el 25-11-2020; <b>concedida</b> (B1) el 27-12-2023, con efecto unitario (C0). <b>Vigente</b> según Google Patents; caducidad prevista en 2040.<br><span class="pend">En España no se ha verificado la validación: España no participa en la patente unitaria, y no hemos encontrado una traducción ES-T3.</span></td><td>Manuel Jesús Osuna Pérez. Solicitado el 22-09-2016; publicado (U) el 04-01-2017; <b>concedido</b> (Y) el 27-03-2017. Estado actual: <b>caducado por falta de pago de tasas</b> («Expired – Fee Related») y en todo caso agotaría sus 10 años el 22-09-2026. Hoy no protege nada: la solución es de dominio público.</td><td>Titular búlgaro (datos ocultos en el registro). Presentado y registrado el 13-03-2017 y publicado el 22-03-2017. Sufrió un <b>procedimiento de nulidad</b> (2017–2021). Hoy <b>caducado</b> («Design lapsed»), con fecha de vencimiento el 13-03-2022 porque no se renovó.</td></tr>
+    <tr><td class="k">Imagen o dibujo</td><td><img src="assets/ep3741268_fig2.png" style="height:44mm;border:none"></td><td><img src="assets/es1173533_dibujos.png" style="height:44mm;border:none"></td><td><img src="assets/eud003797091.jpg" style="height:44mm;border:none"></td></tr>
+    <tr><td class="k">Qué protege</td><td>Una invención técnica: un tapón que se inserta en la boca del recipiente con un sistema de sellado antifugas (reivindicaciones de la B1; clasificación A47G 19/22 y B65D 39/12).</td><td>Una solución técnica de menor rango: recipiente con salida conectada a un tubo mediante <b>arandelas herméticas</b> «sin fuga de escape» y una boquilla que se fija y se extrae con una roseta de medio giro.</td><td>Solo la <b>apariencia</b>: la forma exterior de la botella (perfil, contornos y proporciones), no su funcionamiento.</td></tr>
+    <tr><td class="k">Relación con nuestro producto</td><td>Resuelve el mismo problema que TANCAT (las fugas en la mochila). Nuestro cierre <b>no debe reproducir sus reivindicaciones</b>: usamos un tapón roscado con juntas y una boquilla abatible, no un tapón insertado. Hay que confirmarlo con un estudio de libertad de operación (3C).</td><td>Juntas herméticas y una boquilla que se extrae para limpiarla: la misma idea que nuestras juntas desmontables. Como ha caducado, <b>podemos usar libremente</b> lo que describe.</td><td>Muestra que la forma de una botella puede registrarse. Nuestra botella cilíndrica de base plana debe <b>producir una impresión general distinta</b> de los diseños anteriores para poder registrarla.</td></tr>
+  </table>
+  <p class="small"><b>Enlaces:</b> EP3741268B1: <a href="https://worldwide.espacenet.com/patent/search?q=pn%3DEP3741268B1">Espacenet</a> · <a href="https://register.epo.org/application?number=EP20174334">Registro europeo de patentes</a> · <a href="https://patents.google.com/patent/EP3741268B1/en">Google Patents</a>. ES1173533U: <a href="https://worldwide.espacenet.com/patent/search?q=pn%3DES1173533U">Espacenet</a> · <a href="https://patents.google.com/patent/ES1173533U/es">Google Patents</a>. Diseño 003797091-0001: <a href="https://euipo.europa.eu/eSearch/#details/designs/003797091-0001">eSearch plus (EUIPO)</a>. Espacenet bloqueó el acceso automatizado durante la consulta, así que el estado se ha tomado de Google Patents (que enlaza a Espacenet y al registro de la OEP) y de eSearch. Las capturas están en los anexos B1 a B4. Hemos localizado además la solicitud publicada <b>ES 3 080 806 A1</b>, «Cantimplora modular de capacidad ajustable y fácil limpieza» (2026, en tramitación): conviene vigilarla porque también resuelve la limpieza dividiendo el cuerpo en módulos. TANCAT no lo hace.</p>
+
+  <h2>3C. Protección de nuestra propuesta</h2>
+  <table>
+    <tr><th style="width:15%">Figura</th><th style="width:27%">Qué protegeríamos</th><th>Qué protege, duración y requisitos (fuentes oficiales)</th></tr>
+    <tr><td class="k">Marca</td><td>Marca denominativa «TANCAT» y marca mixta (logotipo) en la clase 21; más adelante, la 35. Primero en la OEPM (España) y, si se exporta, como marca de la UE en la EUIPO.</td><td>Signos que distinguen productos en el mercado. <b>10 años desde la solicitud, renovables indefinidamente</b> por periodos de 10 años. Requisitos: carácter distintivo, no ser genérica ni engañosa y no chocar con derechos anteriores (Ley 17/2001 de Marcas, arts. 4–10 y 31).</td></tr>
+    <tr><td class="k">Diseño industrial</td><td>La apariencia de la botella TANCAT (cuerpo cilíndrico, tapón con anillo naranja y asa) y la de la etiqueta colgante, si es original.</td><td>La apariencia del producto (líneas, contornos, forma, colores, textura). <b>5 años renovables hasta 25</b>. Requisitos: <b>novedad</b> y <b>carácter singular</b>. Las características impuestas solo por la función técnica no se protegen (Ley 20/2003, arts. 5–11 y 43; en la UE, Reglamento (UE) 2024/2822 del diseño de la UE).</td></tr>
+    <tr><td class="k">Modelo de utilidad</td><td>Si los ensayos lo confirman y es nuevo: el conjunto de pestillo de la boquilla y el indicador visual de cierre incompleto.</td><td>Invenciones que dan a un objeto una configuración o estructura con ventaja práctica. <b>10 años improrrogables</b>. Requisitos: novedad, actividad inventiva y aplicación industrial (Ley 24/2015, arts. 137–148).</td></tr>
+    <tr><td class="k">Patente</td><td><b>No la solicitamos por ahora</b>: no tenemos pruebas de que el cierre supere el estado de la técnica. No afirmamos que sea patentable.</td><td>Invenciones de cualquier campo. <b>20 años improrrogables</b> desde la solicitud. Requisitos: novedad mundial, actividad inventiva y aplicación industrial; descripción suficiente (Ley 24/2015, arts. 4–8 y 58).</td></tr>
+  </table>
+  <div class="note"><b>Si una solución parecida estuviera protegida:</b> (1) comprobar en la OEPM, Espacenet y el registro de la OEP si el derecho está <i>vigente</i> y <i>en España</i>: la EP3741268B1 tiene efecto unitario, pero la patente unitaria no cubre España; habría que verificar si se validó aquí. (2) Leer las <i>reivindicaciones</i>, que son lo que delimita la protección, no solo los dibujos. (3) Si nuestro diseño entra en ellas: <i>rediseñar</i> («design around»), pedir una <i>licencia</i> al titular o elegir otra solución. (4) Encargar a un agente de la propiedad industrial un <i>informe de libertad de operación</i> antes de fabricar. (5) Si lo protegido caducó (como ES1173533U o el diseño 003797091-0001), puede usarse libremente.</div>
+</section>
+
+<!-- =============== BLOQUE 4 =============== -->
+<section class="block" id="s4">
+  <div class="blockhead"><div class="n">4</div><div><div class="t">Innovación, envases y packaging</div><div class="s">Se mantienen los 750 ml; mejoran el cierre, la limpieza y el peso, y se justifica la seguridad de los materiales</div></div></div>
+
+  <h2>4A. Mejora funcional</h2>
+  <figure class="noborder"><img src="assets/cierre.svg" style="width:92%"></figure>
+  <table>
+    <tr><th style="width:18%">Mejora</th><th style="width:32%">Cómo funciona</th><th style="width:22%">Ventaja (problema que resuelve)</th><th>Limitaciones y comprobaciones pendientes</th></tr>
+    <tr><td class="k">Cierre de doble junta con pestillo</td><td>Tapón de rosca de 2 entradas con junta de silicona; boquilla abatible con su propia junta y un clic de bloqueo; anillo naranja que avisa si el tapón no está bien cerrado.</td><td>Problema 1 (fugas, mochila).</td><td class="pend">Ensayo de estanqueidad: botella llena e invertida 24 h y agitación, 0 gotas. Fatiga del pestillo (aperturas repetidas). Libertad de operación frente a patentes de cierres.</td></tr>
+    <tr><td class="k">Boca ancha y cuerpo recto</td><td>Ø interior 56 mm; paredes rectas, sin hombros y con fondo redondeado; cabe una mano o un cepillo estándar.</td><td>Problemas 2 y 11 (limpieza; base plana estable).</td><td class="pend">Prueba de vuelco sobre el lineal y de estabilidad con la botella vacía.</td></tr>
+    <tr><td class="k">Desmontaje en 4 piezas</td><td>Cuerpo, tapón y dos juntas que se sacan a mano.</td><td>Problemas 2 y 3.</td><td class="pend">Que las juntas no se pierdan ni se deformen tras muchos lavados.</td></tr>
+    <tr><td class="k">Apta para lavavajillas y rango de temperatura</td><td>Todas las piezas, en la bandeja superior; uso con bebidas de 0 a 60 °C; no apta para microondas ni para congelar llena.</td><td>Problemas 3 y 4.</td><td class="pend">Resistencia al lavado mecánico (UNE-EN 12875-1) y temperatura máxima confirmada por la ficha técnica del proveedor del copoliéster.</td></tr>
+    <tr><td class="k">Material más ligero y resistente</td><td>Copoliéster sin bisfenoles (tipo Eastman Tritan™), pared fina (≈1,2 mm) y forma cilíndrica sencilla; tapón de PP.</td><td>Problemas 5 y 6 (peso frente a resistencia y limpieza).</td><td class="pend">Peso estimado ≈ 105–120 g (cálculo con densidad ≈ 1,18 g/cm³); confirmarlo con el prototipo. Ensayo de caída desde 1,5 m, llena y vacía.</td></tr>
+    <tr><td class="k">Escala graduada</td><td>Marcas de 250, 500 y 750 ml en relieve o serigrafía.</td><td>Ayuda a controlar cuánto se bebe.</td><td>Precisión de la graduación pendiente de verificar.</td></tr>
+  </table>
+  <p><b>Por qué copoliéster y no acero</b> (comparación del material del cuerpo): el acero inoxidable 18/8 es muy higiénico y resistente, pero una botella de 750 ml de una sola pared pesa normalmente bastante más de 160 g, lo que va contra el 65 % que pide menos peso. Además, no deja ver si el interior está limpio. El copoliéster tipo Tritan™ es transparente (se ve la suciedad), resistente al impacto, se usa en botellas aptas para lavavajillas (los productos A y B) y permite bajar de peso. Su inconveniente es que no admite bebidas calientes, así que lo indicamos en la etiqueta. <span class="small">«Tritan™» es una marca de Eastman Chemical Company: solo la mencionaríamos con la autorización o las directrices de uso del proveedor; si no, diremos «copoliéster sin bisfenoles».</span></p>
+
+  <h2>4B. Envases y materiales</h2>
+  <table>
+    <tr><th style="width:20%">Nivel</th><th>Hydro (actual)</th><th>TANCAT (propuesta)</th></tr>
+    <tr><td class="k">Primario (unidad de venta)</td><td>Faja de cartón alrededor del cuerpo.</td><td><b>Etiqueta colgante de cartón</b> de 70 × 140 mm que se engancha en el asa del tapón mediante un ojal troquelado (sin bridas de plástico). La botella es el producto, no un envase: no necesita ningún otro recipiente en contacto con ella.</td></tr>
+    <tr><td class="k">Secundario (agrupa unidades)</td><td>No documentado.</td><td>Caja de cartón ondulado reciclado con 12 unidades de pie, sin separadores (336 × 256 × 250 mm).</td></tr>
+    <tr><td class="k">Terciario (transporte)</td><td>No documentado.</td><td>Palé europeo reutilizable con film estirable reciclable o flejes reutilizables <span class="pend">(pendiente de acordar con el transportista)</span>.</td></tr>
+  </table>
+  <p><b>Comparación de dos soluciones reales para el envase primario:</b></p>
+  <table>
+    <tr><th style="width:20%">Criterio</th><th>Alternativa A · Etiqueta colgante de cartón (papel-cartón de un solo material)</th><th>Alternativa B · Caja de cartón con ventana de PET</th></tr>
+    <tr><td class="k">Material y funciones</td><td>Cartoncillo de fibra reciclada o certificada FSC <span class="pend">(objetivo)</span>, impreso por las dos caras. Identifica, informa y permite colgar o apoyar la botella.</td><td>Estuche de cartón + lámina de PET pegada. Identifica, informa y protege por completo.</td></tr>
+    <tr><td class="k">Protección y resistencia</td><td>Protección mínima, suficiente porque la botella es resistente; la caja secundaria protege en el transporte.</td><td>Alta frente a polvo y arañazos.</td></tr>
+    <tr><td class="k">Apertura, uso y conservación</td><td>No hay que abrir nada: el cliente toca y prueba el tapón en la tienda, <b>que es lo que exige el comercio</b>. Se retira desenganchándola del asa. Recomendación: lavar antes del primer uso.</td><td>Para probar el cierre hay que <b>romper el envase</b>, lo que incumple la condición de la tienda.</td></tr>
+    <tr><td class="k">Peso, volumen y almacenamiento</td><td>Unos 6–8 g <span class="pend">(estimado)</span>; no añade volumen y caben 12 botellas por caja.</td><td>Unos 40–60 g y más volumen; menos unidades por caja y por palé.</td></tr>
+    <tr><td class="k">Reutilización y reciclaje</td><td>Un solo material, al contenedor azul. Alta reciclabilidad.</td><td>Hay que separar el PET del cartón; si se tira junto, empeora el reciclaje.</td></tr>
+    <tr><td class="k">Impacto ambiental y adecuación al uso</td><td>Menos material y residuos; adecuado porque el producto no necesita barrera. <b>Elegida.</b></td><td>Más material y residuos mixtos; sobredimensionado para una botella resistente. Descartada.</td></tr>
+  </table>
+  <p><b>Embalaje eliminado:</b> desaparece la faja que tapaba el cuerpo y no añadimos ni bolsa ni blíster de plástico. La botella se expone y se protege sola, y la información pasa a la etiqueta colgante.</p>
+  <figure class="noborder"><img src="assets/caja.svg" style="width:56%"><figcaption>Embalaje secundario (12 uds) y terciario. Dimensiones calculadas para botellas de Ø 78 mm; <span class="pend">pendientes de validar con el prototipo</span>.</figcaption></figure>
+
+  <h2>4C. Normativa y diseño</h2>
+  <table style="font-size:7.7pt">
+    <tr><th style="width:27%">Norma</th><th style="width:18%">Aplicación</th><th>Obligaciones que nos afectan</th></tr>
+    <tr><td class="k">Reglamento (UE) 2025/40 de envases y residuos de envases (PPWR)</td><td>Se aplica con carácter general desde el <b>12-08-2026</b>; etiquetado armonizado desde el 12-08-2028 (o 24 meses después de los actos de ejecución).</td><td>Minimizar peso y volumen del envase; envase reciclable; límites de sustancias; a partir de 2028, etiqueta armonizada de composición del material del envase (art. 12). Se aplica a la etiqueta colgante, a la caja y al palé, <b>no a la botella</b>, que es el producto.</td></tr>
+    <tr><td class="k">Real Decreto 1055/2022 de envases y residuos de envases</td><td>Vigente desde el 29-12-2022; marcado del art. 13 desde el 01-01-2025.</td><td>Indicar en los envases domésticos la fracción en la que se depositan (contenedor azul); no usar expresiones como «respetuoso con el medio ambiente» que inciten al abandono; inscribirse en el Registro de Productores de Producto (sección envases) y cumplir la RAP.</td></tr>
+    <tr><td class="k">Ley 7/2022 de residuos y suelos contaminados</td><td>Vigente desde el 10-04-2022.</td><td>Marco de la RAP y del SDDR; jerarquía de residuos (la reutilización va primero, lo que refuerza el producto reutilizable).</td></tr>
+    <tr><td class="k">Reglamento (CE) 1935/2004 · Reglamento (UE) 10/2011 · Reglamento (CE) 2023/2006</td><td>Vigentes.</td><td>Materiales seguros que no transfieran componentes a la bebida; plásticos con sustancias autorizadas y límites de migración; declaración de conformidad; buenas prácticas de fabricación; trazabilidad.</td></tr>
+    <tr><td class="k">Reglamento (UE) 2024/3190 (bisfenol A), corregido por el Reglamento (UE) 2026/250</td><td>Desde el 20-01-2025, con periodos transitorios.</td><td>Prohíbe el BPA y otros bisfenoles peligrosos en materiales en contacto con alimentos: por eso elegimos un copoliéster sin bisfenoles.</td></tr>
+  </table>
+  <p><b>RAP</b> (Responsabilidad Ampliada del Productor): quien pone envases en el mercado paga y organiza la gestión de sus residuos. <b>Sí se aplica</b> a la etiqueta colgante y a la caja: NATURVIA debe registrarse y adherirse a un sistema colectivo (SCRAP) o crear uno individual. <b>SDDR</b> (Sistema de Depósito, Devolución y Retorno): el consumidor paga un depósito que recupera al devolver el envase. Está previsto en la Ley 7/2022 y el RD 1055/2022 para <i>botellas de bebidas de plástico de un solo uso</i> de hasta 3 L, con plazo legal en noviembre de 2026; la prensa informa de retrasos en su puesta en marcha. <b>No se aplica a TANCAT</b>, que se vende vacía y es reutilizable.</p>
+  <table class="avoid">
+    <tr><th>Reciclado</th><th>Reciclable</th><th>Biodegradable</th><th>Compostable</th></tr>
+    <tr><td>Fabricado con material que ya fue residuo y se ha recuperado (por ejemplo, cartón de fibra reciclada).</td><td>Que <i>puede</i> recogerse y reciclarse en la práctica (la etiqueta colgante de cartón). No implica que ya sea reciclado.</td><td>Que se descompone por la acción de microorganismos, sin plazo ni condiciones definidos. Por sí solo no es una alegación válida.</td><td>Que se biodegrada en condiciones y plazos normalizados de compostaje (UNE-EN 13432). Nuestros materiales <b>no</b> lo son y no lo afirmamos.</td></tr>
+  </table>
+</section>
+
+<!-- =============== BLOQUE 5 =============== -->
+<section class="block" id="s5">
+  <div class="blockhead"><div class="n">5</div><div><div class="t">Etiquetado</div><div class="s">Producto no alimentario en contacto con bebidas + producto de consumo + envase de cartón</div></div></div>
+
+  <h2>5A. Análisis de dos etiquetas reales</h2>
+  <div class="grid3">
+    <figure><img src="assets/prodA_camelbak2.jpg" style="height:46mm"><figcaption>A · CamelBak Chute Mag: logotipo serigrafiado en el cuerpo</figcaption></figure>
+    <figure><img src="assets/prodB_nalgene_back.jpg" style="height:46mm"><figcaption>B · Nalgene: escala graduada (ml y oz) y logotipo</figcaption></figure>
+    <figure><img src="assets/prodB_nalgene_top.jpg" style="height:30mm"><figcaption>B · Nalgene: tapón con marca en relieve</figcaption></figure>
+  </div>
+  <table>
+    <tr><th style="width:17%">Tipo de información</th><th>A · CamelBak Chute Mag 750 ml</th><th>B · Nalgene Wide Mouth Sustain 1 L</th></tr>
+    <tr><td class="k">Obligatoria</td><td>Marca y modelo; el titular de la marca es CamelBak Products, LLC (registro UE 000774372). El responsable en la UE y las advertencias deben comprobarse en la etiqueta física.</td><td>Marca y modelo; «Made in USA» en el cuerpo. El responsable en la UE y las advertencias deben comprobarse en la etiqueta física.</td></tr>
+    <tr><td class="k">Voluntaria</td><td>Capacidad 25 oz / 750 ml; material Tritan™ Renew; apta para lavavajillas en la bandeja superior.</td><td>Escala graduada; boca de 63 mm; compatible con filtros; apta para lavavajillas.</td></tr>
+    <tr><td class="k">Comercial</td><td>«Lightweight and durable high-flow bottle», «Hydration made simple».</td><td>«Built to last», «the original water bottle».</td></tr>
+    <tr><td class="k">Advertencias</td><td>Indicaciones de cuidado en la ficha web (lavavajillas, bandeja superior). Comprobar en la etiqueta si limita la temperatura.</td><td>Indicaciones de cuidado en la ficha web (apta para lavavajillas). Comprobar en la etiqueta si limita la temperatura.</td></tr>
+    <tr><td class="k">Símbolos</td><td>Logotipo y marca ® de la tecnología del tapón; marca de Tritan™.</td><td>Logotipo y escala; marca de Tritan™.</td></tr>
+    <tr><td class="k">Alegaciones ambientales</td><td>«Tritan™ Renew… 50 % recycled» y la etiqueta interna «Sustainability Gold». <b>Valoración:</b> el porcentaje es concreto, pero «Sustainability Gold» es un distintivo propio que podría confundirse con un sello independiente.</td><td>«Sustain»; contenido reciclado certificado <b>ISCC</b> mediante balance de masas, explicado en un documento. <b>Valoración:</b> buena práctica: concreta y con certificación independiente.</td></tr>
+    <tr><td class="k">«BPA free»</td><td colspan="2">Los dos usan «sin BPA». En la UE el BPA está prohibido en estos materiales desde 2025: presentar como ventaja propia algo que exige la ley es una práctica engañosa (Directiva 2005/29/CE, anexo I, punto 10). <b>TANCAT no usará este reclamo.</b></td></tr>
+  </table>
+  <div class="note"><b>Para completar en la tienda:</b> las imágenes anteriores muestran el marcado del producto. Antes de entregar el trabajo, fotografiad las <b>etiquetas colgantes o estuches reales</b> de las dos botellas en una tienda deportiva y sustituid o añadid las fotos aquí. El análisis de la tabla sirve de guía.</div>
+
+  <h2>5B. Qué debe aparecer en nuestra etiqueta</h2>
+  <table>
+    <tr><th style="width:18%">Elemento</th><th style="width:13%">¿Obligatorio?</th><th>Fuente normativa</th><th style="width:20%">Ubicación</th></tr>
+    <tr><td class="k">Identificación del producto (nombre, tipo, modelo)</td><td><span class="tag t-obl">Obligatorio</span></td><td>Reglamento (UE) 2023/988 de seguridad general de los productos (GPSR), art. 9.5; RD 1468/1988, art. 5.</td><td>Etiqueta colgante (cara frontal) y base.</td></tr>
+    <tr><td class="k">Responsable o fabricante (nombre, dirección postal y electrónica)</td><td><span class="tag t-obl">Obligatorio</span></td><td>GPSR, art. 9.6; Reglamento (CE) 1935/2004, art. 15.1.c; RD 1468/1988.</td><td>Etiqueta colgante (reverso) y base.</td></tr>
+    <tr><td class="k">Composición o materiales</td><td><span class="tag t-obl">Obligatorio</span> como característica esencial</td><td>RD 1468/1988, art. 5 (características esenciales). La declaración de conformidad B2B la exigen el Reglamento (CE) 1935/2004, art. 16, y el Reglamento (UE) 10/2011, art. 15.</td><td>Etiqueta colgante (reverso).</td></tr>
+    <tr><td class="k">Cantidad o dimensiones (capacidad 750 ml)</td><td><span class="tag t-vol">Recomendado</span></td><td>No es una cantidad neta (se vende vacía); es una característica esencial útil para el consumidor (RD 1468/1988).</td><td>Etiqueta colgante (frontal) y escala en el cuerpo.</td></tr>
+    <tr><td class="k">Instrucciones y advertencias (limpieza, lavavajillas, temperatura)</td><td><span class="tag t-obl">Obligatorio</span></td><td>Reglamento (CE) 1935/2004, art. 15.1.b (instrucciones para un uso seguro); GPSR, art. 9.7; TRLGDCU (RDL 1/2007), art. 18 (en castellano).</td><td>Etiqueta colgante (reverso) y resumen en la base.</td></tr>
+    <tr><td class="k">Símbolo de copa y tenedor / «para contacto con alimentos»</td><td><span class="tag t-vol">Voluntario aquí</span></td><td>Reglamento (CE) 1935/2004, art. 15.1.a y 15.2: no es obligatorio cuando el objeto está claramente destinado a ese uso, como una botella. Solo puede ponerse con la declaración de conformidad.</td><td>Base (moldeado) <span class="pend">(pendiente de la declaración)</span>.</td></tr>
+    <tr><td class="k">Lote y trazabilidad</td><td><span class="tag t-obl">Obligatorio</span></td><td>Reglamento (CE) 1935/2004, arts. 15.1.e y 17; GPSR, art. 9.5.</td><td>Base (grabado) y caja.</td></tr>
+    <tr><td class="k">Marcado CE</td><td><span class="tag t-na">No aplica</span></td><td>Ninguna directiva de marcado CE cubre las botellas de bebida. Ponerlo sería engañoso.</td><td>—</td></tr>
+    <tr><td class="k">Fracción de recogida del envase (contenedor azul)</td><td><span class="tag t-obl">Obligatorio</span></td><td>RD 1055/2022, art. 13. Etiqueta armonizada: PPWR, art. 12 (desde 2028). Código de material «PAP 21»: voluntario (Decisión 97/129/CE).</td><td>Etiqueta colgante (reverso).</td></tr>
+    <tr><td class="k">Información ambiental</td><td><span class="tag t-vol">Voluntario</span>, solo si es veraz y verificable</td><td>Directiva (UE) 2024/825; TRLGDCU; Ley 3/1991 de Competencia Desleal (actos de engaño); RD 1055/2022, art. 13.</td><td>Etiqueta colgante (reverso), con un texto preciso.</td></tr>
+    <tr><td class="k">País de fabricación</td><td><span class="tag t-vol">Voluntario</span></td><td>Obligatorio solo si omitirlo induce a error.</td><td>Base <span class="pend">(pendiente)</span>.</td></tr>
+  </table>
+
+  <h2 style="page-break-before:always">5C. Etiqueta definitiva (etiqueta colgante a escala 1:1 y marcado de la base)</h2>
+  <div class="labelwrap avoid">
+    <div class="collar front">
+      <div class="slit"></div><div class="hole"></div>
+      <div class="content">
+        <img src="assets/logo_neg.svg" style="width:54mm;margin-top:10mm">
+        <div style="font:800 13pt 'Inter Display';margin-top:2mm">Botella reutilizable 750 ml</div>
+        <div style="font-size:7.6pt;margin-top:1mm">Tanca bé. Es neteja fàcil.<br>Cierra bien. Se limpia fácil.</div>
+        <div class="icons">
+          <div><strong>Doble junta</strong>tapón y boquilla con pestillo</div>
+          <div><strong>Boca 56 mm</strong>cabe la mano o un cepillo</div>
+          <div><strong>4 piezas</strong>se desmonta sin herramientas</div>
+        </div>
+        <div style="margin-top:3mm;font-size:6.4pt;opacity:.9">Pruébala: abre y cierra el tapón.<br>Esta etiqueta no precinta el producto.</div>
+        <div style="position:absolute;bottom:0;left:0;right:0;font-size:6pt;opacity:.85">Copoliéster · Tapón PP · Juntas de silicona</div>
+      </div>
+    </div>
+    <div class="collar back">
+      <div class="slit"></div><div class="hole"></div>
+      <div class="content">
+        <b>TANCAT · Botella reutilizable 750 ml</b><br>Ref. TC-750 <span class="sim">[simulada]</span> · Lote: ver base<br>
+        <b>Materiales:</b> cuerpo de copoliéster sin bisfenoles; tapón de polipropileno; juntas de silicona.<br>
+        <b>Antes del primer uso</b> lávala con agua y jabón.<br>
+        <b>Limpieza:</b> desmonta las 4 piezas. Lavavajillas: bandeja superior <span class="pend">[ensayo pendiente]</span>.<br>
+        <b>Usar con bebidas de 0 a 60 °C</b> <span class="pend">[pendiente de validar]</span>. No apta para bebidas calientes, microondas ni congelador llena. No usar con bebidas con gas.<br>
+        <b>Cierre:</b> enrosca hasta que no veas el anillo naranja y cierra la boquilla hasta oír el clic.<br>
+        <b>Responsable:</b> NATURVIA S.L. <span class="sim">[datos simulados]</span> · C/ Exemple 1, 46000 València · atencion@naturvia.example<br>
+        <div style="margin-top:1.5mm;border-top:0.6px solid #ccc;padding-top:1.2mm"><b>Esta etiqueta:</b> papel-cartón → <span style="background:#1f5fbf;color:#fff;padding:0 1mm;border-radius:.8mm">contenedor azul</span> · PAP 21</div>
+        <div style="margin-top:1mm;font-size:5.8pt;color:#555">Fabricado en: <span class="pend">[pendiente]</span> · Más información e instrucciones: naturvia.example/tancat <span class="sim">[simulado]</span></div>
+      </div>
+    </div>
+    <div class="callout">
+      <img src="assets/base.svg" style="width:48mm">
+      <p class="small" style="text-align:center">Marcado moldeado en la base (escala aprox. 1:1,5)</p>
+      <p><span class="num">1</span>La etiqueta se engancha en el <b>asa del tapón</b> por un ojal troquelado y <b>no cubre el cierre</b>: se puede probar sin romper nada. Sin bridas ni hilos de plástico.</p>
+      <p><span class="num">2</span>Sin sellos ni certificaciones: <b>no tenemos ninguna</b> todavía.</p>
+      <p><span class="num">3</span>Lo que está en <span class="pend">rojo</span> está pendiente de validar y lo <span class="sim">[simulado]</span> es inventado. Desaparecerá en la versión impresa definitiva.</p>
+      <p><span class="num">4</span>Cuerpo mínimo de 6,5 pt en el reverso. Valenciano y castellano en el eslogan; las instrucciones, en castellano (TRLGDCU, art. 18).</p>
+    </div>
+  </div>
+</section>
+
+<!-- =============== BLOQUE 6 =============== -->
+<section class="block" id="s6">
+  <div class="blockhead"><div class="n">6</div><div><div class="t">Certificaciones y greenwashing</div><div class="s">Distintivos como objetivo futuro; el «100 % ecológico» se retira</div></div></div>
+
+  <h2>6A. Certificaciones y distintivos</h2>
+  <table>
+    <tr><th style="width:17%">Información</th><th>Distintivo 1 · FSC® (Forest Stewardship Council)</th><th>Distintivo 2 · ISCC PLUS</th></tr>
+    <tr><td class="k">Nombre e imagen</td><td>Etiquetas FSC 100 %, FSC Mixto y FSC Reciclado: logotipo del «árbol con check». <span class="small">No reproducimos el logotipo porque es una marca registrada de FSC y no tenemos licencia.</span></td><td>International Sustainability &amp; Carbon Certification, esquema PLUS (sello ISCC PLUS). <span class="small">No se reproduce por la misma razón.</span></td></tr>
+    <tr><td class="k">Entidad responsable</td><td>FSC International (ONG). En España, FSC España. Las auditorías las hacen entidades de certificación acreditadas.</td><td>ISCC System GmbH (Alemania). Las auditorías las hacen organismos de certificación reconocidos por ISCC.</td></tr>
+    <tr><td class="k">Qué garantiza</td><td>Que la fibra del papel o cartón procede de bosques gestionados de forma responsable o de material reciclado, con una <b>cadena de custodia</b> controlada.</td><td>La trazabilidad de materias primas recicladas o renovables a lo largo de la cadena, incluido el <b>balance de masas</b> (por ejemplo, el «50 % reciclado» asignado del Tritan™ Renew).</td></tr>
+    <tr><td class="k">Requisitos y evidencias</td><td>Certificado de cadena de custodia (CoC) de NATURVIA o licencia de uso de marca; proveedor de cartón certificado; facturas con la declaración FSC; aprobación de cada uso de la etiqueta.</td><td>Certificado ISCC PLUS de cada eslabón (fabricante de resina, transformador y, si NATURVIA quiere hacer la alegación, NATURVIA); declaraciones de sostenibilidad; auditoría anual.</td></tr>
+    <tr><td class="k">¿Es aplicable? ¿Por qué?</td><td><b>Sí</b>, a la etiqueta colgante y a la caja (papel-cartón). Es la forma más directa de respaldar una alegación sobre el origen del cartón.</td><td><b>Sí, de forma condicionada:</b> solo si usamos un copoliéster con contenido reciclado certificado y toda la cadena está certificada. Si usamos resina virgen, no se aplica.</td></tr>
+  </table>
+  <p><b>Cómo obtenerlos:</b> (1) elegir proveedores ya certificados (un fabricante de cartón con FSC y, si se decide, una resina con ISCC PLUS); (2) solicitar a una entidad acreditada la auditoría de la cadena de custodia de NATURVIA o, en el caso de FSC, una licencia de uso de marca; (3) documentar las compras y las ventas; (4) obtener la aprobación del uso de la etiqueta antes de imprimir. Hasta entonces <b>no aparecerán en la etiqueta</b>; quedan como objetivo de la segunda edición del collarín.</p>
+  <table>
+    <tr><th>Certificación independiente</th><th>Marcado reglamentario</th><th>Símbolo informativo</th><th>Afirmación comercial</th></tr>
+    <tr><td>Concedida por un tercero tras una auditoría: FSC, ISCC PLUS, Etiqueta Ecológica de la UE. Hay que obtenerla.</td><td>Lo exige o regula una norma: marcado CE (<b>no aplica</b> a las botellas); el símbolo de copa y tenedor está regulado por el Reglamento (CE) 1935/2004.</td><td>Informa sin certificar nada: «contenedor azul», código PAP 21, escala en ml.</td><td>Lo dice la propia empresa: «Cierra bien», «Sustainability Gold», «sin BPA», «100 % ecológico». Debe poder demostrarse.</td></tr>
+  </table>
+
+  <h2>6B. Greenwashing: la afirmación «100 % ecológico»</h2>
+  <table>
+    <tr><th style="width:22%">Análisis</th><th>Desarrollo</th></tr>
+    <tr><td class="k">Por qué induce a error</td><td>(1) Es una <b>alegación genérica</b>: no dice qué parte es ecológica (¿el plástico?, ¿el cartón?, ¿la fabricación?). (2) Es <b>absoluta</b> («100 %»): ningún producto de plástico rígido tiene impacto ambiental nulo. (3) <b>No tiene pruebas</b> ni certificación, como reconoce la propia ficha. (4) En España, «ecológico» se asocia a la <i>producción ecológica</i> de alimentos, regulada y certificada, lo que puede confundir aún más.</td></tr>
+    <tr><td class="k">Qué dice la norma</td><td>La <b>Directiva (UE) 2024/825</b> («empoderamiento de los consumidores para la transición ecológica») incluye en la lista negra de prácticas desleales las alegaciones ambientales genéricas («ecológico», «respetuoso con el medio ambiente»…) cuando no se demuestra un comportamiento medioambiental excelente reconocido. Los Estados debían transponerla antes del 27-03-2026 y aplicarla desde el 27-09-2026; la Comisión abrió en mayo de 2026 un procedimiento de infracción contra España, entre otros, por no haberla transpuesto aún. Aun así, la frase ya es contraria a la <b>Ley 3/1991 de Competencia Desleal</b> y al <b>TRLGDCU</b> (actos de engaño), y el <b>RD 1055/2022, art. 13</b>, prohíbe en los envases expresiones del tipo «respetuoso con el medio ambiente».</td></tr>
+    <tr><td class="k">Pruebas que harían falta</td><td>Para cualquier alegación concreta: un análisis de ciclo de vida (ISO 14040/14044) revisado por terceros, una certificación independiente (FSC, ISCC PLUS) o fichas técnicas del proveedor. Para «100 % ecológico» no existe ninguna prueba posible: <b>se retira</b>.</td></tr>
+    <tr><td class="k">Mensaje propuesto</td><td>✔ «Botella reutilizable. Úsala durante años y lávala sin complicaciones.» (Descripción del producto, verificable.)<br>✔ «Esta etiqueta es de papel-cartón: deposítala en el contenedor azul.» (Información de residuos obligatoria y verdadera.)<br>◻ Futuro, solo con certificado: «Cartón con certificación FSC®» y «Cuerpo con un X % de material reciclado asignado por balance de masas (ISCC PLUS)».<br>✘ No usaremos: «100 % ecológico», «eco», «sostenible», «sin BPA» ni ninguna cifra de «botellas de plástico ahorradas» sin un estudio que la respalde.</td></tr>
+  </table>
+</section>
+
+<!-- =============== BLOQUE 7 =============== -->
+<section class="block" id="s7">
+  <div class="blockhead"><div class="n">7</div><div><div class="t">Propuesta definitiva y conclusiones</div><div class="s">Ficha técnica comparativa, prototipo digital y reflexiones</div></div></div>
+
+  <h2>7A. Ficha técnica comparativa</h2>
+  <table>
+    <tr><th style="width:17%">Característica</th><th style="width:22%">Original · Hydro</th><th style="width:28%">Mejorado · TANCAT</th><th>Justificación</th></tr>
+    <tr><td class="k">Dimensiones y capacidad</td><td>750 ml; boca estrecha; 160 g vacía; dimensiones no documentadas.</td><td>750 ml (condición de la dirección); Ø 78 × 235 mm; boca de Ø interior 56 mm; base plana; ≈ 105–120 g <span class="pend">(estimado)</span>.</td><td>Limpieza (76 %), peso (65 %) y exposición de pie en la tienda.</td></tr>
+    <tr><td class="k">Materiales o composición</td><td>«Plástico rígido» sin documentar; sin expediente de materiales.</td><td>Copoliéster sin bisfenoles (tipo Tritan™); tapón de PP; juntas de silicona; expediente con declaraciones de conformidad.</td><td>Seguridad en contacto con bebidas (Reglamentos 1935/2004, 10/2011 y 2024/3190); ligereza y resistencia.</td></tr>
+    <tr><td class="k">Prestaciones y uso</td><td>Tapón de rosca simple; fugas (38 %); sin instrucciones de limpieza ni de temperatura.</td><td>Doble junta y pestillo de boquilla; indicador de cierre; 4 piezas desmontables; apta para lavavajillas; rango de 0–60 °C; escala en ml.</td><td>Reclamaciones de la mochila, de la limpieza y del lavavajillas.</td></tr>
+    <tr><td class="k">Envase y etiquetado</td><td>Faja de cartón que oculta el cuerpo; «100 % ecológico»; nombre y gota genéricos.</td><td>Etiqueta colgante de cartón de un solo material, con el cierre visible; caja de 12 uds de cartón reciclado; etiqueta completa con responsable, materiales, instrucciones, lote y contenedor azul; sin alegaciones genéricas; marca TANCAT.</td><td>Condición de la tienda; menos residuos; RD 1055/2022; Directiva 2024/825; identidad propia.</td></tr>
+    <tr><td class="k">Precauciones y pruebas pendientes</td><td>Ninguna documentada.</td><td class="pend">Migración global y específica (Reglamento 10/2011, uso repetido); estanqueidad (inversión 24 h y agitación); lavado mecánico (UNE-EN 12875-1); caída a 1,5 m; vuelco; temperatura máxima del proveedor; libertad de operación (patentes de cierres); peso real.</td><td>No afirmamos que sea segura, estanca ni certificada hasta tener los resultados.</td></tr>
+  </table>
+
+  <h2 style="page-break-before:always">7B. Prototipo final (maqueta digital)</h2>
+  <div class="grid2" style="grid-template-columns: 1.15fr 0.85fr">
+    <figure class="noborder"><img src="assets/antes_despues.svg" style="width:100%"><figcaption>Antes y después a la misma escala (cotas en mm).</figcaption></figure>
+    <div class="callout" style="max-width:none;font-size:8.2pt">
+      <p><span class="num">1</span><b>Marca nueva</b> TANCAT de NATURVIA en lugar de Hydro y la gota (problemas 8 y 9).</p>
+      <p><span class="num">2</span><b>Cierre</b> de doble junta con pestillo e indicador naranja (problema 1).</p>
+      <p><span class="num">3</span><b>Boca ancha</b> de 56 mm, 4 piezas, lavavajillas (problemas 2 y 3).</p>
+      <p><span class="num">4</span><b>0–60 °C</b> en la etiqueta y la base (problema 4).</p>
+      <p><span class="num">5</span><b>Más ligera</b>: ≈ 120 g frente a 160 g; copoliéster sin bisfenoles (problemas 5, 6 y 7).</p>
+      <p><span class="num">6</span><b>Base plana</b> y etiqueta colgante que deja el tapón libre (problema 11).</p>
+      <p><span class="num">7</span><b>Sin faja</b>: etiqueta colgante de un solo material, al contenedor azul (problema 12).</p>
+      <p><span class="num">8</span><b>Sin «100 % ecológico»</b>: información concreta (problema 10).</p>
+      <div style="margin-top:2mm"><img src="assets/logo.svg" style="width:70%"></div>
+    </div>
+  </div>
+  <p class="small">El prototipo reúne en un solo panel los diseños de los bloques 2, 4 y 5 (botella, cierre, etiqueta colgante, base y caja). Para la exposición puede montarse una <b>maqueta física</b> con una botella de boca ancha neutra, la etiqueta colgante impresa a escala 1:1 (página del bloque 5) y una pegatina con el logotipo, fotografiándola para el informe.</p>
+
+  <h2>Conclusiones</h2>
+  <ul>
+    <li><b>Todos los problemas de la ficha tienen respuesta</b>: los 12 problemas del diagnóstico se resuelven en la ficha técnica y en el prototipo, con las comprobaciones que faltan identificadas.</li>
+    <li>El conflicto entre <b>resistencia, peso y limpieza</b> se resuelve con el material y la geometría (pared fina de copoliéster resistente y cuerpo recto), no con más plástico.</li>
+    <li>La nueva marca es <b>distintiva</b>, según las búsquedas reales, y tiene un significado ligado a la ventaja del producto; NATURVIA respalda sin tapar la identidad propia.</li>
+    <li>La <b>honestidad</b> es parte del producto: no mostramos sellos ni hacemos afirmaciones sin pruebas, porque ahora lo exigen la normativa y los comercios.</li>
+    <li><b>Próximos pasos:</b> prototipo físico, ensayos, expediente de materiales, informe de libertad de operación, solicitud de la marca TANCAT en la OEPM (clase 21), registro en la sección de envases y adhesión a un SCRAP, y negociación (si procede) de la licencia con el club.</li>
+  </ul>
+
+  <h2>Reflexiones individuales <span class="small">(borrador: cada integrante debe revisarlo y escribirlo con sus palabras)</span></h2>
+  <div class="refl"><b>Lautaro:</b> lo que más me sorprendió fue que «sin BPA» o «100 % ecológico», frases que vemos en todas partes, puedan ser engañosas. He aprendido a distinguir un sello certificado de una afirmación de la propia marca. [Completar.]</div>
+  <div class="refl"><b>Joan:</b> buscar las marcas en la OEPM y en TMview me hizo entender por qué no vale cualquier nombre: «TANCA» parecía perfecto y ya estaba registrado en artículos de deporte. [Completar.]</div>
+  <div class="refl"><b>Marco:</b> el reto fue equilibrar lo que pedía cada departamento. Me quedo con la idea de que un buen envase a veces es el que menos material usa y deja probar el producto. [Completar.]</div>
+</section>
+
+<!-- =============== FUENTES =============== -->
+<section class="block" id="s8">
+  <h1>Fuentes</h1>
+  <p class="small">Consultadas entre el 9 y el 12 de diciembre de 2026. Los datos de NATURVIA y de la Ficha 07 son simulados.</p>
+  <h3>Normativa</h3>
+  <ul class="small">
+    <li>Reglamento (UE) 2025/40, de envases y residuos de envases (PPWR): <a href="https://eur-lex.europa.eu/eli/reg/2025/40/oj">eur-lex.europa.eu/eli/reg/2025/40/oj</a> · Comisión Europea, «New EU rules on packaging enter into application»: <a href="https://environment.ec.europa.eu/news/new-eu-rules-packaging-enter-application-2026-08-11_en">environment.ec.europa.eu</a></li>
+    <li>Real Decreto 1055/2022, de envases y residuos de envases: <a href="https://www.boe.es/eli/es/rd/2022/12/27/1055/con">boe.es/eli/es/rd/2022/12/27/1055/con</a> · MITECO, envases y nota interpretativa del marcado: <a href="https://www.miteco.gob.es/es/calidad-y-evaluacion-ambiental/temas/prevencion-y-gestion-residuos/flujos/envases.html">miteco.gob.es</a></li>
+    <li>Ley 7/2022, de residuos y suelos contaminados para una economía circular: <a href="https://www.boe.es/eli/es/l/2022/04/08/7/con">boe.es/eli/es/l/2022/04/08/7/con</a></li>
+    <li>Reglamento (CE) 1935/2004, materiales en contacto con alimentos: <a href="https://eur-lex.europa.eu/eli/reg/2004/1935/oj">eur-lex.europa.eu/eli/reg/2004/1935/oj</a></li>
+    <li>Reglamento (UE) 10/2011, materiales plásticos en contacto con alimentos: <a href="https://eur-lex.europa.eu/eli/reg/2011/10/oj">eur-lex.europa.eu/eli/reg/2011/10/oj</a> · Reglamento (CE) 2023/2006, buenas prácticas de fabricación: <a href="https://eur-lex.europa.eu/eli/reg/2006/2023/oj">eur-lex.europa.eu/eli/reg/2006/2023/oj</a></li>
+    <li>Reglamento (UE) 2024/3190, bisfenol A: <a href="https://eur-lex.europa.eu/eli/reg/2024/3190/oj">eur-lex.europa.eu/eli/reg/2024/3190/oj</a> · Corrección, Reglamento (UE) 2026/250: <a href="https://eur-lex.europa.eu/eli/reg/2026/250">eur-lex.europa.eu/eli/reg/2026/250</a> · AESAN, bisfenol A: <a href="https://www.aesan.gob.es/AECOSAN/web/seguridad_alimentaria/ampliacion/bisfenol_A.htm">aesan.gob.es</a></li>
+    <li>Reglamento (UE) 2023/988, seguridad general de los productos: <a href="https://eur-lex.europa.eu/eli/reg/2023/988/oj">eur-lex.europa.eu/eli/reg/2023/988/oj</a></li>
+    <li>Directiva (UE) 2024/825, empoderamiento de los consumidores para la transición ecológica: <a href="https://eur-lex.europa.eu/eli/dir/2024/825/oj">eur-lex.europa.eu/eli/dir/2024/825/oj</a> · Centro Europeo del Consumidor en España: <a href="https://cec.consumo.gob.es/CEC/comunicacion/noticias/docs/NI_Directiva_empoderanmiento_Consumidor_Transicion_Ecologica_20_03_2024.pdf">cec.consumo.gob.es</a> · Directiva 2005/29/CE, prácticas comerciales desleales: <a href="https://eur-lex.europa.eu/eli/dir/2005/29/oj">eur-lex.europa.eu/eli/dir/2005/29/oj</a></li>
+    <li>RDL 1/2007, texto refundido de la Ley General para la Defensa de los Consumidores y Usuarios (TRLGDCU): <a href="https://www.boe.es/eli/es/rdlg/2007/11/16/1/con">boe.es</a> · Ley 3/1991, de Competencia Desleal: <a href="https://www.boe.es/eli/es/l/1991/01/10/3/con">boe.es</a> · RD 1468/1988, etiquetado de productos industriales: <a href="https://www.boe.es/eli/es/rd/1988/12/02/1468/con">boe.es</a> · Decisión 97/129/CE: <a href="https://eur-lex.europa.eu/eli/dec/1997/129/oj">eur-lex.europa.eu</a></li>
+    <li>SDDR, situación en 2026 (fuentes periodísticas): Maldita.es, 17-08-2026: <a href="https://maldita.es/desinfo/20260817/latas-botellas-y-briks-costaran-010-a-partir-del-12-de-agosto/">maldita.es</a> · Xataka: <a href="https://www.xataka.com/ecologia-y-naturaleza/se-supone-que-noviembre-espana-obligara-a-tiendas-a-cobrar-importe-cada-botella-lata-vendida-se-supone">xataka.com</a></li>
+  </ul>
+  <h3>Propiedad industrial</h3>
+  <ul class="small">
+    <li>Ley 17/2001, de Marcas: <a href="https://www.boe.es/eli/es/l/2001/12/07/17/con">boe.es</a> · Ley 24/2015, de Patentes: <a href="https://www.boe.es/eli/es/l/2015/07/24/24/con">boe.es</a> · Ley 20/2003, de Protección Jurídica del Diseño Industrial: <a href="https://www.boe.es/eli/es/l/2003/07/07/20/con">boe.es</a> · Reglamento (UE) 2024/2822, diseño de la UE: <a href="https://eur-lex.europa.eu/eli/reg/2024/2822/oj">eur-lex.europa.eu</a></li>
+    <li>OEPM, localizador de marcas: <a href="https://consultas2.oepm.es/LocalizadorWeb/">consultas2.oepm.es/LocalizadorWeb</a> · TMview: <a href="https://www.tmdn.org/tmview/">tmdn.org/tmview</a> · EUIPO eSearch plus: <a href="https://euipo.europa.eu/eSearch/">euipo.europa.eu/eSearch</a> · Espacenet: <a href="https://worldwide.espacenet.com">worldwide.espacenet.com</a> · Google Patents: <a href="https://patents.google.com">patents.google.com</a></li>
+    <li>Clasificación de Niza (OMPI): <a href="https://www.wipo.int/classifications/nice/es/">wipo.int/classifications/nice</a> · Clasificación de Locarno: <a href="https://www.wipo.int/classifications/locarno/es/">wipo.int/classifications/locarno</a></li>
+  </ul>
+  <h3>Competencia, materiales, certificaciones y cobranding</h3>
+  <ul class="small">
+    <li>CamelBak, Chute Mag 25 oz with Tritan™ Renew: <a href="https://camelbak.com/shop/deals/chute-mag-25oz-bottle-with-tritan-renew/CB-2470001075.html">camelbak.com</a> · Datos del modelo de 750 ml (peso, dimensiones, materiales): <a href="https://www.tomsoutdoors.com.au/collections/rrp/products/camelbak-chute-mag-tritan-renew">tomsoutdoors.com.au</a>, <a href="https://www.gooutdoors.co.uk/products/camelbak-chute-mag-750ml-water-bottle-grey-699277">gooutdoors.co.uk</a></li>
+    <li>Nalgene, 32 oz Wide Mouth Sustain: <a href="https://www.nalgene.com/product/32oz-wide-mouth-sustain/">nalgene.com</a> · Nalgene Sustain, green facts (ISCC): <a href="https://documents.thermofisher.com/TFS-Assets/LPD/Reference-Materials/nalgene-sustain-bottles-green-facts.pdf">documents.thermofisher.com</a></li>
+    <li>Eastman, información técnica de Tritan™: <a href="https://www.eastman.com/en/products/product-detail/71126258/eastman-tritan-hx100-copolyester">eastman.com</a></li>
+    <li>FSC: <a href="https://fsc.org/es">fsc.org/es</a> · ISCC PLUS: <a href="https://www.iscc-system.org/certification/iscc-certification-schemes/iscc-plus/">iscc-system.org</a></li>
+    <li>Valencia Basket, patrocinios y noticias del club: <a href="https://www.valenciabasket.com/en/sponsorships">valenciabasket.com/en/sponsorships</a> · Quirónsalud y Valencia Basket: <a href="https://www.quironsalud.com/valencia/es/sala-prensa/actualidad/quironsalud-valencia-servicio-medico-oficial-valencia-baske">quironsalud.com</a></li>
+  </ul>
+</section>
+
+<!-- =============== ANEXOS =============== -->
+<section class="block" id="s9">
+  <h1>Anexos: capturas de las búsquedas y registros</h1>
+  <div class="grid2">
+    <figure><img src="assets/tmview_tancat_todas.png"><figcaption><b>A1.</b> TMview · «TANCAT» · ES, EM, WO · todas las clases (7 resultados)</figcaption></figure>
+    <figure><img src="assets/tmview_brolla_c21.png"><figcaption><b>A2.</b> TMview · «BROLLA» · clase 21 → sin resultados</figcaption></figure>
+    <figure><img src="assets/tmview_brolla_todas.png"><figcaption><b>A3.</b> TMview · «BROLLA» · todas las clases (3 resultados)</figcaption></figure>
+    <figure><img src="assets/oepm_brolla.png"><figcaption><b>A4.</b> OEPM · «BROLLA» → BROLLADOR D'AIGUA (M4078880, clase 11)</figcaption></figure>
+  </div>
+  <figure><img src="assets/tmview_tanca_todas.png" style="max-height:95mm"><figcaption><b>A5.</b> TMview · «TANCA» (nombre descartado): TANCA registrada en la UE en la clase 28 (Tanca AB) y en las clases 3, 9, 14, 18 y 25 (TANCA S.R.L.)</figcaption></figure>
+  <div class="grid2" style="page-break-before:always">
+    <figure><img src="assets/gp_ep3741268.png"><figcaption><b>B1.</b> EP3741268B1: datos bibliográficos y estado (concedida 27-12-2023; vigente)</figcaption></figure>
+    <figure><img src="assets/gp_es1173533.png"><figcaption><b>B2.</b> ES1173533U: resumen y estado («Expired – Fee Related»)</figcaption></figure>
+    <figure><img src="assets/es1173533_portada.png" style="max-height:110mm"><figcaption><b>B3.</b> Portada del folleto del modelo de utilidad ES 1 173 533 U (OEPM)</figcaption></figure>
+    <figure><img src="assets/euipo_eud_2.png"><figcaption><b>B4.</b> EUIPO eSearch plus · diseño 003797091-0001: Locarno 09.01, «Design lapsed», vencimiento 13-03-2022</figcaption></figure>
+  </div>
+  <figure><img src="assets/euipo_eud_1.png" style="max-height:95mm"><figcaption><b>B5.</b> EUIPO eSearch plus · cronología del diseño 003797091-0001 (registro, procedimiento de nulidad y caducidad)</figcaption></figure>
+</section>
+
+</body>
+</html>
