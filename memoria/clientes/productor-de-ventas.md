@@ -14,4 +14,4 @@ Relacionado: [[modelo-web-con-mantenimiento]], [[demo-antes-de-preguntar]], [[pl
 
 **Equipo del panel (09/12)**: fundador (admin), **Carlos** (id `closer2`) y **Cristian** (setter, rol `closer` en el panel; no hay rol de setter). Los códigos están en la variable `EQUIPO_USUARIOS` de Netlify (proyecto obratuweb, cuenta infoobraweb) y no se apuntan aquí. Error visto: pegar el usuario nuevo fuera del `]` rompe el acceso de todos.
 **Panel (09/12)**: el fundador ve una fila de pestañas Todos y una pestaña por cada persona del equipo con el número de leads de cada uno; al pulsar una salen solo sus leads (`web/equipo.html`, `#personas`).
-**Cambio de equipo (09/12)**: Rocco dejó el equipo; se le quitó el acceso al panel y sus 51 leads pasaron a Carlos. Para setters: tienen que poder llamar a números de España y facturar en España.
+**Cambio de equipo (09/12)**: Rocco dejó el equipo; se le quitó el acceso al panel y sus 51 leads quedaron a nombre del Fundador (Marco no quiso pasárselos a Carlos; se reparten desde la pestaña). Para setters: tienen que poder llamar a números de España y facturar en España.
