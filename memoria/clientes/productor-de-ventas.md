@@ -12,4 +12,5 @@ A Marco le cuesta cerrar ventas, así que busca un productor de ventas (comercia
 
 Relacionado: [[modelo-web-con-mantenimiento]], [[demo-antes-de-preguntar]], [[plantillas-de-mensajes]], [[pendientes-ventas]]
 
-**Equipo del panel (09/12)**: fundador (admin), Closer 1, Closer 2 y **Cristian** (setter, rol `closer` en el panel; no hay rol de setter). Los códigos están en la variable `EQUIPO_USUARIOS` de Netlify (proyecto obratuweb, cuenta infoobraweb) y no se apuntan aquí. Error visto: pegar el usuario nuevo fuera del `]` rompe el acceso de todos.
+**Equipo del panel (09/12)**: fundador (admin), **Rocco** (id `closer1`), **Carlos** (id `closer2`) y **Cristian** (setter, rol `closer` en el panel; no hay rol de setter). Los códigos están en la variable `EQUIPO_USUARIOS` de Netlify (proyecto obratuweb, cuenta infoobraweb) y no se apuntan aquí. Error visto: pegar el usuario nuevo fuera del `]` rompe el acceso de todos.
+**Panel (09/12)**: el fundador ve una fila de pestañas Todos · Rocco · Carlos · Cristian con el número de leads de cada uno; al pulsar una salen solo sus leads (`web/equipo.html`, `#personas`).

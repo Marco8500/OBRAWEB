@@ -121,6 +121,7 @@
         <input id="buscar" type="search" placeholder="Buscar negocio, sector, ciudad…" class="flex-1 min-w-0 border border-brand-border rounded-xl px-3 py-2 bg-white focus:outline-none focus:ring-2 focus:ring-brand-orange">
         <select id="f-closer" hidden class="border border-brand-border rounded-xl px-2 py-2 bg-white"></select>
       </div>
+      <div id="personas" hidden class="flex gap-2 overflow-x-auto pb-1 -mx-1 px-1" role="tablist" aria-label="Leads de cada persona"></div>
       <div id="hoy"></div>
       <div id="chips" class="flex gap-2 overflow-x-auto pb-1 -mx-1 px-1"></div>
       <div id="lista" class="flex flex-col gap-2"></div>
@@ -428,7 +429,7 @@
     yo = d.usuario; equipo = d.equipo;
     $("#v-login").hidden = true; $("#v-app").hidden = false;
     $("#yo-nombre").textContent = yo.nombre;
-    $("#b-importar").hidden = !esAdmin(); $("#f-closer").hidden = !esAdmin(); $("#l-borrar").hidden = !esAdmin();
+    $("#b-importar").hidden = !esAdmin(); $("#f-closer").hidden = true; $("#personas").hidden = !esAdmin(); $("#l-borrar").hidden = !esAdmin();
     $('[data-tab="admision"]').hidden = !esAdmin(); $('[data-tab="clientes"]').hidden = !esAdmin(); $("#nav-grid").classList.toggle("grid-cols-6", esAdmin()); $("#nav-grid").classList.toggle("grid-cols-4", !esAdmin());
     const opts = (lista, vacio) => (vacio !== undefined ? `<option value="">${vacio}</option>` : "") + lista.map((u) => `<option value="${esc(u.id)}">${esc(u.nombre)}</option>`).join("");
     $("#f-closer").innerHTML = opts(closers(), "Todos");
@@ -508,6 +509,11 @@
     pintarHoy();
     const q = $("#buscar").value.trim().toLowerCase(), fc = $("#f-closer").value;
     const base = leads.filter((l) => !fc || l.closer === fc);
+    if (esAdmin()) {
+      const pers = [["", "Todos", leads.length]].concat(closers().map((u) => [u.id, u.nombre, leads.filter((l) => l.closer === u.id).length]));
+      $("#personas").innerHTML = pers.map(([id, t, n]) => { const on = id === fc;
+        return `<button data-p="${esc(id)}" role="tab" aria-selected="${on}" class="shrink-0 text-sm font-bold rounded-xl px-3 py-2 border-2 ${on ? "bg-brand-orange text-white border-brand-orange" : "bg-white border-brand-border"}">${esc(t)} <span class="${on ? "text-white/80" : "text-brand-muted"} font-semibold">${n}</span></button>`; }).join("");
+    }
     $("#chips").innerHTML = FILTROS.map(([k, t, fn]) => { const n = base.filter(fn).length, on = k === filtro;
       return `<button data-f="${k}" class="shrink-0 text-sm font-semibold rounded-full px-3 py-1.5 border ${on ? "bg-brand-navy text-white border-brand-navy" : "bg-white border-brand-border"} ${k==="hoy"&&n?"!border-red-400":""}">${t} <span class="${on?"text-slate-300":"text-brand-muted"}">${n}</span></button>`; }).join("");
     const fn = FILTROS.find((f) => f[0] === filtro)[2];
@@ -524,6 +530,7 @@
       </button>`).join("") : `<div class="bg-white rounded-2xl border border-dashed border-brand-border p-6 text-center text-brand-muted text-sm">No hay leads en esta lista.${esAdmin() ? " Usa <b>Importar</b> para añadir los de la automatización." : " Cuando el fundador te asigne leads aparecerán aquí."}</div>`;
   }
   $("#chips").addEventListener("click", (e) => { const b = e.target.closest("[data-f]"); if (b) { filtro = b.dataset.f; pintarLeads(); } });
+  $("#personas").addEventListener("click", (e) => { const b = e.target.closest("[data-p]"); if (b) { $("#f-closer").value = b.dataset.p; pintarLeads(); } });
   $("#buscar").addEventListener("input", pintarLeads); $("#f-closer").addEventListener("change", pintarLeads);
   $("#lista").addEventListener("click", (e) => { const b = e.target.closest("[data-id]"); if (b) abrirLead(leads.find((l) => l.id === b.dataset.id)); });
   $("#b-nuevo").addEventListener("click", () => abrirLead(null));
