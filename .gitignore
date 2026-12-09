@@ -1,6 +1,8 @@
+node_modules/
+.netlify/
 memoria.html
 instagram/scripts/videos/
 instagram/scripts/build/
 instagram/scripts/modelos/
-*.mp4
-*.wav
+instagram/**/*.mp4
+instagram/**/*.wav

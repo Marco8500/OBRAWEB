@@ -1,0 +1,962 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Equipo · OBRAWEB</title>
+  <link rel="icon" href="/favicon.ico" sizes="any"/>
+  <link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png"/>
+  <link rel="icon" href="/favicon-96.png" sizes="96x96" type="image/png"/>
+  <link rel="icon" href="/icon-192.png" sizes="192x192" type="image/png"/>
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta name="theme-color" content="#0B192C">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400,0..1,0&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = { theme: { extend: {
+      colors: { brand: { orange:"#F97316", orangeHover:"#EA580C", navy:"#0B192C", slate:"#1E293B", muted:"#64748B", light:"#F8FAFC", border:"#E2E8F0" } },
+      fontFamily: { sans: ['"Plus Jakarta Sans"','system-ui','sans-serif'] } } } };
+  </script>
+  <script>
+    // Tema: el que elija el usuario (guardado en este móvil) o, si no ha elegido, el del sistema
+    (function(){ var t=null; try{ t=localStorage.getItem("obw_tema"); }catch(e){}
+      var oscuro = t ? t==="oscuro" : window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches;
+      if (oscuro) document.documentElement.classList.add("dark"); })();
+  </script>
+  <style>
+    /* ---- Modo oscuro: azul marino de la marca, no negro puro ---- */
+    html.dark{color-scheme:dark}
+    html.dark body{background:#0A1422;color:#E6EDF7}
+    html.dark .bg-white{background-color:#132238!important}
+    html.dark .bg-slate-50{background-color:#1A2C46!important}
+    html.dark .bg-slate-100,html.dark .hover\:bg-slate-100:hover{background-color:#1F3352!important}
+    html.dark .border-brand-border,html.dark .border-slate-100{border-color:#24395A!important}
+    html.dark .border-white\/60{border-color:rgba(255,255,255,.08)!important}
+    html.dark .text-brand-navy{color:#E6EDF7!important}
+    html.dark .text-brand-muted{color:#94A3B8!important}
+    html.dark .bg-brand-navy{background-color:#2B4266!important}
+    html.dark header.bg-brand-navy{background-color:#06101C!important}
+    html.dark #chips .bg-brand-navy{background-color:#F97316!important;border-color:#F97316!important}
+    html.dark .border-brand-orange{border-color:#F97316!important}
+    html.dark select.text-brand-orange{color:#FB923C!important;font-weight:700}
+    html.dark .ring-white{--tw-ring-color:#132238!important}
+    html.dark input,html.dark select,html.dark textarea{background-color:#0F1C30;color:#E6EDF7;border-color:#2B4266}
+    html.dark input::placeholder,html.dark textarea::placeholder{color:#64748B}
+    html.dark .bar{background:#24395A}
+    html.dark #toast{background:#F97316}
+    html.dark #v-login{background:#06101C}
+    /* estados */
+    html.dark .bg-red-50,html.dark .bg-red-100{background-color:rgba(239,68,68,.14)!important}
+    html.dark .text-red-600,html.dark .text-red-700{color:#FCA5A5!important}
+    html.dark .border-red-200,html.dark .border-red-300,html.dark .\!border-red-400{border-color:rgba(248,113,113,.45)!important}
+    html.dark .bg-amber-50,html.dark .bg-amber-100{background-color:rgba(245,158,11,.14)!important}
+    html.dark .text-amber-700,html.dark .text-amber-800{color:#FCD34D!important}
+    html.dark .border-amber-200{border-color:rgba(252,211,77,.35)!important}
+    html.dark .bg-emerald-50,html.dark .bg-emerald-100{background-color:rgba(16,185,129,.14)!important}
+    html.dark .text-emerald-700,html.dark .text-emerald-900{color:#6EE7B7!important}
+    html.dark .border-emerald-200{border-color:rgba(110,231,183,.35)!important}
+    html.dark .bg-sky-100{background-color:rgba(56,189,248,.15)!important}
+    html.dark .text-sky-800{color:#7DD3FC!important}
+    html.dark .text-slate-600{color:#CBD5E1!important}
+    body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;-webkit-tap-highlight-color:transparent;background:#F1F5F9;transition:background-color .2s}
+    .ms{font-family:'Material Symbols Outlined';font-weight:normal;font-style:normal;line-height:1;display:inline-block;vertical-align:middle;-webkit-font-feature-settings:'liga';font-feature-settings:'liga'}
+    .safe-b{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 4px)}
+    input,select,textarea{font-size:16px}
+    [hidden]{display:none!important}
+    .bar{height:8px;border-radius:999px;background:#E2E8F0;overflow:hidden}.bar>i{display:block;height:100%;border-radius:999px}
+  </style>
+</head>
+<body class="text-brand-navy min-h-screen">
+
+<!-- ============ ENTRAR ============ -->
+<section id="v-login" class="min-h-screen flex items-center justify-center px-4 bg-brand-navy">
+  <form id="f-login" class="w-full max-w-sm bg-white rounded-2xl p-6 shadow-xl flex flex-col gap-4">
+    <div class="flex items-center gap-2">
+      <img src="/logo.svg" alt="" width="36" height="36" class="w-9 h-9">
+      <span class="font-extrabold text-xl tracking-tight">OBRA<span class="text-brand-orange">WEB</span></span>
+    </div>
+    <div>
+      <h1 class="text-2xl font-extrabold">Área del equipo</h1>
+      <p class="text-brand-muted text-sm mt-1">Entra con tu código personal.</p>
+    </div>
+    <label class="flex flex-col gap-1.5 text-sm font-semibold" for="codigo">Código de acceso
+      <input id="codigo" type="password" autocomplete="current-password" required class="border border-brand-border rounded-xl px-4 py-3 font-normal focus:outline-none focus:ring-2 focus:ring-brand-orange" placeholder="••••••••">
+    </label>
+    <p id="login-err" class="text-red-600 text-sm" hidden></p>
+    <button class="bg-brand-orange hover:bg-brand-orangeHover text-white font-bold rounded-xl py-3 transition">Entrar</button>
+    <a href="/" class="text-center text-sm text-brand-muted hover:underline">← Volver a la web</a>
+  </form>
+</section>
+
+<!-- ============ APP ============ -->
+<div id="v-app" hidden class="min-h-screen pb-24">
+  <header class="sticky top-0 z-30 bg-brand-navy text-white" style="padding-top:env(safe-area-inset-top,0px)">
+    <div class="max-w-3xl mx-auto px-4 h-14 flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <img src="/logo.svg" alt="" width="28" height="28" class="w-7 h-7 shrink-0">
+        <span class="font-extrabold tracking-tight">Equipo</span>
+      </div>
+      <div class="flex items-center gap-3 text-sm">
+        <span id="yo-nombre" class="text-slate-300"></span>
+        <button id="b-tema" class="w-9 h-9 rounded-full hover:bg-white/10 flex items-center justify-center" aria-label="Cambiar entre modo claro y oscuro" title="Modo claro / oscuro"><span class="ms text-[20px]">dark_mode</span></button>
+        <button id="b-salir" class="text-slate-300 hover:text-white flex items-center gap-1"><span class="ms text-[18px]">logout</span>Salir</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-3xl mx-auto px-4 py-4">
+    <!-- LEADS -->
+    <section id="t-leads" class="flex flex-col gap-3">
+      <div class="flex items-center justify-between gap-2">
+        <h2 class="text-xl font-extrabold">Leads</h2>
+        <div class="flex gap-2">
+          <button id="b-importar" hidden class="text-sm font-semibold border border-brand-border bg-white rounded-xl px-3 py-2 flex items-center gap-1"><span class="ms text-[18px]">upload</span>Importar</button>
+          <button id="b-nuevo" class="text-sm font-bold bg-brand-orange text-white rounded-xl px-3 py-2 flex items-center gap-1"><span class="ms text-[18px]">add</span>Nuevo</button>
+        </div>
+      </div>
+      <div class="flex gap-2">
+        <input id="buscar" type="search" placeholder="Buscar negocio, sector, ciudad…" class="flex-1 min-w-0 border border-brand-border rounded-xl px-3 py-2 bg-white focus:outline-none focus:ring-2 focus:ring-brand-orange">
+        <select id="f-closer" hidden class="border border-brand-border rounded-xl px-2 py-2 bg-white"></select>
+      </div>
+      <div id="hoy"></div>
+      <div id="chips" class="flex gap-2 overflow-x-auto pb-1 -mx-1 px-1"></div>
+      <div id="lista" class="flex flex-col gap-2"></div>
+    </section>
+
+    <!-- GRUPO -->
+    <section id="t-grupo" hidden class="flex flex-col h-[calc(100vh-13rem)]">
+      <h2 class="text-xl font-extrabold mb-3">Grupo del equipo</h2>
+      <div id="chat" class="flex-1 overflow-y-auto flex flex-col gap-2 bg-white rounded-2xl border border-brand-border p-3"></div>
+      <form id="f-chat" class="flex gap-2 mt-3">
+        <label for="chat-txt" class="sr-only">Mensaje</label>
+        <input id="chat-txt" autocomplete="off" placeholder="Escribe un mensaje…" class="flex-1 min-w-0 border border-brand-border rounded-xl px-3 py-3 bg-white focus:outline-none focus:ring-2 focus:ring-brand-orange">
+        <button class="bg-brand-orange text-white rounded-xl px-4 font-bold" aria-label="Enviar"><span class="ms">send</span></button>
+      </form>
+    </section>
+
+    <!-- INFORME -->
+    <section id="t-informe" hidden class="flex flex-col gap-4">
+      <h2 class="text-xl font-extrabold">Informe del día</h2>
+      <form id="f-informe" class="bg-white rounded-2xl border border-brand-border p-4 grid grid-cols-2 gap-3">
+        <label class="col-span-2 flex flex-col gap-1 text-sm font-semibold" for="i-fecha">Fecha<input id="i-fecha" type="date" class="border border-brand-border rounded-xl px-3 py-2 font-normal"></label>
+        <label class="flex flex-col gap-1 text-sm font-semibold" for="i-llamadas">Llamadas<input id="i-llamadas" type="number" min="0" inputmode="numeric" class="border border-brand-border rounded-xl px-3 py-2 font-normal"></label>
+        <label class="flex flex-col gap-1 text-sm font-semibold" for="i-conv">Conversaciones<input id="i-conv" type="number" min="0" inputmode="numeric" class="border border-brand-border rounded-xl px-3 py-2 font-normal"></label>
+        <label class="flex flex-col gap-1 text-sm font-semibold" for="i-mag">Muestras agendadas<input id="i-mag" type="number" min="0" inputmode="numeric" class="border border-brand-border rounded-xl px-3 py-2 font-normal"></label>
+        <label class="flex flex-col gap-1 text-sm font-semibold" for="i-mpr">Muestras presentadas<input id="i-mpr" type="number" min="0" inputmode="numeric" class="border border-brand-border rounded-xl px-3 py-2 font-normal"></label>
+        <label class="flex flex-col gap-1 text-sm font-semibold" for="i-ventas">Ventas<input id="i-ventas" type="number" min="0" inputmode="numeric" class="border border-brand-border rounded-xl px-3 py-2 font-normal"></label>
+        <label class="col-span-2 flex flex-col gap-1 text-sm font-semibold" for="i-bloqueo">Lo que más te ha frenado hoy<textarea id="i-bloqueo" rows="2" class="border border-brand-border rounded-xl px-3 py-2 font-normal" placeholder="Ej: muchos me dicen que ya tienen Instagram"></textarea></label>
+        <button class="col-span-2 bg-brand-orange text-white font-bold rounded-xl py-3">Guardar informe</button>
+      </form>
+      <div>
+        <h3 class="font-bold mb-2">Últimos informes</h3>
+        <div id="informes" class="flex flex-col gap-2"></div>
+      </div>
+    </section>
+
+    <!-- ADMISIÓN (solo fundador) -->
+    <section id="t-admision" hidden class="flex flex-col gap-3">
+      <div class="flex items-center justify-between gap-2">
+        <h2 class="text-xl font-extrabold">Admisión</h2>
+        <button id="b-cand-nuevo" class="text-sm font-bold bg-brand-orange text-white rounded-xl px-3 py-2 flex items-center gap-1"><span class="ms text-[18px]">person_add</span>Nuevo candidato</button>
+      </div>
+      <p class="text-sm text-brand-muted -mt-1">Marca las cualidades que cumple cada candidato o sube un MP3 de la entrevista o del roleplay y deja que la IA lo evalúe. Apto = al menos el umbral y todas las imprescindibles (★).</p>
+      <p id="cand-ia" class="text-xs font-semibold"></p>
+      <div id="cand-chips" class="flex gap-2 overflow-x-auto pb-1 -mx-1 px-1"></div>
+      <div id="cand-lista" class="flex flex-col gap-2"></div>
+    </section>
+
+    <!-- CLIENTES (solo fundador) -->
+    <section id="t-clientes" hidden class="flex flex-col gap-3">
+      <div class="flex items-center justify-between gap-2">
+        <h2 class="text-xl font-extrabold">Clientes</h2>
+        <button id="b-cli-nuevo" class="text-sm font-bold bg-brand-orange text-white rounded-xl px-3 py-2 flex items-center gap-1"><span class="ms text-[18px]">add_business</span>Nuevo cliente</button>
+      </div>
+      <p class="text-sm text-brand-muted -mt-1">Cada cliente entra en <b>/clientes.html</b> con su código y ve su web, su enlace y QR de reseñas, el botón de WhatsApp para cambios y los recursos de su plan.</p>
+      <div id="cli-lista" class="flex flex-col gap-2"></div>
+      <div class="flex items-center justify-between gap-2 mt-3">
+        <h3 class="text-lg font-extrabold">Recursos</h3>
+        <button id="b-rec-nuevo" class="text-sm font-bold bg-brand-navy text-white rounded-xl px-3 py-2 flex items-center gap-1"><span class="ms text-[18px]">video_library</span>Añadir recurso</button>
+      </div>
+      <p class="text-sm text-brand-muted -mt-2">Vídeos (YouTube, en oculto), guías o enlaces. Si no marcas plan, lo ven todos.</p>
+      <div id="rec-lista" class="flex flex-col gap-2"></div>
+      <div class="bg-white border border-brand-border rounded-xl p-3 flex flex-col gap-2 mt-3">
+        <h3 class="font-extrabold flex items-center gap-1"><span class="ms text-brand-orange">contactless</span>Placa NFC de reseñas (se ofrece en el área de clientes)</h3>
+        <label class="flex items-center gap-2 text-sm font-semibold" for="nfc-activo"><input id="nfc-activo" type="checkbox"> Mostrarla a los clientes</label>
+        <div class="grid sm:grid-cols-2 gap-2">
+          <label class="flex flex-col gap-1 text-sm font-semibold" for="nfc-precio-in">Precio (tal cual se muestra)<input id="nfc-precio-in" maxlength="40" class="border border-brand-border rounded-xl px-3 py-2 font-normal" placeholder="25 €"></label>
+          <label class="flex flex-col gap-1 text-sm font-semibold" for="nfc-video-in">Vídeo de cómo se usa (YouTube)<input id="nfc-video-in" type="url" class="border border-brand-border rounded-xl px-3 py-2 font-normal" placeholder="https://youtu.be/..."></label>
+          <label class="flex flex-col gap-1 text-sm font-semibold sm:col-span-2" for="nfc-pago-in">Enlace de pago (Stripe). Vacío = el botón abre WhatsApp<input id="nfc-pago-in" type="url" class="border border-brand-border rounded-xl px-3 py-2 font-normal" placeholder="https://buy.stripe.com/..."></label>
+        </div>
+        <button id="b-nfc-guardar" class="self-start bg-brand-navy text-white font-bold rounded-xl px-3 py-2 text-sm">Guardar placa NFC</button>
+        <p class="text-xs text-brand-muted">Con enlace de pago, el cliente paga con tarjeta en Stripe (te deja nombre del negocio, teléfono y dirección) y te llega el aviso de Stripe. Sin enlace, te escribe por WhatsApp.</p>
+      </div>
+    </section>
+
+    <!-- PANEL -->
+    <section id="t-panel" hidden class="flex flex-col gap-4">
+      <div class="flex items-center justify-between gap-2">
+        <h2 class="text-xl font-extrabold">Panel</h2>
+        <select id="periodo" class="border border-brand-border rounded-xl px-3 py-2 bg-white font-semibold text-brand-orange">
+          <option value="semana">Esta semana</option><option value="semana-1">Semana pasada</option>
+          <option value="mes">Este mes</option><option value="mes-1">Mes pasado</option><option value="todo">Todo</option>
+        </select>
+      </div>
+      <p id="periodo-txt" class="text-sm text-brand-muted -mt-3"></p>
+      <div id="panel"></div>
+    </section>
+  </main>
+
+  <!-- pestañas -->
+  <nav class="fixed bottom-0 inset-x-0 z-30 bg-white border-t border-brand-border safe-b">
+    <div id="nav-grid" class="max-w-3xl mx-auto grid grid-cols-4">
+      <button data-tab="leads" class="tab py-2 flex flex-col items-center text-xs font-semibold"><span class="ms">list_alt</span>Leads</button>
+      <button data-tab="grupo" class="tab py-2 flex flex-col items-center text-xs font-semibold relative"><span class="ms">forum</span>Grupo<span id="dot" hidden class="absolute top-0.5 right-[28%] min-w-[18px] h-[18px] px-1 rounded-full bg-red-600 text-white text-[11px] font-bold leading-[18px] text-center ring-2 ring-white"></span></button>
+      <button data-tab="informe" class="tab py-2 flex flex-col items-center text-xs font-semibold"><span class="ms">edit_note</span>Informe</button>
+      <button data-tab="panel" class="tab py-2 flex flex-col items-center text-xs font-semibold"><span class="ms">monitoring</span>Panel</button>
+      <button data-tab="admision" hidden class="tab py-2 flex flex-col items-center text-xs font-semibold"><span class="ms">badge</span>Admisión</button>
+      <button data-tab="clientes" hidden class="tab py-2 flex flex-col items-center text-xs font-semibold"><span class="ms">storefront</span>Clientes</button>
+    </div>
+  </nav>
+</div>
+
+<!-- ============ FICHA DE LEAD ============ -->
+<div id="m-lead" hidden class="fixed inset-0 z-40 bg-black/50 flex items-end sm:items-center justify-center">
+  <form id="f-lead" class="bg-white w-full sm:max-w-lg max-h-[92vh] overflow-y-auto rounded-t-2xl sm:rounded-2xl p-4 flex flex-col gap-3 safe-b">
+    <div class="flex items-center justify-between">
+      <h3 id="m-titulo" class="text-lg font-extrabold">Lead</h3>
+      <button type="button" data-cerrar class="w-9 h-9 rounded-full hover:bg-slate-100" aria-label="Cerrar"><span class="ms">close</span></button>
+    </div>
+    <div id="m-contacto" class="flex gap-2"></div>
+    <p id="l-bloqueo" hidden class="text-sm bg-emerald-50 text-emerald-700 rounded-xl px-3 py-2"><span class="ms text-[18px]">lock</span> Venta registrada. Solo el fundador puede cambiar el estado, el servicio o marcarla como cobrada. Puedes seguir añadiendo notas y próximas acciones.</p>
+    <label class="flex flex-col gap-1 text-sm font-semibold" for="l-estado">Estado (hasta dónde ha llegado)
+      <select id="l-estado" class="border-2 border-brand-orange rounded-xl px-3 py-2.5 font-semibold"></select>
+    </label>
+    <div class="grid grid-cols-2 gap-3">
+      <label class="col-span-2 flex flex-col gap-1 text-sm font-semibold" for="l-negocio">Negocio<input id="l-negocio" required class="border border-brand-border rounded-xl px-3 py-2 font-normal"></label>
+      <label class="flex flex-col gap-1 text-sm font-semibold" for="l-telefono">Teléfono<input id="l-telefono" type="tel" class="border border-brand-border rounded-xl px-3 py-2 font-normal"></label>
+      <label class="flex flex-col gap-1 text-sm font-semibold" for="l-sector">Sector<input id="l-sector" class="border border-brand-border rounded-xl px-3 py-2 font-normal"></label>
+      <label class="flex flex-col gap-1 text-sm font-semibold" for="l-ciudad">Ciudad<input id="l-ciudad" class="border border-brand-border rounded-xl px-3 py-2 font-normal"></label>
+      <label class="flex flex-col gap-1 text-sm font-semibold" for="l-resenas">Reseñas Google<input id="l-resenas" inputmode="numeric" class="border border-brand-border rounded-xl px-3 py-2 font-normal"></label>
+      <label class="col-span-2 flex flex-col gap-1 text-sm font-semibold" for="l-web">Web actual
+        <select id="l-web" class="border border-brand-border rounded-xl px-3 py-2 font-normal"><option value=""></option><option>Sin web</option><option>Web obsoleta / no móvil</option><option>Solo redes sociales</option><option>Web correcta</option></select></label>
+      <div class="col-span-2 flex items-center justify-between bg-slate-50 rounded-xl px-3 py-2">
+        <span class="text-sm font-semibold">Intentos de llamada: <b id="l-intentos-v">0</b></span>
+        <button type="button" id="l-mas1" class="text-sm font-bold bg-white border border-brand-border rounded-lg px-3 py-1.5">+1 intento hoy</button>
+      </div>
+      <label class="col-span-2 flex flex-col gap-1 text-sm font-semibold" for="l-proxima">Próxima acción<input id="l-proxima" placeholder="Ej: llamar a las 10, enseñar muestra…" class="border border-brand-border rounded-xl px-3 py-2 font-normal"></label>
+      <label class="flex flex-col gap-1 text-sm font-semibold" for="l-fproxima">Fecha próxima acción<input id="l-fproxima" type="date" class="border border-brand-border rounded-xl px-3 py-2 font-normal"></label>
+      <label class="flex flex-col gap-1 text-sm font-semibold" for="l-ultimo">Último contacto<input id="l-ultimo" type="date" class="border border-brand-border rounded-xl px-3 py-2 font-normal"></label>
+      <label class="col-span-2 flex flex-col gap-1 text-sm font-semibold" for="l-motivo">Motivo si se pierde <span class="font-normal text-brand-muted">(al elegirlo, el lead pasa a perdido)</span>
+        <select id="l-motivo" class="border border-brand-border rounded-xl px-3 py-2 font-normal"></select></label>
+      <div id="l-venta" class="col-span-2 grid grid-cols-2 gap-3 bg-emerald-50 rounded-xl p-3">
+        <label class="flex flex-col gap-1 text-sm font-semibold" for="l-servicio">Servicio vendido
+          <select id="l-servicio" class="border border-brand-border rounded-xl px-3 py-2 font-normal bg-white"><option value=""></option><option>Web 450 €</option><option>Web + Chatbot 550 €</option></select></label>
+        <label class="flex flex-col gap-1 text-sm font-semibold" for="l-fventa">Fecha de venta<input id="l-fventa" type="date" class="border border-brand-border rounded-xl px-3 py-2 font-normal bg-white"></label>
+      </div>
+      <label class="flex flex-col gap-1 text-sm font-semibold" for="l-closer">Closer del lead<select id="l-closer" class="border border-brand-border rounded-xl px-3 py-2 font-normal"></select></label>
+      <label class="flex flex-col gap-1 text-sm font-semibold" for="l-presenta">Presenta la muestra<select id="l-presenta" class="border border-brand-border rounded-xl px-3 py-2 font-normal"></select></label>
+      <label class="col-span-2 flex flex-col gap-1 text-sm font-semibold" for="l-notas">Notas<textarea id="l-notas" rows="3" class="border border-brand-border rounded-xl px-3 py-2 font-normal" placeholder="Frase personal, lo que dijo el cliente, objeciones…"></textarea></label>
+    </div>
+    <p id="l-err" class="text-red-600 text-sm" hidden></p>
+    <div class="flex gap-2">
+      <button id="l-borrar" type="button" hidden class="border border-red-200 text-red-600 rounded-xl px-4 font-semibold">Borrar</button>
+      <button class="flex-1 bg-brand-orange text-white font-bold rounded-xl py-3">Guardar</button>
+    </div>
+  </form>
+</div>
+
+<!-- ============ IMPORTAR ============ -->
+<div id="m-import" hidden class="fixed inset-0 z-40 bg-black/50 flex items-end sm:items-center justify-center">
+  <form id="f-import" class="bg-white w-full sm:max-w-lg rounded-t-2xl sm:rounded-2xl p-4 flex flex-col gap-3 safe-b">
+    <div class="flex items-center justify-between">
+      <h3 class="text-lg font-extrabold">Importar leads</h3>
+      <button type="button" data-cerrar class="w-9 h-9 rounded-full hover:bg-slate-100" aria-label="Cerrar"><span class="ms">close</span></button>
+    </div>
+    <p class="text-sm text-brand-muted">Pega filas copiadas de Google Sheets o de la automatización, una por negocio, en este orden:<br><b>Negocio · Teléfono · Sector · Ciudad · Reseñas</b> (separadas por tabulador, punto y coma o coma).</p>
+    <label class="flex flex-col gap-1 text-sm font-semibold" for="imp-closer">Asignar a<select id="imp-closer" class="border border-brand-border rounded-xl px-3 py-2 font-normal"></select></label>
+    <label class="flex flex-col gap-1 text-sm font-semibold" for="imp-txt">Filas<textarea id="imp-txt" rows="8" class="border border-brand-border rounded-xl px-3 py-2 font-mono text-sm" placeholder="Reformas Turia;612345678;Reformas;Valencia;84"></textarea></label>
+    <p id="imp-info" class="text-sm text-brand-muted"></p>
+    <button class="bg-brand-orange text-white font-bold rounded-xl py-3">Importar</button>
+  </form>
+</div>
+
+<!-- ============ NUEVO CANDIDATO ============ -->
+<div id="m-cand-nuevo" hidden class="fixed inset-0 z-40 bg-black/50 flex items-end sm:items-center justify-center">
+  <form id="f-cand-nuevo" class="bg-white w-full sm:max-w-lg rounded-t-2xl sm:rounded-2xl p-4 flex flex-col gap-3 safe-b">
+    <div class="flex items-center justify-between"><h3 class="text-lg font-extrabold">Nuevo candidato</h3>
+      <button type="button" data-cerrar-c class="w-9 h-9 rounded-full hover:bg-slate-100" aria-label="Cerrar"><span class="ms">close</span></button></div>
+    <label class="flex flex-col gap-1 text-sm font-semibold" for="cn-nombre">Nombre<input id="cn-nombre" required class="border border-brand-border rounded-xl px-3 py-2 font-normal"></label>
+    <label class="flex flex-col gap-1 text-sm font-semibold" for="cn-contacto">Teléfono o email<input id="cn-contacto" class="border border-brand-border rounded-xl px-3 py-2 font-normal"></label>
+    <label class="flex flex-col gap-1 text-sm font-semibold" for="cn-rol">Puesto
+      <select id="cn-rol" class="border border-brand-border rounded-xl px-3 py-2 font-normal"><option value="setter">Setter (llamadas en frío)</option><option value="closer">Closer (presenta y cierra)</option><option value="developer">Developer (producción de webs)</option></select></label>
+    <label class="flex flex-col gap-1 text-sm font-semibold" for="cn-notas">Notas<textarea id="cn-notas" rows="3" class="border border-brand-border rounded-xl px-3 py-2 font-normal" placeholder="De dónde viene, experiencia, primera impresión…"></textarea></label>
+    <label class="flex items-start gap-2 text-sm" for="cn-consent"><input id="cn-consent" type="checkbox" class="mt-1"> El candidato ha dado su consentimiento para grabar la entrevista y analizarla con IA.</label>
+    <p id="cn-err" class="text-red-600 text-sm" hidden></p>
+    <button class="bg-brand-orange text-white font-bold rounded-xl py-3">Crear candidato</button>
+  </form>
+</div>
+
+<!-- ============ FICHA DE CANDIDATO ============ -->
+<div id="m-cand" hidden class="fixed inset-0 z-40 bg-black/50 flex items-end sm:items-center justify-center">
+  <div class="bg-white w-full sm:max-w-xl max-h-[92vh] overflow-y-auto rounded-t-2xl sm:rounded-2xl p-4 flex flex-col gap-4 safe-b">
+    <div class="flex items-start justify-between gap-2">
+      <div><h3 id="mc-nombre" class="text-lg font-extrabold"></h3><p id="mc-sub" class="text-sm text-brand-muted"></p></div>
+      <button type="button" data-cerrar-c class="w-9 h-9 rounded-full hover:bg-slate-100 shrink-0" aria-label="Cerrar"><span class="ms">close</span></button>
+    </div>
+    <div id="mc-score"></div>
+    <div><h4 class="font-bold mb-2">Cualidades</h4><div id="mc-checks" class="flex flex-col gap-1.5"></div></div>
+    <div class="bg-slate-50 rounded-xl p-3 flex flex-col gap-2">
+      <h4 class="font-bold flex items-center gap-1"><span class="ms text-brand-orange">graphic_eq</span>Grabación (MP3)</h4>
+      <label class="flex items-start gap-2 text-sm" for="mc-consent"><input id="mc-consent" type="checkbox" class="mt-1"> El candidato ha dado su consentimiento para grabar y analizar el audio con IA.</label>
+      <div id="mc-audio"></div>
+      <input id="mc-file" type="file" accept=".mp3,audio/mpeg" class="text-sm">
+      <p id="mc-audio-msg" class="text-sm text-brand-muted"></p>
+      <div class="flex flex-wrap gap-2">
+        <button id="mc-analizar" class="bg-brand-navy text-white font-bold rounded-xl px-3 py-2 text-sm flex items-center gap-1"><span class="ms text-[18px]">auto_awesome</span>Analizar con IA</button>
+        <button id="mc-borrar-audio" class="border border-red-200 text-red-600 rounded-xl px-3 py-2 text-sm font-semibold">Borrar audio</button>
+      </div>
+      <details id="mc-trans-wrap" class="text-sm" hidden><summary class="cursor-pointer font-semibold">Ver transcripción</summary><p id="mc-trans" class="whitespace-pre-wrap mt-2 text-brand-muted"></p></details>
+    </div>
+    <div><h4 class="font-bold mb-2">Resumen</h4><div id="mc-resumen" class="text-sm flex flex-col gap-2"></div></div>
+    <label class="flex flex-col gap-1 text-sm font-semibold" for="mc-notas">Notas<textarea id="mc-notas" rows="2" class="border border-brand-border rounded-xl px-3 py-2 font-normal"></textarea></label>
+    <div><h4 class="font-bold mb-2">Decisión</h4><div id="mc-decision" class="flex gap-2 flex-wrap"></div></div>
+    <button id="mc-borrar" class="self-start text-sm text-red-600 font-semibold">Borrar candidato</button>
+  </div>
+</div>
+
+<!-- ============ FICHA DE CLIENTE ============ -->
+<div id="m-cli" hidden class="fixed inset-0 z-40 bg-black/50 flex items-end sm:items-center justify-center">
+  <form id="f-cli" class="bg-white w-full sm:max-w-lg max-h-[92vh] overflow-y-auto rounded-t-2xl sm:rounded-2xl p-4 flex flex-col gap-3 safe-b">
+    <div class="flex items-center justify-between">
+      <h3 id="mk-titulo" class="text-lg font-extrabold">Cliente</h3>
+      <button type="button" data-cerrar-k class="w-9 h-9 rounded-full hover:bg-slate-100" aria-label="Cerrar"><span class="ms">close</span></button>
+    </div>
+    <div id="mk-codigo" hidden class="bg-emerald-50 border border-emerald-200 rounded-xl p-3 text-sm flex flex-col gap-2"></div>
+    <label class="flex flex-col gap-1 text-sm font-semibold" for="mk-negocio">Negocio *<input id="mk-negocio" required maxlength="120" class="border border-brand-border rounded-xl px-3 py-2 font-normal"></label>
+    <label class="flex flex-col gap-1 text-sm font-semibold" for="mk-contacto">Contacto (nombre y teléfono)<input id="mk-contacto" maxlength="200" class="border border-brand-border rounded-xl px-3 py-2 font-normal" placeholder="Juan · 600 000 000"></label>
+    <label class="flex flex-col gap-1 text-sm font-semibold" for="mk-plan">Plan<select id="mk-plan" class="border border-brand-border rounded-xl px-3 py-2 font-normal"><option value="web">Web profesional</option><option value="chatbot">Web + asistente virtual</option></select></label>
+    <label class="flex flex-col gap-1 text-sm font-semibold" for="mk-web">Su web<input id="mk-web" type="url" class="border border-brand-border rounded-xl px-3 py-2 font-normal" placeholder="https://..."></label>
+    <label class="flex flex-col gap-1 text-sm font-semibold" for="mk-resenas">Enlace de reseñas de Google o Place ID<input id="mk-resenas" class="border border-brand-border rounded-xl px-3 py-2 font-normal" placeholder="https://g.page/r/... o ChIJ..."><span class="font-normal text-xs text-brand-muted">En su ficha de Google: «Pedir reseñas» → copiar enlace. O pega el Place ID.</span></label>
+    <label class="flex flex-col gap-1 text-sm font-semibold" for="mk-notas">Notas internas (no las ve el cliente)<textarea id="mk-notas" rows="2" class="border border-brand-border rounded-xl px-3 py-2 font-normal"></textarea></label>
+    <label id="mk-activo-w" class="flex items-center gap-2 text-sm font-semibold" for="mk-activo"><input id="mk-activo" type="checkbox"> Acceso activo</label>
+    <p id="mk-acceso" class="text-xs text-brand-muted"></p>
+    <button class="bg-brand-orange hover:bg-brand-orangeHover text-white font-bold rounded-xl py-3">Guardar</button>
+    <div id="mk-extra" class="flex flex-wrap gap-2">
+      <button type="button" id="mk-regen" class="border border-brand-border rounded-xl px-3 py-2 text-sm font-semibold flex items-center gap-1"><span class="ms text-[18px]">key</span>Nuevo código</button>
+      <button type="button" id="mk-borrar" class="text-sm text-red-600 font-semibold px-2">Borrar cliente</button>
+    </div>
+  </form>
+</div>
+
+<!-- ============ RECURSO ============ -->
+<div id="m-rec" hidden class="fixed inset-0 z-40 bg-black/50 flex items-end sm:items-center justify-center">
+  <form id="f-rec" class="bg-white w-full sm:max-w-lg max-h-[92vh] overflow-y-auto rounded-t-2xl sm:rounded-2xl p-4 flex flex-col gap-3 safe-b">
+    <div class="flex items-center justify-between">
+      <h3 id="mr-titulo-h" class="text-lg font-extrabold">Recurso</h3>
+      <button type="button" data-cerrar-r class="w-9 h-9 rounded-full hover:bg-slate-100" aria-label="Cerrar"><span class="ms">close</span></button>
+    </div>
+    <label class="flex flex-col gap-1 text-sm font-semibold" for="mr-tipo">Tipo<select id="mr-tipo" class="border border-brand-border rounded-xl px-3 py-2 font-normal"><option value="video">Vídeo</option><option value="guia">Guía (texto)</option><option value="enlace">Enlace</option></select></label>
+    <label class="flex flex-col gap-1 text-sm font-semibold" for="mr-titulo">Título *<input id="mr-titulo" required maxlength="150" class="border border-brand-border rounded-xl px-3 py-2 font-normal"></label>
+    <label id="mr-url-w" class="flex flex-col gap-1 text-sm font-semibold" for="mr-url">Enlace (https://)<input id="mr-url" type="url" class="border border-brand-border rounded-xl px-3 py-2 font-normal" placeholder="https://youtu.be/..."></label>
+    <label class="flex flex-col gap-1 text-sm font-semibold" for="mr-texto">Texto o descripción<textarea id="mr-texto" rows="5" maxlength="5000" class="border border-brand-border rounded-xl px-3 py-2 font-normal"></textarea></label>
+    <fieldset class="text-sm"><legend class="font-semibold mb-1">Lo ven (si no marcas ninguno, todos)</legend>
+      <label class="flex items-center gap-2"><input type="checkbox" class="mr-plan" value="web"> Web profesional</label>
+      <label class="flex items-center gap-2"><input type="checkbox" class="mr-plan" value="chatbot"> Web + asistente virtual</label>
+    </fieldset>
+    <button class="bg-brand-orange hover:bg-brand-orangeHover text-white font-bold rounded-xl py-3">Guardar</button>
+    <button type="button" id="mr-borrar" class="self-start text-sm text-red-600 font-semibold">Borrar recurso</button>
+  </form>
+</div>
+
+<div id="toast" hidden class="fixed left-1/2 -translate-x-1/2 bottom-24 z-50 bg-brand-navy text-white text-sm font-semibold px-4 py-2 rounded-xl shadow-lg"></div>
+
+<script>
+(function(){
+  "use strict";
+  const API = "/api/equipo/";
+  const ESTADOS = ["", "1 · Sin contactar","2 · Llamado, no contesta","3 · Hablé con el negocio","4 · Interesado","5 · Muestra agendada","6 · Muestra presentada","7 · VENTA (anticipo cobrado)","8 · COBRADO 100 %"];
+  const MOTIVOS = ["Ya tiene web","No le ve utilidad","Precio","No es buen momento","Desconfianza / no nos conoce","No quiere pagar por adelantado","Lo hace un conocido / sobrino","Kit Digital / se la dieron gratis","No contesta tras 3 llamadas","Pide que no le llamemos más","Otro (explicar en notas)"];
+  const PRECIO = { "Web 450 €": 450, "Web + Chatbot 550 €": 550 };
+  const OBJ_SEMANA = 2, COMISION = 0.10;
+  const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+  const hoyISO = () => { const d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0,10); };
+  const fmtF = (iso) => iso ? iso.slice(8,10) + "/" + iso.slice(5,7) : "";
+  const eur = (n) => (Math.round(n * 100) / 100).toLocaleString("es-ES", { maximumFractionDigits: 2 }) + " €";
+  const store = { get(k){ try { return localStorage.getItem(k); } catch { return null; } }, set(k,v){ try { localStorage.setItem(k,v); } catch {} }, del(k){ try { localStorage.removeItem(k); } catch {} } };
+
+  let token = store.get("obw_token"), yo = null, equipo = [], leads = [], informes = [], mensajes = [];
+  let filtro = "activos", tabActual = "leads", chatTimer = null, editando = null;
+
+  function toast(t){ const el = $("#toast"); el.textContent = t; el.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => el.hidden = true, 2200); }
+  async function api(ruta, opts = {}){
+    const r = await fetch(API + ruta, { method: opts.method || "GET", headers: { "content-type": "application/json", ...(token ? { authorization: "Bearer " + token } : {}) }, body: opts.body ? JSON.stringify(opts.body) : undefined });
+    const data = await r.json().catch(() => ({}));
+    if (r.status === 401 && ruta !== "login") { salir(); throw new Error(data.error || "Sesión caducada."); }
+    if (!r.ok) throw new Error(data.error || "Algo ha fallado. Inténtalo de nuevo.");
+    return data;
+  }
+  const nombre = (id) => (equipo.find((u) => u.id === id) || {}).nombre || id || "—";
+  const closers = () => equipo.filter((u) => u.rol === "closer");
+  const esAdmin = () => yo && yo.rol === "admin";
+
+  // ---------- entrar / salir ----------
+  $("#f-login").addEventListener("submit", async (e) => {
+    e.preventDefault(); const err = $("#login-err"); err.hidden = true;
+    try { const d = await api("login", { method: "POST", body: { codigo: $("#codigo").value } }); token = d.token; store.set("obw_token", token); arrancar(d); }
+    catch (x) { err.textContent = x.message; err.hidden = false; }
+  });
+  function salir(){ token = null; store.del("obw_token"); clearInterval(chatTimer); $("#v-app").hidden = true; $("#v-login").hidden = false; }
+  $("#b-salir").addEventListener("click", salir);
+
+  // ---------- tema claro / oscuro ----------
+  const mq = window.matchMedia ? matchMedia("(prefers-color-scheme: dark)") : null;
+  function aplicarTema(oscuro){
+    document.documentElement.classList.toggle("dark", oscuro);
+    $("#b-tema .ms").textContent = oscuro ? "light_mode" : "dark_mode";
+    document.querySelector('meta[name="theme-color"]').setAttribute("content", oscuro ? "#06101C" : "#0B192C");
+  }
+  aplicarTema(document.documentElement.classList.contains("dark"));
+  $("#b-tema").addEventListener("click", () => { const osc = !document.documentElement.classList.contains("dark"); store.set("obw_tema", osc ? "oscuro" : "claro"); aplicarTema(osc); });
+  if (mq && mq.addEventListener) mq.addEventListener("change", (e) => { if (!store.get("obw_tema")) aplicarTema(e.matches); });
+
+  async function arrancar(d){
+    if (d.usuario && d.usuario.rol === "cliente") { store.set("obw_cli", token); store.del("obw_token"); location.replace("/clientes.html"); return; }
+    yo = d.usuario; equipo = d.equipo;
+    $("#v-login").hidden = true; $("#v-app").hidden = false;
+    $("#yo-nombre").textContent = yo.nombre;
+    $("#b-importar").hidden = !esAdmin(); $("#f-closer").hidden = !esAdmin(); $("#l-borrar").hidden = !esAdmin();
+    $('[data-tab="admision"]').hidden = !esAdmin(); $('[data-tab="clientes"]').hidden = !esAdmin(); $("#nav-grid").classList.toggle("grid-cols-6", esAdmin()); $("#nav-grid").classList.toggle("grid-cols-4", !esAdmin());
+    const opts = (lista, vacio) => (vacio !== undefined ? `<option value="">${vacio}</option>` : "") + lista.map((u) => `<option value="${esc(u.id)}">${esc(u.nombre)}</option>`).join("");
+    $("#f-closer").innerHTML = opts(closers(), "Todos");
+    $("#l-closer").innerHTML = opts(equipo); $("#l-presenta").innerHTML = opts(equipo, "El mismo closer");
+    $("#imp-closer").innerHTML = opts(closers());
+    $("#l-estado").innerHTML = ESTADOS.slice(1).map((t, i) => `<option value="${i+1}">${t}${i+1 === 8 && !esAdmin() ? " (lo marca el fundador)" : ""}</option>`).join("");
+    $("#l-motivo").innerHTML = `<option value="">— No se ha perdido —</option>` + MOTIVOS.map((m) => `<option>${m}</option>`).join("");
+    $("#i-fecha").value = hoyISO();
+    await Promise.all([cargarLeads(), cargarInformes(), cargarChat()]);
+    clearInterval(chatTimer); chatTimer = setInterval(cargarChat, 8000);
+    ir(store.get("obw_tab") || "leads");
+  }
+
+  // ---------- pestañas ----------
+  function ir(tab){
+    tabActual = tab; store.set("obw_tab", tab);
+    if ((tab === "admision" || tab === "clientes") && !esAdmin()) tab = "leads";
+    ["leads","grupo","informe","panel","admision","clientes"].forEach((t) => $("#t-" + t).hidden = t !== tab);
+    $$(".tab").forEach((b) => { const on = b.dataset.tab === tab; b.classList.toggle("text-brand-orange", on); b.classList.toggle("text-brand-muted", !on); });
+    if (tab === "grupo") { store.set("obw_visto", mensajes.length ? mensajes[mensajes.length-1].id : ""); avisoChat(); pintarChat(true); }
+    if (tab === "panel") pintarPanel();
+    if (tab === "admision") cargarCandidatos();
+    if (tab === "clientes") cargarClientes();
+  }
+  $$(".tab").forEach((b) => b.addEventListener("click", () => ir(b.dataset.tab)));
+
+  // ---------- LEADS ----------
+  async function cargarLeads(){ try { leads = (await api("leads")).leads; pintarLeads(); } catch (x) { toast(x.message); } }
+  const perdido = (l) => !!l.motivo;
+  const vencido = (l) => l.fechaProxima && l.fechaProxima <= hoyISO() && !perdido(l) && l.estado < 8;
+  const FILTROS = [
+    ["activos","Activos", (l) => !perdido(l) && l.estado < 7],
+    ["hoy","Para hoy", vencido],
+    ["nuevos","Sin contactar", (l) => !perdido(l) && l.estado === 1],
+    ["muestras","Muestras", (l) => !perdido(l) && (l.estado === 5 || l.estado === 6)],
+    ["ventas","Ventas", (l) => l.estado >= 7],
+    ["perdidos","Perdidos", perdido],
+    ["todos","Todos", () => true]];
+  function colorEstado(l){
+    if (perdido(l)) return "bg-red-100 text-red-700";
+    if (l.estado >= 7) return "bg-emerald-100 text-emerald-700";
+    if (l.estado >= 5) return "bg-amber-100 text-amber-800";
+    if (l.estado >= 3) return "bg-sky-100 text-sky-800";
+    return "bg-slate-100 text-slate-600";
+  }
+  // Bloque "Hoy": citas de muestra y seguimientos que no se pueden escapar
+  function pintarHoy(){
+    const h = hoyISO(), man = new Date(Date.now() + 864e5).toISOString().slice(0,10);
+    const activos = leads.filter((l) => !perdido(l) && l.estado < 7);
+    const item = (l, extra) => `<button data-id="${esc(l.id)}" class="w-full text-left flex items-center justify-between gap-2 py-1.5 border-t border-white/60 first:border-0"><span class="min-w-0 truncate font-semibold">${esc(l.negocio)}</span><span class="shrink-0 text-xs">${extra}</span></button>`;
+    let html = "";
+    if (esAdmin()) {
+      const prep = activos.filter((l) => l.estado === 5 && l.fechaProxima && l.fechaProxima >= h && l.fechaProxima <= man).sort((a, b) => a.fechaProxima.localeCompare(b.fechaProxima));
+      const venc = activos.filter((l) => l.fechaProxima && l.fechaProxima < h).length;
+      html = `<div class="rounded-2xl p-3 ${prep.length ? "bg-amber-50 border border-amber-200" : "bg-white border border-brand-border"}">
+        <div class="font-extrabold flex items-center gap-2"><span class="ms text-brand-orange">design_services</span>Muestras que preparar (hoy y mañana): ${prep.length}</div>
+        ${prep.length ? `<div class="mt-2 text-sm">${prep.map((l) => item(l, (l.fechaProxima === h ? "HOY" : "Mañana") + " · " + esc(nombre(l.closer)))).join("")}</div>` : `<p class="text-sm text-brand-muted mt-1">No hay muestras agendadas para hoy ni mañana.</p>`}
+        ${venc ? `<p class="text-sm text-red-600 font-semibold mt-2">⚠️ El equipo tiene ${venc} seguimiento${venc === 1 ? "" : "s"} vencido${venc === 1 ? "" : "s"}.</p>` : ""}</div>`;
+    } else {
+      const mias = activos.filter((l) => l.closer === yo.id || l.presenta === yo.id);
+      const muestras = mias.filter((l) => l.estado === 5 && l.fechaProxima === h);
+      const tareas = mias.filter((l) => l.estado !== 5 && l.fechaProxima === h);
+      const venc = mias.filter((l) => l.fechaProxima && l.fechaProxima < h);
+      const total = muestras.length + tareas.length + venc.length;
+      html = `<div class="rounded-2xl p-3 ${venc.length ? "bg-red-50 border border-red-200" : total ? "bg-amber-50 border border-amber-200" : "bg-emerald-50 border border-emerald-200"}">
+        <div class="font-extrabold flex items-center gap-2"><span class="ms text-brand-orange">today</span>Tu día de hoy</div>
+        ${total ? `<div class="mt-2 text-sm">
+          ${muestras.map((l) => item(l, "📅 Muestra · " + esc(l.proximaAccion || ""))).join("")}
+          ${tareas.map((l) => item(l, esc(l.proximaAccion || "Seguimiento"))).join("")}
+          ${venc.map((l) => item(l, `<span class="text-red-600 font-bold">Vencido ${esc(fmtF(l.fechaProxima))}</span>`)).join("")}</div>`
+        : `<p class="text-sm mt-1 text-emerald-700">Nada pendiente para hoy. Toca llamar a leads nuevos 💪</p>`}</div>`;
+    }
+    $("#hoy").innerHTML = html;
+  }
+  $("#hoy").addEventListener("click", (e) => { const b = e.target.closest("[data-id]"); if (b) abrirLead(leads.find((l) => l.id === b.dataset.id)); });
+  function pintarLeads(){
+    pintarHoy();
+    const q = $("#buscar").value.trim().toLowerCase(), fc = $("#f-closer").value;
+    const base = leads.filter((l) => !fc || l.closer === fc);
+    $("#chips").innerHTML = FILTROS.map(([k, t, fn]) => { const n = base.filter(fn).length, on = k === filtro;
+      return `<button data-f="${k}" class="shrink-0 text-sm font-semibold rounded-full px-3 py-1.5 border ${on ? "bg-brand-navy text-white border-brand-navy" : "bg-white border-brand-border"} ${k==="hoy"&&n?"!border-red-400":""}">${t} <span class="${on?"text-slate-300":"text-brand-muted"}">${n}</span></button>`; }).join("");
+    const fn = FILTROS.find((f) => f[0] === filtro)[2];
+    const lista = base.filter(fn).filter((l) => !q || [l.negocio,l.sector,l.ciudad,l.telefono].join(" ").toLowerCase().includes(q))
+      .sort((a, b) => (vencido(b) - vencido(a)) || (a.fechaProxima || "9").localeCompare(b.fechaProxima || "9") || (b.actualizado || "").localeCompare(a.actualizado || ""));
+    $("#lista").innerHTML = lista.length ? lista.map((l) => `
+      <button data-id="${esc(l.id)}" class="text-left bg-white rounded-2xl border ${vencido(l) ? "border-red-300" : "border-brand-border"} p-3 flex flex-col gap-1.5 hover:border-brand-orange transition">
+        <div class="flex items-start justify-between gap-2">
+          <span class="font-bold leading-tight">${esc(l.negocio)}</span>
+          <span class="shrink-0 text-[11px] font-bold rounded-full px-2 py-0.5 ${colorEstado(l)}">${perdido(l) ? "Perdido" : esc(ESTADOS[l.estado].slice(4))}</span>
+        </div>
+        <span class="text-sm text-brand-muted">${esc([l.sector, l.ciudad, l.resenas ? l.resenas + " reseñas" : ""].filter(Boolean).join(" · ") || "Sin datos")}${esAdmin() ? " · " + esc(nombre(l.closer)) : ""}</span>
+        ${l.proximaAccion || l.fechaProxima ? `<span class="text-sm ${vencido(l) ? "text-red-600 font-semibold" : ""}"><span class="ms text-[16px]">event</span> ${esc(fmtF(l.fechaProxima))} ${esc(l.proximaAccion)}</span>` : ""}
+      </button>`).join("") : `<div class="bg-white rounded-2xl border border-dashed border-brand-border p-6 text-center text-brand-muted text-sm">No hay leads en esta lista.${esAdmin() ? " Usa <b>Importar</b> para añadir los de la automatización." : " Cuando el fundador te asigne leads aparecerán aquí."}</div>`;
+  }
+  $("#chips").addEventListener("click", (e) => { const b = e.target.closest("[data-f]"); if (b) { filtro = b.dataset.f; pintarLeads(); } });
+  $("#buscar").addEventListener("input", pintarLeads); $("#f-closer").addEventListener("change", pintarLeads);
+  $("#lista").addEventListener("click", (e) => { const b = e.target.closest("[data-id]"); if (b) abrirLead(leads.find((l) => l.id === b.dataset.id)); });
+  $("#b-nuevo").addEventListener("click", () => abrirLead(null));
+
+  const CAMPOS = { negocio:"l-negocio", telefono:"l-telefono", sector:"l-sector", ciudad:"l-ciudad", resenas:"l-resenas", web:"l-web", proximaAccion:"l-proxima", fechaProxima:"l-fproxima", ultimoContacto:"l-ultimo", motivo:"l-motivo", servicio:"l-servicio", fechaVenta:"l-fventa", closer:"l-closer", presenta:"l-presenta", notas:"l-notas" };
+  function abrirLead(l){
+    editando = l; $("#l-err").hidden = true;
+    $("#m-titulo").textContent = l ? l.negocio : "Nuevo lead";
+    for (const [k, id] of Object.entries(CAMPOS)) $("#" + id).value = l ? (l[k] ?? "") : "";
+    if (!l) $("#l-closer").value = esAdmin() && closers()[0] ? closers()[0].id : yo.id;
+    $("#l-closer").disabled = !esAdmin();
+    // Reglas de dinero (el servidor también las aplica): solo el fundador marca COBRADO o cambia una venta
+    const ventaCerrada = !esAdmin() && l && l.estado >= 7;
+    $("#l-estado").querySelector('option[value="8"]').disabled = !esAdmin() && !(l && l.estado === 8);
+    ["l-estado","l-servicio","l-fventa","l-presenta","l-motivo"].forEach((id) => $("#" + id).disabled = ventaCerrada);
+    $("#l-bloqueo").hidden = !ventaCerrada;
+    $("#l-estado").value = l ? l.estado : 1;
+    $("#l-intentos-v").textContent = l ? (l.intentos || 0) : 0;
+    const tel = (l && l.telefono || "").replace(/[^\d+]/g, ""), wa = tel.replace(/^\+/, "").replace(/^(?=[67]\d{8}$)/, "34");
+    $("#m-contacto").innerHTML = tel ? `<a href="tel:${esc(tel)}" class="flex-1 text-center bg-brand-navy text-white rounded-xl py-2.5 font-bold"><span class="ms text-[18px]">call</span> Llamar</a><a href="https://wa.me/${esc(wa)}" target="_blank" rel="noopener" class="flex-1 text-center bg-[#25D366] text-white rounded-xl py-2.5 font-bold"><span class="ms text-[18px]">chat</span> WhatsApp</a>` : "";
+    actualizarVenta(); $("#m-lead").hidden = false;
+  }
+  function actualizarVenta(){ $("#l-venta").classList.toggle("opacity-50", +$("#l-estado").value < 7); }
+  $("#l-estado").addEventListener("change", () => { if (+$("#l-estado").value >= 7 && !$("#l-fventa").value) $("#l-fventa").value = hoyISO(); actualizarVenta(); });
+  $("#l-mas1").addEventListener("click", () => { const v = +$("#l-intentos-v").textContent + 1; $("#l-intentos-v").textContent = v; $("#l-ultimo").value = hoyISO(); if (+$("#l-estado").value === 1) $("#l-estado").value = 2; });
+  $("#f-lead").addEventListener("submit", async (e) => {
+    e.preventDefault(); const err = $("#l-err"); err.hidden = true;
+    const body = { estado: +$("#l-estado").value, intentos: +$("#l-intentos-v").textContent };
+    for (const [k, id] of Object.entries(CAMPOS)) body[k] = $("#" + id).value;
+    if (body.estado >= 7 && !body.servicio) { err.textContent = "Para marcar una venta, elige el servicio vendido."; err.hidden = false; return; }
+    if (editando) body.id = editando.id;
+    try { const { lead } = await api("leads", { method: "POST", body }); const i = leads.findIndex((x) => x.id === lead.id); if (i >= 0) leads[i] = lead; else leads.unshift(lead);
+      const venta = lead.estado >= 7 && (!editando || editando.estado < 7);
+      $("#m-lead").hidden = true; pintarLeads(); toast(venta ? "🎉 ¡Venta registrada! La ficha se ha enviado al grupo." : "Guardado"); if (venta) cargarChat(); }
+    catch (x) { err.textContent = x.message; err.hidden = false; }
+  });
+  $("#l-borrar").addEventListener("click", async () => {
+    if (!editando) return; const b = $("#l-borrar");
+    if (b.dataset.confirm !== "1") { b.dataset.confirm = "1"; b.textContent = "¿Seguro?"; setTimeout(() => { b.dataset.confirm = ""; b.textContent = "Borrar"; }, 3000); return; }
+    try { await api("leads/" + editando.id, { method: "DELETE" }); leads = leads.filter((l) => l.id !== editando.id); $("#m-lead").hidden = true; pintarLeads(); toast("Lead borrado"); } catch (x) { toast(x.message); }
+  });
+  $$("[data-cerrar]").forEach((b) => b.addEventListener("click", () => { $("#m-lead").hidden = true; $("#m-import").hidden = true; }));
+
+  // ---------- IMPORTAR ----------
+  $("#b-importar").addEventListener("click", () => { $("#imp-info").textContent = ""; $("#m-import").hidden = false; });
+  function parseFilas(t){ return t.split(/\r?\n/).map((s) => s.trim()).filter(Boolean).map((s) => { const sep = s.includes("\t") ? "\t" : s.includes(";") ? ";" : ","; const [negocio, telefono, sector, ciudad, resenas] = s.split(sep).map((x) => x.trim()); return { negocio, telefono, sector, ciudad, resenas }; }).filter((f) => f.negocio && !/^negocio$/i.test(f.negocio)); }
+  $("#imp-txt").addEventListener("input", () => { $("#imp-info").textContent = parseFilas($("#imp-txt").value).length + " negocios detectados"; });
+  $("#f-import").addEventListener("submit", async (e) => {
+    e.preventDefault(); const filas = parseFilas($("#imp-txt").value).map((f) => ({ ...f, closer: $("#imp-closer").value }));
+    if (!filas.length) { $("#imp-info").textContent = "No hay filas válidas."; return; }
+    try { const d = await api("leads/importar", { method: "POST", body: { leads: filas } }); $("#m-import").hidden = true; $("#imp-txt").value = ""; toast(d.creados + " leads importados" + (d.repetidos ? " · " + d.repetidos + " repetidos descartados" : "")); cargarLeads(); } catch (x) { $("#imp-info").textContent = x.message; }
+  });
+
+  // ---------- GRUPO ----------
+  async function cargarChat(){
+    if (document.hidden && mensajes.length) return;   // con la app en segundo plano no se consulta
+    try {
+      const desde = mensajes.length ? mensajes[mensajes.length-1].id : "";
+      const nuevos = (await api("chat" + (desde ? "?desde=" + encodeURIComponent(desde) : ""))).mensajes;
+      if (!nuevos.length && mensajes.length) return;
+      mensajes = desde ? mensajes.concat(nuevos) : nuevos;
+      if (tabActual === "grupo" && !document.hidden) { store.set("obw_visto", mensajes.length ? mensajes[mensajes.length-1].id : ""); pintarChat(true); }
+      avisoChat();
+    } catch {}
+  }
+  function avisoChat(){
+    const visto = store.get("obw_visto") || "";
+    const n = mensajes.filter((m) => m.id > visto && m.autor !== yo.id).length;
+    const dot = $("#dot"); dot.textContent = n > 9 ? "9+" : n; dot.hidden = n === 0;
+    document.title = (n ? "(" + n + ") " : "") + "Equipo · OBRAWEB";
+  }
+  document.addEventListener("visibilitychange", () => { if (!document.hidden && yo) cargarChat(); });
+  document.addEventListener("visibilitychange", () => { if (!document.hidden && tabActual === "grupo") { store.set("obw_visto", mensajes.length ? mensajes[mensajes.length-1].id : ""); avisoChat(); } });
+  function pintarChat(abajo){
+    const box = $("#chat");
+    box.innerHTML = mensajes.length ? mensajes.map((m) => { const mio = m.autor === yo.id; const f = new Date(m.fecha);
+      if (m.auto) return `<div class="self-stretch bg-emerald-50 border border-emerald-200 rounded-2xl px-3 py-2"><div class="whitespace-pre-wrap break-words text-[14px] text-emerald-900">${esc(m.texto)}</div><div class="text-[10px] text-emerald-700 text-right">${f.toLocaleDateString("es-ES",{day:"2-digit",month:"2-digit"})} ${f.toLocaleTimeString("es-ES",{hour:"2-digit",minute:"2-digit"})}</div></div>`;
+      return `<div class="max-w-[85%] ${mio ? "self-end bg-brand-orange text-white" : "self-start bg-slate-100"} rounded-2xl px-3 py-2">
+        ${mio ? "" : `<div class="text-xs font-bold text-brand-orange">${esc(m.nombre)}</div>`}
+        <div class="whitespace-pre-wrap break-words text-[15px]">${esc(m.texto)}</div>
+        <div class="text-[10px] ${mio ? "text-orange-100" : "text-brand-muted"} text-right">${f.toLocaleDateString("es-ES",{day:"2-digit",month:"2-digit"})} ${f.toLocaleTimeString("es-ES",{hour:"2-digit",minute:"2-digit"})}</div></div>`; }).join("")
+      : `<p class="m-auto text-center text-sm text-brand-muted">Todavía no hay mensajes. Escribe el primero: dudas de llamadas, citas agendadas, ventas…</p>`;
+    if (abajo) box.scrollTop = box.scrollHeight;
+  }
+  $("#f-chat").addEventListener("submit", async (e) => {
+    e.preventDefault(); const inp = $("#chat-txt"), t = inp.value.trim(); if (!t) return; inp.value = "";
+    try { await api("chat", { method: "POST", body: { texto: t } }); await cargarChat(); } catch (x) { inp.value = t; toast(x.message); }
+  });
+
+  // ---------- INFORME ----------
+  async function cargarInformes(){ try { informes = (await api("informes")).informes; pintarInformes(); } catch {} }
+  function rellenarInforme(){ const i = informes.find((x) => x.fecha === $("#i-fecha").value && x.closer === yo.id) || {};
+    $("#i-llamadas").value = i.llamadas ?? ""; $("#i-conv").value = i.conversaciones ?? ""; $("#i-mag").value = i.muestrasAgendadas ?? ""; $("#i-mpr").value = i.muestrasPresentadas ?? ""; $("#i-ventas").value = i.ventas ?? ""; $("#i-bloqueo").value = i.bloqueo ?? ""; }
+  $("#i-fecha").addEventListener("change", rellenarInforme);
+  function pintarInformes(){
+    rellenarInforme();
+    const lista = [...informes].sort((a, b) => b.fecha.localeCompare(a.fecha) || a.closer.localeCompare(b.closer)).slice(0, 20);
+    $("#informes").innerHTML = lista.length ? lista.map((i) => `<div class="bg-white rounded-xl border border-brand-border p-3 text-sm">
+      <div class="flex justify-between font-bold"><span>${esc(fmtF(i.fecha))}${esAdmin() ? " · " + esc(nombre(i.closer)) : ""}</span><span class="text-brand-orange">${i.ventas} venta${i.ventas === 1 ? "" : "s"}</span></div>
+      <div class="text-brand-muted">${i.llamadas} llamadas · ${i.conversaciones} conversaciones · ${i.muestrasAgendadas} muestras agendadas · ${i.muestrasPresentadas} presentadas</div>
+      ${i.bloqueo ? `<div class="mt-1">“${esc(i.bloqueo)}”</div>` : ""}</div>`).join("") : `<p class="text-sm text-brand-muted">Aún no hay informes.</p>`;
+  }
+  $("#f-informe").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const body = { fecha: $("#i-fecha").value, llamadas: $("#i-llamadas").value, conversaciones: $("#i-conv").value, muestrasAgendadas: $("#i-mag").value, muestrasPresentadas: $("#i-mpr").value, ventas: $("#i-ventas").value, bloqueo: $("#i-bloqueo").value };
+    try { const { informe } = await api("informes", { method: "POST", body }); informes = informes.filter((i) => !(i.fecha === informe.fecha && i.closer === informe.closer)).concat(informe); pintarInformes(); toast("Informe guardado"); } catch (x) { toast(x.message); }
+  });
+
+  // ---------- PANEL ----------
+  function rango(p){
+    const h = new Date(); h.setHours(0,0,0,0); const iso = (d) => { const x = new Date(d); x.setMinutes(x.getMinutes() - x.getTimezoneOffset()); return x.toISOString().slice(0,10); };
+    const lunes = new Date(h); lunes.setDate(h.getDate() - ((h.getDay() + 6) % 7));
+    if (p === "semana") { const f = new Date(lunes); f.setDate(f.getDate() + 6); return [iso(lunes), iso(f), 1]; }
+    if (p === "semana-1") { const a = new Date(lunes); a.setDate(a.getDate() - 7); const f = new Date(lunes); f.setDate(f.getDate() - 1); return [iso(a), iso(f), 1]; }
+    if (p === "mes") { const a = new Date(h.getFullYear(), h.getMonth(), 1), f = new Date(h.getFullYear(), h.getMonth() + 1, 0); return [iso(a), iso(f), Math.round(f.getDate() / 7)]; }
+    if (p === "mes-1") { const a = new Date(h.getFullYear(), h.getMonth() - 1, 1), f = new Date(h.getFullYear(), h.getMonth(), 0); return [iso(a), iso(f), Math.round(f.getDate() / 7)]; }
+    const primero = leads.map((l) => l.fechaAsignacion).filter(Boolean).sort()[0] || iso(h);
+    return ["2000-01-01", "2100-01-01", Math.max(1, Math.ceil((h - new Date(primero)) / 6048e5))];
+  }
+  // Parte de la comisión de un lead que corresponde a un closer (50/50 si presentó otro)
+  function parte(l, id){ const p = (PRECIO[l.servicio] || 0) * COMISION, split = l.presenta && l.presenta !== l.closer;
+    return (l.closer === id ? (split ? p/2 : p) : 0) + (split && l.presenta === id ? p/2 : 0); }
+  function stats(id, a, b){
+    const mios = leads.filter((l) => !id || l.closer === id);
+    const enP = (l) => l.fechaVenta && l.fechaVenta >= a && l.fechaVenta <= b;
+    const ventas = mios.filter((l) => l.estado >= 7 && enP(l));
+    const fact = ventas.reduce((s, l) => s + (PRECIO[l.servicio] || 0), 0);
+    const cobrado = ventas.reduce((s, l) => s + (PRECIO[l.servicio] || 0) * (l.estado >= 8 ? 1 : 0.5), 0);
+    const enC = (l) => { const f = l.fechaCobro || l.fechaVenta; return f && f >= a && f <= b; };
+    const comision = leads.filter((l) => l.estado >= 8 && enC(l)).reduce((s, l) => s + (id ? parte(l, id) : (PRECIO[l.servicio] || 0) * COMISION), 0);
+    const inf = informes.filter((i) => (!id || i.closer === id) && i.fecha >= a && i.fecha <= b);
+    const sum = (k) => inf.reduce((s, i) => s + (i[k] || 0), 0);
+    const embudo = [1,2,3,4,5,6,7,8].map((k) => mios.filter((l) => l.estado >= k).length);
+    const hoy = hoyISO(), hace5 = new Date(Date.now() - 5*864e5).toISOString().slice(0,10);
+    return { ventas: ventas.length, fact, cobrado, comision, llamadas: sum("llamadas"), conv: sum("conversaciones"), mag: sum("muestrasAgendadas"), mpr: sum("muestrasPresentadas"),
+      embudo, perdidos: mios.filter((l) => l.motivo).length,
+      vencidos: mios.filter((l) => l.fechaProxima && l.fechaProxima < hoy && !l.motivo && l.estado < 8).length,
+      sinTocar: mios.filter((l) => l.estado === 1 && !l.motivo && (l.fechaAsignacion || hoy) < hace5).length,
+      motivos: MOTIVOS.map((m) => [m, mios.filter((l) => l.motivo === m).length]) };
+  }
+  function pintarPanel(){
+    setTimeout(pintarConexiones, 0);
+    const p = $("#periodo").value, [a, b, semanas] = rango(p);
+    $("#periodo-txt").textContent = p === "todo" ? "Desde el principio" : `Del ${fmtF(a)} al ${fmtF(b)}`;
+    const quien = esAdmin() ? closers() : [yo];
+    const T = stats(esAdmin() ? null : yo.id, a, b), objetivo = OBJ_SEMANA * semanas;
+    const card = (t, v, ic) => `<div class="bg-white rounded-2xl border border-brand-border p-3"><div class="text-xs font-bold text-brand-muted uppercase tracking-wide flex items-center gap-1"><span class="ms text-[16px] text-brand-orange">${ic}</span>${t}</div><div class="text-2xl font-extrabold mt-1">${v}</div></div>`;
+    const semaforo = (v, o) => v >= o ? ["✅ Cumplido","bg-emerald-500","text-emerald-700"] : v >= o/2 ? ["🟡 A mitad","bg-amber-400","text-amber-700"] : ["🔴 Por debajo","bg-red-500","text-red-600"];
+    const bloque = (titulo, ic, html) => `<div class="bg-white rounded-2xl border border-brand-border p-4"><h3 class="font-extrabold flex items-center gap-2 mb-3"><span class="ms text-brand-orange">${ic}</span>${titulo}</h3>${html}</div>`;
+    const S = Object.fromEntries(quien.map((u) => [u.id, stats(u.id, a, b)]));
+    const cols = quien.map((u) => u.nombre), filas = (f, fmt = (x) => x) => quien.map((u) => `<td class="text-center py-1.5">${fmt(f(S[u.id]))}</td>`).join("") + (esAdmin() ? `<td class="text-center py-1.5 font-bold">${fmt(f(T))}</td>` : "");
+    const thead = `<tr class="text-brand-muted text-xs"><th></th>${cols.map((c) => `<th class="font-semibold">${esc(c)}</th>`).join("")}${esAdmin() ? `<th class="font-semibold">Equipo</th>` : ""}</tr>`;
+    const tabla = (rows) => `<div class="overflow-x-auto"><table class="w-full text-sm"><thead>${thead}</thead><tbody>${rows}</tbody></table></div>`;
+    const ETAPAS = ["Leads asignados","Contactados","Hablé con el negocio","Interesados","Muestras agendadas","Muestras presentadas","Ventas","Cobradas 100 %"];
+    const maxM = Math.max(1, ...T.motivos.map((m) => m[1]));
+    $("#panel").innerHTML = `<div class="flex flex-col gap-4">
+      ${esAdmin() ? `<div id="conexiones">${bloque("Conexiones del equipo", "wifi", `<p class="text-sm text-brand-muted">Cargando…</p>`)}</div>` : ""}
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">${card(esAdmin() ? "Ventas" : "Tus ventas", T.ventas, "handshake")}${card(esAdmin() ? "Facturación" : "Tu facturación", eur(T.fact), "euro")}${card(esAdmin() ? "Comisiones" : "Tu comisión", eur(T.comision), "payments")}${card("Muestras agendadas", T.mag, "event_available")}</div>
+      ${bloque("¿Vamos bien?", "flag", `<p class="text-sm text-brand-muted mb-3">Objetivo: ${OBJ_SEMANA} ventas por closer y semana → <b>${objetivo}</b> en este periodo.</p><div class="flex flex-col gap-3">` +
+        quien.map((u) => { const v = S[u.id].ventas, [t, bg, tx] = semaforo(v, objetivo); return `<div><div class="flex justify-between text-sm font-semibold"><span>${esc(u.nombre)}</span><span class="${tx}">${v} de ${objetivo} · ${t}</span></div><div class="bar mt-1"><i class="${bg}" style="width:${Math.min(100, 100 * v / Math.max(1, objetivo))}%"></i></div></div>`; }).join("") + `</div>`)}
+      ${bloque("Actividad (de los informes diarios)", "call", tabla(
+        [["Llamadas", (s) => s.llamadas], ["Conversaciones", (s) => s.conv], ["Muestras agendadas", (s) => s.mag], ["Muestras presentadas", (s) => s.mpr]].map(([t, f]) => `<tr class="border-t border-slate-100"><td class="py-1.5">${t}</td>${filas(f)}</tr>`).join("")))}
+      ${bloque("Embudo (todos los leads)", "filter_alt", `<div class="flex flex-col gap-2">` + ETAPAS.map((t, i) => { const n = T.embudo[i], prev = i ? T.embudo[i-1] : n, pct = i && prev ? Math.round(100 * n / prev) : null;
+        return `<div><div class="flex justify-between text-sm"><span>${t}</span><span class="font-semibold">${n}${pct !== null ? ` <span class="text-brand-muted font-normal">(${pct}%)</span>` : ""}</span></div><div class="bar mt-1"><i class="bg-brand-orange" style="width:${T.embudo[0] ? 100 * n / T.embudo[0] : 0}%"></i></div></div>`; }).join("") + `<p class="text-sm text-brand-muted">Perdidos: ${T.perdidos}</p></div>`)}
+      ${esAdmin() ? bloque("Comisiones a pagar", "payments", bloqueComisiones(a, b)) : ""}
+      ${bloque(esAdmin() ? "Dinero del periodo (sin IVA)" : "Tu dinero del periodo (sin IVA)", "euro", tabla(
+        [["Vendido", (s) => s.fact], ["Cobrado", (s) => s.cobrado], ["Pendiente de cobrar", (s) => s.fact - s.cobrado], ["Comisión", (s) => s.comision]].map(([t, f]) => `<tr class="border-t border-slate-100"><td class="py-1.5">${t}</td>${filas(f, eur)}</tr>`).join("")) + `<p class="text-xs text-brand-muted mt-2">La comisión se paga cuando el cliente ha pagado el 100 %.</p>`)}
+      ${bloque("Alertas de hoy", "warning", `<div class="grid grid-cols-2 gap-3">
+        <div class="rounded-xl p-3 ${T.vencidos ? "bg-red-50 text-red-700" : "bg-emerald-50 text-emerald-700"}"><div class="text-2xl font-extrabold">${T.vencidos}</div><div class="text-sm">seguimientos vencidos</div></div>
+        <div class="rounded-xl p-3 ${T.sinTocar ? "bg-red-50 text-red-700" : "bg-emerald-50 text-emerald-700"}"><div class="text-2xl font-extrabold">${T.sinTocar}</div><div class="text-sm">leads sin tocar hace +5 días</div></div></div>`)}
+      ${bloque("Por qué perdemos ventas", "thumb_down", `<div class="flex flex-col gap-2">` + T.motivos.filter((m) => m[1]).sort((x, y) => y[1] - x[1]).map(([m, n]) => `<div><div class="flex justify-between text-sm"><span>${esc(m)}</span><b>${n}</b></div><div class="bar mt-1"><i class="bg-red-400" style="width:${100 * n / maxM}%"></i></div></div>`).join("") + (T.perdidos ? "" : `<p class="text-sm text-brand-muted">Todavía no hay leads perdidos.</p>`) + `</div>`)}
+    </div>`;
+  }
+  $("#periodo").addEventListener("change", pintarPanel);
+
+  // ---------- Conexiones (solo fundador) ----------
+  function haceCuanto(iso){
+    if (!iso) return "Nunca";
+    const m = Math.round((Date.now() - new Date(iso)) / 60000);
+    if (m < 3) return "En línea ahora";
+    if (m < 60) return "Hace " + m + " min";
+    const h = Math.round(m / 60); if (h < 24) return "Hace " + h + " h";
+    const d = Math.round(h / 24); return "Hace " + d + " día" + (d === 1 ? "" : "s");
+  }
+  const hora = (iso) => new Date(iso).toLocaleTimeString("es-ES", { hour: "2-digit", minute: "2-digit" });
+  async function pintarConexiones(){
+    const box = $("#conexiones"); if (!box) return;
+    let data; try { data = await api("actividad"); } catch (x) { box.innerHTML = ""; return; }
+    const dias = [...Array(7)].map((_, i) => { const d = new Date(Date.now() - (6 - i) * 864e5); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0,10); });
+    const letra = (iso) => ["D","L","M","X","J","V","S"][new Date(iso + "T12:00").getDay()];
+    const html = data.equipo.map((u) => {
+      const online = u.ultima && Date.now() - new Date(u.ultima) < 3 * 60000;
+      const porDia = Object.fromEntries(u.dias.map((d) => [d.dia, d]));
+      const hoyD = porDia[hoyISO()];
+      const activos7 = dias.filter((d) => porDia[d]).length;
+      return `<div class="border border-brand-border rounded-xl p-3 flex flex-col gap-2">
+        <div class="flex items-center justify-between gap-2">
+          <span class="font-bold flex items-center gap-2"><i class="w-2.5 h-2.5 rounded-full ${online ? "bg-emerald-500" : "bg-slate-300"}"></i>${esc(u.nombre)}</span>
+          <span class="text-sm ${online ? "text-emerald-700 font-semibold" : "text-brand-muted"}">${haceCuanto(u.ultima)}</span>
+        </div>
+        <div class="text-sm">${hoyD ? `Hoy: de <b>${hora(hoyD.primera)}</b> a <b>${hora(hoyD.ultima)}</b>` : `<span class="text-red-600 font-semibold">Hoy no ha entrado</span>`}${u.dispositivo ? ` · <span class="text-brand-muted">${esc(u.dispositivo)}</span>` : ""}</div>
+        <div class="flex gap-1">${dias.map((d) => { const x = porDia[d]; return `<div class="flex-1 text-center" title="${x ? "De " + hora(x.primera) + " a " + hora(x.ultima) : "Sin conexión"}"><div class="h-6 rounded ${x ? "bg-emerald-500" : "bg-slate-100"}"></div><div class="text-[10px] text-brand-muted mt-0.5">${letra(d)}</div></div>`; }).join("")}</div>
+        <div class="text-xs text-brand-muted">${activos7} de 7 días con conexión${u.accesos[0] ? " · Último inicio de sesión: " + new Date(u.accesos[0].fecha).toLocaleDateString("es-ES", { day: "2-digit", month: "2-digit" }) + " " + hora(u.accesos[0].fecha) : ""}</div>
+      </div>`; }).join("");
+    box.innerHTML = `<div class="bg-white rounded-2xl border border-brand-border p-4"><h3 class="font-extrabold flex items-center gap-2 mb-3"><span class="ms text-brand-orange">wifi</span>Conexiones del equipo</h3><div class="flex flex-col gap-3">${html}</div><p class="text-xs text-brand-muted mt-2">"En línea" = ha usado el área en los últimos 3 minutos. Solo lo ves tú.</p></div>`;
+  }
+
+  // Solo fundador: comisiones generadas y pendientes de pagar a cada closer
+  function bloqueComisiones(a, b){
+    const cobradas = leads.filter((l) => l.estado >= 8 && PRECIO[l.servicio]);
+    const enC = (l) => { const f = l.fechaCobro || l.fechaVenta; return f && f >= a && f <= b; };
+    const filas = closers().map((u) => {
+      const suyas = cobradas.filter((l) => parte(l, u.id) > 0);
+      const generada = suyas.filter(enC).reduce((s, l) => s + parte(l, u.id), 0);
+      const pend = suyas.filter((l) => !(l.comisionPagada || {})[u.id]);
+      const totalPend = pend.reduce((s, l) => s + parte(l, u.id), 0);
+      return `<div class="border border-brand-border rounded-xl p-3 flex flex-col gap-2">
+        <div class="flex justify-between items-baseline"><b>${esc(u.nombre)}</b><span class="text-sm text-brand-muted">Generada en el periodo: <b class="text-brand-navy">${eur(generada)}</b></span></div>
+        <div class="rounded-lg px-3 py-2 ${totalPend ? "bg-amber-50 text-amber-800" : "bg-emerald-50 text-emerald-700"} font-semibold">${totalPend ? "Pendiente de pagar: " + eur(totalPend) : "✅ Todo pagado"}</div>
+        ${pend.map((l) => `<div class="flex items-center justify-between gap-2 text-sm"><span class="min-w-0 truncate">${esc(l.negocio)} · ${esc(l.servicio)}${l.presenta && l.presenta !== l.closer ? " · 50 %" : ""} · <span class="text-brand-muted">cobrado ${esc(fmtF(l.fechaCobro || l.fechaVenta))}</span></span><span class="shrink-0 flex items-center gap-2"><b>${eur(parte(l, u.id))}</b><button data-pagar="${esc(l.id)}" data-closer="${esc(u.id)}" class="text-xs font-bold bg-brand-navy text-white rounded-lg px-2 py-1">Pagada</button></span></div>`).join("")}
+      </div>`; }).join("");
+    return `<div class="flex flex-col gap-3">${filas}</div><p class="text-xs text-brand-muted mt-2">Una venta genera comisión cuando el cliente ha pagado el 100 %. Pulsa "Pagada" cuando le hayas hecho el pago al closer.</p>`;
+  }
+  $("#panel").addEventListener("click", async (e) => {
+    const b = e.target.closest("[data-pagar]"); if (!b) return;
+    b.disabled = true;
+    try { const { lead } = await api("leads/" + b.dataset.pagar + "/pagar", { method: "POST", body: { closer: b.dataset.closer } });
+      leads = leads.map((l) => l.id === lead.id ? lead : l); pintarPanel(); toast("Comisión marcada como pagada"); }
+    catch (x) { b.disabled = false; toast(x.message); }
+  });
+
+
+  // ---------- ADMISIÓN (solo fundador) ----------
+  let cands = [], rubricas = {}, umbral = 70, candF = "todos", candActual = null;
+  const ROLN = { setter: "Setter", closer: "Closer", developer: "Developer" };
+  async function cargarCandidatos(){ try { const d = await api("admision"); cands = d.candidatos; rubricas = d.rubricas; umbral = d.umbral;
+    $("#cand-ia").innerHTML = d.ia ? `<span class="text-emerald-700">● Análisis con IA activado (${d.ia === "claude" ? "Claude" : "Groq, gratis"})</span>` : `<span class="text-amber-700">● Análisis con IA sin activar: añade GROQ_API_KEY en Netlify y vuelve a publicar</span>`;
+    pintarCands(); } catch (x) { toast(x.message); } }
+  function estadoCand(c){
+    if (c.decision === "contratado") return ["Contratado","bg-emerald-600 text-white"];
+    if (c.decision === "descartado") return ["Descartado","bg-slate-200 text-slate-600"];
+    return c.apto ? ["Apto","bg-emerald-100 text-emerald-700"] : ["No apto","bg-red-100 text-red-700"];
+  }
+  function pintarCands(){
+    const F = [["todos","Todos",()=>true],["setter","Setter",c=>c.rol==="setter"],["closer","Closer",c=>c.rol==="closer"],["developer","Developer",c=>c.rol==="developer"],["aptos","Aptos",c=>c.apto&&c.decision==="en proceso"]];
+    $("#cand-chips").innerHTML = F.map(([k,t,f]) => `<button data-cf="${k}" class="shrink-0 text-sm font-semibold rounded-full px-3 py-1.5 border ${k===candF?"bg-brand-navy text-white border-brand-navy":"bg-white border-brand-border"}">${t} <span class="text-brand-muted">${cands.filter(f).length}</span></button>`).join("");
+    const lista = cands.filter(F.find(x=>x[0]===candF)[2]);
+    $("#cand-lista").innerHTML = lista.length ? lista.map((c) => { const [et, ec] = estadoCand(c);
+      return `<button data-cid="${esc(c.id)}" class="text-left bg-white rounded-2xl border border-brand-border p-3 flex items-center gap-3 hover:border-brand-orange">
+        <div class="w-12 h-12 rounded-full flex items-center justify-center font-extrabold shrink-0 ${c.apto?"bg-emerald-50 text-emerald-700":"bg-slate-100 text-slate-600"}">${c.puntuacion}%</div>
+        <div class="min-w-0 flex-1"><div class="font-bold truncate">${esc(c.nombre)}</div><div class="text-sm text-brand-muted">${ROLN[c.rol]}${c.ia?" · evaluado con IA":""}${c.audio?.completo?" · 🎧":""}</div></div>
+        <span class="text-[11px] font-bold rounded-full px-2 py-0.5 shrink-0 ${ec}">${et}</span></button>`; }).join("")
+      : `<div class="bg-white rounded-2xl border border-dashed border-brand-border p-6 text-center text-brand-muted text-sm">No hay candidatos. Pulsa <b>Nuevo candidato</b>.</div>`;
+  }
+  $("#cand-chips").addEventListener("click", (e) => { const b = e.target.closest("[data-cf]"); if (b) { candF = b.dataset.cf; pintarCands(); } });
+  $("#cand-lista").addEventListener("click", (e) => { const b = e.target.closest("[data-cid]"); if (b) abrirCand(cands.find((c) => c.id === b.dataset.cid)); });
+  $("#b-cand-nuevo").addEventListener("click", () => { $("#f-cand-nuevo").reset(); $("#cn-err").hidden = true; $("#m-cand-nuevo").hidden = false; });
+  $$("[data-cerrar-c]").forEach((b) => b.addEventListener("click", () => { $("#m-cand-nuevo").hidden = true; $("#m-cand").hidden = true; limpiarAudio(); }));
+  $("#f-cand-nuevo").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    try { const { candidato } = await api("admision", { method: "POST", body: { nombre: $("#cn-nombre").value, contacto: $("#cn-contacto").value, rol: $("#cn-rol").value, notas: $("#cn-notas").value, consentimiento: $("#cn-consent").checked } });
+      cands.unshift(candidato); pintarCands(); $("#m-cand-nuevo").hidden = true; abrirCand(candidato); }
+    catch (x) { $("#cn-err").textContent = x.message; $("#cn-err").hidden = false; }
+  });
+  function actualizarCand(c){ candActual = c; cands = cands.map((x) => x.id === c.id ? c : x); pintarCands(); pintarCand(); }
+  let urlAudio = null; function limpiarAudio(){ if (urlAudio) { URL.revokeObjectURL(urlAudio); urlAudio = null; } }
+  function abrirCand(c){ candActual = c; limpiarAudio(); $("#mc-file").value = ""; $("#mc-audio-msg").textContent = ""; pintarCand(); $("#m-cand").hidden = false; if (c.audio?.completo) cargarAudio(); }
+  async function cargarAudio(){
+    try { const r = await fetch(API + "admision/" + candActual.id + "/audio", { headers: { authorization: "Bearer " + token } }); if (!r.ok) return;
+      limpiarAudio(); urlAudio = URL.createObjectURL(await r.blob()); $("#mc-audio").innerHTML = `<audio controls src="${urlAudio}" class="w-full"></audio>`; } catch {}
+  }
+  function resumenAuto(c, r){
+    const si = r.criterios.filter((k) => c.checks[k.id]), no = r.criterios.filter((k) => !c.checks[k.id]);
+    let t = `Candidato a ${r.nombre}. Cumple ${si.length} de ${r.criterios.length} cualidades (${c.puntuacion} %). `;
+    t += c.apto ? "Es APTO: supera el umbral y cumple todas las imprescindibles." : (c.faltan.length ? `No es apto: le falta ${c.faltan.length === 1 ? "una imprescindible" : c.faltan.length + " imprescindibles"} (${c.faltan.join("; ")}).` : `No es apto: no llega al ${umbral} %.`);
+    return `<p>${esc(t)}</p>${si.length ? `<p><b>Puntos fuertes:</b> ${esc(si.map(k=>k.texto).join(" · "))}</p>` : ""}${no.length ? `<p><b>A mejorar o sin comprobar:</b> ${esc(no.map(k=>k.texto).join(" · "))}</p>` : ""}`;
+  }
+  function pintarCand(){
+    const c = candActual, r = rubricas[c.rol]; const [et, ec] = estadoCand(c);
+    $("#mc-nombre").textContent = c.nombre; $("#mc-sub").textContent = r.nombre + (c.contacto ? " · " + c.contacto : "");
+    $("#mc-score").innerHTML = `<div class="flex items-center justify-between text-sm font-semibold"><span>Puntuación: <b class="text-lg">${c.puntuacion} %</b> <span class="text-brand-muted font-normal">(apto desde ${umbral} %)</span></span><span class="text-[11px] font-bold rounded-full px-2 py-0.5 ${ec}">${et}</span></div>
+      <div class="bar mt-2 relative"><i class="${c.apto?"bg-emerald-500":"bg-brand-orange"}" style="width:${c.puntuacion}%"></i><b class="absolute top-[-3px] w-0.5 h-3.5 bg-brand-navy" style="left:${umbral}%"></b></div>
+      ${!c.apto && c.faltan.length ? `<p class="text-sm text-red-600 mt-2">Falta imprescindible: ${esc(c.faltan.join(" · "))}</p>` : ""}`;
+    const ev = Object.fromEntries((c.ia?.criterios || []).map((k) => [k.id, k.evidencia]));
+    $("#mc-checks").innerHTML = r.criterios.map((k) => `<label class="flex items-start gap-2 p-2 rounded-xl border ${c.checks[k.id]?"border-emerald-200 bg-emerald-50":"border-brand-border"}" for="ck-${k.id}">
+      <input id="ck-${k.id}" type="checkbox" data-ck="${k.id}" ${c.checks[k.id]?"checked":""} class="mt-1">
+      <span class="flex-1 text-sm"><span class="font-semibold">${k.imp?"★ ":""}${esc(k.texto)}</span> <span class="text-brand-muted">${"●".repeat(k.peso)}</span>${ev[k.id]?`<span class="block text-xs text-brand-muted mt-0.5">IA: ${esc(ev[k.id])}</span>`:""}</span></label>`).join("");
+    $("#mc-consent").checked = !!c.consentimiento;
+    if (!c.audio?.completo) $("#mc-audio").innerHTML = `<p class="text-sm text-brand-muted">Sin audio. Sube un MP3 (máx. 20 MB) de la entrevista o del roleplay.</p>`;
+    else if (!urlAudio) $("#mc-audio").innerHTML = `<p class="text-sm text-brand-muted">🎧 ${esc(c.audio.nombre)} (${(c.audio.bytes/1048576).toFixed(1)} MB)</p>`;
+    $("#mc-analizar").disabled = !c.audio?.completo; $("#mc-analizar").classList.toggle("opacity-50", !c.audio?.completo);
+    $("#mc-borrar-audio").hidden = !c.audio?.completo;
+    $("#mc-trans-wrap").hidden = !c.transcripcion; $("#mc-trans").textContent = c.transcripcion || "";
+    const ia = c.ia;
+    $("#mc-resumen").innerHTML = ia ? `<p class="text-xs font-bold uppercase tracking-wide text-brand-orange">Evaluado con IA · recomendación: ${({apto:"apto",dudoso:"dudoso",no_apto:"no apto"})[ia.recomendacion]||"-"}</p>
+      <p>${esc(ia.resumen)}</p>${ia.puntos_fuertes?.length?`<p><b>Puntos fuertes:</b> ${esc(ia.puntos_fuertes.join(" · "))}</p>`:""}${ia.a_mejorar?.length?`<p><b>A mejorar:</b> ${esc(ia.a_mejorar.join(" · "))}</p>`:""}
+      <p class="text-xs text-brand-muted">La IA propone; la decisión es tuya. Puedes cambiar cualquier casilla.</p>` : resumenAuto(c, r);
+    $("#mc-notas").value = c.notas || "";
+    $("#mc-decision").innerHTML = [["en proceso","En proceso"],["contratado","Contratado"],["descartado","Descartado"]].map(([k,t]) => `<button data-dec="${k}" class="text-sm font-semibold rounded-xl px-3 py-2 border ${c.decision===k?"bg-brand-navy text-white border-brand-navy":"border-brand-border"}">${t}</button>`).join("");
+  }
+  async function guardarCand(body){ try { const { candidato } = await api("admision/" + candActual.id, { method: "POST", body }); actualizarCand(candidato); } catch (x) { toast(x.message); } }
+  $("#mc-checks").addEventListener("change", (e) => { if (!e.target.dataset.ck) return; const checks = { ...candActual.checks }; if (e.target.checked) checks[e.target.dataset.ck] = true; else delete checks[e.target.dataset.ck]; guardarCand({ checks }); });
+  $("#mc-consent").addEventListener("change", (e) => guardarCand({ consentimiento: e.target.checked }));
+  $("#mc-notas").addEventListener("change", (e) => guardarCand({ notas: e.target.value }));
+  $("#mc-decision").addEventListener("click", (e) => { const b = e.target.closest("[data-dec]"); if (b) guardarCand({ decision: b.dataset.dec }); });
+  $("#mc-file").addEventListener("change", async (e) => {
+    const f = e.target.files[0]; if (!f) return; const msg = $("#mc-audio-msg");
+    if (!/\.mp3$/i.test(f.name) && f.type !== "audio/mpeg") { msg.textContent = "Tiene que ser un archivo MP3."; return; }
+    if (f.size > 20 * 1048576) { msg.textContent = "El MP3 supera 20 MB. Recórtalo o bájale la calidad."; return; }
+    if (!candActual.consentimiento) { msg.textContent = "Marca antes la casilla de consentimiento."; return; }
+    const T = 3 * 1048576, n = Math.ceil(f.size / T);
+    try {
+      for (let i = 0; i < n; i++) {
+        msg.textContent = `Subiendo… ${Math.round(100 * i / n)} %`;
+        const r = await fetch(API + `admision/${candActual.id}/audio?parte=${i}&total=${n}&nombre=${encodeURIComponent(f.name)}`, { method: "PUT", headers: { authorization: "Bearer " + token, "content-type": "application/octet-stream" }, body: f.slice(i * T, (i + 1) * T) });
+        const d = await r.json().catch(() => ({})); if (!r.ok) throw new Error(d.error || "No se ha podido subir el audio."); if (i === n - 1) actualizarCand(d.candidato);
+      }
+      msg.textContent = "Audio subido. Pulsa «Analizar con IA»."; limpiarAudio(); cargarAudio();
+    } catch (x) { msg.textContent = x.message; }
+    e.target.value = "";
+  });
+  $("#mc-analizar").addEventListener("click", async () => {
+    const msg = $("#mc-audio-msg"), b = $("#mc-analizar"); b.disabled = true;
+    try {
+      msg.textContent = "1/2 · Transcribiendo el audio… (puede tardar hasta un minuto)";
+      actualizarCand((await api("admision/" + candActual.id + "/transcribir", { method: "POST" })).candidato);
+      msg.textContent = "2/2 · Evaluando con IA…";
+      actualizarCand((await api("admision/" + candActual.id + "/evaluar", { method: "POST" })).candidato);
+      msg.textContent = "Listo. Revisa las casillas y el resumen."; toast("Candidato evaluado");
+    } catch (x) { msg.textContent = x.message; }
+    b.disabled = false;
+  });
+  $("#mc-borrar-audio").addEventListener("click", async () => { try { const { candidato } = await api("admision/" + candActual.id + "/audio", { method: "DELETE" }); limpiarAudio(); actualizarCand(candidato); toast("Audio borrado"); } catch (x) { toast(x.message); } });
+  $("#mc-borrar").addEventListener("click", async () => {
+    const b = $("#mc-borrar"); if (b.dataset.ok !== "1") { b.dataset.ok = "1"; b.textContent = "¿Seguro? Pulsa otra vez"; setTimeout(() => { b.dataset.ok = ""; b.textContent = "Borrar candidato"; }, 3000); return; }
+    try { await api("admision/" + candActual.id, { method: "DELETE" }); cands = cands.filter((c) => c.id !== candActual.id); $("#m-cand").hidden = true; limpiarAudio(); pintarCands(); toast("Candidato borrado"); } catch (x) { toast(x.message); }
+  });
+
+  // ---------- clientes y recursos (solo fundador) ----------
+  let clientes = [], recursos = [], recBase = [], cliActual = null, recActual = null;
+  const TIPO_REC = { video: ["smart_display", "Vídeo"], guia: ["menu_book", "Guía"], enlace: ["link", "Enlace"] };
+  const PLAN_TXT = { web: "Web", chatbot: "Web + asistente" };
+  const URL_CLI = location.origin + "/clientes.html";
+  async function cargarClientes(){
+    try { const [a, b, t] = await Promise.all([api("clientes"), api("recursos"), api("recursos/tienda")]); clientes = a.clientes; recursos = b.recursos; recBase = b.base; pintarClientes();
+      $("#nfc-activo").checked = t.tienda.nfc.activo; $("#nfc-precio-in").value = t.tienda.nfc.precio; $("#nfc-video-in").value = t.tienda.nfc.video || ""; $("#nfc-pago-in").value = t.tienda.nfc.pago || ""; }
+    catch (x) { toast(x.message); }
+  }
+  function pintarClientes(){
+    $("#cli-lista").innerHTML = clientes.length ? clientes.map((c) => `<button data-cli="${esc(c.id)}" class="text-left bg-white border border-brand-border rounded-xl p-3 flex items-center justify-between gap-2 hover:bg-slate-100">
+      <span class="min-w-0"><span class="font-bold block truncate">${esc(c.negocio)}</span><span class="text-xs text-brand-muted">${PLAN_TXT[c.plan] || ""} · ${c.ultimoAcceso ? "Último acceso " + fmtF(c.ultimoAcceso.slice(0,10)) : "Aún no ha entrado"}</span></span>
+      <span class="text-xs font-bold rounded-full px-2 py-1 ${c.activo ? "bg-emerald-100 text-emerald-700" : "bg-slate-100 text-brand-muted"}">${c.activo ? "Activo" : "Sin acceso"}</span></button>`).join("")
+      : `<p class="text-sm text-brand-muted bg-white border border-brand-border rounded-xl p-4">Aún no hay clientes. Dalos de alta cuando cobres la web.</p>`;
+    const fila = (r, base) => `<${base ? "div" : "button"} ${base ? "" : `data-rec="${esc(r.id)}"`} class="text-left bg-white border border-brand-border rounded-xl p-3 flex items-center gap-3 ${base ? "opacity-80" : "hover:bg-slate-100"}">
+      <span class="ms text-brand-orange">${TIPO_REC[r.tipo][0]}</span><span class="min-w-0 flex-1"><span class="font-semibold block truncate">${esc(r.titulo)}</span>
+      <span class="text-xs text-brand-muted">${TIPO_REC[r.tipo][1]} · ${r.planes && r.planes.length ? r.planes.map((p) => PLAN_TXT[p]).join(", ") : "Todos"}${base ? " · incluido de serie" : ""}</span></span></${base ? "div" : "button"}>`;
+    $("#rec-lista").innerHTML = recursos.map((r) => fila(r, false)).join("") + recBase.map((r) => fila(r, true)).join("");
+    $$("[data-cli]").forEach((b) => b.addEventListener("click", () => abrirCli(clientes.find((c) => c.id === b.dataset.cli))));
+    $$("[data-rec]").forEach((b) => b.addEventListener("click", () => abrirRec(recursos.find((r) => r.id === b.dataset.rec))));
+  }
+  function mostrarCodigo(c, codigo){
+    const tel = (c.contacto || "").replace(/\D/g, "").slice(-9);
+    const msg = `Hola, soy Sergio de OBRAWEB. Ya tienes tu área de clientes de ${c.negocio}, con tu enlace y QR para pedir reseñas y vídeos para sacarle partido a la web.\n\nEntra aquí: ${URL_CLI}\nTu código: ${codigo}\n\nPara cualquier cambio, escríbeme por WhatsApp.`;
+    const box = $("#mk-codigo"); box.hidden = false;
+    box.innerHTML = `<p class="font-bold text-emerald-900">Código de acceso (cópialo ahora: no se vuelve a mostrar)</p>
+      <p class="font-mono text-lg font-extrabold tracking-wider select-all">${esc(codigo)}</p>
+      <div class="flex flex-wrap gap-2"><button type="button" id="mk-copiar" class="bg-white border border-emerald-200 rounded-xl px-3 py-2 font-semibold">Copiar mensaje</button>
+      <a target="_blank" rel="noopener" href="https://wa.me/${tel.length === 9 ? "34" + tel : ""}?text=${encodeURIComponent(msg)}" class="bg-emerald-600 text-white rounded-xl px-3 py-2 font-semibold">Enviar por WhatsApp</a></div>`;
+    $("#mk-copiar").addEventListener("click", () => { navigator.clipboard?.writeText(msg).then(() => toast("Mensaje copiado"), () => toast("No se ha podido copiar")); });
+  }
+  function abrirCli(c){
+    cliActual = c || null; $("#mk-codigo").hidden = true;
+    $("#mk-titulo").textContent = c ? c.negocio : "Nuevo cliente";
+    $("#mk-negocio").value = c ? c.negocio : ""; $("#mk-contacto").value = c ? c.contacto || "" : ""; $("#mk-plan").value = c ? c.plan : "web";
+    $("#mk-web").value = c ? c.web || "" : ""; $("#mk-resenas").value = c ? c.resenas || "" : ""; $("#mk-notas").value = c ? c.notas || "" : "";
+    $("#mk-activo").checked = c ? c.activo : true; $("#mk-activo-w").hidden = !c; $("#mk-extra").hidden = !c;
+    $("#mk-acceso").textContent = c ? (c.ultimoAcceso ? "Último acceso: " + new Date(c.ultimoAcceso).toLocaleString("es-ES", { dateStyle: "short", timeStyle: "short" }) : "Aún no ha entrado.") : "Al guardar se genera su código de acceso.";
+    $("#mk-borrar").textContent = "Borrar cliente"; $("#mk-borrar").dataset.ok = "";
+    $("#m-cli").hidden = false;
+  }
+  $("#b-nfc-guardar").addEventListener("click", async () => {
+    const video = $("#nfc-video-in").value.trim(), pago = $("#nfc-pago-in").value.trim();
+    if ((video && !/^https:\/\//i.test(video)) || (pago && !/^https:\/\//i.test(pago))) return toast("Los enlaces tienen que empezar por https://");
+    try { await api("recursos/tienda", { method: "POST", body: { nfc: { activo: $("#nfc-activo").checked, precio: $("#nfc-precio-in").value, video, pago } } }); toast("Placa NFC guardada"); } catch (x) { toast(x.message); }
+  });
+  $("#b-cli-nuevo").addEventListener("click", () => abrirCli(null));
+  $("[data-cerrar-k]").addEventListener("click", () => $("#m-cli").hidden = true);
+  $("#f-cli").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const body = { negocio: $("#mk-negocio").value, contacto: $("#mk-contacto").value, plan: $("#mk-plan").value, web: $("#mk-web").value.trim(), resenas: $("#mk-resenas").value.trim(), notas: $("#mk-notas").value };
+    if (body.web && !/^https:\/\//i.test(body.web)) return toast("La web tiene que empezar por https://");
+    try {
+      if (cliActual) { body.activo = $("#mk-activo").checked; const { cliente } = await api("clientes/" + cliActual.id, { method: "POST", body }); Object.assign(cliActual, cliente); $("#m-cli").hidden = true; toast("Guardado"); }
+      else { const { cliente, codigo } = await api("clientes", { method: "POST", body }); clientes.unshift(cliente); abrirCli(cliente); mostrarCodigo(cliente, codigo); toast("Cliente creado"); }
+      if (body.resenas && !(cliActual || {}).resenas) toast("Revisa el enlace de reseñas: no es válido");
+      pintarClientes();
+    } catch (x) { toast(x.message); }
+  });
+  $("#mk-regen").addEventListener("click", async () => {
+    try { const { cliente, codigo } = await api("clientes/" + cliActual.id + "/codigo", { method: "POST" }); Object.assign(cliActual, cliente); mostrarCodigo(cliente, codigo); toast("Código nuevo: el anterior ya no sirve"); } catch (x) { toast(x.message); }
+  });
+  $("#mk-borrar").addEventListener("click", async () => {
+    const b = $("#mk-borrar"); if (b.dataset.ok !== "1") { b.dataset.ok = "1"; b.textContent = "¿Seguro? Pulsa otra vez"; setTimeout(() => { b.dataset.ok = ""; b.textContent = "Borrar cliente"; }, 3000); return; }
+    try { await api("clientes/" + cliActual.id, { method: "DELETE" }); clientes = clientes.filter((c) => c.id !== cliActual.id); $("#m-cli").hidden = true; pintarClientes(); toast("Cliente borrado"); } catch (x) { toast(x.message); }
+  });
+  function abrirRec(r){
+    recActual = r || null; $("#mr-titulo-h").textContent = r ? "Editar recurso" : "Nuevo recurso";
+    $("#mr-tipo").value = r ? r.tipo : "video"; $("#mr-titulo").value = r ? r.titulo : ""; $("#mr-url").value = r ? r.url || "" : ""; $("#mr-texto").value = r ? r.texto || "" : "";
+    $$(".mr-plan").forEach((i) => i.checked = !!(r && r.planes && r.planes.includes(i.value)));
+    $("#mr-borrar").hidden = !r; $("#mr-borrar").textContent = "Borrar recurso"; $("#mr-borrar").dataset.ok = "";
+    $("#mr-url-w").hidden = $("#mr-tipo").value === "guia"; $("#m-rec").hidden = false;
+  }
+  $("#mr-tipo").addEventListener("change", () => $("#mr-url-w").hidden = $("#mr-tipo").value === "guia");
+  $("#b-rec-nuevo").addEventListener("click", () => abrirRec(null));
+  $("[data-cerrar-r]").addEventListener("click", () => $("#m-rec").hidden = true);
+  $("#f-rec").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const body = { tipo: $("#mr-tipo").value, titulo: $("#mr-titulo").value, url: $("#mr-url").value.trim(), texto: $("#mr-texto").value, planes: $$(".mr-plan").filter((i) => i.checked).map((i) => i.value) };
+    if (body.tipo !== "guia" && !/^https:\/\//i.test(body.url)) return toast("Pon un enlace que empiece por https://");
+    try {
+      const { recurso } = await api(recActual ? "recursos/" + recActual.id : "recursos", { method: "POST", body });
+      if (recActual) Object.assign(recActual, recurso); else recursos.unshift(recurso);
+      $("#m-rec").hidden = true; pintarClientes(); toast("Recurso guardado");
+    } catch (x) { toast(x.message); }
+  });
+  $("#mr-borrar").addEventListener("click", async () => {
+    const b = $("#mr-borrar"); if (b.dataset.ok !== "1") { b.dataset.ok = "1"; b.textContent = "¿Seguro? Pulsa otra vez"; setTimeout(() => { b.dataset.ok = ""; b.textContent = "Borrar recurso"; }, 3000); return; }
+    try { await api("recursos/" + recActual.id, { method: "DELETE" }); recursos = recursos.filter((r) => r.id !== recActual.id); $("#m-rec").hidden = true; pintarClientes(); toast("Recurso borrado"); } catch (x) { toast(x.message); }
+  });
+
+  // ---------- inicio ----------
+  if (token) api("yo").then(arrancar).catch(() => salir());
+})();
+</script>
+</body>
+</html>
