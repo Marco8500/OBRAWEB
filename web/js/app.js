@@ -52,7 +52,7 @@
   }
 
   /* ---------- cabecera y menú móvil ---------- */
-  var top = $("#top"), hamb = $("#hamb"), mm = $("#menu-movil"), barra = $("#barra-movil");
+  var hamb = $("#hamb"), mm = $("#menu-movil"), barra = $("#barra-movil");
   function menu(abrir) {
     mm.classList.toggle("abierto", abrir); hamb.setAttribute("aria-expanded", abrir);
     hamb.setAttribute("aria-label", abrir ? "Cerrar menú" : "Abrir menú");
@@ -62,45 +62,17 @@
   $$("a", mm).forEach(function (a) { a.addEventListener("click", function () { menu(false); }); });
   d.addEventListener("keydown", function (e) { if (e.key === "Escape") menu(false); });
 
-  /* ---------- aparición al desplazar ---------- */
-  if ("IntersectionObserver" in w && !quieto) {
-    var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
-    }, { rootMargin: "0px 0px -8% 0px", threshold: .08 });
-    $$(".rev").forEach(function (el) { io.observe(el); });
-  } else { $$(".rev").forEach(function (el) { el.classList.add("in"); }); }
-  requestAnimationFrame(function () { d.body.classList.add("listo"); });
-
-  /* ---------- efectos ligados al desplazamiento ---------- */
-  var port = $("#portatil"), mov = $("#movil"), pasos = $("#pasos"), contacto = $("#contacto"), pendiente = false;
+  /* ---------- barra inferior en móvil (se oculta sobre el formulario) ---------- */
+  var contacto = $("#contacto"), pendiente = false;
   function alDesplazar() {
     pendiente = false;
     var y = w.scrollY, vh = w.innerHeight;
-    top.classList.toggle("scroll", y > 10);
     if (barra) { var c = contacto.getBoundingClientRect(); barra.classList.toggle("ve", y > vh * .7 && !(c.top < vh && c.bottom > 0)); }
-    if (quieto) return;
-    if (port) { var p = Math.min(1, y / (vh * .9)); port.style.setProperty("--rx", (10 - p * 10) + "deg"); port.style.setProperty("--ry", (-14 + p * 12) + "deg"); mov.style.setProperty("--my", (-p * 40) + "px"); }
-    if (pasos) {
-      var r = pasos.getBoundingClientRect(), prog = Math.min(1, Math.max(0, (vh * .75 - r.top) / (r.height * .9)));
-      pasos.style.setProperty("--p", prog.toFixed(3));
-      $$(".paso", pasos).forEach(function (el, i, todos) { el.classList.toggle("on", prog >= (todos.length > 1 ? i / (todos.length - 1) : 0) * .98); });
-    }
   }
   w.addEventListener("scroll", function () { if (!pendiente) { pendiente = true; requestAnimationFrame(alDesplazar); } }, { passive: true });
   w.addEventListener("resize", alDesplazar); alDesplazar();
-  if (quieto && pasos) { pasos.style.setProperty("--p", 1); $$(".paso", pasos).forEach(function (el) { el.classList.add("on"); }); }
 
-  /* ---------- trabajos: inclinación 3D y deslizado automático en móvil ---------- */
-  $$(".trabajo").forEach(function (t) {
-    var inn = $(".trabajo-in", t);
-    if (!tactil && !quieto) {
-      t.addEventListener("pointermove", function (e) {
-        var r = t.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, yy = (e.clientY - r.top) / r.height - .5;
-        inn.style.setProperty("--ty", (x * 7).toFixed(2) + "deg"); inn.style.setProperty("--tx", (-yy * 5).toFixed(2) + "deg");
-      });
-      t.addEventListener("pointerleave", function () { inn.style.setProperty("--ty", "0deg"); inn.style.setProperty("--tx", "0deg"); });
-    }
-  });
+  /* ---------- trabajos: en móvil la captura se desliza sola ---------- */
   if (tactil && "IntersectionObserver" in w && !quieto) {
     var ioT = new IntersectionObserver(function (es) {
       es.forEach(function (e) { e.target.classList.toggle("auto", e.isIntersecting); });
