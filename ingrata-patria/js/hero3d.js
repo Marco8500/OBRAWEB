@@ -15,12 +15,12 @@ function noiseTexture(size, base, spread, seed = 1) {
   ctx.putImageData(img, 0, 0);
   // taques i esquerdes
   for (let i = 0; i < 26; i++) {
-    ctx.fillStyle = `rgba(0,0,0,${0.03 + rnd() * 0.06})`;
+    ctx.fillStyle = `rgba(40,70,80,${0.012 + rnd() * 0.022})`;
     ctx.beginPath();
     ctx.arc(rnd() * size, rnd() * size, 8 + rnd() * 40, 0, Math.PI * 2);
     ctx.fill();
   }
-  ctx.strokeStyle = 'rgba(0,0,0,.25)';
+  ctx.strokeStyle = 'rgba(40,70,80,.1)';
   for (let i = 0; i < 6; i++) {
     ctx.beginPath();
     let x = rnd() * size, y = rnd() * size;
@@ -66,7 +66,7 @@ function glowTexture(inner = 'rgba(239,232,222,1)', outer = 'rgba(239,232,222,0)
 export function initHero(canvas, { mobile, reduced, lowPower }) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: !mobile, powerPreference: 'high-performance' });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, mobile ? 1.25 : 1.75));
-  renderer.setClearColor(0x121011, 1);
+  renderer.setClearColor(0xc8e0e2, 1);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.05;
@@ -75,14 +75,14 @@ export function initHero(canvas, { mobile, reduced, lowPower }) {
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
   const scene = new THREE.Scene();
-  scene.fog = new THREE.Fog(0x121011, 7, 19);
+  scene.fog = new THREE.Fog(0xc8e0e2, 9, 22);
   const camera = new THREE.PerspectiveCamera(46, 1, 0.1, 60);
   camera.position.set(0, 0.4, 7);
 
   /* --- Parets amb forat per a la finestra --- */
-  const wallTex = noiseTexture(256, 70, 26, 3);
+  const wallTex = noiseTexture(256, 215, 22, 3);
   wallTex.repeat.set(4, 4);
-  const wallMat = new THREE.MeshStandardMaterial({ color: 0x5a4a4c, map: wallTex, roughness: 0.95, metalness: 0 });
+  const wallMat = new THREE.MeshStandardMaterial({ color: 0xe4f1f2, map: wallTex, roughness: 0.95, metalness: 0 });
   const WX = 1.15, WB = -0.1, WT = 2.55, D = 0.6; // forat: x ±WX, y de WB a WT
   const wall = new THREE.Group();
   const box = (w, h, x, y) => {
@@ -95,7 +95,7 @@ export function initHero(canvas, { mobile, reduced, lowPower }) {
   box(WX * 2, WB + 3, 0, (WB - 3) / 2);
   scene.add(wall);
   // Ampit
-  const sill = new THREE.Mesh(new THREE.BoxGeometry(WX * 2 + 0.3, 0.12, D + 0.3), new THREE.MeshStandardMaterial({ color: 0x3b3032, roughness: 0.9 }));
+  const sill = new THREE.Mesh(new THREE.BoxGeometry(WX * 2 + 0.3, 0.12, D + 0.3), new THREE.MeshStandardMaterial({ color: 0xb7cfd3, roughness: 0.9 }));
   sill.position.set(0, WB - 0.04, 0.12); sill.receiveShadow = true; sill.castShadow = true;
   scene.add(sill);
 
@@ -148,14 +148,15 @@ export function initHero(canvas, { mobile, reduced, lowPower }) {
   scene.add(glow);
 
   /* --- Terra --- */
-  const floorTex = noiseTexture(256, 40, 20, 11);
+  const floorTex = noiseTexture(256, 200, 22, 11);
   floorTex.repeat.set(6, 6);
-  const floor = new THREE.Mesh(new THREE.PlaneGeometry(30, 20), new THREE.MeshStandardMaterial({ color: 0x4a3d3f, map: floorTex, roughness: 1 }));
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(30, 20), new THREE.MeshStandardMaterial({ color: 0xc9dfe2, map: floorTex, roughness: 1 }));
   floor.rotation.x = -Math.PI / 2; floor.position.set(0, -2.2, 6); floor.receiveShadow = true;
   scene.add(floor);
 
   /* --- Llums --- */
-  scene.add(new THREE.AmbientLight(0x3b2b3a, 0.9));
+  scene.add(new THREE.AmbientLight(0xffffff, 1.7));
+  scene.add(new THREE.HemisphereLight(0xe8f6f7, 0x9fbfc5, 1.2));
   const moonLight = new THREE.SpotLight(0xc9cdf2, 70, 30, 0.42, 0.55, 1.2);
   moonLight.position.set(1.4, 4.6, -5.5);
   moonLight.target.position.set(-0.9, -2.2, 4.2);
@@ -164,7 +165,7 @@ export function initHero(canvas, { mobile, reduced, lowPower }) {
   moonLight.shadow.bias = -0.0006;
   moonLight.shadow.camera.near = 1; moonLight.shadow.camera.far = 25;
   scene.add(moonLight, moonLight.target);
-  const redRim = new THREE.PointLight(0xc8332b, 9, 12, 1.6);
+  const redRim = new THREE.PointLight(0xdab65f, 9, 12, 1.6);
   redRim.position.set(-4, -1.6, 4);
   scene.add(redRim);
   const lilac = new THREE.PointLight(0x7b4b94, 6, 10, 1.6);

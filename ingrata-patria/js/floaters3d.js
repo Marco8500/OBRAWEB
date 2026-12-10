@@ -1,7 +1,7 @@
 /* Objectes 3D flotants per tota la web: folis, clau, cartes, ploma i llibres */
 import * as THREE from './vendor/three.module.min.js';
 
-const PAPER = 0xefe8de, RED = 0xc8332b, GOLD = 0xd9b25a, LILA = 0x7b4b94, INK = 0x121011;
+const PAPER = 0xefe8de, RED = 0xdab65f, GOLD = 0xd9b25a, LILA = 0x7b4b94, INK = 0x121011;
 
 function canvasTex(w, h, draw) {
   const c = document.createElement('canvas');

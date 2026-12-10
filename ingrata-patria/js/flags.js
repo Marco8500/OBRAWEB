@@ -66,7 +66,7 @@ export function initFlags({ reduced, mobile }) {
       }
       // Ombra del màstil sobre la tela
       const sg = ctx.createLinearGradient(fx, 0, fx + 18 * dpr, 0);
-      sg.addColorStop(0, 'rgba(0,0,0,.35)'); sg.addColorStop(1, 'rgba(0,0,0,0)');
+      sg.addColorStop(0, 'rgba(0,0,0,.25)'); sg.addColorStop(1, 'rgba(0,0,0,0)');
       ctx.fillStyle = sg;
       ctx.fillRect(fx, top - amp, 18 * dpr, fh + amp * 2);
     };
