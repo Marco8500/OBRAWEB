@@ -18,3 +18,4 @@ origen: varias sesiones
 
 Relacionado: [[web-obraweb]], [[paleta-de-marca]], [[material-instagram]], [[tarjeta-de-visita]]
 - [x] (09/12) La web de OBRAWEB hablaba de "Pide tu presupuesto"; ya corregido (botones, formulario, FAQ "¿Cuánto cuesta?"); desde el 19/11 los precios son fijos (450 € y 550 € + IVA). Decidir si se cambia.
+- [ ] Search Console: pedir indexación de https://obraweb.es/ para que Google muestre el logo (ver [[favicon-tarda-en-salir-en-google]]).
