@@ -472,7 +472,7 @@ main, .footer { position: relative; z-index: 2; }
 .obra__hint { font-family: var(--f-title); font-size: 0.75rem; letter-spacing: 0.24em; text-transform: uppercase; color: var(--paper-mute); margin: 0; text-align: center; }
 .book {
   --bw: clamp(190px, 24vw, 300px);
-  --bh: calc(var(--bw) * 1.7);
+  --bh: calc(var(--bw) * 1.58);
   --bd: calc(var(--bw) * 0.17);
   position: relative; width: var(--bw); height: var(--bh);
   perspective: 1800px; cursor: grab; touch-action: pan-y;

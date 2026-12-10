@@ -98,9 +98,9 @@ window.CONTENT = {
     titol: "Obra",
     entradeta: "Pendent",
     llibre: {
-      portada:       { src: "assets/img/portada-llibre.jpg", alt: "Coberta de la novel·la de Martí Domínguez: unes ulleres redones damunt d'una carta manuscrita, sobre fons blau clar" },
+      portada:       { src: "assets/img/portada-llibre.jpg", alt: "Coberta de «Ingrata pàtria» de Martí Domínguez (Proa): unes ulleres redones damunt d'una carta manuscrita, sobre fons blau clar" },
       contraportada: { src: "", alt: "Contracoberta de la novel·la" },   // opcional
-      llom: "Ingrata pàtria · Martí Domínguez"                            // text del llom
+      llom: "Martí Domínguez · Ingrata pàtria"                            // text del llom
     },
     ajudaLlibre: "Arrossega el llibre per a girar-lo",
     pestanyes: [
