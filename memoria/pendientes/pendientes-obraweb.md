@@ -5,6 +5,8 @@ origen: varias sesiones
 ---
 # pendientes obraweb
 
+- [ ] Perfil de Google: categoría principal "Diseñador de páginas web" (ahora sale "Empresa de software"), descripción nueva y área de servicio razonable (ahora marca España y Marruecos). Solo se cambia desde la cuenta de Marco.
+- [ ] Bio de Instagram: quitar "automatizaciones con IA" (ya no se venden).
 - [ ] Rellenar los datos legales en `datos.js` (titular, NIF, domicilio, email): las páginas legales muestran "[completar…]".
 - [ ] Netlify: activar *Forms → Enable form detection* y el aviso por email de cada solicitud de presupuesto.
 - [ ] Probar el chatbot de la web publicada con un par de preguntas reales.
