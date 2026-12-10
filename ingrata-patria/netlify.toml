@@ -1,0 +1,25 @@
+# Configuració de Netlify per a la web «Ingrata pàtria»
+# Web estàtica: no cal cap ordre de compilació.
+[build]
+  publish = "."
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+# Llibreries (no canvien): memòria cau llarga
+[[headers]]
+  for = "/js/vendor/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# Imatges i vídeos: memòria cau d'una setmana
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+# El contingut (content.js), el CSS i el JS propis usen la memòria cau per defecte de Netlify
+# (es revaliden sempre), així els canvis es veuen de seguida.
