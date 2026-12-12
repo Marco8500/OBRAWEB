@@ -1,4 +1,4 @@
-import { renderAll } from './render.js';
+import { renderAll, setContent } from './render.js';
 import { initNav, initProgress, initTabs, initModal, initTimeline, initMap, initVideo, initBook, initTilt } from './ui.js';
 import { initTrees } from './tree.js';
 import { initFlags } from './flags.js';
@@ -11,19 +11,6 @@ const mobile = window.innerWidth < 760 || touch;
 const lowPower = (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 4;
 if (reduced) root.classList.add('reduced');
 if (touch) root.classList.add('touch');
-
-renderAll();
-initNav();
-initProgress();
-initTabs();
-initModal();
-initTrees();
-initTimeline();
-initMap({ touch });
-initVideo();
-initBook({ reduced });
-initTilt();
-initFlags({ reduced, mobile });
 
 /* ---------------- Animacions GSAP ---------------- */
 function animate() {
@@ -107,8 +94,6 @@ function animate() {
   if (document.fonts) document.fonts.ready.then(() => ST.refresh());
 }
 
-if (document.readyState === 'complete' || window.gsap) animate();
-else window.addEventListener('DOMContentLoaded', animate, { once: true });
 
 /* ---------------- Escenes 3D (càrrega diferida) ---------------- */
 function webglOK() {
@@ -131,3 +116,70 @@ if (webglOK()) {
 } else {
   root.classList.add('no-webgl');
 }
+
+/* ---------------- Contingut: en línia > esborrany > content.js ---------------- */
+const editing = new URLSearchParams(location.search).has('editar');
+const DEFAULTS = JSON.parse(JSON.stringify(window.CONTENT || {}));
+window.CONTENT_DEFAULTS = DEFAULTS;
+
+const isObj = (v) => v && typeof v === 'object' && !Array.isArray(v);
+function merge(def, saved) {
+  if (!isObj(saved)) return def;
+  const out = { ...def };
+  Object.keys(saved).forEach((k) => {
+    out[k] = isObj(def[k]) && isObj(saved[k]) ? { ...def[k], ...saved[k] } : saved[k];
+  });
+  return out;
+}
+
+async function loadContent() {
+  let res = { data: null, source: 'default', online: false };
+  if (location.protocol.startsWith('http')) {
+    try {
+      const ctrl = new AbortController();
+      const t = setTimeout(() => ctrl.abort(), 3500);
+      const r = await fetch('/api/contingut', { signal: ctrl.signal, cache: 'no-store' });
+      clearTimeout(t);
+      if (r.ok && (r.headers.get('content-type') || '').includes('json')) res = { data: await r.json(), source: 'online', online: true };
+      else if (r.status === 204) res = { data: null, source: 'default', online: true };
+    } catch { /* sense servidor: s'usa content.js */ }
+  }
+  if (editing) {
+    try {
+      const d = localStorage.getItem('ip-esborrany');
+      if (d) return { data: JSON.parse(d), source: 'draft', online: res.online };
+    } catch { /* sense emmagatzematge */ }
+  }
+  return res;
+}
+
+async function start() {
+  const loaded = await loadContent();
+  const content = merge(DEFAULTS, loaded.data);
+  window.CONTENT = content;
+  setContent(content);
+
+  renderAll();
+  initNav();
+  initProgress();
+  initTabs();
+  initModal();
+  initTrees();
+  initTimeline();
+  initMap({ touch });
+  initVideo();
+  initBook({ reduced });
+  initTilt();
+  initFlags({ reduced, mobile });
+
+  if (document.readyState === 'loading') window.addEventListener('DOMContentLoaded', animate, { once: true });
+  else animate();
+
+  if (editing) {
+    import('./editor.js')
+      .then(({ initEditor }) => initEditor({ content, defaults: DEFAULTS, source: loaded.source, online: loaded.online }))
+      .catch((e) => console.warn('Editor no disponible', e));
+  }
+}
+
+start();

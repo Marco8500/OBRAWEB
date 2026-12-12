@@ -1,0 +1,9 @@
+{
+  "name": "ingrata-patria",
+  "private": true,
+  "type": "module",
+  "description": "Web de lectura augmentada sobre «Ingrata pàtria» amb mode edició",
+  "dependencies": {
+    "@netlify/blobs": "^11.1.13"
+  }
+}

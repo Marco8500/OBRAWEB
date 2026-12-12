@@ -1,7 +1,9 @@
 # Configuració de Netlify per a la web «Ingrata pàtria»
-# Web estàtica: no cal cap ordre de compilació.
+# Web estàtica + funcions per al mode edició (guardar textos i imatges).
+# A Netlify: Base directory = ingrata-patria, Build command buit.
 [build]
-  publish = "."
+  publish = "public"
+  functions = "netlify/functions"
 
 [[headers]]
   for = "/*"

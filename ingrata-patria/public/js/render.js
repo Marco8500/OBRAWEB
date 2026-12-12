@@ -1,7 +1,13 @@
 /* Construeix tot el DOM a partir de window.CONTENT */
 
-const C = window.CONTENT || {};
-const UI = C.interficie || {};
+let C = window.CONTENT || {};
+let UI = C.interficie || {};
+
+/** Substitueix el contingut (p. ex. el guardat en línia) abans de pintar */
+export function setContent(c) {
+  C = c || {};
+  UI = C.interficie || {};
+}
 
 export const esc = (s) =>
   String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));

@@ -1,9 +1,9 @@
 /* Arbres genealògics interactius + zona de comparació */
 import { C, esc, plain, txt, isPending, image } from './render.js';
 
-const P = C.personatges || {};
-const T = P.textosArbre || {};
-const GROUPS = ['republicans', 'franquistes'].filter((k) => P[k] && P[k].arbre);
+let P = {};
+let T = {};
+let GROUPS = [];
 
 const people = new Map(); // id -> { p, group, parent }
 
@@ -139,6 +139,10 @@ function renderCompare(group) {
 }
 
 export function initTrees() {
+  P = C.personatges || {};
+  T = P.textosArbre || {};
+  GROUPS = ['republicans', 'franquistes'].filter((k) => P[k] && P[k].arbre);
+  people.clear();
   GROUPS.forEach((g) => index(P[g].arbre, g));
   GROUPS.forEach((g) => {
     const root = document.querySelector(`[data-tree="${g}"]`);
