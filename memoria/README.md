@@ -6,6 +6,7 @@ Se puede abrir esta carpeta como bóveda de **Obsidian** para ver el gráfico, o
 **Cómo se usa**: ver la sección *Memoria* de [`CLAUDE.md`](../CLAUDE.md). Plantilla para notas nuevas: [[_plantilla]].
 
 ## Decisiones (por qué está hecho así)
+- [[app-modo-duro]] — App personal estricta de hábitos (entrenar, correr, leer) con alarma, excusas obligatorias y parte por WhatsApp. Regla: nunca fallar dos días seguidos.
 - [[calendario-reservas-por-barbero]] — Problema: el primer calendario bloqueaba solo 30 min aunque el servicio durase más, y solo admitía un clien…
 - [[captacion-sectores-que-pagan]] — Buscar leads solo en sectores que pagan (reformas, oficios, fisios, autoescuelas…), sin web o solo redes, móvil, 20+ reseñas y nota 4+; nada de barberías.
 - [[chatbot-con-make]] — El chatbot con IA de la web de OBRAWEB es el escenario de Make "Chatbot web OBRAWEB" (webhook → IA de Make…

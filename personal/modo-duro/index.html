@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modo duro</title>
+<meta name="claude:search" content="Una app personal de hábitos muy estricta: entrenar ciertos días, correr unos kilómetros a la semana y leer cada día. Suena una alarma que no para hasta que sales a entrenar, obliga a escribir la excusa de cada día fallado y prepara un parte semanal por WhatsApp para un amigo. Pantalla oscura con rojo, racha de días y semana en bloques. Parecido a un rastreador de hábitos o una app de disciplina.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#16171a;--card:#212328;--line:#33363d;--ink:#f1ede6;--mute:#a7a39b;--red:#e5383b;--ok:#7fd68a}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.big{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.05;margin:0}
+h1{font-size:clamp(40px,9vw,52px)}
+h2{font-size:28px;margin-bottom:12px}
+.band{padding:22px max(16px,5vw)}
+main{max-width:760px;margin:0 auto}
+header{background:var(--red);color:#fff}
+header .wrap{max-width:760px;margin:0 auto;display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap}
+header p{margin:6px 0 0;font-weight:600}
+.streak{text-align:right}.streak .big{font-size:64px}
+.why{background:#000;color:var(--ink);font-weight:600}
+.why .wrap{max-width:760px;margin:0 auto}
+.alert{background:#3a1012;border:2px solid var(--red);border-radius:14px;padding:14px 16px;margin-bottom:16px;font-weight:600}
+.task{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 14px;align-items:center}
+.task.done{border-color:var(--ok)}
+.task.done .t{color:var(--ok)}
+.task.rest{opacity:.55}
+.t{font-weight:800;font-size:19px}
+.s{color:var(--mute);font-size:14px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;grid-column:1/-1}
+button,.btn{font:inherit;font-weight:800;min-height:46px;padding:0 18px;border-radius:12px;border:0;background:var(--red);color:#fff;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+button.ghost{background:transparent;border:2px solid var(--line);color:var(--ink)}
+button.ok{background:var(--ok);color:#10210f}
+button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:2px}
+input,textarea{font:inherit;font-size:16px;background:#111215;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:46px}
+input[type=number]{width:96px}
+textarea{width:100%;min-height:80px}
+.bar{height:14px;background:#111215;border-radius:8px;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:var(--red)}
+.bar i.full{background:var(--ok)}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.day{background:var(--card);border-radius:10px;padding:8px 4px;text-align:center;font-size:13px;border:2px solid transparent}
+.day b{display:block;font-size:18px}
+.day.ok{background:#1f3a23;color:var(--ok)}
+.day.ko{background:#3a1012;color:#ff9a9b}
+.day.today{border-color:var(--ink)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.stat{background:var(--card);border-radius:14px;padding:12px}
+.stat .big{font-size:34px}
+label{display:block;font-weight:600;margin:12px 0 4px}
+.days{display:flex;gap:6px;flex-wrap:wrap}
+.days label{margin:0;display:flex;align-items:center;gap:4px;background:#111215;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-weight:600}
+dialog{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:18px;max-width:min(560px,94vw);width:100%;padding:20px}
+dialog::backdrop{background:rgba(0,0,0,.75)}
+#ring{position:fixed;inset:0;background:var(--red);color:#fff;display:none;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:24px;z-index:9;gap:18px}
+#ring.on{display:flex;animation:pulse 1s infinite}
+#ring h1{font-size:clamp(48px,14vw,96px)}
+#ring button{background:#fff;color:var(--red);font-size:20px;min-height:60px;padding:0 28px}
+@keyframes pulse{50%{background:#9e1517}}
+@media (prefers-reduced-motion:reduce){#ring.on{animation:none}}
+.foot{color:var(--mute);font-size:14px}
+.hide{display:none}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="wrap">
+    <div>
+      <h1>Modo duro</h1>
+      <p id="date">Hoy</p>
+    </div>
+    <div class="streak"><div class="big" id="streak">0</div><div>días seguidos</div></div>
+  </div>
+</header>
+<div class="band why" id="whyBand"><div class="wrap" id="why">Por qué lo hago: escríbelo en Ajustes.</div></div>
+
+<main class="band">
+  <div id="alerts"></div>
+  <div id="arm" class="alert"><p style="margin:0 0 10px">Las alarmas solo suenan con esta página abierta y después de tocar el botón.</p><button id="armBtn">Activar alarmas</button></div>
+
+  <h2>Hoy</h2>
+  <div id="tasks"></div>
+
+  <h2 style="margin-top:28px">Esta semana</h2>
+  <div class="week" id="week"></div>
+  <div class="stats" id="stats"></div>
+
+  <div class="row" style="margin-top:22px">
+    <a class="btn" id="report" href="#" target="_blank" rel="noopener">Mandar parte por WhatsApp</a>
+    <button class="ghost" id="setBtn">Ajustes</button>
+  </div>
+  <p class="foot" id="sync">Guardando en este navegador…</p>
+</main>
+
+<div id="ring" role="alertdialog" aria-live="assertive">
+  <h1 id="ringT">A ENTRENAR</h1>
+  <p id="ringS" style="font-size:20px;max-width:30ch;margin:0">Esto no para hasta que te muevas.</p>
+  <button id="ringGo">Me voy ya</button>
+  <button id="ringDone">Ya está hecho</button>
+</div>
+
+<dialog id="excuse">
+  <h2>Cuentas pendientes</h2>
+  <p class="s">Fallaste. No pasa nada, pero no se esconde: escribe el porqué de verdad para seguir.</p>
+  <div id="exList"></div>
+  <p class="s" id="exErr"></p>
+  <button id="exSave" style="margin-top:12px">Lo asumo y sigo</button>
+</dialog>
+
+<dialog id="settings">
+  <h2>Ajustes</h2>
+  <form id="setForm">
+    <label for="sWhy">Por qué haces esto (te lo vas a leer cuando falles)</label>
+    <textarea id="sWhy"></textarea>
+    <label>Días de entreno</label>
+    <div class="days" id="sDays"></div>
+    <label for="sHour">Hora de entrenar (salta la alarma)</label>
+    <input id="sHour" type="time">
+    <label for="sMin">Minutos de entreno</label>
+    <input id="sMin" type="number" min="5" step="5">
+    <label for="sKm">Kilómetros a correr por semana</label>
+    <input id="sKm" type="number" min="0" step="0.5">
+    <label for="sBook">Libro</label>
+    <input id="sBook" type="text" style="width:100%">
+    <label for="sPages">Páginas al día</label>
+    <input id="sPages" type="number" min="1">
+    <label for="sRead">Hora límite de lectura (salta la alarma)</label>
+    <input id="sRead" type="time">
+    <label for="sBuddy">WhatsApp de quien te vigila (con prefijo, ej. 34600000000)</label>
+    <input id="sBuddy" type="tel" inputmode="numeric" style="width:100%">
+    <label for="sPen">Si fallo la semana, le debo…</label>
+    <input id="sPen" type="text" style="width:100%" placeholder="ej. una cena">
+    <div class="row" style="margin-top:18px">
+      <button type="submit">Guardar</button>
+      <button type="button" class="ghost" id="setClose">Cerrar</button>
+    </div>
+  </form>
+</dialog>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const DN=['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'];
+const pad=n=>String(n).padStart(2,'0');
+const key=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const parse=k=>{const[a,b,c]=k.split('-').map(Number);return new Date(a,b-1,c)};
+const addD=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const monday=d=>addD(d,-((d.getDay()+6)%7));
+const today=()=>{const d=new Date();d.setHours(0,0,0,0);return d};
+
+const DEF={why:'',days:[1,3,5],hour:'19:00',min:45,km:10,book:'',pages:10,read:'22:30',buddy:'',pen:'',start:key(today())};
+let cfg={...DEF};let days={};let db=null,col=null;
+
+/* ---------- guardar ---------- */
+function local(){try{localStorage.setItem('mododuro',JSON.stringify({cfg,days}))}catch(e){}}
+try{const s=JSON.parse(localStorage.getItem('mododuro')||'null');if(s){cfg={...DEF,...s.cfg};days=s.days||{}}}catch(e){}
+function saveCfg(){local();if(col)col.doc('cfg').set(cfg).catch(()=>{})}
+function saveDay(k){local();if(col)col.doc('d'+k).set(days[k]).catch(()=>{})}
+const day=k=>days[k]||(days[k]={d:k,train:false,km:0,pages:0,ex:''});
+
+/* ---------- reglas ---------- */
+const trainDay=d=>cfg.days.includes(d.getDay());
+const started=d=>key(d)>=cfg.start;
+function weekKm(d){let s=0,m=monday(d);for(let i=0;i<7;i++)s+=+(days[key(addD(m,i))]?.km||0);return Math.round(s*10)/10}
+function dayOk(d){const r=days[key(d)]||{};if(trainDay(d)&&!r.train)return false;if((r.pages||0)<cfg.pages)return false;
+  if(d.getDay()===0&&weekKm(d)<cfg.km)return false;return true}
+function streak(){let n=0,d=today();if(dayOk(d))n++;d=addD(d,-1);while(started(d)&&dayOk(d)){n++;d=addD(d,-1)}return n}
+function missed(){const out=[];let d=addD(today(),-1);for(let i=0;i<14&&started(d);i++,d=addD(d,-1)){if(!dayOk(d)&&!(days[key(d)]?.ex))out.push(new Date(d))}return out.reverse()}
+function why(d){const r=days[key(d)]||{},m=[];if(trainDay(d)&&!r.train)m.push('no entrenaste');if((r.pages||0)<cfg.pages)m.push('leíste '+(r.pages||0)+' de '+cfg.pages+' páginas');
+  if(d.getDay()===0&&weekKm(d)<cfg.km)m.push('corriste '+weekKm(d)+' de '+cfg.km+' km esa semana');return m.join(', ')}
+
+/* ---------- pintar ---------- */
+function render(){
+  const t=today(),k=key(t),r=day(k);
+  $('#date').textContent=t.toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'});
+  $('#streak').textContent=streak();
+  $('#why').textContent=cfg.why?'Por qué lo hago: '+cfg.why:'Por qué lo hago: escríbelo en Ajustes. Lo vas a necesitar.';
+  const y=addD(t,-1),al=[];
+  if(started(y)&&!dayOk(y))al.push('Ayer fallaste. Hoy no se negocia: fallar un día es humano, dos seguidos no.');
+  const left=cfg.km-weekKm(t),dl=7-((t.getDay()+6)%7);
+  if(left>0&&dl<=3)al.push('Te quedan '+Math.round(left*10)/10+' km y '+dl+(dl==1?' día':' días')+' para cerrar la semana.');
+  $('#alerts').innerHTML=al.map(a=>'<div class="alert">'+esc(a)+'</div>').join('');
+
+  const tr=trainDay(t),rd=(r.pages||0)>=cfg.pages,wk=weekKm(t),kmOk=wk>=cfg.km;
+  $('#tasks').innerHTML=
+  `<div class="task ${tr?(r.train?'done':''):'rest'}"><div><div class="t">Entrenar ${esc(cfg.min)} min</div><div class="s">${tr?(r.train?'Hecho. Así se hace.':'Hoy toca, a las '+esc(cfg.hour)+'.'):'Hoy descansas.'}</div></div>
+    ${tr?`<button id="bTrain" class="${r.train?'ghost':'ok'}">${r.train?'Deshacer':'Hecho'}</button>`:''}</div>
+   <div class="task ${kmOk?'done':''}"><div><div class="t">Correr ${esc(cfg.km)} km esta semana</div><div class="s">Llevas ${esc(wk)} km${kmOk?'. Semana cumplida.':', te faltan '+esc(Math.round((cfg.km-wk)*10)/10)+'.'}</div>
+    <div class="bar"><i class="${kmOk?'full':''}" style="width:${Math.min(100,cfg.km?wk/cfg.km*100:100)}%"></i></div></div><span></span>
+    <div class="row"><input id="iKm" type="number" min="0" step="0.1" inputmode="decimal" placeholder="km" aria-label="Kilómetros de hoy"><button id="bKm" class="ghost">Sumar km de hoy</button>${r.km?`<span class="s">Hoy: ${esc(r.km)} km</span>`:''}</div></div>
+   <div class="task ${rd?'done':''}"><div><div class="t">Leer ${esc(cfg.pages)} páginas</div><div class="s">${cfg.book?esc(cfg.book)+'. ':''}Hoy: ${esc(r.pages||0)} de ${esc(cfg.pages)}. Límite ${esc(cfg.read)}.</div></div><span></span>
+    <div class="row"><input id="iPg" type="number" min="0" inputmode="numeric" placeholder="págs" aria-label="Páginas leídas"><button id="bPg" class="ghost">Sumar páginas</button></div></div>`;
+
+  const m=monday(t);let w='';let okN=0,past=0;
+  for(let i=0;i<7;i++){const d=addD(m,i),kk=key(d),fut=d>t,isT=kk===k;let c='';
+    if(!fut&&started(d)&&!isT){past++;if(dayOk(d)){c='ok';okN++}else c='ko'}
+    if(isT&&dayOk(d))c='ok';
+    w+=`<div class="day ${c} ${isT?'today':''}">${DN[d.getDay()]}<b>${d.getDate()}</b>${days[kk]?.train?'E':''}${(days[kk]?.pages||0)>=cfg.pages?' L':''}</div>`}
+  $('#week').innerHTML=w;
+  let tw=0,tn=0,rdN=0;for(let i=0;i<7;i++){const d=addD(m,i);if(trainDay(d)){tn++;if(days[key(d)]?.train)tw++}if((days[key(d)]?.pages||0)>=cfg.pages)rdN++}
+  $('#stats').innerHTML=[[tw+'/'+tn,'entrenos'],[wk+'/'+cfg.km,'km'],[rdN+'/7','días leyendo']].map(([a,b])=>`<div class="stat"><div class="big">${esc(a)}</div><div class="s">${b}</div></div>`).join('');
+
+  const fail=tw<tn||wk<cfg.km||rdN<7;
+  let msg=`Parte de la semana (desde el ${m.getDate()}/${m.getMonth()+1}): entrené ${tw} de ${tn} días, corrí ${wk} de ${cfg.km} km y leí ${rdN} de 7 días.`;
+  msg+=fail?(cfg.pen?` No he cumplido, así que te debo ${cfg.pen}.`:' No he cumplido. Échame la bronca.'):' Semana cumplida.';
+  const ph=String(cfg.buddy||'').replace(/\D/g,'');
+  $('#report').href='https://wa.me/'+ph+'?text='+encodeURIComponent(msg);
+
+  $('#bTrain')?.addEventListener('click',()=>{r.train=!r.train;if(r.train)stopRing();saveDay(k);render()});
+  $('#bKm').addEventListener('click',()=>{const v=parseFloat($('#iKm').value);if(v>0){r.km=Math.round(((r.km||0)+v)*10)/10;saveDay(k);render()}});
+  $('#bPg').addEventListener('click',()=>{const v=parseInt($('#iPg').value);if(v>0){r.pages=(r.pages||0)+v;if(r.pages>=cfg.pages)stopRing();saveDay(k);render()}});
+  checkExcuses();
+}
+
+/* ---------- excusas obligatorias ---------- */
+function checkExcuses(){
+  const ms=missed(),dlg=$('#excuse');
+  if(!ms.length){if(dlg.open)dlg.close();return}
+  if(dlg.open)return;
+  $('#exList').innerHTML=ms.map((d,i)=>`<label for="ex${i}">${esc(d.toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'}))}: ${esc(why(d))}</label><textarea id="ex${i}" data-k="${key(d)}"></textarea>`).join('');
+  $('#exErr').textContent='';dlg.showModal();
+}
+$('#excuse').addEventListener('cancel',e=>e.preventDefault());
+$('#exSave').addEventListener('click',()=>{
+  const ts=[...document.querySelectorAll('#exList textarea')];
+  if(ts.some(t=>t.value.trim().length<15)){$('#exErr').textContent='Una línea de verdad por cada día. Mínimo 15 letras.';return}
+  ts.forEach(t=>{const r=day(t.dataset.k);r.ex=t.value.trim();saveDay(t.dataset.k)});
+  $('#excuse').close();render();
+});
+
+/* ---------- alarma ---------- */
+let ac=null,beep=null,snooze=0,armed=false;
+$('#armBtn').addEventListener('click',()=>{try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();armed=true;
+  $('#arm').innerHTML='Alarmas activadas. No cierres la pestaña.';tone()}catch(e){$('#arm').textContent='Este navegador no deja sonar la alarma.'}});
+function tone(){if(!ac)return;const o=ac.createOscillator(),g=ac.createGain();o.type='square';o.frequency.value=880;g.gain.value=.25;o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+.35)}
+function ring(title,sub){$('#ringT').textContent=title;$('#ringS').textContent=sub;$('#ring').classList.add('on');
+  if(!beep)beep=setInterval(()=>{tone();try{navigator.vibrate&&navigator.vibrate(400)}catch(e){}},900)}
+function stopRing(){$('#ring').classList.remove('on');clearInterval(beep);beep=null}
+function tick(){
+  const now=new Date(),t=today(),r=day(key(t)),hm=pad(now.getHours())+':'+pad(now.getMinutes());
+  if(Date.now()<snooze)return;
+  if(trainDay(t)&&!r.train&&hm>=cfg.hour)return ring('A ENTRENAR',cfg.why||'Esto no para hasta que te muevas.');
+  if((r.pages||0)<cfg.pages&&hm>=cfg.read)return ring('A LEER',`Te faltan ${cfg.pages-(r.pages||0)} páginas. Es poco. Venga.`);
+  stopRing();
+}
+$('#ringGo').addEventListener('click',()=>{stopRing();snooze=Date.now()+20*60*1000});
+$('#ringDone').addEventListener('click',()=>{const t=today(),r=day(key(t));const hm=pad(new Date().getHours())+':'+pad(new Date().getMinutes());
+  if(trainDay(t)&&!r.train&&hm>=cfg.hour)r.train=true;else if((r.pages||0)<cfg.pages)r.pages=cfg.pages;saveDay(key(t));stopRing();render()});
+setInterval(tick,15000);
+let lastDay=key(today());setInterval(()=>{if(key(today())!==lastDay){lastDay=key(today());render()}},60000);
+
+/* ---------- ajustes ---------- */
+$('#sDays').innerHTML=[1,2,3,4,5,6,0].map(i=>`<label><input type="checkbox" value="${i}" id="sd${i}" style="min-height:0">${DN[i]}</label>`).join('');
+function openSet(){$('#sWhy').value=cfg.why;[0,1,2,3,4,5,6].forEach(i=>$('#sd'+i).checked=cfg.days.includes(i));
+  $('#sHour').value=cfg.hour;$('#sMin').value=cfg.min;$('#sKm').value=cfg.km;$('#sBook').value=cfg.book;$('#sPages').value=cfg.pages;$('#sRead').value=cfg.read;$('#sBuddy').value=cfg.buddy;$('#sPen').value=cfg.pen;$('#settings').showModal()}
+$('#setBtn').addEventListener('click',openSet);
+$('#setClose').addEventListener('click',()=>$('#settings').close());
+$('#setForm').addEventListener('submit',e=>{e.preventDefault();
+  cfg={...cfg,why:$('#sWhy').value.trim(),days:[0,1,2,3,4,5,6].filter(i=>$('#sd'+i).checked),hour:$('#sHour').value||'19:00',min:+$('#sMin').value||30,
+    km:+$('#sKm').value||0,book:$('#sBook').value.trim(),pages:+$('#sPages').value||1,read:$('#sRead').value||'22:30',buddy:$('#sBuddy').value.trim(),pen:$('#sPen').value.trim()};
+  saveCfg();$('#settings').close();render()});
+
+render();tick();
+
+/* ---------- datos en la cuenta (móvil y ordenador) ---------- */
+(async()=>{
+  try{
+    const c=window.claude;if(!c?.use){$('#sync').textContent='Guardado solo en este navegador.';return}
+    const [d,u]=await Promise.all([c.use('db'),c.use('user')]);
+    if(!d||!u){$('#sync').textContent='Guardado solo en este navegador.';return}
+    const id=await u.id();db=d;col=db.collection('data/users/'+id);
+    const timer=setTimeout(()=>{$('#sync').textContent='No responde la nube; sigo guardando en este navegador.'},10000);
+    col.onSnapshot(snap=>{
+      clearTimeout(timer);
+      if(snap.metadata?.fromCache)return;
+      const fresh={};let gotCfg=false;
+      snap.docs.forEach(s=>{const v=s.data();if(s.id==='cfg'){cfg={...DEF,...v};gotCfg=true}else if(v?.d)fresh[v.d]={...v}});
+      if(!gotCfg&&!snap.docs.length){col.doc('cfg').set(cfg).catch(()=>{});Object.keys(days).forEach(k=>col.doc('d'+k).set(days[k]).catch(()=>{}))}
+      else days={...days,...fresh};
+      local();$('#sync').textContent='Guardado en tu cuenta: lo ves igual en el móvil y en el ordenador.';
+      if(!$('#settings').open)render();
+    },()=>{clearTimeout(timer);$('#sync').textContent='Guardado solo en este navegador.'});
+  }catch(e){$('#sync').textContent='Guardado solo en este navegador.'}
+})();
+}
+</script>
+</body>
+</html>
