@@ -136,6 +136,8 @@ dialog::backdrop{background:rgba(0,0,0,.75)}
     <div class="cs" id="cStreak">0 días seguidos</div>
     <p id="cWhy">Fallar un día es humano. Dos seguidos, no.</p>
     <button id="cGo">Vamos</button>
+    <button id="cInst" class="ghost hide">Instalar en el móvil</button>
+    <p id="cHint" class="hide" style="font-size:15px">Para tenerla con su icono: ábrela en Chrome, toca los tres puntos y elige "Instalar aplicación".</p>
   </div>
 </div>
 
@@ -328,6 +330,12 @@ if('serviceWorker' in navigator&&location.protocol==='https:'&&!location.hostnam
 function coverTxt(){const n=streak();$('#cStreak').textContent=n+(n==1?' día seguido':' días seguidos');
   $('#cWhy').textContent=cfg.why||'Fallar un día es humano. Dos seguidos, no.'}
 coverTxt();
+let instEv=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e;$('#cInst').classList.remove('hide');$('#cHint').classList.add('hide')});
+$('#cInst').addEventListener('click',async()=>{if(!instEv)return;instEv.prompt();try{await instEv.userChoice}catch(e){}instEv=null;$('#cInst').classList.add('hide')});
+window.addEventListener('appinstalled',()=>$('#cInst').classList.add('hide'));
+const standalone=matchMedia('(display-mode: standalone)').matches;
+if(!standalone&&!location.hostname.endsWith('claude.ai')&&location.protocol==='https:')setTimeout(()=>{if(!instEv)$('#cHint').classList.remove('hide')},2500);
 $('#cGo').addEventListener('click',()=>{$('#cover').classList.add('out');checkExcuses()});
 
 /* ---------- datos en la cuenta (móvil y ordenador) ---------- */
