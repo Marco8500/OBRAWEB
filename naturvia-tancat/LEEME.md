@@ -14,3 +14,7 @@ Pendiente de completar por el equipo:
 ## Presentación
 - `presentacion_TANCAT.pptx`: 16 diapositivas editables (Canva: Crear diseño → Importar archivo). Notas del orador con el reparto Lautaro / Joan / Marco.
 - `presentacion/`: generador (`build_pptx.js`, pptxgenjs) e imágenes PNG usadas.
+- `presentacion_visual_TANCAT.pptx`: versión corta de 10 diapositivas, muy visual y con poco texto (el discurso va en las notas del orador). Generador: `presentacion/build_visual.js`.
+
+## Versión solo texto
+- `informe_solo_texto.docx` / `.pdf`: el informe completo en texto negro, sin imágenes ni colores (las tablas pasan a listas). Generador: `texto/html2docx.py`.
