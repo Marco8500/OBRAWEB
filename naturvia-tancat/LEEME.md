@@ -19,3 +19,6 @@ Pendiente de completar por el equipo:
 ## Versión solo texto
 - `informe_solo_texto.docx` / `.pdf`: el informe completo en texto negro, sin imágenes ni colores (las tablas pasan a listas). Generador: `texto/html2docx.py`.
 - `presentacion_canva_TANCAT.pptx` (+ `.pdf`): versión estilo Canva, 13 diapositivas con foto real de l'Albufera a sangre, bloques de color y poco texto. Generador: `presentacion/build_canva.js`. Foto: Fabio Gagliardi, CC BY-SA 4.0 (Wikimedia Commons).
+
+## Vídeo
+- `video_TANCAT.mp4`: anuncio de lanzamiento de 50 s, 1080p, con música original sintetizada. Se genera con `video/video.html` (animaciones), `video/render.js` (fotogramas), `video/musica.py` y ffmpeg.

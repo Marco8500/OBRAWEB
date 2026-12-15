@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<style>
+  @font-face{font-family:'Inter Display';src:local('Inter Display')}
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:1920px;height:1080px;overflow:hidden;background:#000;font-family:'Inter',sans-serif}
+  .scene{position:absolute;inset:0;overflow:hidden;opacity:0}
+  .abs{position:absolute}
+  .h{font-family:'Inter Display','Inter',sans-serif;font-weight:800;letter-spacing:-1px}
+  .photo{position:absolute;inset:0;background-size:cover;background-position:center}
+  .shade{position:absolute;inset:0}
+  .credit{position:absolute;right:36px;bottom:22px;font-size:15px;color:rgba(255,255,255,.75)}
+  .num{width:84px;height:84px;border-radius:50%;background:#F28C28;color:#1E2326;font:800 40px 'Inter Display';display:flex;align-items:center;justify-content:center}
+</style></head>
+<body>
+
+<!-- 1 · Albufera -->
+<div class="scene" id="s1" style="background:#000">
+  <div class="photo" id="p1" style="background-image:url(../presentacion/png/foto_albufera_169.jpg)"></div>
+  <div class="shade" style="background:linear-gradient(90deg,rgba(14,40,40,.75),rgba(14,40,40,.1) 70%)"></div>
+  <div class="abs h" id="t1a" style="left:140px;top:390px;font-size:72px;color:#fff;width:1100px;line-height:1.1">En l'Albufera, los tancats<br>retienen el agua.</div>
+  <div class="abs" id="t1b" style="left:140px;top:600px;font-size:44px;color:#F28C28;font-weight:600">¿Y tu botella?</div>
+  <div class="credit">Foto: Fabio Gagliardi · CC BY-SA 4.0 · Wikimedia Commons</div>
+</div>
+
+<!-- 2 · Problema -->
+<div class="scene" id="s2" style="background:#1E2326">
+  <div class="abs" id="b2" style="left:250px;top:150px;width:780px;height:780px;border-radius:50%;background:#F4EFE6;display:flex;align-items:center;justify-content:center">
+    <img src="build/hydro.svg" style="height:640px">
+  </div>
+  <div class="abs h" id="t2" style="left:1150px;top:150px;font-size:60px;color:#fff">Hydro tiene un problema</div>
+  <div class="abs" id="k1" style="left:1150px;top:300px"><span class="h" style="font-size:120px;color:#F28C28">38 %</span><div style="font-size:34px;color:#F4EFE6">ha sufrido fugas en la mochila</div></div>
+  <div class="abs" id="k2" style="left:1150px;top:520px"><span class="h" style="font-size:120px;color:#F28C28">76 %</span><div style="font-size:34px;color:#F4EFE6">quiere limpiarla fácil</div></div>
+  <div class="abs" id="k3" style="left:1150px;top:740px"><span class="h" style="font-size:120px;color:#F28C28">160 g</span><div style="font-size:34px;color:#F4EFE6">demasiado pesada</div></div>
+</div>
+
+<!-- 3 · Marca -->
+<div class="scene" id="s3" style="background:#0E5A57">
+  <img class="abs" id="sym" src="../assets/simbolo.svg" style="left:760px;top:240px;width:400px">
+  <div class="abs" id="logo3wrap" style="left:460px;top:350px;width:1000px;height:300px;overflow:hidden">
+    <img id="logo3" src="../assets/logo_neg.svg" style="width:1000px">
+  </div>
+  <div class="abs" id="slog3" style="left:0;width:1920px;top:740px;text-align:center;font-size:48px;font-style:italic;color:#F28C28;font-weight:600">Tanca bé. Es neteja fàcil.</div>
+</div>
+
+<!-- 4 · Presentamos -->
+<div class="scene" id="s4" style="background:#F4EFE6">
+  <div class="abs" style="left:960px;top:880px;width:520px;height:60px;margin-left:-60px;border-radius:50%;background:radial-gradient(rgba(0,0,0,.18),rgba(0,0,0,0) 70%)" id="sh4"></div>
+  <img class="abs" id="bot4" src="build/tancat.svg" style="left:1060px;top:120px;height:800px">
+  <div class="abs" id="t4a" style="left:160px;top:330px;font-size:44px;color:#5B6468;font-weight:600">Presentamos</div>
+  <div class="abs h" id="t4b" style="left:160px;top:390px;font-size:150px;color:#0E5A57;letter-spacing:4px">TANCAT</div>
+  <div class="abs" id="t4c" style="left:166px;top:590px;font-size:44px;color:#1E2326">La botella que cierra de verdad.</div>
+  <div class="abs" id="t4d" style="left:166px;top:670px;font-size:32px;color:#F28C28;font-weight:700">750 ml · de NATURVIA</div>
+</div>
+
+<!-- 5 · Mejoras -->
+<div class="scene" id="s5" style="background:#F4EFE6">
+  <img class="abs" id="bot5" src="build/tancat.svg" style="left:260px;top:120px;height:800px">
+  <div class="abs" id="glow" style="left:330px;top:120px;width:300px;height:170px;border-radius:40px;border:6px solid #F28C28"></div>
+  <div class="abs" id="f1" style="left:880px;top:170px;display:flex;gap:36px;align-items:center"><div class="num">1</div><div><div class="h" style="font-size:56px;color:#0E5A57">Doble junta + pestillo</div><div style="font-size:30px;color:#1E2326">Un anillo naranja avisa si no está bien cerrada</div></div></div>
+  <div class="abs" id="f2" style="left:880px;top:360px;display:flex;gap:36px;align-items:center"><div class="num">2</div><div><div class="h" style="font-size:56px;color:#0E5A57">Boca ancha de 56 mm</div><div style="font-size:30px;color:#1E2326">Cabe la mano o un cepillo</div></div></div>
+  <div class="abs" id="f3" style="left:880px;top:550px;display:flex;gap:36px;align-items:center"><div class="num">3</div><div><div class="h" style="font-size:56px;color:#0E5A57">4 piezas · lavavajillas</div><div style="font-size:30px;color:#1E2326">Se desmonta sin herramientas</div></div></div>
+  <div class="abs" id="f4" style="left:880px;top:740px;display:flex;gap:36px;align-items:center"><div class="num">4</div><div><div class="h" style="font-size:56px;color:#0E5A57">≈ 120 g</div><div style="font-size:30px;color:#1E2326">antes 160 g · copoliéster sin bisfenoles</div></div></div>
+</div>
+
+<!-- 6 · Envase -->
+<div class="scene" id="s6" style="background:#ffffff">
+  <img class="abs" id="tagf" src="../presentacion/png/tag_front.png" style="left:180px;top:110px;height:860px">
+  <img class="abs" id="tagb" src="../presentacion/png/tag_back.png" style="left:640px;top:110px;height:860px">
+  <div class="abs h" id="t6a" style="left:1170px;top:330px;font-size:84px;color:#0E5A57;line-height:1.05">Adiós faja.<br>Hola etiqueta.</div>
+  <div class="abs" id="t6b" style="left:1175px;top:560px;font-size:38px;color:#1E2326;width:640px;line-height:1.3">Pruébala en la tienda sin abrir nada. Cartón al contenedor azul.</div>
+</div>
+
+<!-- 7 · Greenwashing -->
+<div class="scene" id="s7" style="background:#000">
+  <div class="photo" id="p7" style="background-image:url(../presentacion/png/foto_albufera_cielo.jpg)"></div>
+  <div class="shade" style="background:rgba(20,26,28,.62)"></div>
+  <div class="abs" style="left:0;width:1920px;top:330px;text-align:center">
+    <span class="h" id="g1" style="position:relative;display:inline-block;font-size:130px;color:#fff">«100 % ecológico»<span id="strike" style="position:absolute;left:-10px;top:52%;height:12px;width:0;background:#F28C28;border-radius:6px"></span></span>
+  </div>
+  <div class="abs" id="g2" style="left:0;width:1920px;top:600px;text-align:center;font-size:54px;color:#F28C28;font-weight:700">Solo diremos lo que podemos demostrar.</div>
+  <div class="credit">Foto: Fabio Gagliardi · CC BY-SA 4.0 · Wikimedia Commons</div>
+</div>
+
+<!-- 8 · Cierre -->
+<div class="scene" id="s8" style="background:#0E5A57">
+  <img class="abs" id="logo8" src="../assets/logo_neg.svg" style="left:460px;top:250px;width:1000px">
+  <div class="abs" id="t8a" style="left:0;width:1920px;top:640px;text-align:center;font-size:56px;font-style:italic;color:#F28C28;font-weight:600">Tanca bé. Es neteja fàcil.</div>
+  <div class="abs" id="t8b" style="left:0;width:1920px;top:740px;text-align:center;font-size:32px;color:#F4EFE6">Próximamente · prototipo conceptual</div>
+  <div class="abs" id="t8c" style="left:0;width:1920px;top:960px;text-align:center;font-size:22px;color:rgba(244,239,230,.75)">Proyecto NATURVIA · Ficha 07 · Lautaro · Joan · Marco</div>
+</div>
+
+<script>
+const DUR = 50;
+const $ = id => document.getElementById(id);
+const E = 'cubic-bezier(.2,.7,.2,1)';
+function scene(id, a, b, fade = 0.6) {
+  const d = b - a;
+  $(id).animate([{ opacity: 0, offset: 0 }, { opacity: 1, offset: fade / d }, { opacity: 1, offset: 1 - fade / d }, { opacity: 0, offset: 1 }],
+    { delay: a * 1000, duration: d * 1000, fill: 'both' });
+}
+function anim(id, frames, start, dur = 0.9, easing = E) {
+  $(id).animate(frames, { delay: start * 1000, duration: dur * 1000, fill: 'both', easing });
+}
+const up = [{ opacity: 0, transform: 'translateY(40px)' }, { opacity: 1, transform: 'translateY(0)' }];
+const left = [{ opacity: 0, transform: 'translateX(-60px)' }, { opacity: 1, transform: 'translateX(0)' }];
+const fade = [{ opacity: 0 }, { opacity: 1 }];
+
+// 1
+scene('s1', 0, 6.2, 0.8);
+anim('p1', [{ transform: 'scale(1.0)' }, { transform: 'scale(1.12) translateX(-30px)' }], 0, 6.6, 'linear');
+anim('t1a', up, 0.8, 1.2); anim('t1b', up, 3.0, 1.0);
+// 2
+scene('s2', 5.6, 11.2);
+anim('b2', [{ opacity: 0, transform: 'scale(.9)' }, { opacity: 1, transform: 'scale(1)' }], 5.8, 1.2);
+anim('t2', up, 6.1); anim('k1', left, 6.9); anim('k2', left, 7.9); anim('k3', left, 8.9);
+// 3
+scene('s3', 10.6, 16.0);
+anim('sym', [{ opacity: 0, transform: 'scale(.4) rotate(-90deg)' }, { opacity: 1, transform: 'scale(1) rotate(0)' }], 10.9, 1.3);
+anim('sym', [{ opacity: 1 }, { opacity: 0 }], 12.6, 0.5, 'linear');
+anim('logo3', [{ opacity: 0, transform: 'translateY(60px)' }, { opacity: 1, transform: 'translateY(0)' }], 12.8, 1.0);
+anim('slog3', up, 13.9);
+// 4
+scene('s4', 15.5, 21.5);
+anim('bot4', [{ opacity: 0, transform: 'translateY(300px)' }, { opacity: 1, transform: 'translateY(0)' }], 15.8, 1.6);
+anim('sh4', fade, 16.6, 1.0);
+anim('t4a', up, 16.4); anim('t4b', up, 16.8); anim('t4c', up, 17.8); anim('t4d', up, 18.6);
+// 5
+scene('s5', 21.0, 33.4);
+anim('bot5', [{ opacity: 0, transform: 'translateX(-80px)' }, { opacity: 1, transform: 'translateX(0)' }], 21.2, 1.0);
+anim('glow', [{ opacity: 0, transform: 'scale(1.2)' }, { opacity: 1, transform: 'scale(1)', offset: .3 }, { opacity: 1, offset: .8 }, { opacity: 0 }], 21.8, 2.8);
+anim('f1', left, 21.8); anim('f2', left, 24.6); anim('f3', left, 27.4); anim('f4', left, 30.2);
+// 6
+scene('s6', 32.9, 38.8);
+anim('tagf', [{ opacity: 0, transform: 'translateY(-200px) rotate(-6deg)' }, { opacity: 1, transform: 'translateY(0) rotate(0)' }], 33.2, 1.3);
+anim('tagb', [{ opacity: 0, transform: 'translateY(-200px) rotate(6deg)' }, { opacity: 1, transform: 'translateY(0) rotate(0)' }], 33.6, 1.3);
+anim('t6a', up, 34.3); anim('t6b', up, 35.4);
+// 7
+scene('s7', 38.3, 44.0);
+anim('p7', [{ transform: 'scale(1.1)' }, { transform: 'scale(1.0)' }], 38.3, 6.0, 'linear');
+anim('g1', up, 38.8);
+anim('strike', [{ width: '0px' }, { width: 'calc(100% + 20px)' }], 40.0, 0.7, 'ease-in-out');
+anim('g2', up, 41.0);
+// 8
+scene('s8', 43.5, 50.0, 0.8);
+anim('logo8', [{ opacity: 0, transform: 'scale(.85)' }, { opacity: 1, transform: 'scale(1)' }], 43.9, 1.3);
+anim('t8a', up, 45.0); anim('t8b', up, 45.9); anim('t8c', fade, 46.8);
+
+const all = document.getAnimations();
+all.forEach(a => a.pause());
+window.seek = t => { all.forEach(a => a.currentTime = t * 1000); };
+window.DUR = DUR;
+window.seek(0);
+</script>
+</body></html>
