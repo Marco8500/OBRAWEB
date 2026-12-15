@@ -11,8 +11,8 @@
  <rect x="0" y="10" width="150" height="118" fill="#d9c3a0" stroke="#8a7457"/>
  <line x1="0" y1="22" x2="150" y2="22" stroke="#8a7457" stroke-dasharray="3 2"/>
  <text x="75" y="58" text-anchor="middle" font-size="12" font-weight="800" fill="#1E2326">TANCAT 750 ml</text>
- <text x="75" y="71" text-anchor="middle" font-size="7" fill="#1E2326">12 unidades · ref. TC-750 [simulada]</text>
- <text x="75" y="82" text-anchor="middle" font-size="5.6" fill="#1E2326">Lote L-0000 [simulado] · ≈1,9 kg [estimado]</text>
+ <text x="75" y="71" text-anchor="middle" font-size="7" fill="#1E2326">12 unidades · ref. TC-750</text>
+ <text x="75" y="82" text-anchor="middle" font-size="5.6" fill="#1E2326">Lote: ver etiqueta · ≈1,9 kg</text>
  <path d="M18,94 l6,-10 l6,10 m-6,-10 v18 M38,94 l6,-10 l6,10 m-6,-10 v18" stroke="#1E2326" fill="none" stroke-width="1.4"/>
  <text x="56" y="104" font-size="5.6" fill="#1E2326">Este lado arriba</text>
  <text x="96" y="98" font-size="5.6" fill="#1E2326">Caja → papel-cartón</text>
@@ -21,6 +21,6 @@
 </g>
 <g transform="translate(20,195)" font-size="7" fill="#1E2326">
  <text><tspan font-weight="700">Material:</tspan> cartón ondulado canal B de fibra reciclada · 1 tinta base agua · cinta de papel engomado.</text>
- <text y="12"><tspan font-weight="700">Terciario:</tspan> palé europeo reutilizable 1200 × 800 mm · film estirable reciclable</text><text y="22">o flejes reutilizables, según acuerdo con el transportista [pendiente].</text>
+ <text y="12"><tspan font-weight="700">Terciario:</tspan> palé europeo reutilizable 1200 × 800 mm · film estirable reciclable</text><text y="22">o flejes reutilizables, según acuerdo con el transportista.</text>
 </g>
 </svg>

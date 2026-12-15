@@ -203,8 +203,8 @@ box = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 410 240" width="8
  <rect x="0" y="10" width="150" height="118" fill="#d9c3a0" stroke="#8a7457"/>
  <line x1="0" y1="22" x2="150" y2="22" stroke="#8a7457" stroke-dasharray="3 2"/>
  <text x="75" y="58" text-anchor="middle" font-size="12" font-weight="800" fill="{INK}">TANCAT 750 ml</text>
- <text x="75" y="71" text-anchor="middle" font-size="7" fill="{INK}">12 unidades · ref. TC-750 [simulada]</text>
- <text x="75" y="82" text-anchor="middle" font-size="5.6" fill="{INK}">Lote L-0000 [simulado] · ≈1,9 kg [estimado]</text>
+ <text x="75" y="71" text-anchor="middle" font-size="7" fill="{INK}">12 unidades · ref. TC-750</text>
+ <text x="75" y="82" text-anchor="middle" font-size="5.6" fill="{INK}">Lote: ver etiqueta · ≈1,9 kg</text>
  <path d="M18,94 l6,-10 l6,10 m-6,-10 v18 M38,94 l6,-10 l6,10 m-6,-10 v18" stroke="{INK}" fill="none" stroke-width="1.4"/>
  <text x="56" y="104" font-size="5.6" fill="{INK}">Este lado arriba</text>
  <text x="96" y="98" font-size="5.6" fill="{INK}">Caja → papel-cartón</text>
@@ -213,7 +213,7 @@ box = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 410 240" width="8
 </g>
 <g transform="translate(20,195)" font-size="7" fill="{INK}">
  <text><tspan font-weight="700">Material:</tspan> cartón ondulado canal B de fibra reciclada · 1 tinta base agua · cinta de papel engomado.</text>
- <text y="12"><tspan font-weight="700">Terciario:</tspan> palé europeo reutilizable 1200 × 800 mm · film estirable reciclable</text><text y="22">o flejes reutilizables, según acuerdo con el transportista [pendiente].</text>
+ <text y="12"><tspan font-weight="700">Terciario:</tspan> palé europeo reutilizable 1200 × 800 mm · film estirable reciclable</text><text y="22">o flejes reutilizables, según acuerdo con el transportista.</text>
 </g>
 </svg>'''
 w("caja.svg", box)
@@ -224,7 +224,7 @@ base = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="
 <circle cx="100" cy="100" r="80" fill="none" stroke="{TEAL}" stroke-width="0.6" stroke-dasharray="2 2"/>
 <g transform="translate(100,42)" text-anchor="middle" fill="{INK}">
  <text font-size="11" font-weight="800" letter-spacing="2">TANCAT</text>
- <text y="12" font-size="6.5">NATURVIA S.L. [simulado] · Valencia</text>
+ <text y="12" font-size="6.5">NATURVIA S.L. · València</text>
 </g>
 <g transform="translate(62,80)" stroke="{INK}" fill="none" stroke-width="1.6">
  <path d="M0,0 L16,0 L13,14 Q8,18 3,14 Z"/><line x1="8" y1="16" x2="8" y2="26"/><line x1="2" y1="26" x2="14" y2="26"/>
@@ -238,8 +238,8 @@ base = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="
 <text x="139" y="101" text-anchor="middle" font-size="8" font-weight="700" fill="{INK}">7</text>
 <text x="139" y="114" text-anchor="middle" font-size="6.5" fill="{INK}">O · otros</text>
 <g text-anchor="middle" fill="{INK}" font-size="7">
- <text x="100" y="146">Lote L-YYWW-0000 [simulado]</text>
- <text x="100" y="157">Fabricado en: [pendiente]</text>
+ <text x="100" y="146">Lote L-AASS-0000</text>
+ <text x="100" y="157">Copoliéster · PP · silicona</text>
  <text x="100" y="168">0–60 °C · lavavajillas ↑</text>
 </g>
 </svg>'''
