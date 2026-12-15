@@ -10,3 +10,7 @@ Pendiente de completar por el equipo:
 2. Fotos reales de las etiquetas colgantes de CamelBak y Nalgene (bloque 5A).
 3. Reflexiones individuales con vuestras palabras (bloque 7).
 4. Presentación (Canva/PowerPoint), si se quiere partir de este informe.
+
+## Presentación
+- `presentacion_TANCAT.pptx`: 16 diapositivas editables (Canva: Crear diseño → Importar archivo). Notas del orador con el reparto Lautaro / Joan / Marco.
+- `presentacion/`: generador (`build_pptx.js`, pptxgenjs) e imágenes PNG usadas.
