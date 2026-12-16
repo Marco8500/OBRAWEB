@@ -250,8 +250,11 @@ html{scroll-padding-top:80px}
 
 <!-- TEACHER -->
 <section class="view" id="v-teacher">
-<div class="band"><div class="wrap">
-<p><a class="btn gold" style="display:inline-flex;align-items:center;text-decoration:none" href="teacher-guide.pdf" target="_blank" rel="noopener">Download the teacher's guide (PDF, with solutions)</a></p>
+<div class="band" id="gate"><div class="wrap"><form class="card" id="gform" style="margin-top:40px"><header><h2>Teacher's area</h2><div>Enter the code to continue</div></header><div class="body">
+<label for="pin" style="font-weight:800">Code</label><input id="pin" inputmode="numeric" autocomplete="off" maxlength="8">
+<button class="btn" type="submit">Enter</button><div class="msg" id="gm"></div><a href="#home">← Back</a></div></form></div></div>
+<div class="band" id="tarea" hidden><div class="wrap">
+<p><a class="btn gold" style="display:inline-flex;align-items:center;text-decoration:none" href="guide-holly-2412.pdf" target="_blank" rel="noopener">Download the teacher's guide (PDF, with solutions)</a></p>
 <h2>Game master script</h2>
 <p>The teacher is the game master and plays <b>Mrs Holly</b>, the store manager. Read the lines aloud, with drama! Press Start at scene 1. Students can ask Mrs Holly questions at any time: answer only with information from the clues, or say "I don't know, detective. Ask your team!"</p>
 <div class="scenes" id="scenes"></div>
@@ -360,6 +363,9 @@ function route(){
   scrollTo(0,0);
 }
 addEventListener('hashchange',route);
+let tok=false;try{tok=sessionStorage.getItem('snow-teacher')==='1'}catch(e){}
+const gate=()=>{$('gate').hidden=tok;$('tarea').hidden=!tok};gate();
+$('gform').onsubmit=e=>{e.preventDefault();if($('pin').value.trim()==='2010'){tok=true;try{sessionStorage.setItem('snow-teacher','1')}catch(e){}gate()}else{$('gm').className='msg bad';$('gm').textContent='Wrong code.';$('pin').value=''}};
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>location.hash=b.dataset.go);
 $('pick').innerHTML=STUDENTS.map(n=>`<button data-n="${n.toLowerCase()}">${n}</button>`).join('');
 $('pick').onclick=e=>{const b=e.target.closest('button');if(b)location.hash='card-'+b.dataset.n};
