@@ -10,7 +10,8 @@
   "blessing": "1738",
   "erika": "5082",
   "marco": "9426",
-  "jean-paul": "3071"
+  "jean-paul": "3071",
+  "camacho": "8530"
  },
  "cards": {
   "juanjo": [
@@ -115,6 +116,16 @@
    [
     "Lost property box",
     "A black glove. Somebody found it next to the shop window at 6:20 pm. Inside, there are two letters: <b>L.F.</b>"
+   ]
+  ],
+  "camacho": [
+   [
+    "Photo of the shop window · 5:50 pm",
+    "The big red Santa sack is in the window, next to the Christmas tree. Everything is perfect."
+   ],
+   [
+    "Note from the cleaner",
+    "\"At 6:40 pm I found glitter from the shop window on the stairs to the car park.\""
    ]
   ]
  }

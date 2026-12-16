@@ -262,7 +262,7 @@ html{scroll-padding-top:80px}
 {
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const STUDENTS=['Juanjo','Paolo','Joan','Lautaro','Lucia','Diego','Blessing','Erika','Marco','Jean Paul'];
+const STUDENTS=['Juanjo','Paolo','Joan','Lautaro','Lucia','Diego','Blessing','Erika','Marco','Jean Paul','Camacho'];
 const slug=n=>n.toLowerCase().replace(/\s+/g,'-');
 const ENC_CARDS=/*ENC_CARDS*/null,ENC_TEACHER=/*ENC_TEACHER*/null;
 const WHO=[['Leo Frost','Purchasing manager','#2a6fdb'],['Ivy Green','Visual merchandiser','#1d6b45'],['Nick Carol','Sales assistant','#c8102e'],['Belle Star','Cashier','#f4b73a'],['Rudy Pine','Warehouse worker','#6b3b1d'],['Mr Claus',"The store's Santa",'#ffffff']];
@@ -457,7 +457,7 @@ function renderAccuse(){
 function initTeacher(){
 $('scenes').innerHTML=[
 ['0:00','Welcome','"Good afternoon, detectives! I\'m Mrs Holly, the manager of the Snowflake Store. It\'s Christmas Eve and something terrible happened. Somebody stole our Christmas money: two thousand, four hundred and fifty euros! The police arrive in forty minutes. Please, help me!"','Press <b>Start</b>. Show the hero picture and the six suspects on the board.'],
-['2:00','Clue cards','"Every detective has a secret clue card. Open it on your phone. Don\'t show it! Read it aloud, in English, when your team needs it."','Suggested teams: <b>Lock 1</b> Lucia, Blessing, Erika · <b>Lock 2</b> Lautaro, Joan, Marco · <b>Lock 3</b> Juanjo, Paolo, Diego, Jean Paul. Lock 4 and the accusation: everybody.'],
+['2:00','Clue cards','"Every detective has a secret clue card. Open it on your phone. Don\'t show it! Read it aloud, in English, when your team needs it."','Suggested teams: <b>Lock 1</b> Lucia, Blessing, Erika, Camacho · <b>Lock 2</b> Lautaro, Joan, Marco · <b>Lock 3</b> Juanjo, Paolo, Diego, Jean Paul. Lock 4 and the accusation: everybody.'],
 ['10:00','Check-in','"Detectives! What did the camera see? Who was at the till?"','Ask one student from each team to explain their clue in English. Praise full sentences in the past simple.'],
 ['15:00','Phone call','"Oh no! North Pole Supplies is on the phone. They say we paid too much money for the Christmas order. How much? Who has the price list?"','Push Juanjo and Paolo to work together on Lock 3.'],
 ['22:00','Interrogation','"I have the statements of all the workers. Somebody is lying to me. Who went to the stockroom, and when?"','Lock 4. Free oral hint if they are stuck: "Joan, what time did the stockroom door open?"'],
