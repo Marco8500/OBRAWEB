@@ -8,7 +8,8 @@
   "lucia": "8246",
   "diego": "6391",
   "blessing": "1738",
-  "erika": "5082"
+  "erika": "5082",
+  "marco": "9426"
  },
  "cards": {
   "juanjo": [
@@ -93,6 +94,16 @@
    [
     "Note from the security guard",
     "\"At 6:20 pm I saw the stockroom door open. There was glitter from the shop window on the floor.\""
+   ]
+  ],
+  "marco": [
+   [
+    "Text message from Leo Frost to Mrs Holly · 6:25 pm",
+    "\"I'm still in my office. I have lots of invoices to check!\""
+   ],
+   [
+    "Car park guard's statement",
+    "\"At 6:35 pm a man in a dark coat put a big red bag in a blue car. Then he went back inside the store.\""
    ]
   ]
  }
