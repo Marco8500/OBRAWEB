@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Snowflake Store mystery</title>
+<meta name="claude:search" content="A Christmas escape room and Cluedo-style mystery for an English A2 class of commercial activities students. A team solves four locks about visual merchandising, the sales process and purchasing, shares private clue cards from their own phones in English, and accuses the thief before a 40-minute timer ends. Night-time department store look in pine green, red and gold with falling snow.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0d2a20;--bg2:#143a2d;--ink:#fff;--mute:#b9d0c5;--red:#c8102e;--red2:#a00d25;--gold:#f4b73a;--paper:#fff;--pink:#1c1a17;--ok:#3fbf6f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.1;margin:0 0 10px}
+h1{font:700 clamp(40px,7vw,64px)/1 "Mountains of Christmas",cursive;color:var(--gold)}
+h2{font-size:clamp(24px,4vw,32px);font-weight:800}
+h3{font-size:20px;font-weight:800}
+p{margin:0 0 12px}
+a{color:var(--gold)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+button{font:inherit;cursor:pointer;min-height:44px;border-radius:12px;border:0}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.btn{background:var(--red);color:#fff;font-weight:800;padding:10px 20px}
+.btn:hover{background:var(--red2)}
+.btn.gold{background:var(--gold);color:#2a1a00}
+.btn.ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px #ffffff55}
+input,select,textarea{font:inherit;font-size:16px;padding:10px 12px;border-radius:10px;border:2px solid #c9d3cf;min-height:44px;background:#fff;color:#1c1a17;width:100%}
+/* top bar */
+.top{position:sticky;top:0;z-index:20;background:#0a2018ee;backdrop-filter:blur(6px);border-bottom:1px solid #ffffff1a}
+.top .wrap{display:flex;align-items:center;gap:12px;padding-block:8px;flex-wrap:wrap}
+.top b.logo{font:700 24px "Mountains of Christmas",cursive;color:var(--gold);margin-right:auto}
+.timer{font:800 30px/1 Nunito,sans-serif;font-variant-numeric:tabular-nums;color:#fff;background:var(--red);padding:6px 14px;border-radius:10px}
+.timer.low{animation:blink 1s infinite}
+@keyframes blink{50%{background:#5a0010}}
+nav.tabs{display:flex;gap:6px;flex-wrap:wrap}
+nav.tabs a{color:#fff;text-decoration:none;padding:10px 12px;border-radius:10px;font-weight:700;font-size:15px}
+nav.tabs a.on{background:#ffffff1f}
+/* hero */
+.hero{position:relative;overflow:hidden;background:linear-gradient(#071a13,#0d2a20 70%)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;align-items:center;padding-block:30px 36px}
+.hero .lead{font-size:19px;color:var(--mute);max-width:46ch}
+.hero svg{width:100%;height:auto;display:block}
+.snow{position:absolute;inset:0;pointer-events:none}
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.pick button{background:#fff;color:#123;font-weight:800;padding:8px 16px}
+.pick button:hover{background:var(--gold)}
+.choose{display:grid;gap:18px;margin-top:20px}
+.choose .box{background:#ffffff12;border-radius:16px;padding:16px 18px}
+.choose .box p{color:var(--mute);font-size:15px;margin:0 0 8px}
+/* sections */
+section.view{display:none}
+section.view.on{display:block}
+.band{padding:28px 0}
+.band.alt{background:var(--bg2)}
+.story{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px}
+.paper{background:var(--paper);color:var(--pink);border-radius:18px;padding:20px}
+.paper.note{background:#fff8e6;transform:rotate(-.6deg)}
+.locks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:14px 0}
+.lock{background:#fff;color:#1c1a17;border-radius:16px;padding:14px;text-align:left;display:flex;flex-direction:column;gap:6px;align-items:flex-start;border:3px solid transparent}
+.lock .n{font-weight:800;color:var(--red);font-size:14px}
+.lock .t{font-weight:800;font-size:18px;line-height:1.2}
+.lock .s{font-size:14px;color:#555}
+.lock.sel{border-color:var(--gold)}
+.lock.done{background:#e6f7ec}
+.lock.done .n{color:#1d7a43}
+.lock svg{width:34px;height:34px}
+.panel{background:#fff;color:#1c1a17;border-radius:18px;padding:20px;margin-top:6px}
+.panel .tag{display:inline-block;background:var(--red);color:#fff;font-weight:800;font-size:13px;padding:3px 10px;border-radius:20px;margin-bottom:8px}
+.q{border:0;padding:0;margin:0 0 16px}
+.q legend{font-weight:800;margin-bottom:6px;padding:0}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts button{background:#eef2f0;color:#1c1a17;padding:8px 14px;text-align:left}
+.opts button.sel{background:var(--bg);color:#fff}
+.lines{display:grid;gap:8px;margin:10px 0}
+.lines button{background:#eef2f0;color:#1c1a17;text-align:left;padding:10px 14px;display:flex;gap:10px;align-items:center}
+.lines button.used{opacity:.35}
+.lines .who{flex:none;font-weight:800;font-size:13px;width:74px;color:var(--red)}
+.seq{min-height:52px;background:#f6f3ea;border-radius:12px;padding:10px;display:grid;gap:6px;counter-reset:s}
+.seq div{counter-increment:s;font-size:15px}
+.seq div::before{content:counter(s) ". ";font-weight:800;color:var(--red)}
+.seq:empty::before{content:"Tap the lines in the right order…";color:#888}
+.invoice{background:#f6f3ea;border-radius:12px;padding:16px;font-size:15px;max-width:440px;margin:10px 0}
+.invoice .row{display:flex;justify-content:space-between;border-bottom:1px dashed #bbb;padding:6px 0}
+.invoice .torn{color:#a00;font-style:italic}
+.answer{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center}
+.answer input,.answer select{max-width:240px}
+.msg{font-weight:800;margin-top:10px;min-height:1.5em}
+.msg.bad{color:var(--red)}
+.msg.good{color:#1d7a43}
+.reward{background:#fff8e6;border-left:6px solid var(--gold);padding:14px 16px;border-radius:10px;margin-top:12px}
+.need{background:#eef6ff;border-radius:10px;padding:10px 14px;font-size:15px;margin:8px 0 14px}
+.hint{font-size:15px;color:#555;margin-top:10px}
+/* board */
+.board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.board h3{color:var(--gold)}
+.chips{display:grid;gap:8px}
+.chip{background:#fff;color:#1c1a17;text-align:left;padding:8px 12px;display:flex;gap:10px;align-items:center;width:100%}
+.chip small{display:block;color:#666;font-size:13px;line-height:1.2}
+.chip.x{background:#ffffff22;color:#ffffff88;text-decoration:line-through}
+.chip.x small{color:#ffffff66}
+.chip svg{flex:none;width:40px;height:40px}
+.clues{display:grid;gap:10px}
+.clues .reward{color:#1c1a17;margin:0}
+.clues:empty::before{content:"No clues yet. Open a lock to find one.";color:var(--mute)}
+.final{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.final label{font-weight:800;font-size:15px;display:grid;gap:4px}
+.win{text-align:center;padding:30px 20px;background:var(--gold);color:#2a1a00;border-radius:18px}
+.win h2{font-size:clamp(30px,5vw,46px)}
+.frames{display:grid;gap:8px}
+textarea{min-height:150px}
+/* card view */
+.card{max-width:560px;margin:24px auto;background:#fff;color:#1c1a17;border-radius:22px;overflow:hidden}
+.card header{background:var(--red);color:#fff;padding:18px 20px}
+.card header h2{margin:0}
+.card .body{padding:18px 20px;display:grid;gap:14px}
+.card .item{background:#f6f3ea;border-radius:12px;padding:12px 14px}
+.card .item h4{margin:0 0 2px;font-size:14px;color:var(--red);font-size:14px}
+.card .rule{background:#0d2a20;color:#fff;border-radius:12px;padding:12px 14px;font-size:15px}
+.card .hide{filter:blur(8px);user-select:none}
+.phr{display:flex;flex-wrap:wrap;gap:6px}
+.phr span{background:#eef2f0;border-radius:20px;padding:4px 10px;font-size:14px}
+/* teacher */
+.scenes{display:grid;gap:12px;margin:14px 0}.scene{display:grid;grid-template-columns:90px minmax(0,1fr);gap:14px;background:#ffffff12;border-radius:14px;padding:14px 16px}.scene .at{font-weight:800;color:var(--gold);font-size:20px;line-height:1.1}.scene .at small{display:block;font-size:13px;color:var(--mute);font-weight:700}.scene q{display:block;background:#fff8e6;color:#1c1a17;border-radius:10px;padding:10px 14px;margin:6px 0;font-style:italic;quotes:none}.scene p{margin:4px 0;font-size:15px;color:var(--mute)}.scene p b{color:#fff}
+@media(max-width:600px){.scene{grid-template-columns:minmax(0,1fr);gap:4px}}
+.plan{display:grid;gap:6px;margin:10px 0 18px}
+.plan div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:10px;align-items:center;font-size:15px}
+.plan i{display:block;min-height:26px;background:var(--gold);border-radius:6px;color:#2a1a00;font-style:normal;font-weight:800;font-size:13px;padding:3px 8px}
+details{background:#ffffff12;border-radius:12px;padding:12px 16px;margin:10px 0}
+summary{font-weight:800;cursor:pointer}
+.gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px}
+.gloss div{background:#ffffff12;border-radius:10px;padding:8px 12px;font-size:15px}
+.gloss b{color:var(--gold)}
+footer{color:var(--mute);font-size:14px;padding:24px 0 40px;text-align:center}
+.shake{animation:sh .35s}
+@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@media(max-width:900px){.hero .wrap,.story{grid-template-columns:minmax(0,1fr)}.locks{grid-template-columns:repeat(2,minmax(0,1fr))}.board{grid-template-columns:minmax(0,1fr)}.final{grid-template-columns:minmax(0,1fr)}}
+html{scroll-padding-top:80px}
+@media(max-width:600px){.top b.logo{display:none}.top .wrap{flex-wrap:nowrap;gap:6px}nav.tabs{gap:0;flex-wrap:nowrap}nav.tabs a{padding:10px 6px;font-size:13px}.timer{font-size:20px;padding:6px 8px}#go{padding:8px 10px;font-size:14px}.plan div{grid-template-columns:80px minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.snow{display:none}.timer.low,.shake{animation:none}}
+</style>
+</head>
+<body>
+
+<div class="top"><div class="wrap">
+<b class="logo">Snowflake Store</b>
+<nav class="tabs" id="tabs"><a href="#home">Start</a><a href="#game">Investigation</a><a href="#teacher">Teacher</a></nav>
+<div class="timer" id="timer">40:00</div>
+<button class="btn gold" id="go">Start</button>
+</div></div>
+
+<!-- HOME -->
+<section class="view" id="v-home">
+<div class="hero">
+<canvas class="snow" id="snow"></canvas>
+<div class="wrap">
+<div>
+<h1>The Snowflake Store mystery</h1>
+<p class="lead">It's Christmas Eve. Someone stole <b style="color:#fff">€2,450</b> of Christmas sales from the Snowflake department store. You are the detectives. You have 40 minutes.</p>
+<div class="choose">
+<div class="box"><p>One device for the team (laptop, tablet or projector):</p><button class="btn" data-go="game">Open the investigation</button></div>
+<div class="box"><p>Every detective, on your own phone: open your secret clue card.</p>
+<div class="pick" id="pick"></div></div>
+</div>
+</div>
+<svg viewBox="0 0 520 380" role="img" aria-label="The Snowflake department store at night, with a Christmas tree in the window and an empty place where the Santa sack was">
+<rect x="40" y="70" width="440" height="300" fill="#3b1f17"/>
+<rect x="40" y="70" width="440" height="300" fill="url(#bricks)"/>
+<defs><pattern id="bricks" width="40" height="20" patternUnits="userSpaceOnUse"><path d="M0 0h40M0 10h40M20 0v10M0 10v10" stroke="#2b140e" stroke-width="2"/></pattern></defs>
+<path d="M20 70 L260 18 L500 70Z" fill="#c8102e"/>
+<path d="M20 70 L260 18 L500 70" fill="none" stroke="#fff" stroke-width="10" stroke-linejoin="round"/>
+<rect x="120" y="84" width="280" height="44" rx="8" fill="#0d2a20" stroke="#f4b73a" stroke-width="3"/>
+<text x="260" y="114" text-anchor="middle" font-family="Mountains of Christmas, cursive" font-weight="700" font-size="28" fill="#f4b73a">Snowflake Store</text>
+<!-- window -->
+<rect x="64" y="150" width="250" height="180" rx="6" fill="#fff3c9"/>
+<rect x="64" y="150" width="250" height="180" rx="6" fill="none" stroke="#f4b73a" stroke-width="8"/>
+<path d="M150 300 L190 175 L230 300Z" fill="#1d6b45"/><path d="M160 260 L190 205 L220 260Z" fill="#259157"/>
+<rect x="183" y="300" width="14" height="16" fill="#6b3b1d"/>
+<path d="M190 162 l5 12 13 1 -10 8 3 13 -11 -7 -11 7 3 -13 -10 -8 13 -1z" fill="#f4b73a"/>
+<circle cx="175" cy="250" r="5" fill="#c8102e"/><circle cx="205" cy="232" r="5" fill="#c8102e"/><circle cx="198" cy="280" r="5" fill="#2a6fdb"/><circle cx="170" cy="286" r="5" fill="#f4b73a"/>
+<rect x="96" y="286" width="36" height="30" fill="#c8102e"/><rect x="111" y="286" width="6" height="30" fill="#f4b73a"/>
+<rect x="244" y="292" width="30" height="24" fill="#2a6fdb"/><rect x="256" y="292" width="6" height="24" fill="#fff"/>
+<!-- missing sack outline -->
+<path d="M270 235 q-14 30 0 52 h34 q14 -22 0 -52z" fill="none" stroke="#c8102e" stroke-width="3" stroke-dasharray="6 5"/>
+<text x="287" y="228" text-anchor="middle" font-family="Nunito" font-weight="800" font-size="13" fill="#c8102e">?</text>
+<!-- door -->
+<rect x="350" y="190" width="100" height="180" fill="#0d2a20"/>
+<rect x="358" y="198" width="84" height="80" fill="#fff3c9" opacity=".8"/>
+<circle cx="434" cy="300" r="5" fill="#f4b73a"/>
+<circle cx="400" cy="160" r="22" fill="none" stroke="#1d6b45" stroke-width="10"/><path d="M392 178 l8 12 8 -12" fill="#c8102e"/>
+<!-- tape -->
+<g transform="rotate(-8 260 340)"><rect x="-10" y="326" width="560" height="26" fill="#f4b73a"/><text x="260" y="345" text-anchor="middle" font-family="Nunito" font-weight="800" font-size="15" fill="#1c1a17" letter-spacing="2">CRIME SCENE · DO NOT CROSS · CRIME SCENE · DO NOT CROSS</text></g>
+<rect x="0" y="366" width="520" height="14" fill="#fff"/>
+</svg>
+</div>
+</div>
+<div class="band"><div class="wrap">
+<h2>How to play</h2>
+<div class="story">
+<div>
+<p>1. Put the investigation on one screen that everybody can see.</p>
+<p>2. Each detective opens their own clue card. <b>Don't show your screen.</b> Read your clues aloud, in English.</p>
+<p>3. Open the four locks in any order. Each lock gives you a new clue.</p>
+<p>4. Use the suspect board to cross out people, places and objects.</p>
+<p>Your teacher is the game master. She is Mrs Holly, the store manager. You can ask her questions.</p>
+<p>5. Make your accusation: <b>who</b>, <b>where</b> and <b>with what</b>. Then write the police report.</p>
+<p style="color:var(--mute)">A hint costs 2 minutes. A wrong accusation costs 3 minutes.</p>
+</div>
+<div class="paper note">
+<h3>Useful phrases</h3>
+<div class="phr"><span>I have a clue.</span><span>Can you read it again, please?</span><span>Who has the price list?</span><span>What time did he arrive?</span><span>I think it was…</span><span>I don't agree, because…</span><span>He was in the… at…</span><span>She didn't go to…</span><span>Let's cross out…</span><span>How much is it?</span></div>
+</div>
+</div>
+</div></div>
+</section>
+
+<!-- GAME -->
+<section class="view" id="v-game">
+<div class="band"><div class="wrap">
+<div class="story">
+<div>
+<h2>Christmas Eve, 7:00 pm</h2>
+<p>Mrs Holly, the store manager, opens the cash box in the stockroom. It's empty! This morning it had <b>€2,450</b> from the Christmas sales. Six people were working in the store between 5 and 7 pm. Find the thief, the place and the object.</p>
+</div>
+<div class="paper note"><b>Mrs Holly says:</b> "Please help me. The police arrive at eight. Somebody took our Christmas money, and I want to know who!"</div>
+</div>
+<div class="locks" id="locks"></div>
+<div id="panel"></div>
+</div></div>
+
+<div class="band alt"><div class="wrap">
+<h2>Suspect board</h2>
+<p style="color:var(--mute)">Tap to cross out. Use your clues.</p>
+<div class="board">
+<div><h3>Who?</h3><div class="chips" id="b-who"></div></div>
+<div><h3>Where?</h3><div class="chips" id="b-where"></div></div>
+<div><h3>With what?</h3><div class="chips" id="b-what"></div></div>
+</div>
+</div></div>
+
+<div class="band"><div class="wrap">
+<h2>Clues found</h2>
+<div class="clues" id="clues"></div>
+</div></div>
+
+<div class="band alt"><div class="wrap" id="accuse"></div></div>
+</section>
+
+<!-- CARD -->
+<section class="view" id="v-card"><div class="wrap"><div id="cardbox"></div></div></section>
+
+<!-- TEACHER -->
+<section class="view" id="v-teacher">
+<div class="band"><div class="wrap">
+<h2>Game master script</h2>
+<p>The teacher is the game master and plays <b>Mrs Holly</b>, the store manager. Read the lines aloud, with drama! Press Start at scene 1. Students can ask Mrs Holly questions at any time: answer only with information from the clues, or say "I don't know, detective. Ask your team!"</p>
+<div class="scenes" id="scenes"></div>
+<h2 style="margin-top:28px">Teacher's guide</h2>
+<p>English A2 · Commercial activities (visual merchandising, sales process, purchasing) · 8 students · 40 minutes · no materials.</p>
+<h3>Lesson plan</h3>
+<div class="plan" id="plan"></div>
+<h3>Set-up</h3>
+<p>Open "Investigation" on the projector or on one laptop and press Start. Share the link of this page so each student can open their clue card on their phone (Start → their name). Without phones, students can take turns to read their card on the main device. Each card is needed: Lock 3 needs Juanjo and Paolo, Lock 4 needs Joan, Diego and Lucia, the final accusation needs Lautaro, Blessing and Erika.</p>
+<p>Language focus: past simple (was/were, went, took, didn't), telling the time, prices and percentages, shop and sales vocabulary.</p>
+<h3>Glossary</h3>
+<div class="gloss" id="gloss"></div>
+<details><summary>Solutions (don't show the students)</summary>
+<p><b>Lock 1:</b> hot zone · next to the till · at eye level · an area with few customers · one clear idea.<br>
+<b>Lock 2:</b> Good afternoon → looking for a present → What does she like → reading, 30 euros → e-reader cover → a bit expensive → 10% discount → I'll take it.<br>
+<b>Lock 3:</b> 20×12 + 15×4 + 40×2.50 = 400 − 10% = 360. Invoice 610 − 360 = <b>€250</b>.<br>
+<b>Lock 4:</b> Leo Frost lied (his key card opened the stockroom at 6:10, but he said he never went there).<br>
+<b>Final:</b> Leo Frost · in the stockroom · with the Santa sack.</p>
+</details>
+<p><button class="btn ghost" id="reset">Reset the game (timer, locks, board)</button></p>
+</div></div>
+</section>
+
+<footer>Christmas escape room for an English A2 class. All names of the store, suspects and events are invented.</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const STUDENTS=['Juanjo','Paolo','Joan','Lautaro','Lucia','Diego','Blessing','Erika'];
+const CARDS={
+Juanjo:[['Price list · North Pole Supplies','Christmas lights: €12 a box. Santa hats: €4 each. Gift boxes: €2.50 each.'],['Note from the supplier','"We give the Snowflake Store a 10% discount on every order."']],
+Paolo:[['Purchase order · 1 December','Ordered by Leo Frost: 20 boxes of Christmas lights, 15 Santa hats and 40 gift boxes.'],['About Leo Frost','He is the purchasing manager. He buys all the products for the store. His office is upstairs.']],
+Joan:[['Stockroom door · key card log · 24 December','5:40 pm: Rudy Pine<br>6:10 pm: Leo Frost<br>6:45 pm: Rudy Pine'],['Note','Every worker has a personal key card. Nobody can open the stockroom door without one.']],
+Lautaro:[['Statement from a customer, Mrs Bell','"A sales assistant called Nick helped me from six to half past six. He was very friendly. Belle, the cashier, was at the till all the time."'],['Mrs Bell also said','"At about quarter past six, a <b>man</b> in a dark coat walked past me. He had a big red bag."']],
+Lucia:[['Receipt · Snowflake Café · 24/12 · 6:12 pm','1 hot chocolate, 1 mince pie. Staff card: Ivy Green.'],["Ivy Green's statement",'"I had a break in the café at six o\'clock. I was there for twenty minutes."']],
+Diego:[["Leo Frost's statement",'"I was in my office from five to seven. I didn\'t go to the stockroom. I was very busy."'],["Rudy Pine's statement",'"I went to the stockroom twice, at twenty to six and at quarter to seven. I took the deliveries in."']],
+Blessing:[['Note from Mrs Holly','"The cash box with today\'s money (€2,450) was in the stockroom. At 7 pm it was empty!"'],["Mr Claus's statement",'"I was in Santa\'s grotto with the children from five to seven. Ask the parents!"'],['Note from the window team','"The big red Santa sack from our Christmas shop window is missing."']],
+Erika:[['Staff uniforms and coats','Leo Frost: a long <b>dark coat</b>.<br>Rudy Pine: an orange work jacket.<br>Nick Carol: a red Christmas jumper.<br>Mr Claus: a red Santa suit.'],['Note from the security guard','"At 6:20 pm I saw the stockroom door open. There was glitter from the shop window on the floor."']]
+};
+const WHO=[['Leo Frost','Purchasing manager','#2a6fdb'],['Ivy Green','Visual merchandiser','#1d6b45'],['Nick Carol','Sales assistant','#c8102e'],['Belle Star','Cashier','#f4b73a'],['Rudy Pine','Warehouse worker','#6b3b1d'],['Mr Claus',"The store's Santa",'#ffffff']];
+const WHERE=[['Shop window'],['Checkout'],['Café'],['Office'],['Stockroom'],["Santa's grotto"]];
+const WHAT=[['Santa sack'],['Gift box'],['Shopping trolley'],['Umbrella'],['Wrapping paper'],['Ladder']];
+const face=(c,i)=>`<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="${c}"/><circle cx="20" cy="18" r="9" fill="#f2c9a5"/>${i===5?'<path d="M11 20q9 16 18 0q-2 6 -9 6t-9-6z" fill="#fff" stroke="#ccc"/><path d="M10 14q10-12 20 0z" fill="#c8102e"/>':`<path d="M11 16q9-10 18 0q-9-4-18 0z" fill="${['#2b1d14','#c9a15a','#1b1b1b','#8a3b1c','#5a3a22'][i]}"/>`}<circle cx="16.5" cy="18" r="1.3" fill="#222"/><circle cx="23.5" cy="18" r="1.3" fill="#222"/><path d="M8 40q2-10 12-10t12 10z" fill="#0d2a20"/></svg>`;
+
+const LOCKS=[
+{id:1,area:'Visual merchandising',title:'The shop window',sub:'Answer 5 questions',
+ reward:'<b>CCTV, shop window camera, 6:15 pm:</b> somebody in a dark coat takes the big red Santa sack from the window and walks to the back of the store, towards the stockroom. You can\'t see the face.'},
+{id:2,area:'Sales process',title:'The perfect sale',sub:'Put the dialogue in order',
+ reward:'<b>Till receipts:</b> Belle Star and Nick Carol made a sale every five minutes between 6:00 and 6:30 pm. They didn\'t leave the shop floor.'},
+{id:3,area:'Purchasing',title:'The strange invoice',sub:'Find the missing money',
+ reward:'<b>Computer history:</b> somebody changed the invoice at 5:55 pm and took €250 extra. Only two people know the purchasing password: Leo Frost and Ivy Green.'},
+{id:4,area:'Alibis',title:'Who is lying?',sub:'Compare statements',
+ reward:'<b>Somebody lied!</b> Leo Frost said he didn\'t go to the stockroom, but his key card opened the door at 6:10 pm. Now find the place and the object.'}
+];
+const Q1=[
+['The area near the entrance where most customers look first is the…',['hot zone','cold zone','stockroom'],0],
+['Where do we put sweets and small gifts to sell more?',['behind the door','next to the till','in the stockroom'],1],
+['The best place on the shelf for the products we want to sell most is…',['on the floor','on the top shelf','at eye level'],2],
+['A cold zone is…',['a fridge for drinks','an area with few customers','the shop window'],1],
+['A good Christmas shop window has…',['one clear idea, colours and light','many products and no order','nothing, it is empty'],0]
+];
+const DIALOGUE=[
+['Assistant','Good afternoon! Can I help you?'],
+['Customer',"Yes, please. I'm looking for a Christmas present for my mum."],
+['Assistant','What does she like? How much do you want to spend?'],
+['Customer','She likes reading. Not more than 30 euros.'],
+['Assistant',"This e-reader cover is very popular. It's 25 euros and it's waterproof."],
+['Customer',"Hmm, it's a bit expensive."],
+['Assistant',"Today we have a 10% Christmas discount, so it's only €22.50."],
+['Customer',"Great, I'll take it. Can you gift-wrap it, please?"]
+];
+const HINTS={1:'Think of your classes about visual merchandising: customers look at the entrance and at eye level first; impulse products go near the till.',
+2:'A sale has 5 steps: greeting → find the needs → show the product → answer the objection → close the sale.',
+3:'Ask Juanjo and Paolo. Correct total = (20 × 12) + (15 × 4) + (40 × 2.50), then take away 10%. Compare it with the invoice.',
+4:'Ask Joan for the key card log and Diego for the statements. Who said "I didn\'t go to the stockroom"?',
+5:'Ask Lautaro (it was a man in a dark coat), Erika (who wears a dark coat?), Blessing (where was the money? what is missing?) and Lucia (Ivy was in the café).'};
+
+const KEY='snowflake-mystery-v1';
+let S={left:2400000,end:null,solved:[],x:{},sel:1,pen:0,won:false,hints:[],q1:[],seq:[],report:''};
+try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+
+// timer
+const left=()=>S.end?Math.max(0,S.end-Date.now()):S.left;
+function tick(){
+  const l=left(),m=Math.floor(l/60000),s=Math.floor(l%60000/1000);
+  $('timer').textContent=`${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+  $('timer').classList.toggle('low',l<300000&&!!S.end);
+  $('go').textContent=S.won?'Solved':S.end?'Pause':(S.left<2400000?'Continue':'Start');
+  if(S.end&&l<=0){S.left=0;S.end=null;save();if(!S.won)$('panel')&&showTimeUp()}
+}
+function penalty(ms){if(S.end)S.end-=ms;else S.left=Math.max(0,S.left-ms);S.pen+=ms;save();tick()}
+$('go').onclick=()=>{if(S.won)return;if(S.end){S.left=left();S.end=null}else{if(S.left<=0)return;S.end=Date.now()+S.left}save();tick()};
+setInterval(tick,500);
+function showTimeUp(){const a=$('accuse');if(a&&!S.won)a.insertAdjacentHTML('afterbegin','<p class="msg bad" style="font-size:22px">Time is up! Finish your accusation and see how far you got.</p>')}
+
+// routing
+function route(){
+  const h=location.hash.slice(1)||'home';
+  let v=h.startsWith('card-')?'card':h;
+  if(!['home','game','card','teacher'].includes(v))v='home';
+  document.querySelectorAll('section.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
+  document.querySelectorAll('#tabs a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+v));
+  if(v==='card')renderCard(h.slice(5));
+  scrollTo(0,0);
+}
+addEventListener('hashchange',route);
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>location.hash=b.dataset.go);
+$('pick').innerHTML=STUDENTS.map(n=>`<button data-n="${n.toLowerCase()}">${n}</button>`).join('');
+$('pick').onclick=e=>{const b=e.target.closest('button');if(b)location.hash='card-'+b.dataset.n};
+
+function renderCard(n){
+  const name=STUDENTS.find(s=>s.toLowerCase()===n);
+  if(!name){$('cardbox').innerHTML='<p>Card not found. <a href="#home">Back</a></p>';return}
+  $('cardbox').innerHTML=`<div class="card"><header><h2>Detective ${name}</h2><div>Secret clue card</div></header><div class="body">
+  <div class="rule">Don't show this screen to anybody. Read your clues aloud, in English, when your team needs them.</div>
+  <button class="btn" id="reveal">Show my clues</button>
+  <div id="items" class="hide" aria-hidden="true" style="display:grid;gap:12px">${CARDS[name].map(([t,b])=>`<div class="item"><h4>${t}</h4>${b}</div>`).join('')}</div>
+  <div><b>Say it like this:</b><div class="phr" style="margin-top:6px"><span>I have a clue about…</span><span>It says that…</span><span>At … pm, …</span><span>Can you repeat, please?</span></div></div>
+  <a href="#home">← Back</a></div></div>`;
+  $('reveal').onclick=()=>{const it=$('items'),h=it.classList.toggle('hide');it.setAttribute('aria-hidden',h);$('reveal').textContent=h?'Show my clues':'Hide my clues'};
+}
+
+// locks
+const lockIcon=d=>d?'<svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="12" rx="2" fill="#1d7a43"/><path d="M8 10V7a4 4 0 0 1 8 0" fill="none" stroke="#1d7a43" stroke-width="2.5" transform="rotate(-25 16 10)"/></svg>':'<svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="12" rx="2" fill="#c8102e"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="#c8102e" stroke-width="2.5"/><circle cx="12" cy="16" r="2" fill="#fff"/></svg>';
+function renderLocks(){
+  $('locks').innerHTML=LOCKS.map(l=>{const d=S.solved.includes(l.id);return `<button class="lock${d?' done':''}${S.sel===l.id?' sel':''}" data-l="${l.id}">${lockIcon(d)}<span class="n">Lock ${l.id} · ${l.area}</span><span class="t">${l.title}</span><span class="s">${d?'Open! Clue found.':l.sub}</span></button>`}).join('');
+  $('clues').innerHTML=LOCKS.filter(l=>S.solved.includes(l.id)).map(l=>`<div class="reward">${l.reward}</div>`).join('');
+}
+$('locks').onclick=e=>{const b=e.target.closest('.lock');if(b){S.sel=+b.dataset.l;save();renderLocks();renderPanel();$('panel').scrollIntoView({behavior:'smooth',block:'start'})}};
+
+function hintBtn(id){return S.hints.includes(id)?`<p class="hint"><b>Hint:</b> ${HINTS[id]}</p>`:`<p><button class="btn ghost" style="color:#1c1a17;box-shadow:inset 0 0 0 2px #ccc" data-hint="${id}">Get a hint (−2 minutes)</button></p>`}
+function solve(id){if(!S.solved.includes(id))S.solved.push(id);save();renderLocks();renderPanel();renderAccuse()}
+function bad(el,t){const m=$('m');m.className='msg bad';m.textContent=t;el&&el.classList.remove('shake');el&&void el.offsetWidth;el&&el.classList.add('shake')}
+
+function renderPanel(){
+  const l=LOCKS.find(x=>x.id===S.sel),done=S.solved.includes(l.id);
+  let body='';
+  if(l.id===1){
+    body=`<p>Mrs Holly's Christmas window was perfect… but the Santa sack is missing! The camera is locked with a quiz. Choose the right answers.</p>`+
+    Q1.map((q,i)=>`<fieldset class="q"><legend>${i+1}. ${q[0]}</legend><div class="opts">${q[1].map((o,j)=>`<button data-q="${i}" data-o="${j}" class="${S.q1[i]===j?'sel':''}" aria-pressed="${S.q1[i]===j}">${o}</button>`).join('')}</div></fieldset>`).join('')+
+    `<button class="btn" id="chk1">Open the camera</button>`;
+  }
+  if(l.id===2){
+    const order=[3,6,0,5,2,7,1,4];
+    body=`<p>The till receipts are locked. To open them, show Mrs Holly a perfect sale. Tap the lines in the right order.</p>
+    <div class="lines">${order.map(i=>`<button data-d="${i}" class="${S.seq.includes(i)?'used':''}"><span class="who">${DIALOGUE[i][0]}</span>${DIALOGUE[i][1]}</button>`).join('')}</div>
+    <div class="seq" id="seq">${S.seq.map(i=>`<div>${DIALOGUE[i][1]}</div>`).join('')}</div>
+    <div class="answer"><button class="btn" id="chk2">Check the sale</button><button class="btn ghost" style="color:#1c1a17;box-shadow:inset 0 0 0 2px #ccc" id="undo2">Undo</button><button class="btn ghost" style="color:#1c1a17;box-shadow:inset 0 0 0 2px #ccc" id="clr2">Start again</button></div>`;
+  }
+  if(l.id===3){
+    body=`<p>Mrs Holly found this invoice from North Pole Supplies. The total is very high. Somebody deleted the lines!</p>
+    <div class="need">You need: <b>Juanjo</b> (prices and discount) and <b>Paolo</b> (the purchase order).</div>
+    <div class="invoice"><div class="row"><b>North Pole Supplies Ltd</b><span>Invoice 2412</span></div><div class="row torn"><span>Christmas lights ………</span><span>deleted</span></div><div class="row torn"><span>Santa hats ………</span><span>deleted</span></div><div class="row torn"><span>Gift boxes ………</span><span>deleted</span></div><div class="row"><span>Discount</span><span class="torn">deleted</span></div><div class="row"><b>TOTAL PAID</b><b>€610.00</b></div></div>
+    <p><b>How much extra money did the store pay?</b></p>
+    <div class="answer"><input id="a3" inputmode="decimal" placeholder="€" aria-label="Extra money in euros"><button class="btn" id="chk3">Check</button></div>`;
+  }
+  if(l.id===4){
+    body=`<p>The suspects gave statements to Mrs Holly. One of them lied about the stockroom.</p>
+    <div class="need">You need: <b>Joan</b> (key card log), <b>Diego</b> (Frost and Pine) and <b>Lucia</b> (Ivy Green).</div>
+    <p><b>Who lied?</b></p>
+    <div class="answer"><select id="a4" aria-label="Who lied"><option value="">Choose a suspect…</option>${WHO.map((w,i)=>`<option value="${i}">${w[0]}</option>`).join('')}</select><button class="btn" id="chk4">Check</button></div>`;
+  }
+  $('panel').innerHTML=`<div class="panel"><span class="tag">Lock ${l.id} · ${l.area}</span><h2>${l.title}</h2>${done?`<div class="reward">${l.reward}</div>`:body+'<div class="msg" id="m"></div>'+hintBtn(l.id)}</div>`;
+}
+$('panel').onclick=e=>{
+  const t=e.target.closest('button');if(!t)return;
+  if(t.dataset.hint){S.hints.push(+t.dataset.hint);penalty(120000);renderPanel();renderAccuse();return}
+  if(t.dataset.q){S.q1[+t.dataset.q]=+t.dataset.o;save();renderPanel();return}
+  if(t.id==='chk1'){const ok=Q1.filter((q,i)=>S.q1[i]===q[2]).length;if(ok===5)solve(1);else bad(t,`${ok} of 5 correct. Try again!`);return}
+  if(t.dataset.d){const i=+t.dataset.d;if(!S.seq.includes(i)){S.seq.push(i);save();renderPanel()}return}
+  if(t.id==='undo2'){S.seq.pop();save();renderPanel();return}
+  if(t.id==='clr2'){S.seq=[];save();renderPanel();return}
+  if(t.id==='chk2'){if(S.seq.length<8)return bad(t,'Use all 8 lines.');const ok=S.seq.filter((v,i)=>v===i).length;if(ok===8)solve(2);else bad(t,`${ok} of 8 lines are in the right place.`);return}
+  if(t.id==='chk3'){const v=parseFloat(($('a3').value||'').replace(',','.').replace(/[^\d.]/g,''));if(v===250)solve(3);else bad(t,v===360||v===400?"That's the correct total of the order. Now compare it with the invoice!":'Not correct. Check the prices and the discount.');return}
+  if(t.id==='chk4'){const v=$('a4').value;if(v==='0')solve(4);else bad(t,v===''?'Choose a suspect.':'No, that statement is true. Check the times again.');return}
+};
+$('panel').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='a3')$('chk3').click()});
+
+// board
+function renderBoard(){
+  const chip=(k,list,f)=>list.map((w,i)=>{const on=S.x[k+i];return `<button class="chip${on?' x':''}" data-x="${k+i}" aria-pressed="${!!on}">${f?f(w,i):''}<span>${w[0]}${w[1]?`<small>${w[1]}</small>`:''}</span></button>`}).join('');
+  $('b-who').innerHTML=chip('w',WHO,(w,i)=>face(w[2],i));
+  $('b-where').innerHTML=chip('p',WHERE);
+  $('b-what').innerHTML=chip('o',WHAT);
+}
+document.querySelector('.board').onclick=e=>{const b=e.target.closest('[data-x]');if(b){S.x[b.dataset.x]=!S.x[b.dataset.x];save();renderBoard()}};
+
+// accusation
+function renderAccuse(){
+  const a=$('accuse'),n=S.solved.length;
+  if(S.won){
+    const used=2400000-left(),m=Math.floor(used/60000);
+    a.innerHTML=`<div class="win"><h2>Case closed!</h2><p style="font-size:19px">Leo Frost changed the invoice and took €250. Then, at 6:10 pm, he opened the stockroom with his key card and put the €2,450 in the Santa sack from the shop window. Merry Christmas, detectives!</p><p><b>Time used: ${m} minutes${S.pen?` (including ${Math.round(S.pen/60000)} minutes of penalties)`:''}.</b></p></div>
+    <h2 style="margin-top:24px">Write the police report</h2><p style="color:var(--mute)">Use the past simple. Complete the sentences together, then read the report to the teacher.</p>
+    <div class="frames"><textarea id="rep" aria-label="Police report">${esc(S.report||'The thief was … . He was the … of the store.\nAt … pm, he went to the … .\nHe opened the door with his … .\nHe was wearing a … .\nHe took the money and put it in the … .\nWe know because … .\nHe didn\'t … .')}</textarea>
+    <div class="answer"><button class="btn gold" id="copy">Copy the report</button><span id="cm"></span></div></div>`;
+    $('rep').oninput=e=>{S.report=e.target.value;save()};
+    $('copy').onclick=()=>navigator.clipboard.writeText($('rep').value).then(()=>$('cm').textContent='Copied!',()=>$('cm').textContent='Select the text and copy it.');
+    return;
+  }
+  const sel=(id,l,L)=>`<label>${l}<select id="${id}"><option value="">Choose…</option>${L.map((w,i)=>`<option value="${i}">${w[0]}</option>`).join('')}</select></label>`;
+  a.innerHTML=`<h2>Final accusation</h2>${n<4?`<p style="color:var(--mute)">Open all four locks first (${n} of 4 open).</p>`:`<p>Mrs Holly is listening. Who stole the Christmas money, where, and with what? A wrong accusation costs 3 minutes.</p>
+  <div class="final">${sel('f1','Who?',WHO)}${sel('f2','Where?',WHERE)}${sel('f3','With what?',WHAT)}</div>
+  <div class="answer"><button class="btn gold" id="acc">Make the accusation</button></div><div class="msg" id="am"></div>
+  ${S.hints.includes(5)?`<p class="hint" style="color:var(--mute)"><b>Hint:</b> ${HINTS[5]}</p>`:`<p><button class="btn ghost" id="h5">Get a hint (−2 minutes)</button></p>`}`}`;
+  if(n<4)return;
+  $('h5').onclick&&($('h5').onclick=()=>{S.hints.push(5);penalty(120000);renderAccuse()});
+  $('acc').onclick=()=>{
+    const v=['f1','f2','f3'].map(i=>$(i).value);
+    if(v.includes(''))return($('am').className='msg bad',$('am').textContent='Choose who, where and with what.');
+    const right=[v[0]==='0',v[1]==='4',v[2]==='0'],k=right.filter(Boolean).length;
+    if(k===3){S.won=true;if(S.end){S.left=left();S.end=null}save();tick();renderAccuse();a.scrollIntoView({behavior:'smooth'});return}
+    penalty(180000);$('am').className='msg bad';$('am').textContent=`Mrs Holly shakes her head. ${k} of 3 correct. (−3 minutes)`;
+  };
+}
+
+// teacher
+$('scenes').innerHTML=[
+['0:00','Welcome','"Good afternoon, detectives! I\'m Mrs Holly, the manager of the Snowflake Store. It\'s Christmas Eve and something terrible happened. Somebody stole our Christmas money: two thousand, four hundred and fifty euros! The police arrive in forty minutes. Please, help me!"','Press <b>Start</b>. Show the hero picture and the six suspects on the board.'],
+['2:00','Clue cards','"Every detective has a secret clue card. Open it on your phone. Don\'t show it! Read it aloud, in English, when your team needs it."','Suggested teams: <b>Lock 1</b> Lucia, Blessing, Erika · <b>Lock 2</b> Lautaro, Joan · <b>Lock 3</b> Juanjo, Paolo, Diego. Lock 4 and the accusation: everybody.'],
+['10:00','Check-in','"Detectives! What did the camera see? Who was at the till?"','Ask one student from each team to explain their clue in English. Praise full sentences in the past simple.'],
+['15:00','Phone call','"Oh no! North Pole Supplies is on the phone. They say we paid too much money for the Christmas order. How much? Who has the price list?"','Push Juanjo and Paolo to work together on Lock 3.'],
+['22:00','Interrogation','"I have the statements of all the workers. Somebody is lying to me. Who went to the stockroom, and when?"','Lock 4. Free oral hint if they are stuck: "Joan, what time did the stockroom door open?"'],
+['30:00','Last call','"The police are in the car park! You have ten minutes. Who did it, where, and with what?"','Remind them to use the suspect board and Erika\'s and Lautaro\'s clues about the dark coat.'],
+['35:00','Police report','"Thank you, detectives! Now write the report for the police, please."','Each student reads one sentence of the report aloud.'],
+['40:00','Ending','"Case closed! Mr Frost will spend Christmas with the police. Merry Christmas, detectives, and thank you!"','If time runs out, read the solution together and still write the report.']
+].map(([t,n,q,c])=>`<div class="scene"><div class="at">${t}<small>${n}</small></div><div><q>${q}</q><p>${c}</p></div></div>`).join('');
+$('plan').innerHTML=[['0–5 min','Story, rules, open the clue cards',12],['5–14 min','Lock 1 and Lock 2 (one group each)',22],['14–24 min','Lock 3 and Lock 4 (everybody shares clues)',25],['24–32 min','Suspect board and accusation',20],['32–40 min','Police report and reading aloud',21]].map(([t,d,w])=>`<div><span>${t}</span><i style="width:${Math.max(w*3,60)}%">${d}</i></div>`).join('');
+$('gloss').innerHTML=[['stockroom','the room where a shop keeps products'],['till / checkout','where customers pay'],['receipt','the paper you get when you pay'],['invoice','a document that asks a shop to pay'],['purchase order','a list of products a shop wants to buy'],['supplier','a company that sells products to a shop'],['discount','a lower price'],['key card','a card that opens a door'],['shop window','the glass at the front of a shop'],['eye level','the height of your eyes'],['hot / cold zone','a busy / quiet part of the shop'],['statement','what a person says to the police'],['to lie (lied)','to say something that is not true'],['suspect','a person who maybe did the crime'],['thief','a person who steals']].map(([e,s])=>`<div><b>${e}</b> · ${s}</div>`).join('');
+$('reset').onclick=()=>{if($('reset').dataset.c){S={left:2400000,end:null,solved:[],x:{},sel:1,pen:0,won:false,hints:[],q1:[],seq:[],report:''};save();renderAll();$('reset').textContent='Done. The game is new.';delete $('reset').dataset.c}else{$('reset').dataset.c=1;$('reset').textContent='Are you sure? Tap again to reset.'}};
+
+function renderAll(){renderLocks();renderPanel();renderBoard();renderAccuse();tick()}
+renderAll();route();
+
+// snow
+const cv=$('snow');
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&cv.getContext){
+  const c=cv.getContext('2d');let W,H,fl=[];
+  const size=()=>{W=cv.width=cv.offsetWidth;H=cv.height=cv.offsetHeight;fl=Array.from({length:Math.round(W/12)},()=>({x:Math.random()*W,y:Math.random()*H,r:1+Math.random()*2.5,s:.3+Math.random()*.8}))};
+  const sz=new ResizeObserver(size);sz.observe(cv);
+  const loop=()=>{c.clearRect(0,0,W,H);c.fillStyle='#ffffffcc';for(const f of fl){f.y+=f.s;f.x+=Math.sin(f.y/30)*.3;if(f.y>H){f.y=-4;f.x=Math.random()*W}c.beginPath();c.arc(f.x,f.y,f.r,0,7);c.fill()}requestAnimationFrame(loop)};
+  loop();
+}
+}
+</script>
+</body>
+</html>
