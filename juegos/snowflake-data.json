@@ -1,0 +1,99 @@
+{
+ "teacherCode": "2010",
+ "codes": {
+  "juanjo": "4817",
+  "paolo": "2953",
+  "joan": "7164",
+  "lautaro": "3509",
+  "lucia": "8246",
+  "diego": "6391",
+  "blessing": "1738",
+  "erika": "5082"
+ },
+ "cards": {
+  "juanjo": [
+   [
+    "Price list · North Pole Supplies",
+    "Christmas lights: €12 a box. Santa hats: €4 each. Gift boxes: €2.50 each."
+   ],
+   [
+    "Note from the supplier",
+    "\"We give the Snowflake Store a 10% discount on every order.\""
+   ]
+  ],
+  "paolo": [
+   [
+    "Purchase order · 1 December",
+    "Ordered by Leo Frost: 20 boxes of Christmas lights, 15 Santa hats and 40 gift boxes."
+   ],
+   [
+    "About Leo Frost",
+    "He is the purchasing manager. He buys all the products for the store. His office is upstairs."
+   ]
+  ],
+  "joan": [
+   [
+    "Stockroom door · key card log · 24 December",
+    "5:40 pm: Rudy Pine<br>6:10 pm: Leo Frost<br>6:45 pm: Rudy Pine"
+   ],
+   [
+    "Note",
+    "Every worker has a personal key card. Nobody can open the stockroom door without one."
+   ]
+  ],
+  "lautaro": [
+   [
+    "Statement from a customer, Mrs Bell",
+    "\"A sales assistant called Nick helped me from six to half past six. He was very friendly. Belle, the cashier, was at the till all the time.\""
+   ],
+   [
+    "Mrs Bell also said",
+    "\"At about quarter past six, a <b>man</b> in a dark coat walked past me. He had a big red bag.\""
+   ]
+  ],
+  "lucia": [
+   [
+    "Receipt · Snowflake Café · 24/12 · 6:12 pm",
+    "1 hot chocolate, 1 mince pie. Staff card: Ivy Green."
+   ],
+   [
+    "Ivy Green's statement",
+    "\"I had a break in the café at six o'clock. I was there for twenty minutes.\""
+   ]
+  ],
+  "diego": [
+   [
+    "Leo Frost's statement",
+    "\"I was in my office from five to seven. I didn't go to the stockroom. I was very busy.\""
+   ],
+   [
+    "Rudy Pine's statement",
+    "\"I went to the stockroom twice, at twenty to six and at quarter to seven. I took the deliveries in.\""
+   ]
+  ],
+  "blessing": [
+   [
+    "Note from Mrs Holly",
+    "\"The cash box with today's money (€2,450) was in the stockroom. At 7 pm it was empty!\""
+   ],
+   [
+    "Mr Claus's statement",
+    "\"I was in Santa's grotto with the children from five to seven. Ask the parents!\""
+   ],
+   [
+    "Note from the window team",
+    "\"The big red Santa sack from our Christmas shop window is missing.\""
+   ]
+  ],
+  "erika": [
+   [
+    "Staff uniforms and coats",
+    "Leo Frost: a long <b>dark coat</b>.<br>Rudy Pine: an orange work jacket.<br>Nick Carol: a red Christmas jumper.<br>Mr Claus: a red Santa suit."
+   ],
+   [
+    "Note from the security guard",
+    "\"At 6:20 pm I saw the stockroom door open. There was glitter from the shop window on the floor.\""
+   ]
+  ]
+ }
+}

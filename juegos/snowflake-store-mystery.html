@@ -253,29 +253,7 @@ html{scroll-padding-top:80px}
 <div class="band" id="gate"><div class="wrap"><form class="card" id="gform" style="margin-top:40px"><header><h2>Teacher's area</h2><div>Enter the code to continue</div></header><div class="body">
 <label for="pin" style="font-weight:800">Code</label><input id="pin" inputmode="numeric" autocomplete="off" maxlength="8">
 <button class="btn" type="submit">Enter</button><div class="msg" id="gm"></div><a href="#home">← Back</a></div></form></div></div>
-<div class="band" id="tarea" hidden><div class="wrap">
-<p><a class="btn gold" style="display:inline-flex;align-items:center;text-decoration:none" href="guide-holly-2412.pdf" target="_blank" rel="noopener">Download the teacher's guide (PDF, with solutions)</a></p>
-<h2>Game master script</h2>
-<p>The teacher is the game master and plays <b>Mrs Holly</b>, the store manager. Read the lines aloud, with drama! Press Start at scene 1. Students can ask Mrs Holly questions at any time: answer only with information from the clues, or say "I don't know, detective. Ask your team!"</p>
-<div class="scenes" id="scenes"></div>
-<h2 style="margin-top:28px">Teacher's guide</h2>
-<p>English A2 · Commercial activities (visual merchandising, sales process, purchasing) · 8 students · 40 minutes · no materials.</p>
-<h3>Lesson plan</h3>
-<div class="plan" id="plan"></div>
-<h3>Set-up</h3>
-<p>Open "Investigation" on the projector or on one laptop and press Start. Share the link of this page so each student can open their clue card on their phone (Start → their name). Without phones, students can take turns to read their card on the main device. Each card is needed: Lock 3 needs Juanjo and Paolo, Lock 4 needs Joan, Diego and Lucia, the final accusation needs Lautaro, Blessing and Erika.</p>
-<p>Language focus: past simple (was/were, went, took, didn't), telling the time, prices and percentages, shop and sales vocabulary.</p>
-<h3>Glossary</h3>
-<div class="gloss" id="gloss"></div>
-<details><summary>Solutions (don't show the students)</summary>
-<p><b>Lock 1:</b> hot zone · next to the till · at eye level · an area with few customers · one clear idea.<br>
-<b>Lock 2:</b> Good afternoon → looking for a present → What does she like → reading, 30 euros → e-reader cover → a bit expensive → 10% discount → I'll take it.<br>
-<b>Lock 3:</b> 20×12 + 15×4 + 40×2.50 = 400 − 10% = 360. Invoice 610 − 360 = <b>€250</b>.<br>
-<b>Lock 4:</b> Leo Frost lied (his key card opened the stockroom at 6:10, but he said he never went there).<br>
-<b>Final:</b> Leo Frost · in the stockroom · with the Santa sack.</p>
-</details>
-<p><button class="btn ghost" id="reset">Reset the game (timer, locks, board)</button></p>
-</div></div>
+<div class="band" id="tarea" hidden></div>
 </section>
 
 <footer>Christmas escape room for an English A2 class. All names of the store, suspects and events are invented.</footer>
@@ -285,16 +263,7 @@ html{scroll-padding-top:80px}
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const STUDENTS=['Juanjo','Paolo','Joan','Lautaro','Lucia','Diego','Blessing','Erika'];
-const CARDS={
-Juanjo:[['Price list · North Pole Supplies','Christmas lights: €12 a box. Santa hats: €4 each. Gift boxes: €2.50 each.'],['Note from the supplier','"We give the Snowflake Store a 10% discount on every order."']],
-Paolo:[['Purchase order · 1 December','Ordered by Leo Frost: 20 boxes of Christmas lights, 15 Santa hats and 40 gift boxes.'],['About Leo Frost','He is the purchasing manager. He buys all the products for the store. His office is upstairs.']],
-Joan:[['Stockroom door · key card log · 24 December','5:40 pm: Rudy Pine<br>6:10 pm: Leo Frost<br>6:45 pm: Rudy Pine'],['Note','Every worker has a personal key card. Nobody can open the stockroom door without one.']],
-Lautaro:[['Statement from a customer, Mrs Bell','"A sales assistant called Nick helped me from six to half past six. He was very friendly. Belle, the cashier, was at the till all the time."'],['Mrs Bell also said','"At about quarter past six, a <b>man</b> in a dark coat walked past me. He had a big red bag."']],
-Lucia:[['Receipt · Snowflake Café · 24/12 · 6:12 pm','1 hot chocolate, 1 mince pie. Staff card: Ivy Green.'],["Ivy Green's statement",'"I had a break in the café at six o\'clock. I was there for twenty minutes."']],
-Diego:[["Leo Frost's statement",'"I was in my office from five to seven. I didn\'t go to the stockroom. I was very busy."'],["Rudy Pine's statement",'"I went to the stockroom twice, at twenty to six and at quarter to seven. I took the deliveries in."']],
-Blessing:[['Note from Mrs Holly','"The cash box with today\'s money (€2,450) was in the stockroom. At 7 pm it was empty!"'],["Mr Claus's statement",'"I was in Santa\'s grotto with the children from five to seven. Ask the parents!"'],['Note from the window team','"The big red Santa sack from our Christmas shop window is missing."']],
-Erika:[['Staff uniforms and coats','Leo Frost: a long <b>dark coat</b>.<br>Rudy Pine: an orange work jacket.<br>Nick Carol: a red Christmas jumper.<br>Mr Claus: a red Santa suit.'],['Note from the security guard','"At 6:20 pm I saw the stockroom door open. There was glitter from the shop window on the floor."']]
-};
+const ENC_CARDS=/*ENC_CARDS*/null,ENC_TEACHER=/*ENC_TEACHER*/null;
 const WHO=[['Leo Frost','Purchasing manager','#2a6fdb'],['Ivy Green','Visual merchandiser','#1d6b45'],['Nick Carol','Sales assistant','#c8102e'],['Belle Star','Cashier','#f4b73a'],['Rudy Pine','Warehouse worker','#6b3b1d'],['Mr Claus',"The store's Santa",'#ffffff']];
 const WHERE=[['Shop window'],['Checkout'],['Café'],['Office'],['Stockroom'],["Santa's grotto"]];
 const WHAT=[['Santa sack'],['Gift box'],['Shopping trolley'],['Umbrella'],['Wrapping paper'],['Ladder']];
@@ -363,9 +332,11 @@ function route(){
   scrollTo(0,0);
 }
 addEventListener('hashchange',route);
-let tok=false;try{tok=sessionStorage.getItem('snow-teacher')==='1'}catch(e){}
-const gate=()=>{$('gate').hidden=tok;$('tarea').hidden=!tok};gate();
-$('gform').onsubmit=e=>{e.preventDefault();if($('pin').value.trim()==='2010'){tok=true;try{sessionStorage.setItem('snow-teacher','1')}catch(e){}gate()}else{$('gm').className='msg bad';$('gm').textContent='Wrong code.';$('pin').value=''}};
+const b64=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0));
+async function dec(pass,salt,o){const te=new TextEncoder(),k=await crypto.subtle.importKey('raw',te.encode(pass),'PBKDF2',false,['deriveKey']);const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:te.encode(salt),iterations:150000,hash:'SHA-256'},k,{name:'AES-GCM',length:256},false,['decrypt']);return new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(o.iv)},key,b64(o.ct)))}
+async function openTeacher(pin){try{$('tarea').innerHTML='<div class="wrap">'+await dec(pin,'teacher',ENC_TEACHER)+'</div>';initTeacher();$('gate').hidden=true;$('tarea').hidden=false;try{sessionStorage.setItem('snow-teacher',pin)}catch(e){}return true}catch(e){return false}}
+try{const t=sessionStorage.getItem('snow-teacher');if(t)openTeacher(t)}catch(e){}
+$('gform').onsubmit=async e=>{e.preventDefault();$('gm').className='msg';$('gm').textContent='Checking…';if(!await openTeacher($('pin').value.trim())){$('gm').className='msg bad';$('gm').textContent='Wrong code.';$('pin').value=''}};
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>location.hash=b.dataset.go);
 $('pick').innerHTML=STUDENTS.map(n=>`<button data-n="${n.toLowerCase()}">${n}</button>`).join('');
 $('pick').onclick=e=>{const b=e.target.closest('button');if(b)location.hash='card-'+b.dataset.n};
@@ -373,14 +344,19 @@ $('pick').onclick=e=>{const b=e.target.closest('button');if(b)location.hash='car
 function renderCard(n){
   const name=STUDENTS.find(s=>s.toLowerCase()===n);
   if(!name){$('cardbox').innerHTML='<p>Card not found. <a href="#home">Back</a></p>';return}
-  $('cardbox').innerHTML=`<div class="card"><header><h2>Detective ${name}</h2><div>Secret clue card</div></header><div class="body">
-  <div class="rule">Don't show this screen to anybody. Read your clues aloud, in English, when your team needs them.</div>
-  <button class="btn" id="reveal">Show my clues</button>
-  <div id="items" class="hide" aria-hidden="true" style="display:grid;gap:12px">${CARDS[name].map(([t,b])=>`<div class="item"><h4>${t}</h4>${b}</div>`).join('')}</div>
-  <div><b>Say it like this:</b><div class="phr" style="margin-top:6px"><span>I have a clue about…</span><span>It says that…</span><span>At … pm, …</span><span>Can you repeat, please?</span></div></div>
+  $('cardbox').innerHTML=`<div class="card"><header><h2>Detective ${name}</h2><div>Secret clue card</div></header><div class="body" id="cbody">
+  <div class="rule">This card is only for ${name}. Type your secret code. Your teacher has it.</div>
+  <form id="cform" style="display:grid;gap:10px"><label for="cpin" style="font-weight:800">Your code</label><input id="cpin" inputmode="numeric" autocomplete="off" maxlength="6"><button class="btn" type="submit">Open my card</button><div class="msg" id="cm2"></div></form>
   <a href="#home">← Back</a></div></div>`;
-  $('reveal').onclick=()=>{const it=$('items'),h=it.classList.toggle('hide');it.setAttribute('aria-hidden',h);$('reveal').textContent=h?'Show my clues':'Hide my clues'};
+  $('cform').onsubmit=async e=>{e.preventDefault();const m=$('cm2');m.className='msg';m.textContent='Checking…';
+    let html;try{html=await dec($('cpin').value.trim(),'card-'+n,ENC_CARDS[n])}catch(err){m.className='msg bad';m.textContent='Wrong code. This is not your card?';$('cpin').value='';return}
+    $('cbody').innerHTML=`<div class="rule">Don't show this screen to anybody. Read your clues aloud, in English, when your team needs them.</div>
+    <div style="display:grid;gap:12px">${html}</div>
+    <div><b>Say it like this:</b><div class="phr" style="margin-top:6px"><span>I have a clue about…</span><span>It says that…</span><span>At … pm, …</span><span>Can you repeat, please?</span></div></div>
+    <button class="btn ghost" style="color:#1c1a17;box-shadow:inset 0 0 0 2px #ccc" id="lockc">Close my card</button>`;
+    $('lockc').onclick=()=>renderCard(n)};
 }
+addEventListener('pagehide',()=>{$('cardbox').innerHTML=''});
 
 // locks
 const lockIcon=d=>d?'<svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="12" rx="2" fill="#1d7a43"/><path d="M8 10V7a4 4 0 0 1 8 0" fill="none" stroke="#1d7a43" stroke-width="2.5" transform="rotate(-25 16 10)"/></svg>':'<svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="12" rx="2" fill="#c8102e"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="#c8102e" stroke-width="2.5"/><circle cx="12" cy="16" r="2" fill="#fff"/></svg>';
@@ -477,6 +453,7 @@ function renderAccuse(){
 }
 
 // teacher
+function initTeacher(){
 $('scenes').innerHTML=[
 ['0:00','Welcome','"Good afternoon, detectives! I\'m Mrs Holly, the manager of the Snowflake Store. It\'s Christmas Eve and something terrible happened. Somebody stole our Christmas money: two thousand, four hundred and fifty euros! The police arrive in forty minutes. Please, help me!"','Press <b>Start</b>. Show the hero picture and the six suspects on the board.'],
 ['2:00','Clue cards','"Every detective has a secret clue card. Open it on your phone. Don\'t show it! Read it aloud, in English, when your team needs it."','Suggested teams: <b>Lock 1</b> Lucia, Blessing, Erika · <b>Lock 2</b> Lautaro, Joan · <b>Lock 3</b> Juanjo, Paolo, Diego. Lock 4 and the accusation: everybody.'],
@@ -490,6 +467,7 @@ $('scenes').innerHTML=[
 $('plan').innerHTML=[['0–5 min','Story, rules, open the clue cards',12],['5–14 min','Lock 1 and Lock 2 (one group each)',22],['14–24 min','Lock 3 and Lock 4 (everybody shares clues)',25],['24–32 min','Suspect board and accusation',20],['32–40 min','Police report and reading aloud',21]].map(([t,d,w])=>`<div><span>${t}</span><i style="width:${Math.max(w*3,60)}%">${d}</i></div>`).join('');
 $('gloss').innerHTML=[['stockroom','the room where a shop keeps products'],['till / checkout','where customers pay'],['receipt','the paper you get when you pay'],['invoice','a document that asks a shop to pay'],['purchase order','a list of products a shop wants to buy'],['supplier','a company that sells products to a shop'],['discount','a lower price'],['key card','a card that opens a door'],['shop window','the glass at the front of a shop'],['eye level','the height of your eyes'],['hot / cold zone','a busy / quiet part of the shop'],['statement','what a person says to the police'],['to lie (lied)','to say something that is not true'],['suspect','a person who maybe did the crime'],['thief','a person who steals']].map(([e,s])=>`<div><b>${e}</b> · ${s}</div>`).join('');
 $('reset').onclick=()=>{if($('reset').dataset.c){S={left:2400000,end:null,solved:[],x:{},sel:1,pen:0,won:false,hints:[],q1:[],seq:[],report:''};save();renderAll();$('reset').textContent='Done. The game is new.';delete $('reset').dataset.c}else{$('reset').dataset.c=1;$('reset').textContent='Are you sure? Tap again to reset.'}};
+}
 
 function renderAll(){renderLocks();renderPanel();renderBoard();renderAccuse();tick()}
 renderAll();route();
