@@ -9,7 +9,8 @@
   "diego": "6391",
   "blessing": "1738",
   "erika": "5082",
-  "marco": "9426"
+  "marco": "9426",
+  "jean-paul": "3071"
  },
  "cards": {
   "juanjo": [
@@ -104,6 +105,16 @@
    [
     "Car park guard's statement",
     "\"At 6:35 pm a man in a dark coat put a big red bag in a blue car. Then he went back inside the store.\""
+   ]
+  ],
+  "jean-paul": [
+   [
+    "Email from North Pole Supplies · 24 December",
+    "\"Dear Snowflake Store, we sent you an invoice with the correct total. We didn't write €610! Somebody changed it.\""
+   ],
+   [
+    "Lost property box",
+    "A black glove. Somebody found it next to the shop window at 6:20 pm. Inside, there are two letters: <b>L.F.</b>"
    ]
   ]
  }

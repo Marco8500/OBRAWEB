@@ -11,7 +11,7 @@ async function enc(pass,salt,text){
   const cards={};
   for(const [n,items] of Object.entries(data.cards))
     cards[n]=await enc(data.codes[n],'card-'+n,items.map(([t,b])=>`<div class="item"><h4>${t}</h4>${b}</div>`).join(''));
-  const codes=Object.entries(data.codes).map(([n,c])=>`<div><b>${n[0].toUpperCase()+n.slice(1)}</b> · ${c}</div>`).join('');
+  const codes=Object.entries(data.codes).map(([n,c])=>`<div><b>${n.split('-').map(w=>w[0].toUpperCase()+w.slice(1)).join(' ')}</b> · ${c}</div>`).join('');
   const teacher=await enc(data.teacherCode,'teacher',fs.readFileSync(D+'/snowflake-teacher.html','utf8').replace('%CODES%',codes));
   let html=fs.readFileSync(D+'/snowflake-store-mystery.html','utf8')
     .replace('/*ENC_CARDS*/null',JSON.stringify(cards)).replace('/*ENC_TEACHER*/null',JSON.stringify(teacher));
