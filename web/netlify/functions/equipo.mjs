@@ -11,6 +11,7 @@ export const config = { path: "/api/equipo/*" };
 const SESION_DIAS = 30;
 const INTENTOS_MAX = 10;                   // códigos mal seguidos desde una misma conexión
 const INTENTOS_VENTANA_MS = 15 * 60 * 1000;
+const INTENTOS_GLOBAL_MAX = 30;            // códigos mal desde cualquier sitio (por si cambian de IP)
 const LATIDO_MS = 2 * 60 * 1000;          // como mucho, una anotación de actividad cada 2 min por persona
 const vistos = new Map();                  // caché en memoria para no escribir en cada petición
 const diaMadrid = (d = new Date()) => new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Madrid" }).format(d);
@@ -119,7 +120,9 @@ export async function manejar(req, { store, env = process.env }) {
     const claveIntentos = "intentos/" + createHmac("sha256", secret).update(ip).digest("hex").slice(0, 32);
     const intentos = await store.get(claveIntentos, { type: "json" }).catch(() => null);
     const vigente = intentos && Date.now() - intentos.desde < INTENTOS_VENTANA_MS ? intentos : null;
-    if (vigente && vigente.n >= INTENTOS_MAX) {
+    const global = await store.get("intentos/_global", { type: "json" }).catch(() => null);
+    const globalVigente = global && Date.now() - global.desde < INTENTOS_VENTANA_MS ? global : null;
+    if ((vigente && vigente.n >= INTENTOS_MAX) || (globalVigente && globalVigente.n >= INTENTOS_GLOBAL_MAX)) {
       return json({ error: "Demasiados intentos. Espera 15 minutos y vuelve a probar." }, 429);
     }
     const codigo = texto(cuerpo.codigo, 200);
@@ -133,6 +136,7 @@ export async function manejar(req, { store, env = process.env }) {
         return json({ token, usuario: { id: "cli:" + cli.id, nombre: cli.negocio, rol: "cliente" }, equipo: [] });
       }
       await store.setJSON(claveIntentos, { n: (vigente?.n || 0) + 1, desde: vigente?.desde || Date.now() });
+      await store.setJSON("intentos/_global", { n: (globalVigente?.n || 0) + 1, desde: globalVigente?.desde || Date.now() });
       await new Promise((r) => setTimeout(r, 800)); // frena los intentos a ciegas
       return json({ error: "Código incorrecto." }, 401);
     }
