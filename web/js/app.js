@@ -80,27 +80,6 @@
     $$(".trabajo").forEach(function (t) { ioT.observe(t); });
   }
 
-  /* ---------- antes / después ---------- */
-  var ad = $("#ad"), rango = $("#ad-rango");
-  if (ad && rango) {
-    var poner = function (v) { ad.style.setProperty("--pos", v + "%"); };
-    rango.addEventListener("input", function () { poner(rango.value); });
-    // pequeña demostración al aparecer, para que se entienda que se puede mover
-    if ("IntersectionObserver" in w && !quieto) {
-      var ioA = new IntersectionObserver(function (es) {
-        if (!es[0].isIntersecting) return; ioA.disconnect();
-        var t0 = null;
-        (function anim(t) {
-          if (!t0) t0 = t; var k = Math.min(1, (t - t0) / 1800);
-          var v = 50 + Math.sin(k * Math.PI * 2) * 22 * (1 - k);
-          if (d.activeElement !== rango) { poner(v.toFixed(1)); rango.value = v; }
-          if (k < 1) requestAnimationFrame(anim);
-        })(performance.now());
-      }, { threshold: .5 });
-      ioA.observe(ad);
-    }
-  }
-
   /* ---------- demo del asistente ---------- */
   var demo = $("#chat-demo");
   if (demo) {
