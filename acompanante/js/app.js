@@ -30,17 +30,41 @@
     try {
       const t = localStorage.getItem(CLAVE);
       if (!t) return vacio();
-      const d = JSON.parse(t);
-      const base = vacio();
-      return Object.assign(base, d, { ajustes: Object.assign(base.ajustes, d.ajustes || {}) });
+      return combinar(JSON.parse(t));
     } catch (e) {
       console.error(e);
       return vacio();
     }
   }
+  const P = window.PUENTE || { enClaude: false, nubeLista: () => false, subir() {} };
+  function combinar(d) {
+    const base = vacio();
+    return Object.assign(base, d, { ajustes: Object.assign(base.ajustes, d.ajustes || {}) });
+  }
   function guardar() {
-    try { localStorage.setItem(CLAVE, JSON.stringify(D)); }
-    catch (e) { aviso("No se ha podido guardar. ¿Queda espacio en el dispositivo?"); }
+    D.actualizado = new Date().toISOString();
+    if (D.chat.length > 80) D.chat = D.chat.slice(-80);
+    let local = true;
+    try { localStorage.setItem(CLAVE, JSON.stringify(D)); } catch (e) { local = false; }
+    P.subir(D);
+    if (!local && !P.nubeLista()) aviso("No se ha podido guardar. ¿Queda espacio en el dispositivo?");
+  }
+
+  /* Diálogo propio (en la página de Claude no hay confirm()) */
+  function preguntar(texto, si = "Sí, seguir", no = "Cancelar") {
+    return new Promise((ok) => {
+      const fondo = document.createElement("div");
+      fondo.className = "dialogo-fondo";
+      fondo.innerHTML = `<div class="dialogo" role="alertdialog" aria-modal="true"><p>${esc(texto)}</p>
+        <div class="fila"><button class="boton" data-r="1">${esc(si)}</button><button class="boton discreto" data-r="0">${esc(no)}</button></div></div>`;
+      fondo.onclick = (e) => {
+        const b = e.target.closest("[data-r]");
+        if (!b && e.target !== fondo) return;
+        fondo.remove(); ok(!!(b && b.dataset.r === "1"));
+      };
+      document.body.appendChild(fondo);
+      fondo.querySelector("[data-r='1']").focus();
+    });
   }
 
   /* ============================================================
@@ -111,11 +135,11 @@
     sesion: vistaSesion,
     ajustes: vistaAjustes,
     revision: vistaRevision,
-    "revision-ver": vistaRevisionVer
+    revisionver: vistaRevisionVer
   };
 
   function router() {
-    const partes = (location.hash.replace(/^#\/?/, "") || "hoy").split("/");
+    const partes = (location.hash.replace(/^#\/?/, "") || "hoy").split(/[\/-]/);
     const nombre = rutas[partes[0]] ? partes[0] : "hoy";
     $$("[data-ruta]").forEach((a) => {
       const activa = a.dataset.ruta === nombre || (nombre === "tema" && a.dataset.ruta === "camino") ||
@@ -187,7 +211,7 @@
           <h2>Hoy has estado con Dios</h2>
           ${prop ? `<p class="lectura" style="margin:14px 0 0">«${esc(prop.texto)}»</p><p class="tenue">Tu propósito de hoy</p>` : ""}
           <p class="suave pequeno" style="margin:16px 0 0">Ahora, fuera de la pantalla: ${esc(fueraDePantalla(hecha.indice))}</p>
-          <a class="boton secundario ancho" href="#/sesion/${hecha.id}">Releer lo de hoy</a>
+          <a class="boton secundario ancho" href="#sesion-${hecha.id}">Releer lo de hoy</a>
         </section>`;
     } else {
       html += `
@@ -204,15 +228,15 @@
     html += `
       <div class="menu-titulo"><h2>Menú</h2><span class="tenue pequeno">Semana ${p.temaN + 1} de 8${p.vuelta > 1 ? ` · vuelta ${p.vuelta}` : ""}</span></div>
       <nav class="menu" aria-label="Menú de inicio">
-        ${tesela(`#/tema/${p.temaN}`, "camino", "Tema de la semana", p.tema.nombre)}
-        ${tesela("#/camino/propositos", "propositos", "Propósitos", pendientes.length ? `${pendientes.length} por revisar` : "Al día", pendientes.length ? "aviso" : "")}
-        ${tesela("#/revision", "revision", "Revisión semanal", revDisp ? "Disponible" : "Cada 7 días", revDisp ? "aviso" : "")}
-        ${tesela("#/hablar", "hablar", "Hablar", iaLista() ? "Con tu acompañante" : "Acompañante con IA")}
-        ${tesela("#/biblia/pasajes", "biblia", "Biblia", "56 pasajes")}
-        ${tesela("#/biblia/oraciones", "oraciones", "Oraciones", "De la Iglesia")}
-        ${tesela("#/diario", "diario", "Diario", completas().length ? "Tu historia con Dios" : "Aún vacío")}
-        ${tesela("#/biblia/sinpantalla", "sinpantalla", "Sin pantalla", "Rezar sin la app")}
-        ${tesela("#/camino/calendario-sec", "breve", "Días con Dios", "Calendario", "ancha")}
+        ${tesela(`#tema-${p.temaN}`, "camino", "Tema de la semana", p.tema.nombre)}
+        ${tesela("#camino-propositos", "propositos", "Propósitos", pendientes.length ? `${pendientes.length} por revisar` : "Al día", pendientes.length ? "aviso" : "")}
+        ${tesela("#revision", "revision", "Revisión semanal", revDisp ? "Disponible" : "Cada 7 días", revDisp ? "aviso" : "")}
+        ${tesela("#hablar", "hablar", "Hablar", iaLista() ? "Con tu acompañante" : "Acompañante con IA")}
+        ${tesela("#biblia-pasajes", "biblia", "Biblia", "56 pasajes")}
+        ${tesela("#biblia-oraciones", "oraciones", "Oraciones", "De la Iglesia")}
+        ${tesela("#diario", "diario", "Diario", completas().length ? "Tu historia con Dios" : "Aún vacío")}
+        ${tesela("#biblia-sinpantalla", "sinpantalla", "Sin pantalla", "Rezar sin la app")}
+        ${tesela("#camino-dias", "breve", "Días con Dios", "Calendario", "ancha")}
       </nav>`;
 
     v.innerHTML = html;
@@ -675,7 +699,7 @@
     capa.onclick = (e) => {
       if (e.target.closest('[data-accion="fin"]')) {
         capa.hidden = true; capa.innerHTML = ""; document.body.style.overflow = "";
-        location.hash = "#/hoy"; router();
+        location.hash = "#hoy"; router();
       }
     };
     capa.oninput = null;
@@ -702,12 +726,12 @@
           const hechos = completas().filter((s) => s.temaId === t.id && s.vuelta === p.vuelta).length;
           const actual = i === p.temaN;
           const est = actual ? `Ahora · día ${p.diaN + 1}` : hechos >= 7 ? "Recorrido" : "";
-          return `<li class="${actual ? "actual" : ""}"><a href="#/tema/${i}"><span class="num">${i + 1}</span><span class="nombre">${esc(t.nombre)}</span><span class="estado">${est}</span></a></li>`;
+          return `<li class="${actual ? "actual" : ""}"><a href="#tema-${i}"><span class="num">${i + 1}</span><span class="nombre">${esc(t.nombre)}</span><span class="estado">${est}</span></a></li>`;
         }).join("")}
       </ol>
       ${p.vuelta > 1 ? `<p class="tenue" style="margin-top:10px">Vas por la vuelta ${p.vuelta}.</p>` : ""}
 
-      <section class="seccion" id="calendario-sec">
+      <section class="seccion" id="dias">
         <h2>Días con Dios</h2>
         <p class="tenue">Sin rachas ni contadores. Solo un recuerdo de los días que le dedicaste tiempo.</p>
         <div id="calendario"></div>
@@ -732,8 +756,8 @@
       <section class="seccion">
         <h2>Revisión semanal</h2>
         <p class="suave">Cada siete días, un rato más largo para mirar la semana entera con Dios y ver qué se repite.</p>
-        ${revisionDisponible() ? `<a class="boton" href="#/revision">Hacer la revisión de esta semana</a>` : `<p class="tenue">${ultimaRev ? `La última fue el ${esc(fechaCorta(ultimaRev.fecha))}. ` : ""}La próxima estará disponible cuando pase una semana.</p><a class="enlace" href="#/revision">Hacerla ahora de todos modos</a>`}
-        ${D.revisiones.length ? `<ul class="lista-limpia" style="margin-top:14px">${D.revisiones.slice().reverse().map((r) => `<li><a href="#/revision-ver/${r.id}" class="fila-entre" style="text-decoration:none"><span>Semana hasta el ${esc(fechaCorta(r.fecha))}</span><span class="tenue">Ver</span></a></li>`).join("")}</ul>` : ""}
+        ${revisionDisponible() ? `<a class="boton" href="#revision">Hacer la revisión de esta semana</a>` : `<p class="tenue">${ultimaRev ? `La última fue el ${esc(fechaCorta(ultimaRev.fecha))}. ` : ""}La próxima estará disponible cuando pase una semana.</p><a class="enlace" href="#revision">Hacerla ahora de todos modos</a>`}
+        ${D.revisiones.length ? `<ul class="lista-limpia" style="margin-top:14px">${D.revisiones.slice().reverse().map((r) => `<li><a href="#revisionver-${r.id}" class="fila-entre" style="text-decoration:none"><span>Semana hasta el ${esc(fechaCorta(r.fecha))}</span><span class="tenue">Ver</span></a></li>`).join("")}</ul>` : ""}
       </section>`;
 
     pintarCalendario($("#calendario"));
@@ -779,7 +803,7 @@
     const p = posicion();
     v.innerHTML = `
       <section class="saludo">
-        <a class="volver" href="#/camino">${ICONOS.atras} El camino</a>
+        <a class="volver" href="#camino">${ICONOS.atras} El camino</a>
         <p class="antetitulo" style="margin-top:22px">Tema ${i + 1} de ${C.TEMAS.length}</p>
         <h1>${esc(t.nombre)}</h1>
         <p class="lectura" style="margin-top:6px;color:var(--oro)">${esc(t.lema)}</p>
@@ -888,7 +912,7 @@
 
     v.innerHTML = `
       <section class="saludo">
-        <a class="volver" href="#/camino">${ICONOS.atras} El camino</a>
+        <a class="volver" href="#camino">${ICONOS.atras} El camino</a>
         <p class="antetitulo" style="margin-top:22px">Revisión semanal</p>
         <h1>Mirar la semana con Dios</h1>
         <p class="suave" style="margin-top:10px">Ponte primero en presencia de Dios. Esto no es una evaluación: es mirar con verdad para agradecer, pedir perdón y seguir.</p>
@@ -942,7 +966,7 @@
       D.borradorRevision = null;
       guardar();
       aviso("Revisión guardada.");
-      location.hash = "#/camino";
+      location.hash = "#camino";
     };
   }
 
@@ -950,7 +974,7 @@
     const r = D.revisiones.find((x) => x.id === rid);
     if (!r) { v.innerHTML = `<p class="vacio">No se encuentra esta revisión.</p>`; return; }
     v.innerHTML = `
-      <section class="saludo"><a class="volver" href="#/camino">${ICONOS.atras} El camino</a>
+      <section class="saludo"><a class="volver" href="#camino">${ICONOS.atras} El camino</a>
       <p class="antetitulo" style="margin-top:22px">Revisión semanal</p><h1>Semana hasta el ${esc(fechaCorta(r.fecha))}</h1></section>
       ${PREGUNTAS_REV.map((q, i) => `<div class="entrada"><p class="pregunta">${esc(q)}</p><p class="suave" style="white-space:pre-wrap">${esc(r.respuestas["r" + i] || "—")}</p></div>`).join("")}
       ${r.patrones && r.patrones.length ? `<section class="seccion"><p class="antetitulo">Lo que se repetía</p>${r.patrones.map((f) => `<p>${esc(f)}</p>`).join("")}</section>` : ""}
@@ -960,7 +984,8 @@
   /* ============================================================
      HABLAR (IA)
      ============================================================ */
-  const iaLista = () => D.ajustes.iaActiva && D.ajustes.iaUrl;
+  let iaClaude = false; // true cuando la página de Claude ofrece la IA
+  const iaLista = () => D.ajustes.iaActiva && (iaClaude || !!D.ajustes.iaUrl);
 
   function contextoIA() {
     const p = posicion();
@@ -989,6 +1014,14 @@
   }
 
   async function pedirIA(modo, mensajes) {
+    if (iaClaude) {
+      try { return await P.pedir(modo, mensajes, contextoIA()); }
+      catch (e) {
+        if (e && e.code === "not_granted") { iaClaude = false; aviso("No se ha dado permiso para usar la IA."); }
+        else if (e && e.code === "rate_limited") aviso("Has llegado al límite de la IA por ahora. Prueba más tarde.");
+        throw e;
+      }
+    }
     const r = await fetch(D.ajustes.iaUrl, {
       method: "POST",
       headers: { "Content-Type": "application/json", Authorization: `Bearer ${D.ajustes.iaToken}` },
@@ -1001,12 +1034,22 @@
   }
 
   function vistaHablar(v) {
+    if (!iaLista() && iaClaude) {
+      v.innerHTML = `
+        <section class="saludo"><p class="antetitulo">Acompañante espiritual</p><h1>Hablar</h1></section>
+        <p class="suave">Aquí puedes hablar con un acompañante con IA de orientación católica, que conoce tu camino y tus propósitos para darte continuidad.</p>
+        <p class="suave">En esta página la IA es Claude, con tu propia cuenta: no hace falta servidor ni clave. La primera vez te pedirá permiso.</p>
+        <p class="tenue">Es una IA: puede equivocarse, no habla en nombre de Dios y no sustituye a un sacerdote. Lo que escribas aquí, y un resumen de tus últimos recorridos y propósitos, se envía a Claude.</p>
+        <button class="boton" id="activar-ia">Activar el acompañante</button>`;
+      $("#activar-ia").onclick = () => { D.ajustes.iaActiva = true; guardar(); router(); };
+      return;
+    }
     if (!iaLista()) {
       v.innerHTML = `
         <section class="saludo"><p class="antetitulo">Acompañante espiritual</p><h1>Hablar</h1></section>
         <p class="suave">Aquí puedes hablar con un acompañante con IA de orientación católica, que conoce tu camino y tus propósitos para darte continuidad.</p>
         <p class="suave">Para usarlo hay que conectarlo una vez en Ajustes (un pequeño servidor guarda la clave de la IA; nunca va dentro de la app).</p>
-        <a class="boton secundario" href="#/ajustes">Ir a Ajustes</a>
+        <a class="boton secundario" href="#ajustes">Ir a Ajustes</a>
         <hr class="separador">
         <p class="antetitulo">Mientras tanto</p>
         <p class="suave">Para las conversaciones importantes de verdad, nada sustituye a una persona: un sacerdote, un director espiritual, tus padres o alguien de confianza en tu parroquia.</p>`;
@@ -1015,7 +1058,7 @@
     const sugerencias = ["Hoy no tengo ganas de nada", "Me está yendo muy bien y no quiero creérmelo", "He vuelto a fallar en lo mismo", "Estoy agobiado por el futuro", "Ayúdame a preparar la confesión"];
     v.innerHTML = `
       <section class="saludo" style="margin-bottom:14px"><p class="antetitulo">Acompañante espiritual</p><h1>Hablar</h1>
-      <p class="tenue" style="margin-top:8px">Es una IA: puede equivocarse, no habla en nombre de Dios y no sustituye a un sacerdote. Lo que escribas aquí se envía a tu servidor y a la IA.</p></section>
+      <p class="tenue" style="margin-top:8px">Es una IA: puede equivocarse, no habla en nombre de Dios y no sustituye a un sacerdote. Lo que escribas aquí se envía ${iaClaude ? "a Claude" : "a tu servidor y a la IA"}.</p></section>
       <div class="chat" id="chat"></div>
       <div class="chips" id="sugerencias" style="margin:10px 0">${sugerencias.map((s) => `<button class="chip" data-sug="${esc(s)}">${esc(s)}</button>`).join("")}</div>
       <form class="chat-entrada" id="form-chat">
@@ -1045,7 +1088,7 @@
         const r = await pedirIA("chat", mensajes);
         D.chat.push({ rol: "assistant", texto: r, fecha: new Date().toISOString() });
       } catch (e) {
-        D.chat.push({ rol: "assistant", texto: "Ahora no puedo responder (no hay conexión con el servidor). Mientras tanto, puedes llevar esto directamente a Dios con tus palabras: Él sí te escucha siempre.", fecha: new Date().toISOString() });
+        D.chat.push({ rol: "assistant", texto: "Ahora no puedo responder (no hay conexión con la IA). Mientras tanto, puedes llevar esto directamente a Dios con tus palabras: Él sí te escucha siempre.", fecha: new Date().toISOString() });
       }
       guardar(); pintar();
       window.scrollTo(0, document.body.scrollHeight);
@@ -1055,7 +1098,7 @@
     $("#entrada").onkeydown = (e) => { if (e.key === "Enter" && !e.shiftKey && window.innerWidth > 900) { e.preventDefault(); $("#form-chat").requestSubmit(); } };
     $("#sugerencias").onclick = (e) => { const b = e.target.closest("[data-sug]"); if (b) enviar(b.dataset.sug); };
     const bc = $("#borrar-chat");
-    if (bc) bc.onclick = () => { if (confirm("¿Empezar de cero? Se borrará esta conversación (tus recorridos y propósitos no).")) { D.chat = []; guardar(); router(); } };
+    if (bc) bc.onclick = async () => { if (await preguntar("¿Empezar de cero? Se borrará esta conversación (tus recorridos y propósitos no).", "Empezar de cero")) { D.chat = []; guardar(); router(); } };
   }
 
   /* ============================================================
@@ -1147,7 +1190,7 @@
       cuerpo = ses.map((s) => {
         const t = C.TEMAS.find((x) => x.id === s.temaId);
         const prop = D.propositos.find((x) => x.sesionId === s.id);
-        return `<div class="entrada"><a href="#/sesion/${s.id}">
+        return `<div class="entrada"><a href="#sesion-${s.id}">
           <p class="meta">${esc(fechaLarga(s.fecha))} · ${esc(t ? t.nombre : "")}${s.breve ? " · breve" : ""}</p>
           <p class="lectura" style="font-size:1.12rem;margin-bottom:6px">${esc(recortar(s.palabra || (s.gratitudes || []).filter(Boolean).join(". ") || s.oracionFinal, 160))}</p>
           ${prop ? `<p class="tenue pequeno" style="margin:0">Propósito: ${esc(prop.texto)}</p>` : ""}
@@ -1189,7 +1232,7 @@
     const ayudaNombres = C.AYUDA.filter((a) => (s.ayuda && s.ayuda.temas || []).includes(a.id)).map((a) => a.nombre);
     const bloque = (t, c) => c ? `<div class="apartado"><h3>${t}</h3>${c}</div>` : "";
     v.innerHTML = `
-      <section class="saludo"><a class="volver" href="#/diario">${ICONOS.atras} Diario</a>
+      <section class="saludo"><a class="volver" href="#diario">${ICONOS.atras} Diario</a>
         <p class="antetitulo" style="margin-top:22px">${esc(p.tema.nombre)} · día ${p.diaN + 1}</p>
         <h1>${esc(fechaLarga(s.fecha))}</h1>
         ${s.animo && C.ANIMOS[s.animo] ? `<p class="tenue">Llegaste ${esc(C.ANIMOS[s.animo].nombre.toLowerCase())}.</p>` : ""}
@@ -1219,7 +1262,12 @@
       </section>
 
       <hr class="separador">
-      <section class="seccion">
+      ${P.enClaude ? `<section class="seccion">
+        <h2>Acompañante con IA</h2>
+        <p class="suave">Opcional. La app funciona entera sin IA. En esta página la IA es Claude, con tu propia cuenta: conversa contigo, convierte lo que escribes en oración y analiza tus revisiones semanales, recordando tus propósitos.</p>
+        <label class="fila" style="margin-bottom:12px"><input type="checkbox" id="ia-activa" ${a.iaActiva ? "checked" : ""}> <span>Usar el acompañante con IA</span></label>
+        <p class="tenue">${iaClaude ? "Lo que envíes al acompañante (tus mensajes y un resumen de tus últimos recorridos y propósitos) se envía a Claude. Lo demás no." : "Ahora mismo la IA de Claude no está disponible en esta página."}</p>
+      </section>` : `<section class="seccion">
         <h2>Acompañante con IA</h2>
         <p class="suave">Opcional. La app funciona entera sin IA. Si la conectas, podrá conversar contigo, convertir lo que escribas en oración y analizar tus revisiones semanales, recordando tus propósitos.</p>
         <p class="tenue">Necesita un pequeño servidor propio (Cloudflare Worker) que guarda la clave de la IA. Las instrucciones están en <code>acompanante/worker/README.md</code>. La clave de la IA nunca se escribe aquí.</p>
@@ -1228,12 +1276,12 @@
         <label class="fila" style="margin-bottom:16px"><input type="checkbox" id="ia-activa" ${a.iaActiva ? "checked" : ""}> <span>Usar el acompañante con IA</span></label>
         <div class="fila"><button class="boton secundario" id="guardar-ia">Guardar</button><button class="enlace" id="probar-ia">Probar conexión</button></div>
         <p class="tenue" style="margin-top:12px">Lo que envíes al acompañante (tus mensajes y un resumen de tus últimos recorridos y propósitos) sale del dispositivo hacia tu servidor y la IA. Lo demás nunca sale.</p>
-      </section>
+      </section>`}
 
       <hr class="separador">
       <section class="seccion">
         <h2>Privacidad</h2>
-        <p class="suave">Tus oraciones, examen y reflexiones se guardan solo en este dispositivo. No hay cuentas ni servidores que las lean.</p>
+        <p class="suave">${P.nubeLista() ? "Tus oraciones, examen y reflexiones se guardan en tu espacio privado de esta página: solo tú puedes leerlos, también desde otro dispositivo con tu cuenta." : "Tus oraciones, examen y reflexiones se guardan solo en este dispositivo. No hay cuentas ni servidores que las lean."}</p>
         ${a.pinHash ? `<p>Bloqueo con PIN activado.</p><button class="boton secundario" id="quitar-pin">Quitar el PIN</button>` : `
           <label class="campo"><span>Bloquear la app con un PIN (4 a 8 cifras)</span><input type="password" inputmode="numeric" id="pin" maxlength="8" autocomplete="new-password"></label>
           <button class="boton secundario" id="poner-pin">Activar PIN</button>`}
@@ -1258,11 +1306,12 @@
 
     $("#hora").onchange = (e) => { a.hora = e.target.value || "21:30"; guardar(); aviso("Hora guardada."); };
     $("#ics").onclick = () => descargarICS(a.hora);
-    $("#guardar-ia").onclick = () => {
+    if (P.enClaude) $("#ia-activa").onchange = (e) => { a.iaActiva = e.target.checked; guardar(); aviso("Guardado."); };
+    if (!P.enClaude) $("#guardar-ia").onclick = () => {
       a.iaUrl = $("#ia-url").value.trim(); a.iaToken = $("#ia-token").value.trim(); a.iaActiva = $("#ia-activa").checked;
       guardar(); aviso("Guardado.");
     };
-    $("#probar-ia").onclick = async () => {
+    if (!P.enClaude) $("#probar-ia").onclick = async () => {
       a.iaUrl = $("#ia-url").value.trim(); a.iaToken = $("#ia-token").value.trim();
       if (!a.iaUrl) return aviso("Escribe primero la dirección del servidor.");
       try {
@@ -1290,18 +1339,22 @@
       try {
         const d = JSON.parse(await f.text());
         if (!d || d.version !== 1 || !Array.isArray(d.sesiones)) throw new Error("formato");
-        if (!confirm("Esto sustituirá los datos actuales por los de la copia. ¿Seguir?")) return;
-        localStorage.setItem(CLAVE, JSON.stringify(d));
-        D = cargar(); aviso("Copia recuperada."); router();
+        if (!(await preguntar("Esto sustituirá los datos actuales por los de la copia. ¿Seguir?", "Recuperar copia"))) return;
+        D = combinar(d); guardar(); aviso("Copia recuperada."); router();
       } catch (err) { aviso("Ese archivo no es una copia válida."); }
     };
-    $("#borrar-todo").onclick = () => {
-      if (!confirm("Se borrarán todos tus recorridos, oraciones, propósitos y revisiones de este dispositivo. No se puede deshacer. ¿Seguro?")) return;
-      localStorage.removeItem(CLAVE); D = vacio(); aviso("Datos borrados."); location.hash = "#/hoy"; router();
+    $("#borrar-todo").onclick = async () => {
+      if (!(await preguntar("Se borrarán todos tus recorridos, oraciones, propósitos y revisiones. No se puede deshacer. ¿Seguro?", "Borrar todo"))) return;
+      try { localStorage.removeItem(CLAVE); } catch (e) { /* sin localStorage */ }
+      D = vacio(); guardar(); aviso("Datos borrados."); location.hash = "#hoy"; router();
     };
   }
 
-  function descargar(blob, nombre) {
+  async function descargar(blob, nombre) {
+    if (P.enClaude) {
+      try { if (await P.descargar(await blob.text(), nombre)) return true; }
+      catch (e) { aviso("No se ha guardado el archivo."); return false; }
+    }
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url; a.download = nombre; document.body.appendChild(a); a.click(); a.remove();
@@ -1326,8 +1379,7 @@
       "BEGIN:VALARM", "ACTION:DISPLAY", "DESCRIPTION:Un rato con Dios", "TRIGGER:PT0M", "END:VALARM",
       "END:VEVENT", "END:VCALENDAR"
     ].join("\r\n");
-    descargar(new Blob([ics], { type: "text/calendar" }), "rato-con-dios.ics");
-    aviso("Abre el archivo para añadirlo a tu calendario.");
+    descargar(new Blob([ics], { type: "text/calendar" }), "rato-con-dios.ics").then((ok) => { if (ok !== false) aviso("Abre el archivo para añadirlo a tu calendario."); });
   }
 
   async function hash(t) {
@@ -1358,14 +1410,38 @@
     };
   }
 
+  let abierta = false;
   function iniciar() {
+    abierta = true;
     window.addEventListener("hashchange", router);
     router();
   }
 
   if (D.ajustes.pinHash) bloquear(); else iniciar();
 
-  if ("serviceWorker" in navigator && location.protocol !== "file:") {
+  /* En la página de Claude: datos privados en la nube e IA de Claude */
+  if (P.enClaude) {
+    P.iaDisponible().then((s) => { iaClaude = s; if (abierta && !$("#capa:not([hidden])")) router(); });
+    P.conectar().then((r) => {
+      if (!r) return;
+      if (r.vacia) { if (D.sesiones.length || D.indice || D.ajustes.pinHash) P.subir(D); return; }
+      const remoto = combinar(r.datos);
+      const unir = (a, b) => { const m = new Map(); a.concat(b).forEach((x) => m.set(x.id, x)); return Array.from(m.values()).sort((x, y) => String(x.inicio || x.fecha).localeCompare(String(y.inicio || y.fecha))); };
+      const masNuevo = (remoto.actualizado || "") >= (D.actualizado || "");
+      const base = masNuevo ? remoto : D;
+      base.sesiones = unir(remoto.sesiones, D.sesiones);
+      base.revisiones = unir(remoto.revisiones, D.revisiones);
+      base.indice = Math.max(remoto.indice, D.indice);
+      D = base;
+      try { localStorage.setItem(CLAVE, JSON.stringify(D)); } catch (e) { /* sin localStorage */ }
+      P.subir(D);
+      if (D.ajustes.pinHash && !abierta) return;
+      if (D.ajustes.pinHash && abierta && !$("#capa").innerHTML) { abierta = false; window.removeEventListener("hashchange", router); bloquear(); return; }
+      if (abierta && $("#capa").hidden) router();
+    }).catch((e) => console.error("nube", e));
+  }
+
+  if ("serviceWorker" in navigator && location.protocol !== "file:" && !P.enClaude) {
     navigator.serviceWorker.register("sw.js").catch(() => {});
   }
 })();

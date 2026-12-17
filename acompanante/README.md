@@ -118,3 +118,14 @@ Para probarla en el ordenador: `python3 -m http.server 8080` dentro de `acompana
 - Probado en navegador (Chromium) a 390 px y 1440 px, claro y oscuro: recorrido completo y breve, revisión del propósito al día siguiente, regreso tras varios días, calendario, propósitos, revisión semanal, diario, PIN, chat con una IA simulada.
 - El Worker se ha probado en local: rechaza otros orígenes y claves incorrectas, valida la petición y llega a la API de Anthropic (con una clave falsa, que devuelve el error esperado).
 - **No probado**: respuestas reales de la IA (no hay clave), la app publicada en Netlify, la instalación en un iPhone/Android real y la importación del `.ics` en el calendario de un móvil.
+
+## Versión como página privada de Claude
+
+La misma app se abre también como página privada en claude.ai (solo la ve su dueño). `js/puente.js` detecta la plataforma y entonces:
+
+- **Datos**: se guardan en el espacio privado de la página (`data/users/<id>/…`), que solo lee esa persona, y se sincronizan entre sus dispositivos. localStorage queda como copia rápida.
+- **IA**: el acompañante es Claude con la cuenta de quien la usa (capacidad `sample`), con las mismas reglas que el Worker (`js/reglas.js` es copia de `worker/src/index.js`: si cambias una, cambia la otra). La primera vez pide permiso.
+- **Descargas** (.ics y copia) pasan por el permiso de la plataforma; `confirm()` se sustituye por un diálogo propio.
+- Rutas con almohadilla simple (`#tema-3`, `#camino-propositos`); las antiguas (`#/tema/3`) siguen valiendo.
+
+Fuera de Claude (Netlify) nada de esto se activa y todo funciona como antes.

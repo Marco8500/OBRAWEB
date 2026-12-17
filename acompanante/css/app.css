@@ -346,3 +346,9 @@ details summary::after { content: "+"; float: right; color: var(--oro); font-fam
 details[open] summary::after { content: "–"; }
 details > div { padding-top: 10px; }
 .noscript { padding: 40px; text-align: center; }
+
+/* Diálogo de confirmación propio */
+.dialogo-fondo { position: fixed; inset: 0; z-index: 90; background: rgba(6, 4, 3, .72); display: grid; place-items: center; padding: 24px; }
+.dialogo { background: var(--papel); border: 1px solid var(--linea-2); border-radius: 18px; padding: 22px; max-width: 380px; width: 100%; box-shadow: 0 20px 60px rgba(0, 0, 0, .5); }
+.dialogo p { margin: 0 0 18px; color: var(--tinta); }
+.dialogo .fila { gap: 10px; flex-wrap: wrap; }
