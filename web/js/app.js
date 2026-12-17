@@ -83,7 +83,7 @@
   /* ---------- demo del asistente ---------- */
   var demo = $("#chat-demo");
   if (demo) {
-    var guion = [["cli", "Hola, ¿abrís el sábado?"], ["bot", "¡Hola! Los sábados abrimos de 9:00 a 13:00. ¿Quieres que te guarde hueco para revisar tu coche?"], ["cli", "Sí, para cambiar el aceite"], ["bot", "Perfecto. Déjame tu nombre y teléfono y el taller te confirma la cita hoy mismo."]];
+    var guion = [["cli", "Hola, ¿hacéis reformas de baño?"], ["bot", "¡Hola! Sí, baños completos o solo cambiar la bañera por plato de ducha. ¿Quieres que pasemos a verlo sin compromiso?"], ["cli", "Sí, quiero quitar la bañera"], ["bot", "Perfecto. Déjame tu nombre y teléfono y te llamamos hoy para quedar."]];
     var cabDemo = demo.firstElementChild, corriendo = false;
     var esperar = function (ms) { return new Promise(function (r) { setTimeout(r, quieto ? 0 : ms); }); };
     var burbuja = function (quien, html) { var b = d.createElement("div"); b.className = "burb " + quien; b.innerHTML = html; demo.appendChild(b); requestAnimationFrame(function () { requestAnimationFrame(function () { b.classList.add("ve"); }); }); return b; };
