@@ -178,7 +178,7 @@ window.CONTENT = {
          mateixos noms de camp en tots els personatges perquè es puguen comparar. */
     republicans: {
       titol: "Republicans presos",
-      bandera: "republicana",          // no ho canvieu
+      bandera: "republicana",          // no ho canvieu (color del grup)
       entradeta: "Pendent",
       arbre: {
         id: "rep1", nom: "Personatge 1", rol: "Pendent",
@@ -216,7 +216,7 @@ window.CONTENT = {
     /* 5.4 · PERSONATGES FRANQUISTES (mateix format que l'arbre anterior) */
     franquistes: {
       titol: "Personatges franquistes",
-      bandera: "franquista",           // no ho canvieu
+      bandera: "franquista",           // no ho canvieu (color del grup)
       entradeta: "Pendent",
       arbre: {
         id: "fra1", nom: "Personatge 1", rol: "Pendent",

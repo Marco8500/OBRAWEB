@@ -1,7 +1,6 @@
 import { renderAll, setContent } from './render.js';
 import { initNav, initProgress, initTabs, initModal, initTimeline, initMap, initVideo, initBook, initTilt } from './ui.js';
 import { initTrees } from './tree.js';
-import { initFlags } from './flags.js';
 
 const root = document.documentElement;
 const mqReduced = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -170,7 +169,6 @@ async function start() {
   initVideo();
   initBook({ reduced });
   initTilt();
-  initFlags({ reduced, mobile });
 
   if (document.readyState === 'loading') window.addEventListener('DOMContentLoaded', animate, { once: true });
   else animate();

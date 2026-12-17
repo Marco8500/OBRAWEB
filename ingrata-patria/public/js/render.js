@@ -215,9 +215,6 @@ function renderGroup(key, g, T) {
   return `
   <article class="group group--${esc(g.bandera)}" id="pers-${key}" aria-labelledby="pers-${key}-title">
     <header class="group__head" data-reveal>
-      <div class="flag">
-        <canvas class="flag__canvas" data-flag="${esc(g.bandera)}" aria-hidden="true"></canvas>
-      </div>
       <div class="group__titles">
         <h3 class="group__title" id="pers-${key}-title">${esc(g.titol)}</h3>
         <p class="group__lead">${txt(g.entradeta)}</p>

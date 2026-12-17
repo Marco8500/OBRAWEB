@@ -580,9 +580,7 @@ main, .footer { position: relative; z-index: 2; }
 
 .group { margin-top: clamp(5rem, 11vw, 9rem); scroll-margin-top: calc(var(--nav-h) + 1rem); --acc: var(--lila-hi); }
 .group--franquista { --acc: var(--red-hi); }
-.group__head { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(1.2rem, 4vw, 3rem); align-items: center; margin-bottom: 2.5rem; }
-.flag { width: clamp(150px, 22vw, 280px); aspect-ratio: 1.45; }
-.flag__canvas { width: 100%; height: 100%; }
+.group__head { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(1.2rem, 4vw, 3rem); align-items: center; margin-bottom: 2.5rem; }
 .group__title { font-family: var(--f-title); font-weight: 700; text-transform: uppercase; font-size: clamp(2rem, 5.5vw, 4.4rem); line-height: 0.92; }
 .group__title::after { content: ''; display: block; width: 4rem; height: 3px; margin-top: 1rem; background: var(--acc); }
 .group__lead { margin: 1rem 0 0; color: var(--paper-dim); max-width: 40rem; }
@@ -990,7 +988,6 @@ main, .footer { position: relative; z-index: 2; }
   .heroes { grid-template-columns: minmax(0, 1fr); }
   .hcard__btn { aspect-ratio: 3 / 4; }
   .group__head { grid-template-columns: minmax(0, 1fr); }
-  .flag { width: min(220px, 60vw); }
   .compare__selects { grid-template-columns: minmax(0, 1fr); }
   .compare__vs { justify-self: center; margin: 0; }
   .cmp-cards { grid-template-columns: minmax(0, 1fr); }
