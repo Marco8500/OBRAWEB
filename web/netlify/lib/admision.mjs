@@ -60,6 +60,8 @@ export function puntuar(c) {
 const json = (d, s = 200) => new Response(JSON.stringify(d), { status: s, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" } });
 const txt = (v, m = 500) => (v == null ? "" : String(v).slice(0, m).trim());
 const idOk = (id) => /^[a-z0-9-]{6,40}$/.test(id || "");
+// Un MP3 empieza por la etiqueta "ID3" o por una cabecera de trama (0xFF seguido de 0xE0 o más)
+export const esMp3 = (b) => (b[0] === 0x49 && b[1] === 0x44 && b[2] === 0x33) || (b[0] === 0xff && (b[1] & 0xe0) === 0xe0);
 
 async function leerAudio(store, c) {
   const partes = [];
@@ -211,6 +213,7 @@ export async function admision(req, ruta, { store, env, user }) {
       if (!(n >= 1 && n <= 10 && i >= 0 && i < n)) return json({ error: "Trozo no válido." }, 400);
       const buf = await req.arrayBuffer();
       if (buf.byteLength === 0 || buf.byteLength > 4 * 1024 * 1024) return json({ error: "Trozo demasiado grande." }, 400);
+      if (i === 0 && !esMp3(new Uint8Array(buf, 0, Math.min(3, buf.byteLength)))) return json({ error: "Solo se admiten archivos MP3." }, 400);
       if (i === 0) { await borrarAudio(store, c); c.transcripcion = ""; c.ia = null; }
       await store.set(`audio/${id}/${String(i).padStart(3, "0")}`, buf);
       const prev = i === 0 ? 0 : (c.audio?.bytes || 0);
