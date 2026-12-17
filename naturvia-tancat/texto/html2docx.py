@@ -1,13 +1,22 @@
 """Genera una versión solo texto (negro, sin imágenes ni colores) del informe."""
-import re, sys
+import re, sys, os
 from bs4 import BeautifulSoup, NavigableString
 from docx import Document
 from docx.shared import Pt, RGBColor, Cm
 from docx.enum.text import WD_ALIGN_PARAGRAPH
 
 SRC, OUT = sys.argv[1], sys.argv[2]
+CAPT = '--capturas' in sys.argv[3:]
+BASE = os.path.dirname(os.path.abspath(SRC))
+CAPT_RE = re.compile(r'(tmview|oepm|gp_|euipo|ep3741268|es1173533|eud0037)')
 soup = BeautifulSoup(open(SRC, encoding='utf-8'), 'html.parser')
-for t in soup(['style', 'script', 'svg', 'img']): t.decompose()
+for t in soup(['style', 'script', 'svg']): t.decompose()
+for im in soup('img'):
+    src = im.get('src', '')
+    if CAPT and CAPT_RE.search(src):
+        im.name = 'capimg'; im.attrs = {'src': src}
+    else:
+        im.decompose()
 for br in soup.find_all('br'): br.replace_with('\n')
 for b in soup.select('.icons strong'): b.append(': ')
 for sp in soup.find_all('span', class_='num'): sp.replace_with(sp.get_text(strip=True) + '. ')
@@ -31,7 +40,7 @@ for name in ['List Bullet']:
     doc.styles[name].font.name = 'Arial'; doc.styles[name].font.size = Pt(11)
 
 def clean(s):
-    s = s.replace('Anexos: capturas de las búsquedas y registros', 'Anexos: búsquedas y registros consultados (las capturas están en el informe completo)')
+    if not CAPT: s = s.replace('Anexos: capturas de las búsquedas y registros', 'Anexos: búsquedas y registros consultados (las capturas están en el informe completo)')
     s = s.replace('queda señalado en rojo como', 'queda señalado como').replace('Lo que está en rojo está pendiente', 'Lo marcado como pendiente está pendiente')
     lines = [re.sub(r'\s+', ' ', l).strip() for l in s.split('\n')]
     return '\n'.join(l for l in lines if l)
@@ -50,8 +59,14 @@ def para(s, bold_prefix=None, style=None):
         p.add_run(s)
     return p
 
-BLOCKS = {'div', 'p', 'ul', 'ol', 'table', 'h1', 'h2', 'h3', 'h4', 'figure', 'section'}
+BLOCKS = {'capimg', 'div', 'p', 'ul', 'ol', 'table', 'h1', 'h2', 'h3', 'h4', 'figure', 'section'}
 in_annex = False
+
+def picture(src):
+    path = os.path.join(BASE, src)
+    small = re.search(r'(ep3741268_fig2|es1173533_dibujos|es1173533_portada|eud0037)', src)
+    doc.add_picture(path, width=Cm(6 if small else 15))
+    doc.paragraphs[-1].alignment = WD_ALIGN_PARAGRAPH.CENTER
 
 def table(tb):
     rows = tb.find_all('tr')
@@ -63,6 +78,10 @@ def table(tb):
         cells = [text(c) for c in r.find_all(['th', 'td'])]
         if not cells: continue
         para('', bold_prefix=cells[0])
+        imgs = [im['src'] for im in r.find_all('capimg')]
+        if imgs:
+            for src in imgs: picture(src)
+            continue
         for i, c in enumerate(cells[1:], 1):
             if not c: continue
             h = head[i] if has_head and i < len(head) else ''
@@ -97,8 +116,12 @@ def walk(el):
             if ss: para(text(ss))
         elif 'toc' in cls or 'wave' in cls:
             continue
+        elif n == 'capimg':
+            picture(c['src'])
         elif n == 'figure':
-            if in_annex:
+            ims = c.find_all('capimg')
+            for im in ims: picture(im['src'])
+            if in_annex or ims:
                 cap = c.find('figcaption'); para(text(cap) if cap else text(c))
         elif n == 'table':
             table(c)

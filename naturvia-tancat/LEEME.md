@@ -22,3 +22,4 @@ Pendiente de completar por el equipo:
 
 ## Vídeo
 - `video_TANCAT.mp4`: anuncio de lanzamiento de 50 s, 1080p, con música original sintetizada. Se genera con `video/video.html` (animaciones), `video/render.js` (fotogramas), `video/musica.py` y ffmpeg.
+- `informe_con_capturas.docx` / `.pdf`: el informe en texto negro con las 15 capturas y dibujos de las búsquedas (bloque 3 y anexos). Se genera con `python3 texto/html2docx.py informe.html informe_con_capturas.docx --capturas`.
