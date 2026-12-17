@@ -129,3 +129,15 @@ La misma app se abre también como página privada en claude.ai (solo la ve su d
 - Rutas con almohadilla simple (`#tema-3`, `#camino-propositos`); las antiguas (`#/tema/3`) siguen valiendo.
 
 Fuera de Claude (Netlify) nada de esto se activa y todo funciona como antes.
+
+## Instalarla en el móvil como app
+
+El icono es una vela encendida con resplandor dorado (`icono.svg`; los PNG se generan a partir de él, incluido `icono-maskable-512.png` para Android). La app es instalable (manifiesto sin errores, service worker activo) y funciona sin conexión.
+
+1. Sube a Netlify Drop (app.netlify.com/drop) la carpeta con `index.html`, `_headers`, `manifest.webmanifest`, `sw.js`, los iconos, `css/` y `js/`. No hace falta `worker/`.
+2. En el móvil, abre la dirección que te dé Netlify:
+   - **iPhone (Safari)**: botón Compartir → «Añadir a pantalla de inicio».
+   - **Android (Chrome)**: menú ⋮ → «Instalar aplicación» (o «Añadir a pantalla de inicio»).
+3. Se abre a pantalla completa, sin barra del navegador, con su icono.
+
+Ojo: en la versión de Netlify los datos se guardan en el móvil (no en la cuenta de Claude). Haz una copia de vez en cuando desde Ajustes.

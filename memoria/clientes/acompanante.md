@@ -13,3 +13,5 @@ origen: sesión "Acompañante espiritual diario"
 Relacionado: [[ia-de-pago-detras-de-un-servidor]], [[entra]], [[publicar-en-netlify]]
 
 **Página privada de Claude** (2026-12-17): la app está también como página privada en claude.ai. Allí no hay fetch a otros dominios, ni service worker, ni confirm(): los datos van al espacio privado de la página, la IA es Claude con la cuenta del usuario y las rutas son `#nombre-parte`. Ver la sección del README.
+
+**Icono y app móvil** (2026-12-17): icono de vela con resplandor dorado; se instala desde la versión de Netlify («Añadir a pantalla de inicio»). La página de Claude no se puede instalar con icono propio. Comprobado con Chrome: instalable y funciona sin conexión.

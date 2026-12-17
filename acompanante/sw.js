@@ -1,6 +1,6 @@
 /* Guarda la app para que funcione sin conexión. Las llamadas a la IA nunca se guardan. */
-const VERSION = "acompanante-v2";
-const ARCHIVOS = ["./", "index.html", "css/app.css", "js/contenido.js", "js/app.js", "icono.svg", "manifest.webmanifest"];
+const VERSION = "acompanante-v3";
+const ARCHIVOS = ["./", "index.html", "css/app.css", "js/contenido.js", "js/reglas.js", "js/puente.js", "js/app.js", "icono.svg", "icono-192.png", "icono-512.png", "manifest.webmanifest"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(VERSION).then((c) => c.addAll(ARCHIVOS)).then(() => self.skipWaiting()));
