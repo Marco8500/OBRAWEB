@@ -104,9 +104,6 @@ function webglOK() {
 
 const idle = window.requestIdleCallback || ((fn) => setTimeout(fn, 120));
 if (webglOK()) {
-  import('./hero3d.js')
-    .then(({ initHero }) => initHero(document.getElementById('heroCanvas'), { mobile, reduced, lowPower }))
-    .catch(() => root.classList.add('no-webgl'));
   idle(() => {
     import('./floaters3d.js')
       .then(({ initFloaters }) => initFloaters(document.getElementById('floaters'), { mobile, reduced, lowPower }))
