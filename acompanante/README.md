@@ -71,7 +71,9 @@ Diario ──────── todo · oraciones · agradecimientos · propósi
 Ajustes ─────── hora + añadir al calendario · IA · PIN · copia de seguridad · borrar
 ```
 
-En el móvil la navegación va abajo; en el ordenador, arriba.
+Barra de pestañas con iconos abajo (en el ordenador, flotante). Inicio funciona como menú principal: tarjeta «Rezar ahora» con la Palabra del día y una cuadrícula con Tema de la semana, Propósitos, Revisión semanal, Hablar, Biblia, Oraciones, Diario, Sin pantalla y Días con Dios.
+
+Estética: siempre oscura, con los colores de una capilla de noche (negro cálido, luz de vela, dorado del altar, marfil de la cera).
 
 ---
 
@@ -80,7 +82,7 @@ En el móvil la navegación va abajo; en el ordenador, arriba.
 ```
 acompanante/
   index.html            esqueleto (cabecera + vista)
-  css/app.css           diseño (claro y oscuro automático)
+  css/app.css           diseño (oscuro, luz de vela)
   js/contenido.js       todo el contenido espiritual (temas, pasajes, preguntas, oraciones)
   js/app.js             rutas, recorrido, memoria, revisión, chat, ajustes
   sw.js                 funciona sin conexión

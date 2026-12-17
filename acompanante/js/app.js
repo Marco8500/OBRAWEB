@@ -56,7 +56,7 @@
   const diasEntre = (a, b) => Math.round((deClave(b) - deClave(a)) / 86400000);
   const fechaLarga = (k) => { const t = deClave(k).toLocaleDateString("es-ES", { weekday: "long", day: "numeric", month: "long" }); return t.charAt(0).toUpperCase() + t.slice(1); };
   const fechaCorta = (k) => deClave(k).toLocaleDateString("es-ES", { day: "numeric", month: "short" });
-  const recortar = (t, n) => (t && t.length > n ? t.slice(0, n - 1).trim() + "…" : t || "");
+  const recortar = (t, n) => { if (!t || t.length <= n) return t || ""; const c = t.slice(0, n); const i = c.lastIndexOf(" "); return (i > n * 0.6 ? c.slice(0, i) : c).replace(/[\s,;:.]+$/, "") + "…"; };
   const primeraMayus = (t) => t ? t.charAt(0).toUpperCase() + t.slice(1) : t;
   const quitarPunto = (t) => (t || "").trim().replace(/[.\s]+$/, "");
 
@@ -137,64 +137,83 @@
   /* ============================================================
      HOY
      ============================================================ */
+  const ICONOS = {
+    camino: '<svg viewBox="0 0 24 24"><path d="M6 20c2.5-1 3-4 6-5s6-2.5 6-6-3-5.5-6-5.5"/><circle cx="6" cy="20" r="1.4"/><circle cx="12" cy="3.5" r="1.4"/></svg>',
+    propositos: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".6"/></svg>',
+    revision: '<svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4M9.5 15l2 2 3.5-3.5"/></svg>',
+    hablar: '<svg viewBox="0 0 24 24"><path d="M4.5 5.5h15v10h-9l-6 4.5z"/></svg>',
+    biblia: '<svg viewBox="0 0 24 24"><path d="M5.5 4h11a2 2 0 0 1 2 2v14h-11a2 2 0 0 1-2-2z"/><path d="M5.5 18a2 2 0 0 1 2-2h11"/><path d="M12 6.8v5.4M10 8.8h4"/></svg>',
+    oraciones: '<svg viewBox="0 0 24 24"><path d="M12 3v18M7 8.5h10"/></svg>',
+    diario: '<svg viewBox="0 0 24 24"><path d="M7 3.5h10v17l-5-3.8-5 3.8z"/></svg>',
+    sinpantalla: '<svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>',
+    breve: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>',
+    flecha: '<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+    atras: '<svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>'
+  };
+  const LLAMA = '<svg class="llama" viewBox="-13 -8 52 56" aria-hidden="true"><defs><radialGradient id="halo"><stop offset="0" stop-color="#F0C477" stop-opacity=".45"/><stop offset="1" stop-color="#F0C477" stop-opacity="0"/></radialGradient></defs><circle cx="13" cy="16" r="24" fill="url(#halo)" stroke="none"/><path class="fuego" d="M13 2c4 6 7 10 7 15.5A7 7 0 0 1 13 25a7 7 0 0 1-7-7.5C6 12 9 8 13 2z"/><path class="mecha" d="M13 25v6"/><path class="mecha" d="M7 38h12"/></svg>';
+
+  function tesela(href, ico, titulo, sub, extra = "") {
+    return `<a class="tesela ${extra}" href="${href}"><span class="ico">${ICONOS[ico]}</span><span><strong>${esc(titulo)}</strong>${sub ? `<small>${esc(sub)}</small>` : ""}</span>${extra.includes("aviso") ? '<span class="punto"></span>' : ""}</a>`;
+  }
+
   function vistaHoy(v) {
     const hoy = clave();
     const hecha = sesionDeHoy();
     const p = posicion(hecha ? hecha.indice : D.indice);
     const ult = ultimaSesion();
     const ausencia = ult && !hecha ? diasEntre(ult.fecha, hoy) : 0;
-    const pend = propositoPendiente();
+    const pendientes = D.propositos.filter((x) => x.estado === "pendiente");
+    const revDisp = revisionDisponible();
+    const continuar = D.borrador && D.borrador.fecha === hoy;
 
     let html = `
       <section class="saludo">
         <p class="fecha">${esc(fechaLarga(hoy))}</p>
         <h1>${saludo()}</h1>
-        <p class="tema-actual"><strong>${esc(p.tema.nombre)}</strong> · día ${p.diaN + 1} de 7${p.vuelta > 1 ? ` · vuelta ${p.vuelta}` : ""}</p>
       </section>`;
 
     if (!completas().length && !D.borrador) {
-      html += `<div class="nota-vuelta"><p>Esto no es una app de frases ni un contador de rachas. Es un rato diario con Dios, con un orden: presencia, alabanza, gratitud, examen, petición, Palabra, propósito y oración. Unos diez minutos.</p><p style="margin:0">Lo que escribas se queda solo en este dispositivo.</p></div>`;
+      html += `<div class="nota-vuelta">Un rato diario con Dios, con un orden: presencia, alabanza, gratitud, examen, petición, Palabra, propósito y oración. Sin rachas ni puntos. Lo que escribas se queda solo en este dispositivo.</div>`;
     } else if (ausencia >= 3) {
-      html += `<div class="nota-vuelta"><p style="margin:0">Hace ${ausencia} días desde tu último rato aquí. No hay nada que recuperar ni que compensar: Dios no ha dejado de estar. Retomamos el camino donde lo dejaste.</p></div>`;
+      html += `<div class="nota-vuelta">Hace ${ausencia} días desde tu último rato aquí. No hay nada que recuperar ni que compensar: Dios no ha dejado de estar. Retomamos donde lo dejaste.</div>`;
     }
 
     if (hecha) {
       const prop = D.propositos.find((x) => x.sesionId === hecha.id);
       html += `
-        <section class="bloque hecho">
-          <div class="simbolo"><svg viewBox="0 0 24 24"><path d="M12 3v18M7 8.5h10"/></svg></div>
+        <section class="portada hecho">
+          ${LLAMA}
+          <p class="antetitulo">${esc(p.tema.nombre)} · día ${p.diaN + 1}</p>
           <h2>Hoy has estado con Dios</h2>
-          ${prop ? `<p class="suave" style="margin-top:12px">Tu propósito: <br><span class="lectura">«${esc(prop.texto)}»</span></p>` : ""}
-          <p class="tenue" style="margin:0">Ahora, fuera de la pantalla: ${esc(fueraDePantalla(hecha.indice))}</p>
-        </section>
-        <div class="acciones-hoy">
-          <a class="boton secundario" href="#/sesion/${hecha.id}">Releer lo de hoy</a>
-        </div>`;
+          ${prop ? `<p class="lectura" style="margin:14px 0 0">«${esc(prop.texto)}»</p><p class="tenue">Tu propósito de hoy</p>` : ""}
+          <p class="suave pequeno" style="margin:16px 0 0">Ahora, fuera de la pantalla: ${esc(fueraDePantalla(hecha.indice))}</p>
+          <a class="boton secundario ancho" href="#/sesion/${hecha.id}">Releer lo de hoy</a>
+        </section>`;
     } else {
       html += `
-        <section class="bloque oracion-dia bloque-oro">
-          <p class="antetitulo">La Palabra de hoy</p>
-          <blockquote class="cita">${esc(recortar(p.dia.texto, 240))}</blockquote>
+        <section class="portada">
+          ${LLAMA}
+          <p class="antetitulo">${esc(p.tema.nombre)} · día ${p.diaN + 1} de 7</p>
+          <blockquote class="cita">${esc(recortar(p.dia.texto, 260))}</blockquote>
           <p class="ref">${esc(p.dia.ref)}</p>
-          <hr class="separador" style="margin:20px 0">
-          <p class="oracion" style="margin:0">${esc(p.dia.gloria)}</p>
-        </section>
-        <div class="acciones-hoy">
-          <button class="boton ancho" data-accion="empezar">${D.borrador && D.borrador.fecha === hoy ? "Continuar el recorrido" : "Empezar el recorrido"}</button>
-          <button class="boton secundario ancho" data-accion="breve">Hoy tengo poco tiempo · 3 min</button>
-        </div>
-        <p class="tenue" style="text-align:center">Diez minutos con calma. Si hoy no se puede, el recorrido breve también vale.</p>`;
+          <button class="boton ancho" data-accion="empezar">${continuar ? "Continuar la oración" : "Rezar ahora"}</button>
+          <button class="enlace" data-accion="breve">Hoy tengo poco tiempo · 3 min</button>
+        </section>`;
     }
 
-    if (pend && !hecha) {
-      html += `<section class="seccion"><p class="antetitulo">Tu último propósito</p><p class="lectura" style="margin-bottom:6px">«${esc(pend.texto)}»</p><p class="tenue">Lo revisarás al empezar el recorrido.</p></section>`;
-    }
-
-    if (revisionDisponible()) {
-      html += `<section class="seccion bloque"><p class="antetitulo">Revisión semanal</p><h3 style="margin-bottom:8px">Ha pasado una semana</h3><p class="suave">Un rato más largo para mirar la semana con Dios: qué has agradecido, en qué has fallado, qué se repite y qué pedir.</p><a class="boton secundario" href="#/revision">Hacer la revisión</a></section>`;
-    }
-
-    html += `<hr class="separador"><section><p class="antetitulo">${esc(p.tema.nombre)}</p><p class="lectura" style="font-size:1.15rem">${esc(p.tema.intro)}</p><a class="enlace" href="#/tema/${p.temaN}">Ver el tema completo</a></section>`;
+    html += `
+      <div class="menu-titulo"><h2>Menú</h2><span class="tenue pequeno">Semana ${p.temaN + 1} de 8${p.vuelta > 1 ? ` · vuelta ${p.vuelta}` : ""}</span></div>
+      <nav class="menu" aria-label="Menú de inicio">
+        ${tesela(`#/tema/${p.temaN}`, "camino", "Tema de la semana", p.tema.nombre)}
+        ${tesela("#/camino/propositos", "propositos", "Propósitos", pendientes.length ? `${pendientes.length} por revisar` : "Al día", pendientes.length ? "aviso" : "")}
+        ${tesela("#/revision", "revision", "Revisión semanal", revDisp ? "Disponible" : "Cada 7 días", revDisp ? "aviso" : "")}
+        ${tesela("#/hablar", "hablar", "Hablar", iaLista() ? "Con tu acompañante" : "Acompañante con IA")}
+        ${tesela("#/biblia/pasajes", "biblia", "Biblia", "56 pasajes")}
+        ${tesela("#/biblia/oraciones", "oraciones", "Oraciones", "De la Iglesia")}
+        ${tesela("#/diario", "diario", "Diario", completas().length ? "Tu historia con Dios" : "Aún vacío")}
+        ${tesela("#/biblia/sinpantalla", "sinpantalla", "Sin pantalla", "Rezar sin la app")}
+        ${tesela("#/camino/calendario-sec", "breve", "Días con Dios", "Calendario", "ancha")}
+      </nav>`;
 
     v.innerHTML = html;
     v.onclick = (e) => {
@@ -668,7 +687,7 @@
      ============================================================ */
   let mesCal = null;
 
-  function vistaCamino(v) {
+  function vistaCamino(v, [seccion]) {
     const p = posicion();
     const pend = D.propositos.filter((x) => x.estado === "pendiente");
     const ultimaRev = D.revisiones[D.revisiones.length - 1];
@@ -688,13 +707,13 @@
       </ol>
       ${p.vuelta > 1 ? `<p class="tenue" style="margin-top:10px">Vas por la vuelta ${p.vuelta}.</p>` : ""}
 
-      <section class="seccion">
+      <section class="seccion" id="calendario-sec">
         <h2>Días con Dios</h2>
         <p class="tenue">Sin rachas ni contadores. Solo un recuerdo de los días que le dedicaste tiempo.</p>
         <div id="calendario"></div>
       </section>
 
-      <section class="seccion">
+      <section class="seccion" id="propositos">
         <div class="fila-entre"><h2>Propósitos</h2></div>
         ${pend.length ? `<p class="tenue">Pendientes de revisar. Puedes marcarlos aquí o al empezar el recorrido.</p>
           <ul class="lista-limpia">${pend.slice().reverse().map((x) => `
@@ -718,6 +737,7 @@
       </section>`;
 
     pintarCalendario($("#calendario"));
+    if (seccion) setTimeout(() => { const el = document.getElementById(seccion); if (el) window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - 70); }, 30);
     v.onclick = (e) => {
       const b = e.target.closest("[data-prop]");
       if (!b) return;
@@ -759,7 +779,7 @@
     const p = posicion();
     v.innerHTML = `
       <section class="saludo">
-        <a class="enlace" href="#/camino">← El camino</a>
+        <a class="volver" href="#/camino">${ICONOS.atras} El camino</a>
         <p class="antetitulo" style="margin-top:22px">Tema ${i + 1} de ${C.TEMAS.length}</p>
         <h1>${esc(t.nombre)}</h1>
         <p class="lectura" style="margin-top:6px;color:var(--oro)">${esc(t.lema)}</p>
@@ -868,7 +888,7 @@
 
     v.innerHTML = `
       <section class="saludo">
-        <a class="enlace" href="#/camino">← El camino</a>
+        <a class="volver" href="#/camino">${ICONOS.atras} El camino</a>
         <p class="antetitulo" style="margin-top:22px">Revisión semanal</p>
         <h1>Mirar la semana con Dios</h1>
         <p class="suave" style="margin-top:10px">Ponte primero en presencia de Dios. Esto no es una evaluación: es mirar con verdad para agradecer, pedir perdón y seguir.</p>
@@ -930,7 +950,7 @@
     const r = D.revisiones.find((x) => x.id === rid);
     if (!r) { v.innerHTML = `<p class="vacio">No se encuentra esta revisión.</p>`; return; }
     v.innerHTML = `
-      <section class="saludo"><a class="enlace" href="#/camino">← El camino</a>
+      <section class="saludo"><a class="volver" href="#/camino">${ICONOS.atras} El camino</a>
       <p class="antetitulo" style="margin-top:22px">Revisión semanal</p><h1>Semana hasta el ${esc(fechaCorta(r.fecha))}</h1></section>
       ${PREGUNTAS_REV.map((q, i) => `<div class="entrada"><p class="pregunta">${esc(q)}</p><p class="suave" style="white-space:pre-wrap">${esc(r.respuestas["r" + i] || "—")}</p></div>`).join("")}
       ${r.patrones && r.patrones.length ? `<section class="seccion"><p class="antetitulo">Lo que se repetía</p>${r.patrones.map((f) => `<p>${esc(f)}</p>`).join("")}</section>` : ""}
@@ -1000,7 +1020,7 @@
       <div class="chips" id="sugerencias" style="margin:10px 0">${sugerencias.map((s) => `<button class="chip" data-sug="${esc(s)}">${esc(s)}</button>`).join("")}</div>
       <form class="chat-entrada" id="form-chat">
         <textarea id="entrada" rows="1" placeholder="Escribe con calma…" aria-label="Mensaje"></textarea>
-        <button class="boton" type="submit">Enviar</button>
+        <button class="boton" type="submit" aria-label="Enviar">${ICONOS.flecha}</button>
       </form>
       ${D.chat.length ? `<button class="enlace" id="borrar-chat" style="margin-top:8px">Empezar una conversación nueva</button>` : ""}`;
 
@@ -1043,7 +1063,8 @@
      ============================================================ */
   let pestanaBiblia = "pasajes";
 
-  function vistaBiblia(v) {
+  function vistaBiblia(v, [pest]) {
+    if (["pasajes", "oraciones", "sinpantalla"].includes(pest)) pestanaBiblia = pest;
     v.innerHTML = `
       <section class="saludo"><p class="antetitulo">Biblioteca</p><h1>Biblia y oraciones</h1></section>
       <div class="pestanas" role="tablist">
@@ -1052,7 +1073,7 @@
         <button role="tab" data-pest="sinpantalla" aria-selected="${pestanaBiblia === "sinpantalla"}">Sin pantalla</button>
       </div>
       <div id="contenido-biblia"></div>`;
-    $(".pestanas").onclick = (e) => { const b = e.target.closest("[data-pest]"); if (b) { pestanaBiblia = b.dataset.pest; vistaBiblia(v); } };
+    $(".pestanas").onclick = (e) => { const b = e.target.closest("[data-pest]"); if (b) { pestanaBiblia = b.dataset.pest; vistaBiblia(v, []); } };
     const c = $("#contenido-biblia");
 
     if (pestanaBiblia === "pasajes") {
@@ -1168,7 +1189,7 @@
     const ayudaNombres = C.AYUDA.filter((a) => (s.ayuda && s.ayuda.temas || []).includes(a.id)).map((a) => a.nombre);
     const bloque = (t, c) => c ? `<div class="apartado"><h3>${t}</h3>${c}</div>` : "";
     v.innerHTML = `
-      <section class="saludo"><a class="enlace" href="#/diario">← Diario</a>
+      <section class="saludo"><a class="volver" href="#/diario">${ICONOS.atras} Diario</a>
         <p class="antetitulo" style="margin-top:22px">${esc(p.tema.nombre)} · día ${p.diaN + 1}</p>
         <h1>${esc(fechaLarga(s.fecha))}</h1>
         ${s.animo && C.ANIMOS[s.animo] ? `<p class="tenue">Llegaste ${esc(C.ANIMOS[s.animo].nombre.toLowerCase())}.</p>` : ""}

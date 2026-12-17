@@ -1,5 +1,5 @@
 /* Guarda la app para que funcione sin conexión. Las llamadas a la IA nunca se guardan. */
-const VERSION = "acompanante-v1";
+const VERSION = "acompanante-v2";
 const ARCHIVOS = ["./", "index.html", "css/app.css", "js/contenido.js", "js/app.js", "icono.svg", "manifest.webmanifest"];
 
 self.addEventListener("install", (e) => {
