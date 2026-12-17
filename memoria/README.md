@@ -41,6 +41,7 @@ Se puede abrir esta carpeta como bóveda de **Obsidian** para ver el gráfico, o
 - [[prospectos-de-directorios-viejos]] — Los directorios dan negocios con web y cerrados; buscar en Google Maps con el escenario Captación de Make.
 
 ## Clientes
+- [[acompanante]] — Proyecto personal: app de oración diaria católica (`acompanante/`). Sin rachas ni culpa; camino de 8 temas × 7 días; IA opcional detrás de un Worker.
 - [[contacto-feria-gastronomica]] — Persona conocida en una feria gastronómica el 27/10. Le interesaban las webs y sobre todo un chatbot para a…
 - [[distintivo]] — Estudio creativo que ayuda a otras marcas a diferenciarse. Web: somosdistintivo.netlify.app.
 - [[entra]] — Proyecto propio: web de simulacros de examen con IA para estudiantes (entra.entraia.workers.dev). Se enseña…

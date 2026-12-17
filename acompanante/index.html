@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Acompañante</title>
+  <meta name="description" content="Un rato diario con Dios: presencia, alabanza, gratitud, examen, petición, Palabra, propósito y oración.">
+  <meta name="theme-color" content="#F5F0E6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#121B2C" media="(prefers-color-scheme: dark)">
+  <meta name="robots" content="noindex">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icono.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icono-180.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <div id="app" class="app">
+    <header class="cabecera">
+      <a href="#/hoy" class="marca" aria-label="Inicio">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M7 8.5h10" /></svg>
+        <span>Acompañante</span>
+      </a>
+      <nav class="nav" aria-label="Secciones">
+        <a href="#/hoy" data-ruta="hoy">Hoy</a>
+        <a href="#/camino" data-ruta="camino">Camino</a>
+        <a href="#/hablar" data-ruta="hablar">Hablar</a>
+        <a href="#/biblia" data-ruta="biblia">Biblia</a>
+        <a href="#/diario" data-ruta="diario">Diario</a>
+      </nav>
+      <a href="#/ajustes" class="ajustes-enlace" data-ruta="ajustes" aria-label="Ajustes">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/></svg>
+      </a>
+    </header>
+    <main id="vista" class="vista" tabindex="-1"></main>
+  </div>
+
+  <div id="capa" class="capa" hidden></div>
+  <div id="aviso" class="aviso" role="status" aria-live="polite"></div>
+
+  <noscript><p class="noscript">Esta aplicación necesita JavaScript para funcionar.</p></noscript>
+
+  <script src="js/contenido.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
