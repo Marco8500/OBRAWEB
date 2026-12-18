@@ -36,6 +36,7 @@ Se puede abrir esta carpeta como bóveda de **Obsidian** para ver el gráfico, o
 - [[favicon-tarda-en-salir-en-google]]: el logo no sale en Google por falta de rastreo, no por el archivo; pedir indexación en Search Console.
 - [[negocios-nuevos-antes-que-veteranos]]: priorizar negocios que empiezan (pocas reseñas, sin web) frente a talleres veteranos que van llenos.
 - [[openai-api-sin-saldo]] — Síntoma: la publicación automática en Instagram falló en el primer paso con `429 You have no credits remain…
+- [[workers-ai-modelos-retirados]] — Cloudflare retira modelos de Workers AI cada pocos meses y los nuevos razonan: lista de reserva y `enable_thinking: false`.
 - [[web-no-se-ve-desde-el-contenedor]] — Desde las sesiones en la nube no se puede abrir `obratuweb.netlify.app` (el proxy lo rechaza o no resuelve)…
 
 - [[prospectos-de-directorios-viejos]] — Los directorios dan negocios con web y cerrados; buscar en Google Maps con el escenario Captación de Make.
@@ -48,7 +49,7 @@ Se puede abrir esta carpeta como bóveda de **Obsidian** para ver el gráfico, o
 - [[productor-de-ventas]] — Comercial que captará y cerrará ventas; tiene el dossier `ventas/dossier-ventas.html`.
 - [[roig-44]] — Salón de peluquería y estética en Av. Joan XXIII, 44 (Benicalap, València). 4,9 ★ con 123 reseñas en Google…
 - [[sermak]] — Relojes personalizados por encargo (WhatsApp 645 763 617). Objetivo de la web: que el cliente escriba por W…
-- [[asistente-averias-carretillas]] — Idea con el padre de Marco (mecánico de carretillas): IA abierta que busca la avería en los manuales y, más adelante, lee los códigos de la máquina por CAN/OBD. Repo privado `diagnosis-carretillas`; hecha la Kalmar DCF 80-100.
+- [[asistente-averias-carretillas]] — Idea con el padre de Marco (mecánico de carretillas): IA abierta que busca la avería en los manuales y, más adelante, lee los códigos de la máquina por CAN/OBD. Repo privado `diagnosis-carretillas`; hecha la Kalmar DCF 80-100 y web con IA publicada.
 
 ## Contenido y marca
 - [[linea-editorial-instagram]] — Cuenta @obratuweb: paleta azul marino, blanco y naranja; reels con 3 reglas y nunca el precio.
