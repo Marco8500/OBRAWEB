@@ -24,6 +24,17 @@ Sale en `salida/<modelo>/`: `codigos.md` (fichas), `codigos.json` y `texto-compl
 
 **Revisar siempre** `codigos.md` con unas cuantas averías conocidas: cada marca escribe los códigos a su manera y puede que haya que ajustar el patrón `CODIGO` de `convertir.py`.
 
+### Kalmar (manual de taller con tablas de códigos)
+
+Para Kalmar hay un extractor propio que lee las tablas de la sección *D Error codes*, los menús de diagnóstico (8.4) y el nivel de cada código (manual del operador):
+
+```sh
+python3 extraer_kalmar.py kalmar-dcf80-100 "manuales/kalmar-dcf80-100/Manual de Taller DCF 80-100 GB.pdf" \
+        "manuales/kalmar-dcf80-100/Manual de Operador DCF 80-100 GB.pdf"
+```
+
+Solo lee PDF que se abren sin contraseña y permiten copiar texto; si no, se para.
+
 ## 3. Comprobar sin IA
 
 ```sh
