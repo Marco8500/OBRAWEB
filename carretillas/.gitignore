@@ -1,5 +1,0 @@
-# Los manuales y lo que sale de ellos tienen copyright del fabricante
-# y este repo es PÚBLICO: no se suben nunca aquí.
-manuales/*
-!manuales/LEEME.txt
-salida/

@@ -1,4 +1,0 @@
-Una carpeta por modelo de máquina, con sus PDF dentro. Ejemplo:
-  manuales/linde-e20/codigos-error.pdf
-  manuales/toyota-8fbe/manual-diagnosis.pdf
-Nada de esta carpeta se sube a git (ver ../.gitignore).
