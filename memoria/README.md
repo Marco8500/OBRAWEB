@@ -48,6 +48,7 @@ Se puede abrir esta carpeta como bóveda de **Obsidian** para ver el gráfico, o
 - [[productor-de-ventas]] — Comercial que captará y cerrará ventas; tiene el dossier `ventas/dossier-ventas.html`.
 - [[roig-44]] — Salón de peluquería y estética en Av. Joan XXIII, 44 (Benicalap, València). 4,9 ★ con 123 reseñas en Google…
 - [[sermak]] — Relojes personalizados por encargo (WhatsApp 645 763 617). Objetivo de la web: que el cliente escriba por W…
+- [[asistente-averias-carretillas]] — Idea con el padre de Marco (mecánico de carretillas): IA abierta que busca la avería en los manuales y, más adelante, lee los códigos de la máquina por CAN/OBD.
 
 ## Contenido y marca
 - [[linea-editorial-instagram]] — Cuenta @obratuweb: paleta azul marino, blanco y naranja; reels con 3 reglas y nunca el precio.

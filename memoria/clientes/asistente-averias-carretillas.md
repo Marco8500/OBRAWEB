@@ -1,0 +1,15 @@
+---
+tipo: cliente
+fecha: 2026-12-18
+origen: sesión del 18/12 (idea de Marco y su padre)
+---
+# asistente-averias-carretillas
+
+**Contexto**: el padre de Marco es mecánico de carretillas elevadoras y para encontrar una avería tiene que leerse manuales enteros. Quieren una IA de código abierto que diga qué le pasa a la máquina "conectándose a algo". Él contará más detalles.
+**Qué se propuso** (sin hacer nada aún), en dos fases:
+1. **Buscador en los manuales** (RAG): se cargan los PDF de los manuales, él escribe el código de error o el síntoma y la IA responde con la causa probable y la página del manual de donde lo saca. Modelo abierto (Llama, Qwen, Mistral…) con Ollama + AnythingLLM u Open WebUI en un PC del taller; funciona sin internet.
+2. **Conexión a la máquina**: leer los códigos de error de la carretilla. Las eléctricas usan bus CAN (controladores Curtis, Zapi, Sevcon…); las de combustión muchas veces OBD-II o CAN. Haría falta un adaptador CAN-USB o OBD-Bluetooth, y los códigos de cada marca suelen ser propietarios (ahí entran los manuales de la fase 1).
+**Preguntas abiertas**: marcas y modelos que más toca, si son eléctricas o diésel/gas, en qué formato están los manuales (PDF, papel, software de la marca), si tiene ya un equipo de diagnóstico y qué PC usa.
+**Regla**: empezar por la fase 1 con 2-3 manuales reales y averías que él ya conozca para comprobar que acierta; no conectar nada a una máquina hasta que funcione eso. Los manuales de fabricante suelen tener copyright: solo para uso interno, no publicarlos.
+
+Relacionado: [[ia-de-pago-detras-de-un-servidor]] · [[entra]]
