@@ -33,11 +33,13 @@ const LABELS = {
   sinopsi: 'Sinopsi', ajuda: 'Text d\'ajuda', ajudaLlibre: 'Ajuda del llibre', botoObrir: 'Text del botó', textosArbre: 'Textos de l\'arbre i el comparador',
   llegenda: 'Llegenda', historia: 'Història', novela: 'Novel·la', anterior: 'Botó anterior', seguent: 'Botó següent', marca: 'Logotip',
   enllacos: 'Enllaços', titolPestanya: 'Títol de la pestanya del navegador', descripcio: 'Descripció', titolVideo: 'Títol del vídeo',
-  tornarAmunt: 'Botó de tornar amunt', primer: 'Primer'
+  tornarAmunt: 'Botó de tornar amunt', primer: 'Primer',
+  apartats: 'Apartats extra (títol + text)', familia: 'Arbre genealògic de la família', grup: 'Grup', membres: 'Persones', relacio: 'Parentiu', info: 'Informació', fonts: 'Fonts (enllaços o noms)', autoria: 'Treball fet per'
 };
 const ITEM = {
   targetes: 'Targeta', esdeveniments: 'Esdeveniment', punts: 'Punt', blocs: 'Bloc', fills: 'Fill o filla', fitxes: 'Fitxa',
-  dades: 'Dada', fitxa: 'Fila', pestanyes: 'Pestanya', enllacos: 'Enllaç', biografia: 'Paràgraf', text: 'Paràgraf'
+  dades: 'Dada', fitxa: 'Fila', pestanyes: 'Pestanya', enllacos: 'Enllaç', biografia: 'Paràgraf', text: 'Paràgraf',
+  apartats: 'Apartat', familia: 'Grup de família', membres: 'Persona', fonts: 'Font'
 };
 const HIDDEN = new Set(['id', 'bandera']);
 

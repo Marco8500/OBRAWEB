@@ -129,27 +129,138 @@ window.CONTENT = {
         {
           id: "peset",
           nom: "El doctor Peset",
-          rol: "Pendent",
-          resum: "Pendent",
+          rol: "Joan Baptista Peset i Aleixandre (1886–1941)",
+          resum: "Metge, catedràtic de Medicina Legal i Toxicologia, exrector de la Universitat de València i diputat republicà, afusellat pel règim franquista a Paterna el 24 de maig de 1941.",
           foto: { src: "", alt: "Il·lustració del doctor Peset" },
-          text: ["Pendent", "Pendent"],
-          cita: "Pendent",
+          text: [
+            "Joan Baptista Peset i Aleixandre va nàixer a Godella (València) el 2 de juliol de 1886, en una família vinculada a la medicina. Son pare, Vicent Peset Cervera, va ser un metge reconegut que va influir en la seua passió per la investigació. Des de jove va mostrar interés pels estudis i va destacar per la seua capacitat intel·lectual. Va cursar diverses carreres universitàries i va dedicar gran part de la seua vida a la medicina, la investigació i l'educació. La seua vida va acabar després de la Guerra Civil, quan va ser afusellat pel règim franquista el 24 de maig de 1941, a Paterna.",
+            "Va cursar 5 carreres: Medicina, Ciències, Dret, Química i Mecànica. Va continuar la seua carrera universitària com a catedràtic de Medicina Legal i Toxicologia a la Universitat de Sevilla, l'any 1910. En 1916 va tornar a València per a ocupar la mateixa càtedra a la Universitat de València. Al llarg dels anys va assumir diferents responsabilitats acadèmiques: en 1931 va ser vicerector de la Universitat de València i rector de 1932 a 1934.",
+            "Peset va ser un destacat investigador en medicina legal, toxicologia i bacteriologia. Va obtindre els doctorats en Medicina (1907), Ciències Químiques (1908) i Dret (1909). Per a ampliar la seua formació, va viatjar a Alemanya i França, on va estudiar noves tècniques d'investigació. Va investigar malalties com la tuberculosi, el còlera i la febre tifoide, i va publicar nombrosos treballs científics. Les seues aportacions van contribuir a modernitzar la medicina i la investigació científica a Espanya.",
+            "Durant la Segona República, Peset es va implicar en la política i es va afiliar a Izquierda Republicana, partit de Manuel Azaña. En les eleccions de febrer de 1936 es va presentar pel Front Popular a València i va aconseguir un gran suport electoral. Durant la Guerra Civil va mantindre el seu compromís amb la República i va col·laborar en l'organització de l'assistència sanitària. Després de la victòria franquista, va ser detingut quan intentava abandonar el país, jutjat per un tribunal militar i condemnat a mort. Finalment, va ser afusellat a Paterna el 24 de maig de 1941.",
+            "Respecte a la seua relació i activitat en la política, Joan Peset va ser un home d'idees republicanes i d'esquerra, tot i la contradicció que suposava la seua posició social privilegiada, desconcertant als d'un bàndol i l'altre. Va ser militant d'«Acción Republicana» i, més tard, d'«Izquierda Republicana», del qual va ser president a València, tots dos partits fundats per Manuel Azaña (ministre i president de la II República). Pel maig de 1935 va presidir un famós «míting» d'Azaña a l'estadi de Mestalla.",
+            "La seua popularitat va fer que fora triat per encapçalar la candidatura del Front Popular per València en les eleccions del 16 de febrer de 1936. Amb 84.106 vots, guanyà clarament i aconseguí un escó a les Corts.",
+            "Una volta hagué esclatat la Guerra Civil del 1936, Peset va ser nomenat inspector dels hospitals de guerra on va estudiar les repercussions psicològiques del conflicte bèl·lic en l'individu. A més, continuà amb la labor política i parlamentària. Després de l'últim ple de les Corts republicanes a Figueres (l'Alt Empordà), i davant l'avanç final de les tropes franquistes, va passar a França a principis del 1939. No obstant això, va tornar a València, on es trobava la seua família. Va intentar partir amb la seua dona i els seus 3 fills a l'exili pel port d'Alacant, però allí el van fer presoner al costat de milers de persones, i el van internar al camp de concentració dels Ametlers, a Albatera (el Baix Segura), on es va fer càrrec de la infermeria i, finalment, al de Portaceli, a Serra (el Camp de Túria). D'aquest últim lloc va passar a la presó model de València al gener del 1940 per ordre de la Brigada Social, on va esperar el consell de guerra, després d'haver sigut denunciat per tres metges falangistes de la ciutat, Francisco Marco Merenciano, Ángel Moreu González-Pola i Antonio Ortega.",
+            "Va ser condemnat a mort pel delicte d'«auxili a la rebel·lió», però el tribunal mateix, donada la transcendència pública i benefactora de Peset, va recomanar en la sentència que se li commutara la pena capital per 30 anys de presó. No obstant això, el metge José Rosa Meca, delegat provincial de Sanitat de Falange, el va denunciar una altra vegada per haver condemnat la revolta militar de juliol del 1936 en una conferència pronunciada en la mateixa Universitat de València. El tribunal castrense, vista la nova prova, i no fent cas a les peticions de clemència (inclosa la de l'arquebisbe de València, Prudencio Melo), va dictar una altra sentència, després d'un procés ple d'irregularitats, que ratificava la pena de mort i anul·lava la possibilitat de qualsevol mesura de gràcia. Poc abans que l'afusellaren, en la carta de comiat dirigida a la família, Peset va escriure: «Confie, segur en Déu, que algun dia la meua Pàtria us retorne el meu nom com el d'un ciutadà que mai va fer res més que servir-la complint els seus deures legals».",
+            "Tot i que els denunciants van reconéixer durant el procés que no havia comés cap delicte de sang ni cap crim concret, Joan Baptista Peset i Aleixandre va ser afusellat junt a 3 presoners més (Antoni Agustí Gil, Leopold José Milla i Jacint Ferrús Llàcer) a les tàpies del cementeri de Paterna el 24 de maig del 1941 a les sis de la vesprada, després d'haver operat la nit d'abans un pres. El certificat de defunció confirmava que el cadàver «presenta símptomes de mort real a conseqüència de ferides múltiples per arma de foc en virtut de procediment judicial». S'executava així una sentència que l'havia condemnat a mort un any abans per «Auxilio a la rebelión»."
+          ],
+          cita: "Confie, segur en Déu, que algun dia la meua Pàtria us retorne el meu nom com el d'un ciutadà que mai va fer res més que servir-la complint els seus deures legals.",
           dades: [
-            { camp: "Pendent", valor: "Pendent" },
-            { camp: "Pendent", valor: "Pendent" }
-          ]
+            { camp: "Naixement", valor: "Godella, 2 de juliol de 1886" },
+            { camp: "Mort", valor: "Afusellat a Paterna, 24 de maig de 1941" },
+            { camp: "Càtedra", valor: "Medicina Legal i Toxicologia (Sevilla 1910, València 1916)" },
+            { camp: "Rector", valor: "Universitat de València, 1932–1934" },
+            { camp: "Partit", valor: "Acción Republicana i Izquierda Republicana" },
+            { camp: "Diputat", valor: "Front Popular, 1936 (84.106 vots)" }
+          ],
+          /* Apartats extra dins de la fitxa (títol + paràgrafs) */
+          apartats: [
+            {
+              titol: "Relació entre la seua vida i la que apareix en la novel·la",
+              text: [
+                "A <em>Ingrata pàtria</em>, Martí Domínguez construeix el personatge del «professor» o «doctor» a partir de la figura històrica real de Joan Baptista Peset Aleixandre, metge, catedràtic de Medicina Legal i Toxicologia, exrector de la Universitat de València i diputat republicà, contrastant el seu compromís científic i humà amb un procés repressiu que el jutja encara que haja protegit i auxiliat persones de dretes i religioses durant la guerra.",
+                "La història deixa clar que les acusacions franquistes no tenien res a veure amb la manera de ser del professor, i va explicant els dos judicis que li van fer, on una primera pena de trenta anys i un dia és substituïda per la condemna a mort a base d'un segon judici centrat en la seva conferència de 1937, <em>Les individualitats i la situació de les conductes actual</em>, i destacant la traïció i la pressió d'antics companys de facultat i deixebles (com Francisco Marco Merenciano, José Rosa Meca o López Ibor) que van denunciar-lo, van aportar material incriminatori o li van girar l'esquena per reclamar la pena màxima.",
+                "Així mateix, la novel·la i el seu epíleg connecten l'afusellament al Terrer de Paterna el 24 de maig de 1941 amb el destí del seu cos a través de la intervenció del metge militar que va certificar la defunció (un antic alumne seu) i de l'enterrador Leoncio Badia, que permeten evitar la fossa comuna i fer possible l'enterrament clandestí al cementeri de València sota la làpida d'un germà mort de menut, fins a la recuperació pública del seu nom amb el pas del temps.",
+                "Martí Domínguez no es limita a contar el fets històrics, sinó també mostra com els viuen els personatges. La novel·la se centra en les últimes hores que li queden de vida al professor. Ací podem veure com reflexiona sobre el que ha viscut fins eixe moment, les decisions que havia pres i els seus ideals.",
+                "També tenen molta importància les cartes que li escriu a la dona. En aquestes podem conèixer com se sent realment, l'amor que li té, la por, la tristesa i la preocupació de pensar que passarà amb la seua família quan ja no estiga amb ells. D'esta manera, l'autor aconsegueix que no vegem només a la víctima, sinó una persona amb emocions, records, contradiccions…",
+                "Un dels aspectes més importants de la novel·la és que no dona una sola perspectiva sinó que mostra com viuen aquesta situació diferents personatges i diferents formes de fer front a la mort. El professor, al llarg de l'obra, qüestiona les seues decisions i no canvia els seus ideals. En canvi, Casaca és més conformista, Jacint és desafiant i Leopoldo es mostra decaigut.",
+                "També és important la relació del professor amb altres personatges, com Ramón de Toledo, els capellans, les monges i la seua dona. A través de les relacions podem veure el contrast de les diferents ideologies i les distintes maneres d'entendre la situació. D'aquesta manera, l'autor construeix un relat col·lectiu on cada personatge ens dona una perspectiva diferent i ajuda a entendre millor el conflicte de la història."
+              ]
+            },
+            {
+              titol: "El títol de la novel·la",
+              text: [
+                "El títol de la novel·la està relacionat amb una frase relacionada amb Vicent Ferrer: «Ingrata pàtria, no tindràs el meu cos.»",
+                "En l'obra, aquesta expressió representa la relació entre el protagonista i la pàtria. El professor és un home que ha dedicat la seua vida a la ciència, a la societat (com podem veure quan narra tot el que ha fet per ajudar la gent), però acaba sent condemnat pel mateix país al qual ha intentat ajudar.",
+                "Per tant, la paraula «ingrata» representa la decepció i la tristesa d'un home que sent que la societat no ha valorat tot el que ha fet per ella. A més, el títol també transmet esperança. Vol expressar la idea que amb el pas del temps, el seu nom i la seua història siguen recuperats."
+              ]
+            }
+          ],
+          /* Arbre genealògic de la família (grups de persones) */
+          familia: [
+            { grup: "Pares", membres: [
+              { nom: "Vicente Peset Cervera", relacio: "Pare", info: "Metge i catedràtic" },
+              { nom: "Vicenta Aleixandre Ballester", relacio: "Mare", info: "Sense dades" }
+            ] },
+            { grup: "Avis i besavi", membres: [
+              { nom: "Juan Bautista Peset Vidal", relacio: "Avi patern", info: "Metge i professor" },
+              { nom: "Francisca de Paula Cervera", relacio: "Àvia paterna", info: "Sense dades" },
+              { nom: "Àvia materna, de cognom Ballester", relacio: "Àvia materna", info: "Sense dades" },
+              { nom: "Mariano Peset de la Raga", relacio: "Besavi patern", info: "Metge i professor" }
+            ] },
+            { grup: "Oncles i cosins", membres: [
+              { nom: "Vicente Peset Vidal", relacio: "Oncle avi patern", info: "Polític" },
+              { nom: "Concepción Aleixandre Ballester", relacio: "Tia materna", info: "Metgessa" },
+              { nom: "Vicente Aleixandre", relacio: "Cosí matern", info: "Poeta" }
+            ] },
+            { grup: "Germans", membres: [
+              { nom: "Tomás Peset", relacio: "Germà", info: "Veterinari" },
+              { nom: "Concepción Peset", relacio: "Germana", info: "Sense dades" },
+              { nom: "Cirilo Peset", relacio: "Germà", info: "Va morir de xiquet" },
+              { nom: "Mariano Peset", relacio: "Germà", info: "Arquitecte" }
+            ] },
+            { grup: "Esposa i fills", membres: [
+              { nom: "Ana Llorca Cubells", relacio: "Esposa", info: "Sense dades" },
+              { nom: "Vicente Peset Llorca", relacio: "Fill", info: "Metge psiquiatre i historiador" },
+              { nom: "Francisco Javier Peset Llorca", relacio: "Fill", info: "Sense dades" },
+              { nom: "Juan Peset Llorca", relacio: "Fill", info: "Sense dades" }
+            ] },
+            { grup: "Nebots", membres: [
+              { nom: "José Luis Peset Roig", relacio: "Nebot", info: "Historiador" },
+              { nom: "Mariano Peset Roig", relacio: "Nebot", info: "Historiador" }
+            ] }
+          ],
+          autoria: "Grup 1",
+          fonts: ["Universitat de València", "Enciclopèdia Catalana", "Ministeri de Cultura", "La Veu, País Valencià", "Eldiario"]
         },
         {
           id: "enterrador",
           nom: "L'enterrador",
-          rol: "Pendent",
-          resum: "Pendent",
-          foto: { src: "", alt: "Il·lustració de l'enterrador" },
-          text: ["Pendent", "Pendent"],
-          cita: "Pendent",
+          rol: "Leoncio Badía Navarro (l'Eliana, 1905)",
+          resum: "Conegut com l'enterrador de Paterna, va ser un home republicà que va destacar per la seua humanitat i per l'ajuda que va donar a les famílies de les persones afusellades pel franquisme.",
+          foto: { src: "assets/img/leoncio-badia.jpg", alt: "Fotografia antiga i desgastada de Leoncio Badía Navarro de jove, amb samarreta de tirants" },
+          text: [
+            "Leoncio Badía Navarro, conegut com l'enterrador de Paterna, va ser un home republicà que va viure durant la Guerra Civil espanyola i la postguerra. Va destacar per la seua humanitat i per l'ajuda que va donar a les famílies de les persones afusellades pel franquisme.",
+            "Va nàixer a l'Eliana l'any 1905 i es va traslladar de jove a Paterna. Tenia vocació de mestre i va començar els estudis de Magisteri i, encara que no els va acabar, ensenyava a llegir i escriure als veïns que no sabien.",
+            "Després de la Guerra Civil, va treballar com a enterrador al cementeri de Paterna, entre 1939 i 1945. En aquella època, moltes persones republicanes van ser afusellades al Terrer, lloc on el règim franquista afusellava les víctimes, soterrades en fosses comunes. Leoncio va ajudar d'amagat a les famílies de les víctimes, posant en perill la seua pròpia seguretat.",
+            "La seua història és important perquè va intentar ajudar les famílies a recuperar les restes dels seus familiars, poder-los recordar i veure'ls per última vegada encara que no en les millors condicions."
+          ],
+          cita: "Rojo, si quieres trabajar, ve a enterrar a los tuyos.",
           dades: [
-            { camp: "Pendent", valor: "Pendent" },
-            { camp: "Pendent", valor: "Pendent" }
+            { camp: "Naixement", valor: "L'Eliana, 1905" },
+            { camp: "Ofici", valor: "Enterrador del cementeri de Paterna (1939–1945)" },
+            { camp: "Bàndol", valor: "Voluntari republicà durant la Guerra Civil" },
+            { camp: "Reconeixement", valor: "Distinció pòstuma de la Generalitat Valenciana (2019)" }
+          ],
+          apartats: [
+            {
+              titol: "Biografia contrastada: vida, treball al cementeri de Paterna i relació amb les víctimes",
+              text: [
+                "Leoncio Badía va nàixer a l'Eliana i va viure gran part de la seua vida a Paterna. Durant la Guerra Civil va ser voluntari en el bàndol republicà. Això va remar en contra seua ja que temps després l'alcalde li diu la impactant frase: «Rojo, si quieres trabajar, ve a enterrar a los tuyos». Així que entre 1939 i 1945 va treballar al cementeri municipal de Paterna, on enterrava les persones afusellades pel règim franquista. Segons la documentació consultada, milers de persones van ser assassinades al Terrer, lloc on el règim franquista afusellava les víctimes i la majoria van acabar en fosses comunes.",
+                "Per recordar on estava cada condemnat enterrat es feien servir diferents mètodes com les botelles de cristall, on dins de cadascuna posava el nom de cada persona per localitzar-la millor, i guardava les pertinences personals com tela, trossos de cabell, botons, entre altres. Ho feia d'amagat, perquè aquestes accions podien posar en perill la seua pròpia vida, i així ajudar els familiars perquè pogueren reconéixer-los de manera més ràpida. Finalment, després de la guerra, va ser condemnat a mort en un judici, però no el van arribar a executar.",
+                "La seua feina era molt dura perquè enterrava els del seu bàndol, els republicans. Leoncio va intentar tractar a les víctimes i a les seues famílies de la millor manera possible dintre de la mala situació que estaven vivint. Per això, ell rentava els cossos i els col·locava en caixes de fusta, com diu la seua filla al documental de La Sexta.",
+                "La seua forma d'actuar recolzant el bàndol republicà va ajudar al fet que les víctimes no caigueren en l'oblit. I amb els anys, la seua figura històrica s'ha recuperat mitjançant testimonis com el de la seua filla Maruja i investigacions periodístiques. Actualment, s'ha fet una pel·lícula documental anomenada «El fin del olvido» que ajuda a recordar que no hem d'oblidar les víctimes de la Guerra Civil Espanyola i la dictadura, ni a les persones que van lluitar perquè les seues històries perduren. Cal destacar que en 2019, la Generalitat Valenciana li va concedir una distinció a títol pòstum en reconeixement de la seua trajectòria."
+              ]
+            },
+            {
+              titol: "Comparació entre el personatge literari i la persona real",
+              text: [
+                "En aquesta part, compararem Leoncio Badia Navarro real amb el personatge d'<em>Ingrata pàtria</em>.",
+                "Per una banda, el personatge literari de Badia va ser un roig que treballava al cementeri enterrant i cavant pic i pala els del seu bàndol ja que l'alcalde de Paterna el va amenaçar de mort i l'única opció que li quedava va ser fer de soterrador per evitar que acabaren amb la seua vida. A més d'açò, arreplegava les pertinences de cada mort i les posava en una maleta per donar-li-ho a la família quan van a buscar els seus morts. També com ell era el que cavava les fosses, buscava sempre la millor forma per a que caberen el màxim d'assassinats possibles. Cal destacar que al llibre es diu que fa negoci amb el que trau de les propines que li donen les famílies a canvi d'avisar-los d'on estan els seus familiars.",
+                "Una part fonamental del llibre és quan el professor és assassinat i el Tinent, l'encarregat d'assegurar-se que les víctimes estan mortes i revisar els seus budells, li comenta a Leoncio la possibilitat que la família puga arreplegar i guardar el seu cos a canvi d'una propina que ell sempre acceptava. Finalment, Badia i la família del professor queden per la nit i arrepleguen el cos arriscant-se a les conseqüències negatives que podrien tindre si els veuen.",
+                "En conclusió, tant la persona real com el personatge literari d'<em>Ingrata pàtria</em> destaca per la seua valentia d'ajudar el màxim possible els altres. Ell sabia que la seua feina no anava a ser fàcil i, així i tot, des d'una perspectiva positiva va tindre empatia i, per això, va practicar el bé per ajudar les famílies. La seua història ens recorda la importància de tindre present tot allò que passà en la història per aprendre dels errors passats i, a partir d'ací, construir una millor societat."
+              ]
+            }
+          ],
+          autoria: "Leire Montalvá Adán, Laia Garulo Marchuet, Carla Pozuelo Cárcel, Marta Costa Sanfelix",
+          fonts: [
+            "https://dogv.gva.es/datos/2019/10/09/pdf/2019_9610.pdf",
+            "https://cadenaser.com/programa/2018/12/16/a_vivir_que_son_dos_dias/1544944073_160128.html",
+            "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24578",
+            "https://www.upv.es/contenidos/OCITYVAL/info/1205562normalc.html",
+            "https://fundacionhugozarate.com/leoncio-badia-navarro-reconstruimos-la-vida-y-la-muerte-del-enterrador-de-paterna-entre-1939-y-1945/",
+            "https://www.lasexta.com/noticias/nacional/leoncio-badia-heroe-y-enterrador-de-paterna-asi-ayudo-a-muchas-familias-a-dar-un-ultimo-adios-a-las-victimas-del-franquismo_201910265db44b090cf2bb128e2c6d79.html",
+            "https://www.triateatre.cat/ca/cartellera/c/3383-lenterrador.html",
+            "https://www.uv.es/infoactiv/aulacomic/comic20122023olvidopacoroca.pdf"
           ]
         }
       ]
@@ -348,6 +459,9 @@ window.CONTENT = {
 
   /* Textos petits de la interfície (normalment no cal tocar-los) */
   interficie: {
+    arbreFamilia: "Arbre genealògic",
+    treballDe: "Treball de",
+    fonts: "Fonts",
     saltar: "Saltar al contingut",
     pendent: "Pendent",
     imatgePendent: "Imatge pendent",

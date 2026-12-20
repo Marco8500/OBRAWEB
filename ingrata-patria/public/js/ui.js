@@ -120,6 +120,9 @@ export function initModal() {
         <div class="modal__text">${paras(f.text)}</div>
         ${f.cita !== undefined ? `<blockquote class="quote quote--small"><span class="quote__mark" aria-hidden="true">«</span><p>${txt(f.cita)}</p></blockquote>` : ''}
         ${(f.dades || []).length ? `<dl class="dades">${f.dades.map((d) => `<div><dt>${txt(d.camp)}</dt><dd>${txt(d.valor)}</dd></div>`).join('')}</dl>` : ''}
+        ${(f.apartats || []).map((a) => `<section class="modal__sec"><h3 class="modal__h">${txt(a.titol)}</h3><div class="modal__text">${paras(a.text)}</div></section>`).join('')}
+        ${(f.familia || []).length ? `<section class="modal__sec"><h3 class="modal__h">${esc(UI.arbreFamilia || 'Arbre genealògic')}</h3><div class="fam">${f.familia.map((g) => `<div class="fam__grup"><h4 class="fam__titol">${esc(g.grup)}</h4><ul class="fam__llista">${(g.membres || []).map((m) => `<li class="fam__p"><span class="fam__rel">${esc(m.relacio)}</span><strong class="fam__nom">${esc(m.nom)}</strong><span class="fam__info">${esc(m.info)}</span></li>`).join('')}</ul></div>`).join('')}</div></section>` : ''}
+        ${(f.autoria || (f.fonts || []).length) ? `<footer class="modal__fonts">${f.autoria ? `<p><strong>${esc(UI.treballDe || 'Treball de')}:</strong> ${esc(f.autoria)}</p>` : ''}${(f.fonts || []).length ? `<p><strong>${esc(UI.fonts || 'Fonts')}:</strong></p><ul>${f.fonts.map((x) => /^https?:\/\//.test(x) ? `<li><a href="${esc(x)}" target="_blank" rel="noopener">${esc(x.replace(/^https?:\/\/(www\.)?/, '').split('/')[0])}</a></li>` : `<li>${esc(x)}</li>`).join('')}</ul>` : ''}</footer>` : ''}
       </div>
     </div>`;
 

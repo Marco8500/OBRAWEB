@@ -1010,3 +1010,21 @@ main, .footer { position: relative; z-index: 2; }
 }
 html.reduced [data-tilt] { transform: none; }
 html.reduced .autor__photo { transform: rotate(-2.5deg); }
+
+/* ---------- Fitxa dels protagonistes: apartats, família i fonts ---------- */
+.modal__sec { margin-top: clamp(2rem, 4vw, 2.8rem); padding-top: 1.4rem; border-top: 2px solid var(--paper); }
+.modal__h { font-family: var(--f-title); font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; font-size: clamp(1.25rem, 1rem + 1vw, 1.7rem); line-height: 1.05; margin: 0 0 1rem; }
+.fam { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr)); gap: 1rem; }
+.fam__grup { border: 1px solid var(--line-2); background: var(--ink-2); padding: 0.9rem 1rem 0.6rem; }
+.fam__titol { font-family: var(--f-title); font-size: 0.78rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin: 0 0 0.6rem; }
+.fam__llista { list-style: none; margin: 0; padding: 0; }
+.fam__p { display: grid; gap: 0.1rem; padding: 0.55rem 0; border-top: 1px dashed var(--line); }
+.fam__p:first-child { border-top: 0; padding-top: 0; }
+.fam__rel { font-family: var(--f-title); font-size: 0.7rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--paper-mute); }
+.fam__nom { font-weight: 600; line-height: 1.25; }
+.fam__info { font-size: 0.92rem; color: var(--paper-dim); }
+.modal__fonts { margin-top: 2.2rem; padding-top: 1rem; border-top: 1px solid var(--line); font-size: 0.88rem; color: var(--paper-mute); }
+.modal__fonts p { margin: 0 0 0.4rem; }
+.modal__fonts ul { margin: 0; padding-left: 1.1rem; columns: 2 14rem; }
+.modal__fonts li { margin: 0.15rem 0; break-inside: avoid; }
+.modal__fonts a { color: var(--gold); text-decoration: underline; text-underline-offset: 2px; overflow-wrap: anywhere; }
