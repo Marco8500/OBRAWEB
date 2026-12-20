@@ -78,17 +78,17 @@ window.CONTENT = {
   index: {
     numero: "02",
     titol: "Índex",
-    entradeta: "Pendent",
+    entradeta: "Tria un expedient per a començar a llegir.",
     // "seccio" ha de ser un dels id del menú (autor, obra, personatges...)
     targetes: [
-      { seccio: "autor",       titol: "L'autor",       text: "Pendent" },
-      { seccio: "obra",        titol: "Obra",          text: "Pendent" },
-      { seccio: "personatges", titol: "Personatges",   text: "Pendent" },
-      { seccio: "feixisme",    titol: "Feixisme",      text: "Pendent" },
-      { seccio: "rojos",       titol: "«Rojos»",       text: "Pendent" },
-      { seccio: "temps",       titol: "Eix temporal",  text: "Pendent" },
-      { seccio: "mapa",        titol: "Eix espacial",  text: "Pendent" },
-      { seccio: "video",       titol: "Vídeo",         text: "Pendent" }
+      { seccio: "autor",       titol: "L'autor",       text: "Qui és Martí Domínguez, l'autor de la novel·la." },
+      { seccio: "obra",        titol: "Obra",          text: "La novel·la: de què tracta i què vol dir el seu títol." },
+      { seccio: "personatges", titol: "Personatges",   text: "El doctor Peset, l'enterrador i els personatges dels dos bàndols." },
+      { seccio: "feixisme",    titol: "Feixisme",      text: "Com la justícia i la psiquiatria franquistes van perseguir els vençuts." },
+      { seccio: "rojos",       titol: "«Rojos»",       text: "D'on ve la paraula «rojos» i com es va usar per a perseguir." },
+      { seccio: "temps",       titol: "Eix temporal",  text: "Els fets reals i els de la novel·la, en ordre." },
+      { seccio: "mapa",        titol: "Eix espacial",  text: "Els llocs on passa la història, de Godella a Paterna." },
+      { seccio: "video",       titol: "Vídeo",         text: "La memòria que no podem oblidar." }
     ]
   },
 
@@ -96,7 +96,7 @@ window.CONTENT = {
   obra: {
     numero: "03",
     titol: "Obra",
-    entradeta: "Pendent",
+    entradeta: "Martí Domínguez no es limita a contar els fets històrics, sinó també mostra com els viuen els personatges.",
     llibre: {
       portada:       { src: "assets/img/portada-llibre.jpg", alt: "Coberta de «Ingrata pàtria» de Martí Domínguez (Proa): unes ulleres redones damunt d'una carta manuscrita, sobre fons blau clar" },
       contraportada: { src: "", alt: "Contracoberta de la novel·la" },   // opcional
@@ -104,14 +104,24 @@ window.CONTENT = {
     },
     ajudaLlibre: "Arrossega el llibre per a girar-lo",
     pestanyes: [
-      { id: "sinopsi",     titol: "Sinopsi",     text: ["Pendent", "Pendent"] },
-      { id: "presentacio", titol: "Presentació", text: ["Pendent", "Pendent"] }
+      { id: "sinopsi", titol: "Sinopsi", text: [
+        "A <em>Ingrata pàtria</em>, Martí Domínguez construeix el personatge del «professor» o «doctor» a partir de la figura històrica real de Joan Baptista Peset Aleixandre, metge, catedràtic de Medicina Legal i Toxicologia, exrector de la Universitat de València i diputat republicà, contrastant el seu compromís científic i humà amb un procés repressiu que el jutja encara que haja protegit i auxiliat persones de dretes i religioses durant la guerra.",
+        "La novel·la se centra en les últimes hores que li queden de vida al professor. Ací podem veure com reflexiona sobre el que ha viscut fins eixe moment, les decisions que havia pres i els seus ideals. També tenen molta importància les cartes que li escriu a la dona. En aquestes podem conèixer com se sent realment, l'amor que li té, la por, la tristesa i la preocupació de pensar què passarà amb la seua família quan ja no estiga amb ells.",
+        "La novel·la i el seu epíleg connecten l'afusellament al Terrer de Paterna el 24 de maig de 1941 amb el destí del seu cos a través de la intervenció del metge militar que va certificar la defunció (un antic alumne seu) i de l'enterrador Leoncio Badia, que permeten evitar la fossa comuna i fer possible l'enterrament clandestí al cementeri de València sota la làpida d'un germà mort de menut, fins a la recuperació pública del seu nom amb el pas del temps."
+      ] },
+      { id: "presentacio", titol: "El títol", text: [
+        "El títol de la novel·la està relacionat amb una frase relacionada amb Vicent Ferrer: «Ingrata pàtria, no tindràs el meu cos.»",
+        "En l'obra, aquesta expressió representa la relació entre el protagonista i la pàtria. El professor és un home que ha dedicat la seua vida a la ciència, a la societat (com podem veure quan narra tot el que ha fet per ajudar la gent), però acaba sent condemnat pel mateix país al qual ha intentat ajudar.",
+        "Per tant, la paraula «ingrata» representa la decepció i la tristesa d'un home que sent que la societat no ha valorat tot el que ha fet per ella. A més, el títol també transmet esperança. Vol expressar la idea que amb el pas del temps, el seu nom i la seua història siguen recuperats."
+      ] }
     ],
     fitxa: [                              // fitxa tècnica (podeu afegir o llevar files)
-      { camp: "Editorial",        valor: "Pendent" },
+      { camp: "Editorial",        valor: "Proa" },
       { camp: "Any",              valor: "Pendent" },
       { camp: "Pàgines",          valor: "Pendent" },
-      { camp: "Gènere",           valor: "Pendent" }
+      { camp: "Gènere",           valor: "Novel·la històrica" },
+      { camp: "Protagonista",     valor: "El professor (Joan Baptista Peset i Aleixandre)" },
+      { camp: "Escenari",         valor: "Presó Model de València i Terrer de Paterna, maig de 1941" }
     ]
   },
 
@@ -119,7 +129,7 @@ window.CONTENT = {
   personatges: {
     numero: "04",
     titol: "Personatges",
-    entradeta: "Pendent",
+    entradeta: "Un dels aspectes més importants de la novel·la és que no dona una sola perspectiva, sinó que mostra com viuen aquesta situació diferents personatges i diferents formes de fer front a la mort.",
 
     /* 5.1 i 5.2 · Targetes grans amb finestra emergent */
     protagonistes: {
@@ -290,68 +300,110 @@ window.CONTENT = {
     republicans: {
       titol: "Republicans presos",
       bandera: "republicana",          // no ho canvieu (color del grup)
-      entradeta: "Pendent",
+      entradeta: "Tot i que el tracte entre el doctor Peset i els altres tres condemnats és diferent, la seua sentència és la mateixa.",
       arbre: {
-        id: "rep1", nom: "Personatge 1", rol: "Pendent",
+        id: "rep-peset", nom: "Joan Baptista Peset", rol: "El professor",
         foto: { src: "", alt: "" },
-        text: "Pendent",
-        dades: { "Ideologia": "Pendent", "Ofici": "Pendent", "Destí": "Pendent" },
+        text: "Metge, catedràtic i exrector de la Universitat de València. Al llarg de l'obra qüestiona les seues decisions però no canvia els seus ideals. En la novel·la s'identifica com a comunista i defensa la República.",
+        dades: { "Ideologia": "Republicà d'esquerres (Izquierda Republicana)", "Ofici": "Metge i catedràtic", "Destí": "Afusellat al Terrer de Paterna el 24 de maig de 1941", "Actitud": "No canvia els seus ideals" },
         parella: {
-          id: "rep2", nom: "Personatge 2", rol: "Pendent",
-          foto: { src: "", alt: "" }, text: "Pendent",
-          dades: { "Ideologia": "Pendent", "Ofici": "Pendent", "Destí": "Pendent" }
+          id: "rep-dona", nom: "La dona del professor", rol: "Esposa de Peset",
+          foto: { src: "", alt: "" },
+          text: "Era conservadora i no compartia les mateixes idees polítiques que el seu home: es defineix ella mateixa com «la dona conservadora d'un comunista». Ens fa entendre que, fins i tot dins d'una família, podien existir ideologies diferents. El professor li escriu cartes.",
+          dades: { "Ideologia": "Conservadora", "Ofici": "Sense dades", "Destí": "Recupera el cos del professor amb l'ajuda de Badia", "Actitud": "Fidel a la família malgrat les diferències" }
         },
         fills: [
           {
-            id: "rep3", nom: "Personatge 3", rol: "Pendent",
-            foto: { src: "", alt: "" }, text: "Pendent",
-            dades: { "Ideologia": "Pendent", "Ofici": "Pendent", "Destí": "Pendent" },
-            fills: [
-              {
-                id: "rep5", nom: "Personatge 5", rol: "Pendent",
-                foto: { src: "", alt: "" }, text: "Pendent",
-                dades: { "Ideologia": "Pendent", "Ofici": "Pendent", "Destí": "Pendent" }
-              }
-            ]
+            id: "rep-jacint", nom: "Jacint Ferrús", rol: "Condemnat amb Peset",
+            foto: { src: "", alt: "" },
+            text: "Sentia plaer per la seua contribució a la causa republicana: «Ningú no podrà dir mai que Jacint Ferrús no s'ha deixat la pell». No té remordiment per les seues accions.",
+            dades: { "Ideologia": "Republicà (va formar part del comité)", "Ofici": "Sense dades", "Destí": "Afusellat junt amb Peset", "Actitud": "Desafiant" }
           },
           {
-            id: "rep4", nom: "Personatge 4", rol: "Pendent",
-            foto: { src: "", alt: "" }, text: "Pendent",
-            dades: { "Ideologia": "Pendent", "Ofici": "Pendent", "Destí": "Pendent" }
+            id: "rep-casaca", nom: "Casaca", rol: "Condemnat amb Peset",
+            foto: { src: "", alt: "" },
+            text: "Un dels altres tres condemnats que comparteixen la sentència del professor.",
+            dades: { "Ideologia": "Republicà", "Ofici": "Sense dades", "Destí": "Condemnat a mort, com Peset", "Actitud": "Conformista" }
+          },
+          {
+            id: "rep-leopoldo", nom: "Leopoldo", rol: "Condemnat amb Peset",
+            foto: { src: "", alt: "" },
+            text: "Un dels altres tres condemnats que comparteixen la sentència del professor.",
+            dades: { "Ideologia": "Republicà", "Ofici": "Sense dades", "Destí": "Condemnat a mort, com Peset", "Actitud": "Decaigut" }
+          },
+          {
+            id: "rep-saenz", nom: "Alejandro Sáenz San Pedro", rol: "Tinent coronel i company de Peset",
+            foto: { src: "", alt: "" },
+            text: "Es mantenia fidel a la República i als seus juraments. No obstant això, és acusat de rebel·lió contra els franquistes i és afusellat.",
+            dades: { "Ideologia": "Izquierda Republicana", "Ofici": "Tinent coronel", "Destí": "Afusellat", "Actitud": "Fidel als seus juraments" }
+          },
+          {
+            id: "rep-poum", nom: "La dona del matrimoni afusellat", rol: "Militant del POUM",
+            foto: { src: "", alt: "" },
+            text: "Dona militant del POUM que va ser afusellada junt al seu marit, el qual pertanyia a la CNT.",
+            dades: { "Ideologia": "POUM (revolució social immediata)", "Ofici": "Sense dades", "Destí": "Afusellada junt al seu marit", "Actitud": "Militant" },
+            parella: {
+              id: "rep-cnt", nom: "El marit", rol: "Afiliat a la CNT",
+              foto: { src: "", alt: "" },
+              text: "Pertanyia a la CNT i va ser afusellat junt a la seua dona, militant del POUM.",
+              dades: { "Ideologia": "CNT (anarcosindicalisme)", "Ofici": "Sense dades", "Destí": "Afusellat junt a la seua dona", "Actitud": "Militant" }
+            }
           }
         ]
       },
-      conclusio: "Pendent"              // text de la zona de comparació
+      conclusio: "El professor, al llarg de l'obra, qüestiona les seues decisions i no canvia els seus ideals. En canvi, Casaca és més conformista, Jacint és desafiant i Leopoldo es mostra decaigut. D'aquesta manera, l'autor construeix un relat col·lectiu on cada personatge ens dona una perspectiva diferent."
     },
 
     /* 5.4 · PERSONATGES FRANQUISTES (mateix format que l'arbre anterior) */
     franquistes: {
       titol: "Personatges franquistes",
       bandera: "franquista",           // no ho canvieu (color del grup)
-      entradeta: "Pendent",
+      entradeta: "Antics companys de facultat i deixebles van denunciar el professor, van aportar material incriminatori o li van girar l'esquena per a reclamar la pena màxima.",
       arbre: {
-        id: "fra1", nom: "Personatge 1", rol: "Pendent",
-        foto: { src: "", alt: "" }, text: "Pendent",
-        dades: { "Ideologia": "Pendent", "Ofici": "Pendent", "Destí": "Pendent" },
-        parella: {
-          id: "fra2", nom: "Personatge 2", rol: "Pendent",
-          foto: { src: "", alt: "" }, text: "Pendent",
-          dades: { "Ideologia": "Pendent", "Ofici": "Pendent", "Destí": "Pendent" }
-        },
+        id: "fra-ramon", nom: "Don Ramón de Toledo", rol: "Director de la Presó Model",
+        foto: { src: "", alt: "" },
+        text: "En el capítol XXII coneixem els seus pensaments en primera persona. Sent un profund menyspreu cap al doctor Peset i el considera una amenaça social únicament per una diferència d'ideologia: «Nosaltres el que en tot cas odiem són els falsos intel·lectuals com vosté».",
+        dades: { "Ideologia": "Franquista", "Ofici": "Director de la presó", "Destí": "Sense dades", "Actitud": "Fanatisme i menyspreu" },
         fills: [
           {
-            id: "fra3", nom: "Personatge 3", rol: "Pendent",
-            foto: { src: "", alt: "" }, text: "Pendent",
-            dades: { "Ideologia": "Pendent", "Ofici": "Pendent", "Destí": "Pendent" }
+            id: "fra-marco", nom: "Francisco Marco Merenciano", rol: "Metge falangista",
+            foto: { src: "", alt: "" },
+            text: "Antic company de facultat que va denunciar Peset. Segons l'epíleg, va col·laborar amb Antonio Vallejo-Nágera en la recerca del «gen roig».",
+            dades: { "Ideologia": "Falangista", "Ofici": "Metge psiquiatre", "Destí": "Sense dades", "Actitud": "Denunciant" }
           },
           {
-            id: "fra4", nom: "Personatge 4", rol: "Pendent",
-            foto: { src: "", alt: "" }, text: "Pendent",
-            dades: { "Ideologia": "Pendent", "Ofici": "Pendent", "Destí": "Pendent" }
+            id: "fra-rosa", nom: "José Rosa Meca", rol: "Delegat provincial de Sanitat de Falange",
+            foto: { src: "", alt: "" },
+            text: "Va tornar a denunciar Peset per haver condemnat la revolta militar de juliol de 1936 en una conferència a la Universitat de València. Aquesta nova denúncia va portar a la pena de mort.",
+            dades: { "Ideologia": "Falangista", "Ofici": "Metge", "Destí": "Sense dades", "Actitud": "Denunciant" }
+          },
+          {
+            id: "fra-lopez", nom: "López Ibor", rol: "Antic company de facultat",
+            foto: { src: "", alt: "" },
+            text: "Un dels antics companys i deixebles que van pressionar o girar l'esquena al professor per a reclamar la pena màxima.",
+            dades: { "Ideologia": "Franquista", "Ofici": "Metge", "Destí": "Sense dades", "Actitud": "Li gira l'esquena" }
+          },
+          {
+            id: "fra-vallejo", nom: "Antonio Vallejo-Nágera", rol: "Psiquiatre (citat a l'epíleg)",
+            foto: { src: "", alt: "" },
+            text: "Va definir el concepte de «gen roig» i va considerar els «rojos» persones amb trastorns mentals. Autor d'«Eugenesia de la Hispanidad y regeneración de la raza».",
+            dades: { "Ideologia": "Franquista", "Ofici": "Psiquiatre", "Destí": "Sense dades", "Actitud": "Justifica la repressió" }
+          },
+          {
+            id: "fra-tinent", nom: "El Tinent", rol: "Encarregat de comprovar les morts",
+            foto: { src: "", alt: "" },
+            text: "S'assegura que les víctimes estan mortes. Li comenta a Leoncio la possibilitat que la família del professor puga arreplegar el cos a canvi d'una propina.",
+            dades: { "Ideologia": "Franquista", "Ofici": "Militar", "Destí": "Sense dades", "Actitud": "Accepta propines" }
+          },
+          {
+            id: "fra-capita", nom: "El capità", rol: "Oficial dels afusellaments",
+            foto: { src: "", alt: "" },
+            text: "Descobreix el xiquet que observa les execucions i li diu: «No volem fills de rojos per ací!».",
+            dades: { "Ideologia": "Franquista", "Ofici": "Militar", "Destí": "Sense dades", "Actitud": "Persegueix fins i tot els fills" }
           }
         ]
       },
-      conclusio: "Pendent"
+      conclusio: "En conclusió, els franquistes consideren els «rojos» un càncer per a Espanya degut a les afirmacions de la psiquiatria franquista, i els republicans reprenen aquest insult com a mena d'empoderament. Òbviament, hi ha variacions en la manera de pensar de cada individu i tot no és absolut, però aquesta és la visió general."
     }
   },
 
@@ -360,15 +412,25 @@ window.CONTENT = {
     numero: "05",
     titol: "Feixisme",
     textFons: "FEIXISME",            // text gegant del fons
-    entradeta: "Pendent",
-    imatge: { src: "", alt: "Pendent" },  // opcional
-    peuImatge: "Pendent",
+    entradeta: "Durant la Guerra Civil cada bàndol va atribuir un malnom al contrari: els nacionalistes passaren a ser els feixistes i els republicans, els rojos.",
+    imatge: { src: "assets/img/rojos-eugenesia.jpg", alt: "Coberta antiga del llibre «Eugenesia de la Hispanidad y regeneración de la raza», del doctor Vallejo Nágera" },
+    peuImatge: "Eugenesia de la Hispanidad y regeneración de la raza, d'Antonio Vallejo-Nágera.",
     blocs: [
-      { titol: "Pendent", text: ["Pendent"] },
-      { titol: "Pendent", text: ["Pendent"] },
-      { titol: "Pendent", text: ["Pendent"] }
+      { titol: "Una justícia per a perseguir idees", text: [
+        "Peset va ser condemnat a mort pel delicte d'«auxili a la rebel·lió», però el tribunal mateix, donada la transcendència pública i benefactora de Peset, va recomanar en la sentència que se li commutara la pena capital per 30 anys de presó.",
+        "No obstant això, el metge José Rosa Meca, delegat provincial de Sanitat de Falange, el va denunciar una altra vegada per haver condemnat la revolta militar de juliol del 1936 en una conferència. El tribunal castrense, i no fent cas a les peticions de clemència (inclosa la de l'arquebisbe de València, Prudencio Melo), va dictar una altra sentència, després d'un procés ple d'irregularitats, que ratificava la pena de mort.",
+        "El professor no va ser condemnat per haver participat en cap acte violent, sinó pel que havia dit en una conferència. Fins i tot es considerava que determinats pensaments podien ser criminals sense necessitat d'un acte violent."
+      ] },
+      { titol: "La psiquiatria franquista i el «gen roig»", text: [
+        "Des del punt de vista franquista, els «rojos» van ser considerats persones amb trastorns mentals. Amb aquesta atribució, designada per la psiquiatria franquista, d'entre els quals destaca el psiquiatre Antonio Vallejo-Nágera, va ser justificat el règim.",
+        "Vallejo-Nágera va definir el concepte de «gen roig», amb el qual promulgà esdeveniments característics del franquisme com el robatori de bebés amb la finalitat d'adoctrinar-los i fer-los afins a la dictadura. A l'epíleg de la novel·la s'explica que el doctor Francisco Marco Merenciano va col·laborar amb ell en la recerca del gen roig."
+      ] },
+      { titol: "La violència com a rutina", text: [
+        "Un metge militar s'encarregava de signar els certificats de defunció de les persones que eren anomenades «rojos». El narrador explica que aquesta tasca s'havia convertit en «una rutina més» (p. 21).",
+        "Els responsables del règim parlaven de defensar la nació i d'eliminar tot allò que consideraven perjudicial per a Espanya. Per referir-se als opositors, utilitzaven expressions que els mostraven com si foren elements que calia eliminar de la societat. D'aquesta manera, la persecució es justificava com una mesura necessària per protegir el país."
+      ] }
     ],
-    cita: { text: "Pendent", font: "Pendent" }
+    cita: { text: "Nosaltres el que en tot cas odiem són els falsos intel·lectuals com vosté, que contaminen la societat amb les seues idees equivocades i del tot esbiaixades.", font: "Don Ramón de Toledo, <em>Ingrata pàtria</em>, p. 90" }
   },
 
   /* ---------- 7. «ROJOS» ----------
@@ -478,18 +540,31 @@ window.CONTENT = {
   temps: {
     numero: "07",
     titol: "Eix temporal",
-    entradeta: "Pendent",
+    entradeta: "La vida de Joan Baptista Peset i de Leoncio Badía, al costat dels fets que narra la novel·la.",
     llegenda: { historia: "Història", novela: "Novel·la" },
     ajuda: "Usa les fletxes o el teclat (← →)",
     anterior: "Esdeveniment anterior",
     seguent: "Esdeveniment següent",
     esdeveniments: [
-      { data: "Pendent", titol: "Pendent", text: "Pendent", tipus: "historia", imatge: { src: "", alt: "" } },
-      { data: "Pendent", titol: "Pendent", text: "Pendent", tipus: "novela",   imatge: { src: "", alt: "" } },
-      { data: "Pendent", titol: "Pendent", text: "Pendent", tipus: "historia", imatge: { src: "", alt: "" } },
-      { data: "Pendent", titol: "Pendent", text: "Pendent", tipus: "novela",   imatge: { src: "", alt: "" } },
-      { data: "Pendent", titol: "Pendent", text: "Pendent", tipus: "historia", imatge: { src: "", alt: "" } },
-      { data: "Pendent", titol: "Pendent", text: "Pendent", tipus: "novela",   imatge: { src: "", alt: "" } }
+      { data: "2 de juliol de 1886", titol: "Naix Joan Baptista Peset", text: "Naix a Godella (València), en una família vinculada a la medicina. Son pare, Vicent Peset Cervera, era un metge reconegut.", tipus: "historia", imatge: { src: "", alt: "" } },
+      { data: "1905", titol: "Naix Leoncio Badía", text: "Naix a l'Eliana i de jove es trasllada a Paterna. Tenia vocació de mestre i ensenyava a llegir i escriure als veïns.", tipus: "historia", imatge: { src: "", alt: "" } },
+      { data: "1907–1909", titol: "Tres doctorats", text: "Peset obté els doctorats en Medicina (1907), Ciències Químiques (1908) i Dret (1909).", tipus: "historia", imatge: { src: "", alt: "" } },
+      { data: "1910", titol: "Catedràtic a Sevilla", text: "Obté la càtedra de Medicina Legal i Toxicologia a la Universitat de Sevilla.", tipus: "historia", imatge: { src: "", alt: "" } },
+      { data: "1916", titol: "Torna a València", text: "Ocupa la mateixa càtedra a la Universitat de València.", tipus: "historia", imatge: { src: "", alt: "" } },
+      { data: "1932–1934", titol: "Rector de la Universitat", text: "Després de ser vicerector en 1931, és rector de la Universitat de València de 1932 a 1934.", tipus: "historia", imatge: { src: "", alt: "" } },
+      { data: "Maig de 1935", titol: "Míting de Mestalla", text: "Presideix un famós míting de Manuel Azaña a l'estadi de Mestalla.", tipus: "historia", imatge: { src: "", alt: "" } },
+      { data: "16 de febrer de 1936", titol: "Diputat del Front Popular", text: "Encapçala la candidatura del Front Popular per València. Amb 84.106 vots, guanya clarament i aconsegueix un escó a les Corts.", tipus: "historia", imatge: { src: "", alt: "" } },
+      { data: "18 de juliol de 1936", titol: "Colp d'estat i guerra", text: "Comença la Guerra Civil. Peset és nomenat inspector dels hospitals de guerra.", tipus: "historia", imatge: { src: "", alt: "" } },
+      { data: "1937", titol: "La conferència", text: "Peset pronuncia la conferència <em>Les individualitats i la situació de les conductes actual</em>. Anys després, serà la base del segon judici que el condemna a mort.", tipus: "novela", imatge: { src: "", alt: "" } },
+      { data: "Principis de 1939", titol: "Del port d'Alacant als camps", text: "Intenta exiliar-se amb la seua dona i els seus 3 fills pel port d'Alacant, però el fan presoner i l'internen al camp dels Ametlers (Albatera) i després al de Portaceli (Serra).", tipus: "historia", imatge: { src: "", alt: "" } },
+      { data: "1939–1945", titol: "Leoncio, enterrador de Paterna", text: "«Rojo, si quieres trabajar, ve a enterrar a los tuyos». Leoncio Badía treballa al cementeri de Paterna i guarda en botelles de vidre els noms dels afusellats.", tipus: "historia", imatge: { src: "", alt: "" } },
+      { data: "Gener de 1940", titol: "Presó Model de València", text: "Peset passa a la Presó Model per ordre de la Brigada Social, denunciat per tres metges falangistes, i espera el consell de guerra.", tipus: "historia", imatge: { src: "", alt: "" } },
+      { data: "1940", titol: "Dos judicis", text: "Una primera pena de trenta anys i un dia és substituïda per la condemna a mort després d'un segon judici centrat en la conferència de 1937.", tipus: "novela", imatge: { src: "", alt: "" } },
+      { data: "Maig de 1941", titol: "Les últimes hores", text: "La novel·la se centra en les últimes hores de vida del professor: la conversa amb don Ramón de Toledo, la confessió amb don José i les cartes a la seua dona.", tipus: "novela", imatge: { src: "", alt: "" } },
+      { data: "24 de maig de 1941", titol: "Afusellat a Paterna", text: "A les sis de la vesprada, Peset és afusellat a les tàpies del cementeri de Paterna junt a 3 presoners més, després d'haver operat la nit d'abans un pres.", tipus: "historia", imatge: { src: "", alt: "" } },
+      { data: "Nit del 24 de maig de 1941", titol: "El cos del professor", text: "Badia i la família del professor queden per la nit i arrepleguen el cos, arriscant-se a les conseqüències si els veuen. Així eviten la fossa comuna.", tipus: "novela", imatge: { src: "", alt: "" } },
+      { data: "Epíleg", titol: "Enterrament clandestí", text: "El professor és enterrat d'amagat al cementeri de València sota la làpida d'un germà mort de menut, fins a la recuperació pública del seu nom.", tipus: "novela", imatge: { src: "", alt: "" } },
+      { data: "2019", titol: "Reconeixement a Leoncio Badía", text: "La Generalitat Valenciana concedeix a Leoncio Badía una distinció a títol pòstum en reconeixement de la seua trajectòria.", tipus: "historia", imatge: { src: "", alt: "" } }
     ]
   },
 
@@ -501,16 +576,21 @@ window.CONTENT = {
   mapa: {
     numero: "08",
     titol: "Eix espacial",
-    subtitol: "La Presó Model de València",
-    entradeta: "Pendent",
-    planol: { src: "", alt: "Plànol de la Presó Model de València" },
-    ajuda: "Toca un punt del plànol",
+    subtitol: "Els llocs de la història",
+    entradeta: "De Godella a Paterna: els llocs per on passa la vida del professor, des que naix fins que és afusellat i enterrat d'amagat.",
+    planol: { src: "assets/img/mapa-llocs.svg", alt: "Esquema dels voltants de València amb els llocs de la història, un requadre ampliat de la ciutat de València i un altre del sud, amb Alacant i Albatera" },
+    ajuda: "Toca un punt del mapa",
     punts: [
-      { x: 22, y: 30, titol: "Pendent", text: "Pendent", imatge: { src: "", alt: "" } },
-      { x: 50, y: 50, titol: "Pendent", text: "Pendent", imatge: { src: "", alt: "" } },
-      { x: 76, y: 28, titol: "Pendent", text: "Pendent", imatge: { src: "", alt: "" } },
-      { x: 34, y: 74, titol: "Pendent", text: "Pendent", imatge: { src: "", alt: "" } },
-      { x: 70, y: 72, titol: "Pendent", text: "Pendent", imatge: { src: "", alt: "" } }
+      { x: 40.6, y: 69.0, titol: "Godella", text: "Ací va nàixer Joan Baptista Peset el 2 de juliol de 1886, en una família vinculada a la medicina.", imatge: { src: "", alt: "" } },
+      { x: 81.9, y: 19.1, titol: "Universitat de València", text: "Peset hi va ser catedràtic de Medicina Legal i Toxicologia des de 1916, vicerector en 1931 i rector de 1932 a 1934. Ací va pronunciar la conferència per la qual el van tornar a denunciar.", imatge: { src: "", alt: "" } },
+      { x: 93.6, y: 16.4, titol: "Estadi de Mestalla", text: "Pel maig de 1935, Peset va presidir un famós míting de Manuel Azaña a l'estadi.", imatge: { src: "", alt: "" } },
+      { x: 93.6, y: 62.4, titol: "Port d'Alacant", text: "En 1939, Peset va intentar partir a l'exili amb la seua dona i els seus 3 fills pel port d'Alacant, però allí el van fer presoner al costat de milers de persones.", imatge: { src: "", alt: "" } },
+      { x: 69.4, y: 91.7, titol: "Camp dels Ametlers (Albatera)", text: "Camp de concentració del Baix Segura on el van internar. Es va fer càrrec de la infermeria.", imatge: { src: "", alt: "" } },
+      { x: 27.1, y: 10.7, titol: "Camp de Portaceli (Serra)", text: "Últim camp de concentració on va estar Peset abans de passar a la presó.", imatge: { src: "", alt: "" } },
+      { x: 70.3, y: 12.3, titol: "Presó Model de València", text: "Peset hi arriba al gener de 1940, per ordre de la Brigada Social, i espera el consell de guerra. És l'escenari principal de la novel·la, on passa les seues últimes hores i parla amb el director, don Ramón de Toledo.", imatge: { src: "", alt: "" } },
+      { x: 29.4, y: 79.0, titol: "Terrer i cementeri de Paterna", text: "Al Terrer el règim franquista afusellava les víctimes. Peset hi va ser afusellat el 24 de maig de 1941. Al cementeri treballava d'enterrador Leoncio Badía, que guardava els noms dels morts en botelles de vidre.", imatge: { src: "", alt: "" } },
+      { x: 72.5, y: 39.0, titol: "Cementeri General de València", text: "Segons la novel·la i el seu epíleg, el professor va ser enterrat d'amagat sota la làpida d'un germà mort de menut, evitant la fossa comuna.", imatge: { src: "", alt: "" } },
+      { x: 15.0, y: 55.0, titol: "L'Eliana", text: "Ací va nàixer Leoncio Badía l'any 1905, abans de traslladar-se de jove a Paterna.", imatge: { src: "", alt: "" } }
     ]
   },
 
@@ -534,10 +614,10 @@ window.CONTENT = {
 
   /* ---------- PEU DE PÀGINA ---------- */
   peu: {
-    autoria: "Pendent",               // noms de l'alumnat
+    autoria: "Grup 1 · Leire Montalvá Adán, Laia Garulo Marchuet, Carla Pozuelo Cárcel i Marta Costa Sanfelix · Laura, Maria, Nohaila i Víctor L.",   // noms de l'alumnat
     centre: "Pendent",                // institut
     curs: "2n de Batxillerat",
-    any: "Pendent",
+    any: "2026",
     nota: "Treball de lectura augmentada sobre «Ingrata pàtria», de Martí Domínguez.",
     tornarAmunt: "Tornar a dalt"
   },

@@ -408,6 +408,7 @@ function renderMapa() {
       </div>
       <aside class="map__info" id="mapInfo" aria-live="polite">
         <p class="map__help">${esc(m.ajuda || '')}</p>
+        <ol class="map__list">${(m.punts || []).map((p, i) => `<li><button type="button" data-mp="${i}"><span>${i + 1}</span>${txt(p.titol)}</button></li>`).join('')}</ol>
       </aside>
     </div>
   </div>`;

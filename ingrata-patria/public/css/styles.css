@@ -1052,3 +1052,8 @@ html.reduced .autor__photo { transform: rotate(-2.5deg); }
 .pblock__fonts a { color: var(--red-hi); text-decoration: underline; text-underline-offset: 2px; overflow-wrap: anywhere; }
 .poster__autoria { margin-top: 1.6rem; text-align: right; font-size: 0.9rem; color: var(--paper-mute); position: relative; z-index: 2; }
 @media (min-width: 901px) { .poster__fig { position: sticky; top: calc(var(--nav-h) + 2.5rem); } }
+.map__list { list-style: none; margin: 1rem 0 0; padding: 0; display: grid; gap: 0.15rem; }
+.map__list button { display: flex; align-items: center; gap: 0.7rem; width: 100%; min-height: 44px; padding: 0.35rem 0.4rem; text-align: left; border-radius: 4px; color: inherit; }
+.map__list button:hover, .map__list button:focus-visible { background: rgba(218, 182, 95, 0.3); }
+.map__list button span { flex: none; display: grid; place-items: center; width: 1.9rem; height: 1.9rem; border-radius: 50%; background: var(--red); border: 2px solid var(--dark); font-family: var(--f-title); font-size: 0.85rem; }
+@media (max-width: 640px) { .pin { width: 30px; height: 30px; margin: -15px 0 0 -15px; font-size: 0.8rem; } }
