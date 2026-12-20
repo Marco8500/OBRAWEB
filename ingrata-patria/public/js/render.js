@@ -287,15 +287,32 @@ function renderPersonatges() {
   </div>`;
 }
 
+const fontsList = (f) => {
+  const list = (f || []).filter((x) => !isPending(x));
+  if (!list.length) return '';
+  return `<div class="pblock__fonts"><strong>${esc(UI.fonts || 'Fonts')}:</strong><ul>${list
+    .map((x) => (/^https?:\/\//.test(x) ? `<li><a href="${esc(x)}" target="_blank" rel="noopener">${esc(x.replace(/^https?:\/\/(www\.)?/, '').split('/')[0])}</a></li>` : `<li>${esc(x)}</li>`))
+    .join('')}</ul></div>`;
+};
+
 function renderPoster(id) {
   const s = C[id] || {};
   const blocs = (s.blocs || [])
     .map(
-      (b, i) => `<article class="pblock" data-tilt data-reveal>
+      (b, i) => {
+        const list = Array.isArray(b.text) ? b.text : [b.text];
+        const long = list.length > 2;
+        const fig = b.imatge && !isPending(b.imatge.src)
+          ? `<figure class="pblock__fig">${image(b.imatge, { alt: plain(b.titol) })}${!isPending(b.peuImatge) ? `<figcaption>${b.peuImatge}</figcaption>` : ''}</figure>`
+          : '';
+        return `<article class="pblock${long ? ' pblock--long' : ''}" ${long || fig ? '' : 'data-tilt'} data-reveal>
         <span class="pblock__n" aria-hidden="true">${['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII'][i] || i + 1}</span>
         <h3 class="pblock__title">${txt(b.titol)}</h3>
-        ${paras(b.text)}
-      </article>`
+        ${fig}
+        ${paras(long ? list.slice(0, 2) : list)}
+        ${long ? `<details class="pblock__more"><summary><span class="pblock__mas">${esc(UI.llegirMes || 'Llegir més')}</span><span class="pblock__menys">${esc(UI.llegirMenys || 'Llegir menys')}</span></summary>${paras(list.slice(2))}${fontsList(b.fonts)}</details>` : fontsList(b.fonts)}
+      </article>`;
+      }
     )
     .join('');
   document.getElementById(id).innerHTML = `
@@ -311,6 +328,7 @@ function renderPoster(id) {
       <div class="poster__blocks">${blocs}</div>
     </div>
     ${quote(s.cita, 'quote--big')}
+    ${s.autoria && !isPending(s.autoria) ? `<p class="poster__autoria"><strong>${esc(UI.treballDe || 'Treball de')}:</strong> ${esc(s.autoria)}</p>` : ''}
   </div>`;
 }
 

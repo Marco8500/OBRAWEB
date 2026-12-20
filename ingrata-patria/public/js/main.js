@@ -12,6 +12,11 @@ if (reduced) root.classList.add('reduced');
 if (touch) root.classList.add('touch');
 
 /* ---------------- Animacions GSAP ---------------- */
+// Quan s'obri o es tanque un «Llegir més», recalcular les posicions de ScrollTrigger
+document.addEventListener('toggle', (e) => {
+  if (e.target.classList && e.target.classList.contains('pblock__more') && window.ScrollTrigger) window.ScrollTrigger.refresh();
+}, true);
+
 function animate() {
   const gsap = window.gsap;
   const ST = window.ScrollTrigger;
