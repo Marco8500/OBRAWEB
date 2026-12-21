@@ -67,6 +67,7 @@
   function alDesplazar() {
     pendiente = false;
     var y = w.scrollY, vh = w.innerHeight;
+    var cab = $("#top"); if (cab) cab.classList.toggle("con-linea", y > 8);
     if (barra) { var c = contacto.getBoundingClientRect(); barra.classList.toggle("ve", y > vh * .7 && !(c.top < vh && c.bottom > 0)); }
   }
   w.addEventListener("scroll", function () { if (!pendiente) { pendiente = true; requestAnimationFrame(alDesplazar); } }, { passive: true });
@@ -79,6 +80,59 @@
     }, { threshold: .6 });
     $$(".trabajo").forEach(function (t) { ioT.observe(t); });
   }
+
+  /* ---------- portada: gotas que caen y se apartan del ratón ---------- */
+  (function () {
+    var cv = $("#gotas"); if (!cv || !cv.getContext) return;
+    var ctx = cv.getContext("2d"), hero = cv.parentNode, W = 0, H = 0, dpr = Math.min(w.devicePixelRatio || 1, 2);
+    var gotas = [], raton = { x: -9999, y: -9999 }, activo = true, ondas = [];
+    var COLORES = ["185,228,194", "79,170,120", "31,107,70"];
+    function nueva(arriba) {
+      var z = Math.random();                       // profundidad: las lejanas son pequeñas, lentas y tenues
+      return { x: Math.random() * W, y: arriba ? -20 - Math.random() * H * .3 : Math.random() * H, z: z,
+        r: 1.4 + z * 3.2, v: .25 + z * 1.1, vx: 0, a: .18 + z * .55, c: COLORES[(Math.random() * 3) | 0] };
+    }
+    function medir() {
+      W = hero.offsetWidth; H = hero.offsetHeight;
+      cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var n = Math.round(Math.min(110, W * H / 9000)); gotas = []; for (var i = 0; i < n; i++) gotas.push(nueva(false));
+      if (quieto) pintar();
+    }
+    function pintar() {
+      ctx.clearRect(0, 0, W, H);
+      for (var i = 0; i < gotas.length; i++) {
+        var g = gotas[i];
+        if (!quieto) {
+          var dx = g.x - raton.x, dy = g.y - raton.y, d2 = dx * dx + dy * dy, R = 130;
+          if (d2 < R * R) { var d = Math.sqrt(d2) || 1, f = (1 - d / R) * 2.2 * (.4 + g.z); g.vx += dx / d * f; g.y += dy / d * f * .6; }
+          g.vx *= .92; g.x += g.vx; g.y += g.v;
+          if (g.y > H + 20) { gotas[i] = nueva(true); continue; }
+        }
+        var largo = g.r * (2.2 + g.v * 1.4);
+        ctx.fillStyle = "rgba(" + g.c + "," + g.a + ")";
+        ctx.beginPath(); ctx.ellipse(g.x, g.y, g.r, largo, 0, 0, Math.PI * 2); ctx.fill();
+      }
+      for (var k = ondas.length - 1; k >= 0; k--) {
+        var o = ondas[k]; o.r += 2.4; o.a -= .012;
+        if (o.a <= 0) { ondas.splice(k, 1); continue; }
+        ctx.strokeStyle = "rgba(185,228,194," + o.a + ")"; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.arc(o.x, o.y, o.r, 0, Math.PI * 2); ctx.stroke();
+      }
+    }
+    function bucle() { if (activo) pintar(); requestAnimationFrame(bucle); }
+    var ultima = 0;
+    function mover(x, y) {
+      var b = cv.getBoundingClientRect(); raton.x = x - b.left; raton.y = y - b.top;
+      var ahora = Date.now(); if (ahora - ultima > 140) { ultima = ahora; ondas.push({ x: raton.x, y: raton.y, r: 4, a: .35 }); }
+    }
+    hero.addEventListener("pointermove", function (e) { mover(e.clientX, e.clientY); }, { passive: true });
+    hero.addEventListener("pointerleave", function () { raton.x = raton.y = -9999; });
+    w.addEventListener("resize", medir); medir();
+    if (!quieto) {
+      if ("IntersectionObserver" in w) new IntersectionObserver(function (es) { activo = es[0].isIntersecting; }).observe(hero);
+      requestAnimationFrame(bucle);
+    }
+  })();
 
   /* ---------- demo del asistente ---------- */
   var demo = $("#chat-demo");

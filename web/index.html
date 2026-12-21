@@ -13,7 +13,7 @@
   <meta property="og:locale" content="es_ES"/>
   <meta property="og:image" content="https://obraweb.es/og-obraweb.png"/>
   <meta name="twitter:card" content="summary_large_image"/>
-  <meta name="theme-color" content="#0B192C"/>
+  <meta name="theme-color" content="#F4F2EC"/>
   <link rel="canonical" href="https://obraweb.es/"/>
   <link rel="icon" href="/favicon.ico" sizes="any"/>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
@@ -23,9 +23,9 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"/>
-  <link rel="stylesheet" href="/css/estilos.css?v=2"/>
-  <link rel="preload" as="image" href="/img/trabajos/reformas.jpg"/>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap"/>
+  <link rel="stylesheet" href="/css/estilos.css?v=3"/>
+  <link rel="preload" as="image" href="/img/trabajos/invicto-hero.jpg"/>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -74,87 +74,143 @@
 <!-- ============ CABECERA ============ -->
 <header class="top" id="top">
   <div class="ancho">
-    <a class="marca" href="#" aria-label="OBRAWEB, ir al inicio"><img src="/logo.svg" alt="" width="34" height="34"/><span>OBRA<b>WEB</b></span></a>
+    <a class="marca" href="#" aria-label="OBRAWEB, ir al inicio"><img src="/logo.svg" alt="" width="32" height="32"/><span>OBRAWEB</span></a>
     <nav class="menu" aria-label="Menú principal">
-      <a href="#precios">Precios</a>
       <a href="#trabajos">Trabajos</a>
+      <a href="#servicios">Qué hacemos</a>
+      <a href="#precios">Precios</a>
       <a href="#proceso">Cómo trabajamos</a>
       <a href="#preguntas">Preguntas</a>
     </nav>
     <div class="top-der">
-      <a class="btn btn-1" href="#contacto">Pedir muestra gratis</a>
+      <a class="btn btn-1" href="#contacto">Pide tu muestra gratis</a>
       <button class="hamb" id="hamb" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-movil"><svg class="ico"><use href="#i-menu"/></svg></button>
     </div>
   </div>
 </header>
 <nav class="menu-movil" id="menu-movil" aria-label="Menú móvil">
-  <a href="#precios">Precios</a>
   <a href="#trabajos">Trabajos</a>
+  <a href="#servicios">Qué hacemos</a>
+  <a href="#precios">Precios</a>
   <a href="#proceso">Cómo trabajamos</a>
   <a href="#preguntas">Preguntas</a>
-  <a class="btn btn-1" href="#contacto">Pedir muestra gratis</a>
+  <a class="btn btn-1" href="#contacto">Pide tu muestra gratis</a>
 </nav>
 
 <main>
   <!-- ============ PORTADA ============ -->
   <section class="hero">
-    <div class="ancho hero-fila">
-      <div class="hero-txt">
-        <h1>Páginas web para negocios locales, por <span>450&nbsp;€</span></h1>
-        <p class="entrada">Hacemos la web de tu taller, clínica, empresa de reformas o academia para que quien te busca en el móvil te encuentre y <strong>te llame a ti</strong>. Precio cerrado, sin cuotas, y antes de pagar nada te enseñamos cómo quedaría la tuya.</p>
+    <canvas class="gotas" id="gotas" aria-hidden="true"></canvas>
+    <div class="ancho">
+      <p class="antetitulo">Estudio web en València · Trabajamos con toda España</p>
+      <h1>Páginas web para negocios que viven del <em>teléfono</em>.</h1>
+      <div class="hero-fila">
+        <p class="entrada">Hacemos la web de tu taller, clínica, empresa de reformas o academia, con un asistente que contesta solo y avisos que no dejan escapar a ningún cliente. Precio cerrado, y antes de pagar nada te enseñamos cómo quedaría la tuya.</p>
         <div class="botones">
-          <a class="btn btn-1" href="#contacto">Quiero ver cómo quedaría</a>
-          <a class="btn btn-2" data-wa href="https://wa.me/34641409181" target="_blank" rel="noopener"><svg class="ico" style="color:#1FA855"><use href="#i-wa"/></svg>Escríbenos por WhatsApp</a>
+          <a class="btn btn-1" href="#contacto">Quiero ver cómo quedaría <svg class="ico"><use href="#i-flecha"/></svg></a>
+          <a class="btn btn-2" data-wa href="https://wa.me/34641409181" target="_blank" rel="noopener"><svg class="ico ico-wa"><use href="#i-wa"/></svg>WhatsApp</a>
         </div>
-        <p class="nota"><b>Desde València para toda España.</b> Todo se hace por WhatsApp y una llamada.</p>
       </div>
       <figure class="hero-img">
-        <div class="marco"><div class="barra"><i></i><i></i><i></i><span>reformademo.netlify.app</span></div>
-          <div class="vista"><img class="corta" src="/img/trabajos/reformas.jpg" alt="Web de muestra para una empresa de reformas, vista en ordenador" width="820" height="401" fetchpriority="high"/></div></div>
-        <div class="hero-movil"><img src="/img/trabajos/reformas-movil.jpg" alt="La misma web vista en el móvil" width="360" height="683"/></div>
-        <figcaption>Web de muestra para una empresa de reformas, en ordenador y en móvil.</figcaption>
+        <div class="marco"><div class="barra"><i></i><i></i><i></i><span>invicto barber shop</span></div>
+          <div class="vista"><img class="corta" src="/img/trabajos/invicto-hero.jpg" alt="Web de INVICTO Barber Shop, barbería en Burjassot, vista en ordenador" width="1640" height="802" fetchpriority="high"/></div></div>
+        <div class="hero-movil"><img src="/img/trabajos/invicto-movil.jpg" alt="La misma web vista en el móvil" width="360" height="683"/></div>
+        <figcaption>INVICTO Barber Shop, Burjassot. Su web, en ordenador y en móvil.</figcaption>
       </figure>
+      <ul class="datos">
+        <li><b>450 €</b><span>+ IVA, precio cerrado y sin cuotas</span></li>
+        <li><b>Gratis</b><span>la muestra de tu web, antes de pagar</span></li>
+        <li><b>24 h</b><span>como mucho para contestarte</span></li>
+        <li><b>10–15 días</b><span>laborables y tu web está publicada</span></li>
+      </ul>
     </div>
   </section>
 
-  <!-- ============ SECTORES ============ -->
-  <div class="sectores" aria-label="Sectores con los que trabajamos">
-    <div class="ancho"><b>Trabajamos con</b><span>Talleres</span><span>Reformas</span><span>Fisioterapia</span><span>Academias</span><span>Instaladores</span><span>Estética</span><span>Autoescuelas</span><span>Casas rurales</span></div>
-  </div>
+  <!-- ============ TRABAJOS ============ -->
+  <section class="bloque" id="trabajos">
+    <div class="ancho">
+      <div class="cab cab-fila">
+        <h2>Trabajos</h2>
+        <p class="entrada">Pasa el ratón por encima para verlas enteras, o ábrelas y pruébalas en tu móvil.</p>
+      </div>
+      <div class="trabajos">
+        <article class="trabajo">
+          <div class="marco"><div class="barra"><i></i><i></i><i></i><span>invicto barber shop</span></div>
+            <div class="vista"><img class="corta" data-larga="INVICTO Barber Shop" src="/img/trabajos/invicto.jpg" alt="Web de INVICTO Barber Shop, barbería en Burjassot" width="820" height="401" loading="lazy"/></div></div>
+          <div class="trabajo-pie"><div><small>Barbería · Burjassot</small><h3>INVICTO Barber Shop</h3><p><b>Qué hicimos:</b> carta de servicios, galería de cortes y cita online.</p></div><a class="ver" data-port="INVICTO Barber Shop" hidden href="#" target="_blank" rel="noopener">Ver la web <svg class="ico"><use href="#i-flecha"/></svg></a></div>
+        </article>
+        <article class="trabajo">
+          <div class="marco"><div class="barra"><i></i><i></i><i></i><span data-port-url="Empresa de reformas">reformas</span></div>
+            <div class="vista"><img class="corta" data-larga="Empresa de reformas" src="/img/trabajos/reformas.jpg" alt="Web de muestra para una empresa de reformas" width="820" height="401" loading="lazy"/></div></div>
+          <div class="trabajo-pie"><div><small>Reformas · web de muestra</small><h3>Empresa de reformas</h3><p><b>Qué hicimos:</b> servicios, proyectos de antes y después y petición de presupuesto.</p></div><a class="ver" data-port="Empresa de reformas" hidden href="#" target="_blank" rel="noopener">Ver la web <svg class="ico"><use href="#i-flecha"/></svg></a></div>
+        </article>
+        <article class="trabajo">
+          <div class="marco"><div class="barra"><i></i><i></i><i></i><span data-port-url="Flor & Atelier">floristería · Valencia</span></div>
+            <div class="vista"><img class="corta" data-larga="Flor & Atelier" src="/img/trabajos/flor-atelier.jpg" alt="Web de Flor & Atelier, floristería" width="820" height="401" loading="lazy"/></div></div>
+          <div class="trabajo-pie"><div><small>Floristería · web de muestra</small><h3>Flor &amp; Atelier</h3><p><b>Qué hicimos:</b> colecciones, catálogo y pedidos por WhatsApp.</p></div><a class="ver" data-port="Flor & Atelier" hidden href="#" target="_blank" rel="noopener">Ver la web <svg class="ico"><use href="#i-flecha"/></svg></a></div>
+        </article>
+        <article class="trabajo">
+          <div class="marco"><div class="barra"><i></i><i></i><i></i><span data-port-url="Distintivo">estudio creativo</span></div>
+            <div class="vista"><img class="corta" data-larga="Distintivo" src="/img/trabajos/distintivo.jpg" alt="Web de Distintivo, estudio creativo" width="820" height="401" loading="lazy"/></div></div>
+          <div class="trabajo-pie"><div><small>Estudio creativo</small><h3>Distintivo</h3><p><b>Qué hicimos:</b> la web de un estudio de identidad de marca.</p></div><a class="ver" data-port="Distintivo" hidden href="#" target="_blank" rel="noopener">Ver la web <svg class="ico"><use href="#i-flecha"/></svg></a></div>
+        </article>
+      </div>
+    </div>
+  </section>
 
-  <!-- ============ ANTES / DESPUÉS ============ -->
+  <!-- ============ FRASE ============ -->
+  <section class="frase">
+    <div class="ancho">
+      <p>Cada llamada perdida, cada WhatsApp sin contestar y cada presupuesto que se queda en el aire es un cliente que acaba en la competencia. <span>Nosotros montamos lo necesario para que no se te escape ninguno.</span></p>
+    </div>
+  </section>
+
+  <!-- ============ QUÉ HACEMOS ============ -->
   <section class="bloque" id="servicios">
     <div class="ancho">
-      <div class="vista-movil">
-        <div class="vm-txt">
-          <h2>Esto es lo que ve un cliente cuando te busca</h2>
-          <p class="entrada">Una de nuestras webs, tal cual se ve en el móvil. Quien entra ve qué haces, tus trabajos y cómo pedirte presupuesto, sin tener que llamar para preguntar.</p>
-          <div class="motivos">
-            <div class="motivo"><h3>Te buscan en el móvil</h3><p>Antes de llamar, la gente mira en Google. Si no encuentra nada claro, llama a otro.</p></div>
-            <div class="motivo"><h3>Preguntan siempre lo mismo</h3><p>Horario, precios, si hay hueco. Con la web lo ven solos y te llaman ya decididos.</p></div>
-            <div class="motivo"><h3>Comparan con la competencia</h3><p>Entre dos negocios parecidos, se quedan con el que enseña su trabajo y da confianza.</p></div>
-          </div>
-        </div>
-        <figure class="vm-fig">
-          <div class="movil"><div class="movil-pantalla"><img src="/img/trabajos/reformas-movil-larga.jpg" alt="Web de muestra para una empresa de reformas, vista entera en el móvil" width="540" height="9000" loading="lazy"/></div></div>
-          <figcaption>Web de muestra para una empresa de reformas. <a data-port="Empresa de reformas" hidden href="#" target="_blank" rel="noopener">Pruébala en tu móvil</a></figcaption>
-        </figure>
+      <div class="cab cab-fila">
+        <h2>Qué hacemos</h2>
+        <p class="entrada">Una web bonita la hace cualquiera. Lo que trae clientes es lo que pasa cuando alguien te encuentra: que vea lo que haces, que le contesten y que no se quede esperando.</p>
+      </div>
+      <ol class="servicios">
+        <li><span class="n">01</span><h3>Página web</h3><p>Rápida, pensada para el móvil y con lo que la gente busca: qué haces, tus trabajos, dónde estás y un botón para llamarte o escribirte.</p><p class="ej">Botones de llamar y WhatsApp · Formulario · Dominio propio</p></li>
+        <li><span class="n">02</span><h3>Asistente que contesta solo</h3><p>Responde al momento lo de siempre (horario, servicios, cómo llegar) a cualquier hora, y lleva al cliente a pedirte cita o a escribirte. Lo que no sabe, no se lo inventa.</p><p class="ej">En tu web · A cualquier hora · Pasa los contactos a tu WhatsApp</p></li>
+        <li><span class="n">03</span><h3>Automatizaciones</h3><p>Cuando alguien pide presupuesto o cita, te llega un aviso al momento y sus datos se apuntan solos en una hoja. Se acabó buscar el mensaje de hace tres días.</p><p class="ej">Avisos al móvil · Hojas de Google · Recordatorios</p></li>
+        <li><span class="n">04</span><h3>Google y tu ficha de Maps</h3><p>Dejamos la web preparada para que Google la entienda y enlazada con tu ficha de Maps, para que te encuentren quienes buscan en tu zona.</p><p class="ej">Ficha de Google · Búsquedas locales · Reseñas</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ CÓMO FUNCIONA (ejemplo) ============ -->
+  <section class="bloque verde" id="ejemplo">
+    <div class="ancho noche">
+      <div>
+        <h2>Una noche cualquiera, con tu web trabajando</h2>
+        <p class="entrada">Así funciona una web con asistente en un negocio de reformas. Es un ejemplo, pero es lo que pasa todos los días.</p>
+        <ol class="linea-tiempo">
+          <li><time>22:47</time><p>Alguien entra en tu web desde el móvil y pregunta si hacéis reformas de baño.</p></li>
+          <li><time>22:47</time><p>El asistente le contesta al momento con tus servicios y le ofrece que paséis a verlo.</p></li>
+          <li><time>22:48</time><p>Deja su nombre y teléfono. Te llega un aviso y queda apuntado.</p></li>
+          <li><time>08:30</time><p>Tú abres el móvil por la mañana y tienes un cliente esperando tu llamada.</p></li>
+        </ol>
+      </div>
+      <div class="chat-demo" id="chat-demo" aria-label="Ejemplo de conversación con el asistente">
+        <div class="cab-demo"><i></i>Asistente de una empresa de reformas (ejemplo)</div>
       </div>
     </div>
   </section>
 
   <!-- ============ PRECIOS ============ -->
-  <section class="bloque gris" id="precios">
+  <section class="bloque" id="precios">
     <div class="ancho">
-      <div class="cab">
-        <h2>Dos opciones, con el precio a la vista</h2>
-        <p class="entrada">No hay presupuestos ni letra pequeña. Eliges una y sabes desde el principio lo que pagas.</p>
+      <div class="cab cab-fila">
+        <h2>Precios</h2>
+        <p class="entrada">Dos opciones con el precio a la vista. Sin presupuestos ni letra pequeña: eliges una y sabes desde el principio lo que pagas.</p>
       </div>
       <div class="planes">
         <article class="plan">
-          <span class="tag">La más pedida por talleres y reformas</span>
           <h3>Página web</h3>
-          <p class="desc">Una web rápida, que se ve bien en el móvil y que sirve para lo que importa: que te llamen, te escriban o te pidan cita.</p>
+          <p class="desc">Para negocios a los que sus clientes llaman directamente: talleres, reformas, instaladores.</p>
           <div class="precio"><b>450 €</b><span>+ IVA · un solo pago</span></div>
           <p class="precio-sub">544,50 € con IVA. Sin cuota mensual.</p>
           <ul>
@@ -163,19 +219,20 @@
             <li><svg class="ico"><use href="#i-check"/></svg>Botones de llamar y WhatsApp, y formulario de contacto</li>
             <li><svg class="ico"><use href="#i-check"/></svg>Dominio gratis el primer año y 30 días de cambios</li>
           </ul>
-          <p class="ideal"><b>Va bien si</b> tus clientes suelen llamarte directamente: talleres, reformas, instaladores.</p>
           <a class="btn btn-2" href="#contacto">Ver cómo quedaría la mía</a>
         </article>
         <article class="plan dest">
-          <span class="tag">Para negocios con muchas consultas</span>
+          <p class="tag">Para negocios con muchas consultas</p>
           <h3>Web + asistente</h3>
-          <p class="desc">La misma web, con un asistente que contesta al momento a cualquier hora y lleva al cliente a pedirte cita o escribirte.</p>
+          <p class="desc">La misma web, con un asistente que contesta al momento a cualquier hora. Va bien en clínicas, estética, academias, autoescuelas y alojamientos.</p>
           <div class="precio"><b>550 €</b><span>+ IVA · web incluida</span></div>
           <p class="precio-sub">665,50 € con IVA. El primer mes del asistente va incluido; después, 15 € + IVA al mes y lo puedes quitar cuando quieras.</p>
-          <div class="chat-demo" id="chat-demo" aria-label="Ejemplo de conversación con el asistente">
-            <div class="cab-demo"><i></i>Asistente de una empresa de reformas (ejemplo)</div>
-          </div>
-          <p class="ideal" style="margin-top:22px"><b>Va bien si</b> te escriben mucho con las mismas dudas: clínicas, estética, academias, autoescuelas, alojamientos.</p>
+          <ul>
+            <li><svg class="ico"><use href="#i-check"/></svg>Todo lo de la página web</li>
+            <li><svg class="ico"><use href="#i-check"/></svg>Asistente con la información de tu negocio</li>
+            <li><svg class="ico"><use href="#i-check"/></svg>Pasa los interesados a tu WhatsApp o tu formulario</li>
+            <li><svg class="ico"><use href="#i-check"/></svg>Lo ajustamos cuando cambie algo de tu negocio</li>
+          </ul>
           <a class="btn btn-1" href="#contacto">Quiero mi muestra gratis</a>
         </article>
       </div>
@@ -183,69 +240,34 @@
     </div>
   </section>
 
-  <!-- ============ TRABAJOS ============ -->
-  <section class="bloque" id="trabajos">
-    <div class="ancho">
-      <div class="cab">
-        <h2>Webs que hemos hecho</h2>
-        <p class="entrada">Pasa el ratón por encima para verlas enteras, o ábrelas y pruébalas desde tu móvil.</p>
-      </div>
-      <div class="trabajos">
-        <article class="trabajo">
-          <div class="marco"><div class="barra"><i></i><i></i><i></i><span data-port-url="Empresa de reformas">reformas</span></div>
-            <div class="vista"><img class="corta" data-larga="Empresa de reformas" src="/img/trabajos/reformas.jpg" alt="Web de muestra para una empresa de reformas" width="820" height="401" loading="lazy"/></div></div>
-          <div class="trabajo-pie"><div><small>Reformas · web de muestra</small><h3>Empresa de reformas</h3><p>Servicios, proyectos y petición de presupuesto.</p></div><a class="ver" data-port="Empresa de reformas" hidden href="#" target="_blank" rel="noopener">Ver la web <svg class="ico"><use href="#i-flecha"/></svg></a></div>
-        </article>
-        <article class="trabajo">
-          <div class="marco"><div class="barra"><i></i><i></i><i></i><span data-port-url="INVICTO Barber Shop">barbería · Burjassot</span></div>
-            <div class="vista"><img class="corta" data-larga="INVICTO Barber Shop" src="/img/trabajos/invicto.jpg" alt="Web de INVICTO Barber Shop, barbería en Burjassot" width="820" height="401" loading="lazy"/></div></div>
-          <div class="trabajo-pie"><div><small>Barbería · Burjassot</small><h3>INVICTO Barber Shop</h3><p>Carta de servicios, galería y cita online.</p></div><a class="ver" data-port="INVICTO Barber Shop" hidden href="#" target="_blank" rel="noopener">Ver la web <svg class="ico"><use href="#i-flecha"/></svg></a></div>
-        </article>
-        <article class="trabajo">
-          <div class="marco"><div class="barra"><i></i><i></i><i></i><span data-port-url="Flor & Atelier">floristería · Valencia</span></div>
-            <div class="vista"><img class="corta" data-larga="Flor & Atelier" src="/img/trabajos/flor-atelier.jpg" alt="Web de Flor & Atelier, floristería" width="820" height="401" loading="lazy"/></div></div>
-          <div class="trabajo-pie"><div><small>Floristería · web de muestra</small><h3>Flor &amp; Atelier</h3><p>Colecciones, catálogo y pedidos.</p></div><a class="ver" data-port="Flor & Atelier" hidden href="#" target="_blank" rel="noopener">Ver la web <svg class="ico"><use href="#i-flecha"/></svg></a></div>
-        </article>
-        <article class="trabajo">
-          <div class="marco"><div class="barra"><i></i><i></i><i></i><span data-port-url="Distintivo">estudio creativo</span></div>
-            <div class="vista"><img class="corta" data-larga="Distintivo" src="/img/trabajos/distintivo.jpg" alt="Web de Distintivo, estudio creativo" width="820" height="401" loading="lazy"/></div></div>
-          <div class="trabajo-pie"><div><small>Estudio creativo</small><h3>Distintivo</h3><p>Web de un estudio de identidad de marca.</p></div><a class="ver" data-port="Distintivo" hidden href="#" target="_blank" rel="noopener">Ver la web <svg class="ico"><use href="#i-flecha"/></svg></a></div>
-        </article>
-      </div>
-    </div>
-  </section>
-
   <!-- ============ PROCESO ============ -->
-  <section class="bloque gris" id="proceso">
+  <section class="bloque claro" id="proceso">
     <div class="ancho">
-      <div class="cab">
+      <div class="cab cab-fila">
         <h2>Cómo trabajamos</h2>
         <p class="entrada">Tú sigues a lo tuyo. Te pedimos lo justo y te lo explicamos sin palabras raras.</p>
       </div>
       <ol class="pasos">
-        <li class="paso"><div class="num">1</div><h3>Nos cuentas qué haces</h3><span class="dur">2 minutos</span><p>Por el formulario o por WhatsApp. Con el nombre del negocio y un par de frases nos vale.</p></li>
-        <li class="paso"><div class="num">2</div><h3>Te enseñamos tu muestra</h3><span class="dur">Llamada de 15 minutos</span><p>Te preparamos cómo quedaría tu web y te la enseñamos en una llamada. Sin compromiso.</p></li>
-        <li class="paso"><div class="num">3</div><h3>La dejamos funcionando</h3><span class="dur">10–15 días laborables</span><p>Pagas la mitad al empezar y la otra mitad al terminar. La publicamos y te enseñamos a usarla.</p></li>
+        <li class="paso"><span class="n">01</span><h3>Nos cuentas qué haces</h3><span class="dur">2 minutos</span><p>Por el formulario o por WhatsApp. Con el nombre del negocio y un par de frases nos vale.</p></li>
+        <li class="paso"><span class="n">02</span><h3>Te enseñamos tu muestra</h3><span class="dur">Llamada de 15 minutos</span><p>Te preparamos cómo quedaría tu web y te la enseñamos. Sin compromiso.</p></li>
+        <li class="paso"><span class="n">03</span><h3>La dejamos funcionando</h3><span class="dur">10–15 días laborables</span><p>Pagas la mitad al empezar y la otra mitad al terminar. La publicamos y te enseñamos a usarla.</p></li>
+        <li class="paso"><span class="n">04</span><h3>Seguimos a tu lado</h3><span class="dur">30 días de cambios incluidos</span><p>Si quieres cambiar un precio o un horario, nos lo mandas por WhatsApp y lo cambiamos.</p></li>
       </ol>
-      <div class="botones">
-        <a class="btn btn-1" href="#contacto">Empezar por la muestra</a>
-        <a class="btn btn-2" data-wa href="https://wa.me/34641409181" target="_blank" rel="noopener"><svg class="ico" style="color:#1FA855"><use href="#i-wa"/></svg>Escríbenos por WhatsApp</a>
-      </div>
     </div>
   </section>
 
   <!-- ============ QUIÉNES SOMOS ============ -->
-  <section class="bloque marino">
+  <section class="bloque">
     <div class="ancho nosotros">
-      <div class="texto">
+      <div>
         <h2>Quién hay detrás</h2>
-        <p class="entrada" style="margin-top:18px">Somos OBRAWEB, un equipo pequeño de València. Solo hacemos dos cosas: páginas web y asistentes para negocios de barrio.</p>
-        <p>No somos una agencia con centralita. <strong>Hablas siempre con las mismas personas</strong>, por WhatsApp, y si mañana quieres cambiar un precio o un horario, nos lo mandas y lo cambiamos.</p>
+        <p class="entrada">Somos OBRAWEB, un equipo pequeño de València. Hacemos webs, asistentes y automatizaciones para negocios de barrio, y nada más.</p>
+        <p>No somos una agencia con centralita. <strong>Hablas siempre con las mismas personas</strong>, por WhatsApp, y te explicamos las cosas como te las explicaría un amigo.</p>
       </div>
       <ul class="hechos">
-        <li class="hecho"><svg class="ico"><use href="#i-llave"/></svg><div><b>La web es tuya</b><span>El dominio, los textos y los contactos que te lleguen son tuyos.</span></div></li>
-        <li class="hecho"><svg class="ico"><use href="#i-escudo"/></svg><div><b>Sin permanencia</b><span>La web no tiene cuota. El asistente lo puedes quitar cuando quieras.</span></div></li>
-        <li class="hecho"><svg class="ico"><use href="#i-persona"/></svg><div><b>30 días de cambios incluidos</b><span>Después de publicarla, ajustamos lo que haga falta.</span></div></li>
+        <li><b>La web es tuya</b><span>El dominio, los textos y los contactos que te lleguen son tuyos.</span></li>
+        <li><b>Sin permanencia</b><span>La web no tiene cuota. El asistente lo puedes quitar cuando quieras.</span></li>
+        <li><b>Con factura</b><span>Mitad al empezar y mitad al terminar, por transferencia.</span></li>
       </ul>
     </div>
   </section>
@@ -259,7 +281,7 @@
   </section>
 
   <!-- ============ PREGUNTAS ============ -->
-  <section class="bloque" id="preguntas">
+  <section class="bloque claro" id="preguntas">
     <div class="ancho faq-grid">
       <div class="cab">
         <h2>Preguntas que nos hacen</h2>
@@ -270,6 +292,7 @@
         <details><summary>¿Cuánto tardáis?<span class="mas"><svg class="ico"><use href="#i-mas"/></svg></span></summary><p class="resp">Entre 10 y 15 días laborables desde que tenemos la información de tu negocio (fotos, servicios, horario).</p></details>
         <details><summary>¿La muestra es gratis de verdad?<span class="mas"><svg class="ico"><use href="#i-mas"/></svg></span></summary><p class="resp">Sí. Con lo que nos cuentas te preparamos cómo quedaría tu web y te la enseñamos en una llamada de 15 minutos. Si te gusta, seguimos. Si no, no pagas nada.</p></details>
         <details><summary>¿Qué hace el asistente?<span class="mas"><svg class="ico"><use href="#i-mas"/></svg></span></summary><p class="resp">Aparece en tu web y contesta al momento lo de siempre: horario, servicios, cómo llegar, precios. Si el cliente quiere cita o hablar contigo, le manda a tu WhatsApp, a tu teléfono o al formulario. Lo que no sabe, no se lo inventa.</p></details>
+        <details><summary>¿Qué es eso de las automatizaciones?<span class="mas"><svg class="ico"><use href="#i-mas"/></svg></span></summary><p class="resp">Tareas que se hacen solas. Por ejemplo: cuando alguien te pide presupuesto en la web, te llega un aviso al momento y sus datos se apuntan en una hoja, sin que tengas que copiar nada. Te contamos cuáles te sirven en la llamada.</p></details>
         <details><summary>¿Saldré en Google?<span class="mas"><svg class="ico"><use href="#i-mas"/></svg></span></summary><p class="resp">Dejamos la web preparada para que Google la entienda y la enlazamos con tu ficha de Google Maps, para que te encuentren en tu zona. Salir el primero no lo puede prometer nadie.</p></details>
         <details><summary>¿Y si luego quiero cambiar algo?<span class="mas"><svg class="ico"><use href="#i-mas"/></svg></span></summary><p class="resp">Nos lo dices por WhatsApp y lo cambiamos. Los 30 primeros días después de publicarla, los cambios pequeños están incluidos.</p></details>
         <details><summary>No entiendo nada de webs, ¿es un problema?<span class="mas"><svg class="ico"><use href="#i-mas"/></svg></span></summary><p class="resp">Ninguno. Nos encargamos de todo. Tú solo nos cuentas cómo funciona tu negocio.</p></details>
@@ -278,7 +301,7 @@
   </section>
 
   <!-- ============ CONTACTO ============ -->
-  <section class="bloque gris" id="contacto">
+  <section class="bloque verde" id="contacto">
     <div class="ancho contacto">
       <div>
         <h2>Pide tu muestra gratis</h2>
@@ -323,10 +346,11 @@
 <!-- ============ PIE ============ -->
 <footer class="pie">
   <div class="ancho">
+    <p class="pie-grande">¿Hablamos de tu web? <a data-wa href="https://wa.me/34641409181" target="_blank" rel="noopener">Escríbenos <svg class="ico"><use href="#i-flecha"/></svg></a></p>
     <div class="pie-arriba">
       <div>
-        <a class="marca" href="#"><img src="/logo.svg" alt="" width="34" height="34"/><span>OBRA<b>WEB</b></span></a>
-        <p class="lema">Páginas web y asistentes para negocios locales. Desde València para toda España.</p>
+        <a class="marca" href="#"><img src="/logo.svg" alt="" width="32" height="32"/><span>OBRAWEB</span></a>
+        <p class="lema">Páginas web, asistentes y automatizaciones para negocios locales. Desde València para toda España.</p>
       </div>
       <div>
         <h4>Contacto</h4>
@@ -334,6 +358,7 @@
           <li><a data-wa href="https://wa.me/34641409181" target="_blank" rel="noopener">WhatsApp · +34 641 409 181</a></li>
           <li><a data-tel href="#"><span data-tel-text></span></a></li>
           <li><a data-email href="#"><span data-email-text></span></a></li>
+          <li><a href="https://www.instagram.com/obratuweb/" target="_blank" rel="noopener">Instagram · @obratuweb</a></li>
           <li><a href="clientes.html" rel="nofollow">Área de clientes</a></li>
         </ul>
       </div>
@@ -355,7 +380,7 @@
 </footer>
 
 <!-- ============ FLOTANTES ============ -->
-<a class="barra-movil" id="barra-movil" href="#contacto"><span><b>Pedir muestra gratis</b><small>Te contestamos en menos de 24 h</small></span><svg class="ico"><use href="#i-flecha"/></svg></a>
+<a class="barra-movil" id="barra-movil" href="#contacto"><span><b>Pide tu muestra gratis</b><small>Te contestamos en menos de 24 h</small></span><svg class="ico"><use href="#i-flecha"/></svg></a>
 <a class="wa-flot" data-wa href="https://wa.me/34641409181" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp"><svg><use href="#i-wa"/></svg></a>
 
 <div class="chat-teaser" id="chat-teaser" hidden><button type="button" id="chat-teaser-close" aria-label="Cerrar aviso"><svg class="ico"><use href="#i-x"/></svg></button><b>¡Hola!</b> ¿Tienes alguna duda sobre la web? Pregúntame.</div>
@@ -370,6 +395,6 @@
 </section>
 
 <script src="datos.js?v=6"></script>
-<script src="/js/app.js?v=2" defer></script>
+<script src="/js/app.js?v=3" defer></script>
 </body>
 </html>
