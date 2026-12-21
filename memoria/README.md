@@ -16,7 +16,8 @@ Se puede abrir esta carpeta como bóveda de **Obsidian** para ver el gráfico, o
 - [[ideas-diarias-por-telegram]] — En vez de publicar en Instagram automáticamente, Make solo propone: el escenario "OBRAWEB → Ideas diarias d…
 - [[modelo-web-con-mantenimiento]] — Oferta cerrada: web 450 € + IVA sin cuota; web + asistente 550 € + IVA y 15 € + IVA/mes desde el 2.º mes. 50/50, 10-15 días, muestra en llamada. Hablar siempre en plural.
 - [[no-inventar-datos-del-cliente]] — Lo que no se sabe (horario, precios, equipo, reseñas, Instagram, fotos) va como marcador visible `[...]` (e…
-- [[paleta-de-marca]] — Desde el 21/12 la marca es verde (bosque #14482F + menta), no naranja: el naranja parecía "de Claude". Portada negra con gotas interactivas, resto claro, Geist + Instrument Serif.
+- [[paleta-de-marca]] — La marca es naranja #F97316 + azul oscuro #0B192C + blanco + gris #64748B, con Plus Jakarta Sans. El verde del 21/12 se descartó. No cambiar la identidad sin permiso de Marco.
+- [[direccion-diseno-web]] — Rediseño 21/12 inspirado en Silvero y Luvalia: base blanca, titulares enormes, portada con el sistema animado (web → asistente → WhatsApp → lista), 5 servicios, demo en pestañas. Sin efectos de relleno.
 - [[plantilla-barberia]] — La web de INVICTO se convirtió en una plantilla genérica "TU BARBERÍA" (monograma TB) sin rastro de INVICTO…
 - [[precio-pago-unico-sin-cuota]] — Contexto: último intento de venderle la web a [[invicto-barber-shop]].
 - [[prospectos-en-toda-espana]] — Las búsquedas de negocios sin web se hacen en toda España, no solo en València.
