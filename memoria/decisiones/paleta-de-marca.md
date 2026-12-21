@@ -15,6 +15,6 @@ origen: rediseño de obraweb.es (sesión del 21/12/2026); antes, sesión "Automa
 **Regla**:
 - No cambiar la identidad visual (colores, logo, tipografía) sin que Marco lo autorice. No sustituir el naranja por verde.
 - Lo que hacía que pareciera "de IA" no era el color, sino los degradados, brillos y textos genéricos. Ver [[direccion-diseno-web]].
-- Pendiente: la imagen para redes (`og-obraweb.png`).
+- La imagen para compartir (`web/og-obraweb.png`, 1200×630) se rehízo el 21/12 con este diseño; al cambiarla, subir el `?v=` del `og:image` para que WhatsApp no tire de la vieja.
 
 Relacionado: [[direccion-diseno-web]], [[linea-editorial-instagram]], [[web-obraweb]], [[pendientes-obraweb]]
