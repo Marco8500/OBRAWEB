@@ -9,6 +9,8 @@ origen: sesión principal de OBRAWEB
 - **Página web completa**: **540 €** IVA incluido. **Sin cuota mensual**.
 - **Web completa + asistente virtual (chatbot)**: **660 €** IVA incluido. Primer mes del asistente incluido; después **18 € al mes** IVA incluido, que cubre su funcionamiento. Sin permanencia: se quita cuando se quiera y la web sigue funcionando.
 
+- **Mantenimiento (opcional, desde el 22/12)**: **desde 30 € al mes** IVA incluido, para quien no sabe o no quiere encargarse de su web. Nos ocupamos de los cambios que pida por WhatsApp (horarios, precios, fotos, campañas de Navidad o rebajas). Qué entra en cada nivel ("desde") está por definir.
+
 **Pago**: en dos partes, 50 % al empezar y 50 % al entregar (270 + 270 € o 330 + 330 €), por transferencia y con factura.
 **Plazo**: 10-15 días laborables desde que tenemos la información del negocio.
 **Incluye**: web adaptada al móvil y preparada para Google, primer año de dominio, 30 días de soporte tras el lanzamiento. La web, el dominio, los contenidos y los contactos son del cliente.
