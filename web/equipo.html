@@ -102,6 +102,7 @@
       <div class="flex items-center gap-3 text-sm">
         <span id="yo-nombre" class="text-slate-300"></span>
         <button id="b-tema" class="w-9 h-9 rounded-full hover:bg-white/10 flex items-center justify-center" aria-label="Cambiar entre modo claro y oscuro" title="Modo claro / oscuro"><span class="ms text-[20px]">dark_mode</span></button>
+        <a id="b-webs" href="/webs" hidden class="text-slate-300 hover:text-white flex items-center gap-1" title="Webs editables de clientes"><span class="ms text-[18px]">web</span>Webs</a>
         <button id="b-salir" class="text-slate-300 hover:text-white flex items-center gap-1"><span class="ms text-[18px]">logout</span>Salir</button>
       </div>
     </div>
@@ -429,7 +430,7 @@
     yo = d.usuario; equipo = d.equipo;
     $("#v-login").hidden = true; $("#v-app").hidden = false;
     $("#yo-nombre").textContent = yo.nombre;
-    $("#b-importar").hidden = !esAdmin(); $("#f-closer").hidden = true; $("#personas").hidden = !esAdmin(); $("#l-borrar").hidden = !esAdmin();
+    $("#b-importar").hidden = !esAdmin(); $("#b-webs").hidden = !esAdmin(); $("#f-closer").hidden = true; $("#personas").hidden = !esAdmin(); $("#l-borrar").hidden = !esAdmin();
     $('[data-tab="admision"]').hidden = !esAdmin(); $('[data-tab="clientes"]').hidden = !esAdmin(); $("#nav-grid").classList.toggle("grid-cols-6", esAdmin()); $("#nav-grid").classList.toggle("grid-cols-4", !esAdmin());
     const opts = (lista, vacio) => (vacio !== undefined ? `<option value="">${vacio}</option>` : "") + lista.map((u) => `<option value="${esc(u.id)}">${esc(u.nombre)}</option>`).join("");
     $("#f-closer").innerHTML = opts(closers(), "Todos");

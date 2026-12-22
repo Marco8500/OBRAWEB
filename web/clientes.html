@@ -110,7 +110,7 @@
     <section class="sube flex flex-col gap-3">
       <span class="self-start inline-flex items-center gap-1.5 rounded-full border border-brand-orange/40 bg-brand-orange/10 px-3 py-1 text-[11px] font-bold tracking-[.18em] uppercase text-orange-300"><span class="ms text-[14px]">workspace_premium</span><span id="plan"></span></span>
       <h1 class="text-3xl sm:text-4xl font-extrabold leading-tight">Enhorabuena,<br><span id="negocio" class="oro"></span></h1>
-      <p class="text-white/70 text-base sm:text-lg max-w-xl">Has dado el primer paso: tu negocio ya tiene su sitio en internet. Aquí tienes todo lo necesario para que te traiga clientes.</p>
+      <p class="text-white/70 text-base sm:text-lg max-w-xl">Has dado el primer paso: tu negocio ya tiene su sitio en internet. Aquí tienes todo lo necesario para sacarle partido.</p>
       <div class="linea mt-2"></div>
     </section>
 
@@ -120,6 +120,10 @@
         <span class="w-11 h-11 rounded-xl bg-white/10 text-white flex items-center justify-center shrink-0"><span class="ms">language</span></span>
         <span class="min-w-0"><span class="font-bold block">Ver mi web</span><span id="web-txt" class="text-sm text-white/50 break-all"></span></span>
       </a>
+      <button id="b-editar" type="button" hidden class="card rounded-2xl p-4 flex items-center gap-3 transition text-left">
+        <span class="w-11 h-11 rounded-xl bg-orange-500/15 text-orange-400 flex items-center justify-center shrink-0"><span class="ms">edit</span></span>
+        <span><span class="font-bold block">Editar mi web</span><span class="text-sm text-white/50">Textos, fotos, colores, botones… todo</span></span>
+      </button>
       <a id="b-wa" target="_blank" rel="noopener" class="card rounded-2xl p-4 flex items-center gap-3 transition">
         <span class="w-11 h-11 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center shrink-0"><span class="ms">chat</span></span>
         <span><span class="font-bold block">Pedir un cambio o ayuda</span><span class="text-sm text-white/50">Por WhatsApp, directo con nosotros</span></span>
@@ -270,6 +274,20 @@
   }
 
   // ---------- pintar ----------
+  // ---------- editar mi web ----------
+  async function miWeb(){
+    try { const r = await fetch("/api/sitios/mio", { headers: { authorization: "Bearer " + token } }); const d = await r.json(); $("#b-editar").hidden = !d.tiene; } catch { $("#b-editar").hidden = true; }
+  }
+  $("#b-editar").addEventListener("click", async () => {
+    const b = $("#b-editar"); b.disabled = true;
+    try {
+      const r = await fetch("/api/sitios/ticket", { method: "POST", headers: { authorization: "Bearer " + token } });
+      const d = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(d.error || "No se ha podido abrir el editor.");
+      location.href = d.url;
+    } catch (e) { alert(e.message); b.disabled = false; }
+  });
+
   function pintar(d){
     const c = d.cliente;
     $("#negocio").textContent = c.negocio; $("#plan").textContent = c.planNombre || ""; nombreIntro(c.negocio);
@@ -306,7 +324,7 @@
     $("#recursos").innerHTML = d.recursos.length ? d.recursos.map(tarjeta).join("") : `<p class="text-sm text-white/50">Pronto tendrás aquí vídeos y guías.</p>`;
     $("#v-login").hidden = true; $("#v-app").hidden = false;
   }
-  async function cargar(){ try { pintar(await api("cliente")); } catch (x) { if (token) toast(x.message); } }
+  async function cargar(){ try { pintar(await api("cliente")); miWeb(); } catch (x) { if (token) toast(x.message); } }
 
   $("#msg-resena").addEventListener("input", (e) => store.set("obw_msg_resena", e.target.value));
   $("#b-enviar-resena").addEventListener("click", (e) => { e.currentTarget.href = wa($("#msg-resena").value); });

@@ -4,6 +4,7 @@
 import { manejar } from "../web/netlify/functions/equipo.mjs";
 import { almacenD1 } from "./almacen-d1.js";
 import { formulario } from "./formulario.js";
+import { servirSitio, apiAdminSitios, slugDeHost } from "./sitios.js";
 const ORIGEN_NETLIFY = "https://obratuweb.netlify.app";
 
 async function aNetlify(request, url) {
@@ -20,6 +21,16 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     if (url.hostname === "www.obraweb.es") { url.hostname = "obraweb.es"; return Response.redirect(url.toString(), 301); }
+    // Webs de clientes: <slug>.obraweb.es
+    const slug = slugDeHost(url.hostname);
+    if (slug) {
+      try { return await servirSitio(request, env, slug); }
+      catch (e) { console.error(e); return new Response("Error interno, prueba otra vez.", { status: 500 }); }
+    }
+    if (url.pathname.startsWith("/api/sitios")) {
+      try { return await apiAdminSitios(request, env); }
+      catch (e) { console.error(e); return new Response(JSON.stringify({ error: "Error interno, prueba otra vez." }), { status: 500, headers: { "content-type": "application/json; charset=utf-8" } }); }
+    }
     if (url.pathname.startsWith("/api/")) {
       // PANEL_EN_D1 = "1": el panel funciona aquí; si no, sigue en Netlify.
       if (env.PANEL_EN_D1 === "1" && url.pathname.startsWith("/api/equipo/")) {

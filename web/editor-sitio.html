@@ -1,0 +1,747 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Editar mi web · OBRAWEB</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--marino:#0B192C;--marino-2:#13263f;--naranja:#F97316;--naranja-2:#EA580C;--gris:#64748B;--linea:#E2E8F0;--fondo:#F1F5F9;--azul:#2563EB;--rojo:#DC2626;--verde:#16A34A}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:"Plus Jakarta Sans",system-ui,sans-serif;color:var(--marino);background:var(--fondo);font-size:14px;-webkit-tap-highlight-color:transparent;overflow:hidden}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+[hidden]{display:none!important}
+.ico{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---- barra ---- */
+.barra{height:56px;background:var(--marino);color:#fff;display:flex;align-items:center;gap:8px;padding:0 12px;position:relative;z-index:5}
+.marca{display:flex;align-items:center;gap:10px;min-width:0;margin-right:auto}
+.marca b{width:32px;height:32px;border-radius:50%;background:#fff;color:var(--marino);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;flex:none}
+.marca b i{color:var(--naranja);font-style:normal}
+.marca span{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:220px}
+.marca small{display:block;font-weight:500;color:#94A3B8;font-size:12px}
+.bb{height:36px;min-width:36px;padding:0 10px;border-radius:10px;border:1px solid rgba(255,255,255,.14);background:transparent;color:#fff;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}
+.bb:hover{background:rgba(255,255,255,.08)}
+.bb:disabled{opacity:.35;cursor:default;background:transparent}
+.bb.on{background:#fff;color:var(--marino)}
+.bb.pri{background:var(--naranja);border-color:var(--naranja);font-weight:700}
+.bb.pri:hover{background:var(--naranja-2)}
+.grupo{display:flex;gap:4px}
+select.bb{appearance:none;padding-right:28px;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.5'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 9px center;max-width:170px}
+select.bb option{color:var(--marino)}
+.estado{font-size:12px;color:#94A3B8;white-space:nowrap}
+.estado.sucio{color:#FDBA74}
+.menu-mas{position:absolute;right:12px;top:52px;background:#fff;color:var(--marino);border-radius:14px;box-shadow:0 20px 50px -10px rgba(11,25,44,.35);padding:6px;min-width:230px;z-index:20}
+.menu-mas button{display:flex;width:100%;align-items:center;gap:10px;padding:10px 12px;border:0;background:none;border-radius:10px;text-align:left}
+.menu-mas button:hover{background:var(--fondo)}
+.menu-mas hr{border:0;border-top:1px solid var(--linea);margin:4px 0}
+
+/* ---- zona de trabajo ---- */
+.zona{position:absolute;inset:56px 0 0 0;display:flex}
+.lienzo{flex:1;display:flex;flex-direction:column;align-items:center;overflow:hidden;min-width:0}
+.ayuda{font-size:12.5px;color:var(--gris);padding:8px 12px;text-align:center}
+.marco{flex:1;width:100%;display:flex;justify-content:center;padding:0 12px 12px;min-height:0}
+.marco iframe{border:0;background:#fff;width:100%;height:100%;border-radius:12px;box-shadow:0 10px 30px -12px rgba(11,25,44,.25);transition:width .25s}
+.marco.movil iframe{width:390px;max-width:100%}
+
+/* ---- panel ---- */
+.panel{width:340px;flex:none;background:#fff;border-left:1px solid var(--linea);overflow-y:auto;padding:16px 16px 40px}
+.panel h2{font-size:16px;margin:0 0 2px}
+.panel .tipo{color:var(--gris);font-size:12.5px;margin:0 0 12px}
+.vacio{color:var(--gris);text-align:center;padding:40px 10px;line-height:1.6}
+.vacio svg{width:40px;height:40px;color:var(--naranja);display:block;margin:0 auto 10px}
+.migas{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:12px}
+.migas button{border:1px solid var(--linea);background:var(--fondo);border-radius:999px;padding:3px 9px;font-size:11.5px;color:var(--gris)}
+.migas button:hover{border-color:var(--naranja);color:var(--marino)}
+.sec{border-top:1px solid var(--linea);padding-top:12px;margin-top:12px}
+.sec>h3{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--gris);margin:0 0 10px}
+.fila{display:flex;align-items:center;gap:8px;margin-bottom:9px}
+.fila>label:first-child{flex:0 0 96px;color:var(--gris);font-size:12.5px}
+.campo{width:100%;border:1px solid var(--linea);border-radius:10px;padding:8px 10px;background:#fff;min-width:0}
+.campo:focus{outline:none;border-color:var(--naranja);box-shadow:0 0 0 3px rgba(249,115,22,.18)}
+textarea.campo{resize:vertical;min-height:80px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;line-height:1.5}
+.btn{border:1px solid var(--linea);background:#fff;border-radius:10px;padding:8px 12px;display:inline-flex;align-items:center;justify-content:center;gap:6px;font-weight:600;font-size:13px}
+.btn:hover{border-color:var(--naranja)}
+.btn.pri{background:var(--naranja);border-color:var(--naranja);color:#fff}
+.btn.pri:hover{background:var(--naranja-2)}
+.btn.peligro{color:var(--rojo)}
+.btn.peligro:hover{border-color:var(--rojo)}
+.btn.ancho{width:100%}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.btns.tres{grid-template-columns:1fr 1fr 1fr}
+.color{display:flex;gap:6px;align-items:center;width:100%}
+.color input[type=color]{width:38px;height:34px;border:1px solid var(--linea);border-radius:8px;padding:2px;background:#fff;flex:none}
+.color .campo{font-family:ui-monospace,monospace;font-size:12.5px}
+.mini{border:0;background:none;color:var(--gris);font-size:12px;padding:4px;white-space:nowrap}
+.mini:hover{color:var(--rojo)}
+.foto{width:100%;max-height:160px;object-fit:contain;background:var(--fondo);border-radius:10px;border:1px solid var(--linea);margin-bottom:8px}
+.nota{font-size:12px;color:var(--gris);line-height:1.5;margin:6px 0 0}
+.formato{display:flex;gap:4px;flex-wrap:wrap;background:#EFF6FF;border:1px solid #BFDBFE;border-radius:12px;padding:8px;margin-bottom:12px}
+.formato p{width:100%;margin:0 0 6px;font-size:12.5px;color:var(--azul);font-weight:600}
+.formato button{border:1px solid #BFDBFE;background:#fff;border-radius:8px;min-width:34px;height:32px;padding:0 8px}
+.segm{display:flex;border:1px solid var(--linea);border-radius:10px;overflow:hidden;width:100%}
+.segm button{flex:1;border:0;background:#fff;padding:7px 0}
+.segm button+button{border-left:1px solid var(--linea)}
+.segm button.on{background:var(--marino);color:#fff}
+.num{display:flex;align-items:center;gap:4px;width:100%}
+.num .campo{text-align:center}
+.num button{width:32px;height:34px;border:1px solid var(--linea);border-radius:8px;background:#fff;flex:none}
+
+/* ---- ventanas ---- */
+.velo{position:fixed;inset:0;background:rgba(11,25,44,.45);display:grid;place-items:center;z-index:50;padding:16px}
+.ventana{background:#fff;border-radius:18px;width:min(720px,100%);max-height:88vh;display:flex;flex-direction:column;box-shadow:0 30px 80px -20px rgba(0,0,0,.45)}
+.ventana header{display:flex;align-items:center;gap:10px;padding:16px 18px;border-bottom:1px solid var(--linea)}
+.ventana header h2{margin:0;font-size:17px;flex:1}
+.ventana .cuerpo{padding:16px 18px;overflow-y:auto}
+.ventana footer{padding:12px 18px;border-top:1px solid var(--linea);display:flex;justify-content:flex-end;gap:8px}
+.lista{display:flex;flex-direction:column;gap:6px}
+.item{display:flex;align-items:center;gap:10px;border:1px solid var(--linea);border-radius:12px;padding:9px 12px}
+.item .t{flex:1;min-width:0}
+.item .t b{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.item .t small{color:var(--gris)}
+.item img{width:44px;height:44px;object-fit:cover;border-radius:8px;background:var(--fondo)}
+.vars{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.vars label{font-size:12px;color:var(--gris);display:block;margin-bottom:4px;font-family:ui-monospace,monospace}
+
+/* ---- entrar / avisos ---- */
+.entrar{position:fixed;inset:0;display:grid;place-items:center;background:var(--marino);color:#fff;text-align:center;padding:24px;z-index:60}
+.entrar .caja{max-width:420px}
+.entrar h1{font-size:22px;margin:16px 0 8px}
+.entrar p{color:#A9B6C8;line-height:1.6}
+.entrar a{color:#FDBA74}
+.girar{width:36px;height:36px;border:3px solid rgba(255,255,255,.2);border-top-color:var(--naranja);border-radius:50%;animation:g 1s linear infinite;margin:0 auto}
+@keyframes g{to{transform:rotate(360deg)}}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--marino);color:#fff;padding:11px 16px;border-radius:12px;box-shadow:0 12px 30px -8px rgba(0,0,0,.4);z-index:70;font-weight:600;max-width:90vw}
+.toast.error{background:var(--rojo)}
+
+/* ---- móvil ---- */
+.solo-movil{display:none}
+@media (max-width:860px){
+  .solo-escritorio{display:none!important}
+  .solo-movil{display:inline-flex}
+  .marca span{max-width:120px}
+  .marca small{display:none}
+  .zona{flex-direction:column}
+  .marco{padding:0 6px 6px}
+  .marco iframe{border-radius:8px}
+  .panel{position:fixed;left:0;right:0;bottom:0;width:auto;max-height:58vh;border-left:0;border-top:1px solid var(--linea);border-radius:18px 18px 0 0;box-shadow:0 -14px 40px -12px rgba(11,25,44,.35);z-index:10;padding-top:8px;transform:translateY(calc(100% - 52px));transition:transform .25s}
+  .panel.abierto{transform:none}
+  .panel .asa{display:block;width:44px;height:5px;border-radius:9px;background:var(--linea);margin:4px auto 10px}
+  .ayuda{display:none}
+}
+.panel .asa{display:none}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-deshacer" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></symbol>
+  <symbol id="i-rehacer" viewBox="0 0 24 24"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></symbol>
+  <symbol id="i-pc" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></symbol>
+  <symbol id="i-movil" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></symbol>
+  <symbol id="i-mas" viewBox="0 0 24 24"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></symbol>
+  <symbol id="i-guardar" viewBox="0 0 24 24"><path d="M5 21h14a2 2 0 0 0 2-2V8l-5-5H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2Z"/><path d="M17 21v-8H7v8M7 3v5h8"/></symbol>
+  <symbol id="i-puntero" viewBox="0 0 24 24"><path d="m3 3 7.07 16.97 2.51-7.39 7.39-2.51L3 3z"/><path d="m13 13 6 6"/></symbol>
+  <symbol id="i-cerrar" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="i-ojo" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+</svg>
+
+<!-- entrar -->
+<div class="entrar" id="v-entrar">
+  <div class="caja">
+    <div class="girar" id="e-girar"></div>
+    <h1 id="e-titulo">Abriendo el editor…</h1>
+    <p id="e-texto">Un momento.</p>
+  </div>
+</div>
+
+<!-- barra -->
+<header class="barra" id="v-barra" hidden>
+  <div class="marca"><b>O<i>W</i></b><div><span id="b-nombre">Mi web</span><small>Editar mi web</small></div></div>
+  <select class="bb solo-escritorio" id="b-pagina" aria-label="Página"></select>
+  <div class="grupo">
+    <button class="bb" id="b-deshacer" title="Deshacer (Ctrl+Z)" aria-label="Deshacer" disabled><svg class="ico"><use href="#i-deshacer"/></svg></button>
+    <button class="bb" id="b-rehacer" title="Rehacer (Ctrl+Y)" aria-label="Rehacer" disabled><svg class="ico"><use href="#i-rehacer"/></svg></button>
+  </div>
+  <div class="grupo solo-escritorio">
+    <button class="bb on" id="b-pc" title="Ver como en ordenador" aria-label="Ordenador"><svg class="ico"><use href="#i-pc"/></svg></button>
+    <button class="bb" id="b-movil" title="Ver como en el móvil" aria-label="Móvil"><svg class="ico"><use href="#i-movil"/></svg></button>
+  </div>
+  <span class="estado solo-escritorio" id="b-estado">Sin cambios</span>
+  <button class="bb pri" id="b-guardar" title="Guardar y publicar (Ctrl+S)"><svg class="ico"><use href="#i-guardar"/></svg><span class="solo-escritorio">Guardar</span></button>
+  <button class="bb" id="b-mas" aria-label="Más opciones" aria-expanded="false"><svg class="ico"><use href="#i-mas"/></svg></button>
+  <div class="menu-mas" id="menu-mas" hidden>
+    <button data-v="pagina">Título y Google</button>
+    <button data-v="colores">Colores y tipo de letra</button>
+    <button data-v="paginas">Páginas</button>
+    <button data-v="archivos">Fotos y archivos</button>
+    <button data-v="versiones">Historial de versiones</button>
+    <button data-v="codigo">Código de la página</button>
+    <hr>
+    <button data-v="ver">Ver la web publicada</button>
+    <button data-v="ayuda">Cómo se usa</button>
+    <button data-v="salir">Salir</button>
+  </div>
+</header>
+
+<div class="zona" id="v-zona" hidden>
+  <div class="lienzo">
+    <p class="ayuda">Pincha en cualquier cosa para elegirla · doble clic en un texto para escribir · los cambios se publican al pulsar <b>Guardar</b></p>
+    <div class="marco" id="marco"><iframe id="lienzo" title="Tu web" sandbox="allow-same-origin"></iframe></div>
+  </div>
+  <aside class="panel" id="panel" aria-label="Opciones"><span class="asa"></span><div id="panel-in"></div></aside>
+</div>
+
+<div id="capa"></div>
+
+<script>
+(() => {
+"use strict";
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const ses = { get(){ try { return sessionStorage.getItem("obw_sitio"); } catch { return null; } }, set(v){ try { sessionStorage.setItem("obw_sitio", v); } catch {} }, del(){ try { sessionStorage.removeItem("obw_sitio"); } catch {} } };
+let token = ses.get(), estado = null, ruta = "index.html", doc = null, sel = null, escribiendo = null;
+let pasado = [], futuro = [], ultimo = "", sucio = false, guardando = false;
+const iframe = $("#lienzo"), panel = $("#panel-in");
+
+// ---------------- avisos ----------------
+let tt;
+function aviso(t, error){ $$(".toast").forEach((x) => x.remove()); const d = document.createElement("div"); d.className = "toast" + (error ? " error" : ""); d.textContent = t; document.body.appendChild(d); clearTimeout(tt); tt = setTimeout(() => d.remove(), error ? 6000 : 3000); }
+function pantalla(titulo, texto, girar){ $("#v-entrar").hidden = false; $("#e-titulo").textContent = titulo; $("#e-texto").innerHTML = texto; $("#e-girar").hidden = !girar; }
+
+// ---------------- API ----------------
+async function api(accion, opts = {}){
+  const h = { ...(token ? { authorization: "Bearer " + token } : {}) };
+  let body = opts.body;
+  if (body && !(body instanceof Blob) && !(body instanceof ArrayBuffer) && typeof body !== "string") { h["content-type"] = "application/json"; body = JSON.stringify(body); }
+  if (opts.tipo) h["content-type"] = opts.tipo;
+  const r = await fetch("/__api/" + accion, { method: opts.method || (body ? "POST" : "GET"), headers: h, body });
+  if (opts.crudo && r.ok) return r;
+  const d = await r.json().catch(() => ({}));
+  if (r.status === 401 && accion !== "entrar") { ses.del(); token = null; sucio = false; pantalla("Tu sesión ha caducado", 'Vuelve a entrar desde tu <a href="https://obraweb.es/clientes">área de clientes</a> y pulsa «Editar mi web».'); throw new Error(d.error || "Sesión caducada"); }
+  if (!r.ok) throw new Error(d.error || "Algo ha fallado. Prueba otra vez.");
+  return d;
+}
+
+// ---------------- entrar ----------------
+async function arrancar(){
+  const m = /[#&]t=([^&]+)/.exec(location.hash);
+  if (m) {
+    history.replaceState(null, "", location.pathname);
+    try { const d = await api("entrar", { body: { ticket: decodeURIComponent(m[1]) } }); token = d.token; ses.set(token); }
+    catch (e) { return pantalla("No se ha podido entrar", esc(e.message) + '<br><br><a href="https://obraweb.es/clientes">Volver a mi área de clientes</a>'); }
+  }
+  if (!token) return pantalla("Entra desde tu área de clientes", 'Para editar tu web, entra en tu <a href="https://obraweb.es/clientes">área de clientes</a> y pulsa «Editar mi web».');
+  try { estado = await api("estado"); } catch (e) { return; }
+  $("#b-nombre").textContent = estado.sitio.nombre;
+  document.title = "Editar " + estado.sitio.nombre + " · OBRAWEB";
+  pintarPaginas();
+  if (!estado.paginas.some((p) => p.ruta === ruta)) ruta = (estado.paginas[0] || {}).ruta || "index.html";
+  $("#v-entrar").hidden = true; $("#v-barra").hidden = false; $("#v-zona").hidden = false;
+  cargar(ruta);
+}
+function pintarPaginas(){
+  const s = $("#b-pagina");
+  s.innerHTML = estado.paginas.map((p) => `<option value="${esc(p.ruta)}">${esc(nombrePagina(p.ruta))}</option>`).join("");
+  s.value = ruta;
+}
+const nombrePagina = (r) => r === "index.html" ? "Inicio" : r.replace(/\/index\.html$/, "").replace(/\.html?$/, "").replace(/[-_]/g, " ");
+
+// ---------------- cargar la página en el lienzo ----------------
+function cargar(r){
+  ruta = r; $("#b-pagina").value = r; sel = null; escribiendo = null; pasado = []; futuro = []; marcar(false);
+  pintarPanel();
+  iframe.src = "/" + r.replace(/(^|\/)index\.html$/, "$1") + "?__editar=" + Date.now();
+}
+iframe.addEventListener("load", () => {
+  doc = iframe.contentDocument; if (!doc || !doc.documentElement) return;
+  preparar();
+  ultimo = foto(); botones();
+});
+const CSS_EDITOR = `
+[data-obw-hover]{outline:2px dashed #F97316!important;outline-offset:-2px!important;cursor:pointer!important}
+[data-obw-sel]{outline:3px solid #F97316!important;outline-offset:-3px!important}
+[contenteditable="true"]{outline:3px solid #2563EB!important;outline-offset:2px!important;cursor:text!important;min-height:1em}
+html [hidden]{display:block!important;opacity:.35!important;background-image:repeating-linear-gradient(45deg,transparent 0 8px,rgba(100,116,139,.12) 8px 16px)!important}
+html{scroll-behavior:auto!important}
+[data-aos],.reveal,.revela,.wow{opacity:1!important;transform:none!important;filter:none!important}`;
+function preparar(){
+  if (!doc.querySelector("style[data-obw]")) { const st = doc.createElement("style"); st.setAttribute("data-obw", ""); st.textContent = CSS_EDITOR; (doc.head || doc.documentElement).appendChild(st); }
+  if (doc.__obw) return; doc.__obw = true;
+  doc.addEventListener("mouseover", (e) => { const t = elegible(e.target); $$("[data-obw-hover]", doc).forEach((x) => x.removeAttribute("data-obw-hover")); if (t && t !== escribiendo && !escribiendo?.contains(t)) t.setAttribute("data-obw-hover", ""); }, true);
+  doc.addEventListener("mouseleave", () => $$("[data-obw-hover]", doc).forEach((x) => x.removeAttribute("data-obw-hover")), true);
+  doc.addEventListener("click", (e) => {
+    if (escribiendo && escribiendo.contains(e.target)) { if (e.target.closest("a")) e.preventDefault(); return; }
+    e.preventDefault(); e.stopPropagation();
+    if (escribiendo) terminarTexto();
+    const t = elegible(e.target); if (t) elegir(t);
+  }, true);
+  doc.addEventListener("dblclick", (e) => { const t = elegible(e.target); if (t && puedeTexto(t)) { e.preventDefault(); elegir(t); empezarTexto(t); } }, true);
+  doc.addEventListener("submit", (e) => e.preventDefault(), true);
+  doc.addEventListener("keydown", teclas, true);
+  doc.addEventListener("input", () => marcar(true), true);
+  doc.addEventListener("paste", (e) => {           // pegar solo texto, sin el formato de otras webs
+    if (!escribiendo) return; e.preventDefault();
+    const t = (e.clipboardData || window.clipboardData).getData("text/plain");
+    doc.execCommand("insertText", false, t);
+  }, true);
+}
+function elegible(n){
+  if (!n || n.nodeType !== 1) n = n && n.parentElement;
+  if (!n) return null;
+  const svg = n.closest && n.closest("svg"); if (svg) n = svg;
+  if (n === doc.documentElement || n === doc.body || n.hasAttribute("data-obw")) return null;
+  return n;
+}
+
+// ---------------- fotos para deshacer ----------------
+function limpio(raiz){
+  const c = raiz.cloneNode(true);
+  c.querySelectorAll("[data-obw]").forEach((x) => x.remove());
+  c.querySelectorAll("[data-obw-hover],[data-obw-sel],[contenteditable],[spellcheck]").forEach((x) => { x.removeAttribute("data-obw-hover"); x.removeAttribute("data-obw-sel"); if (x.getAttribute("contenteditable") === "true" || x.getAttribute("contenteditable") === "false") x.removeAttribute("contenteditable"); if (x.hasAttribute("data-obw-spell")) { x.removeAttribute("spellcheck"); x.removeAttribute("data-obw-spell"); } });
+  return c;
+}
+const foto = () => limpio(doc.documentElement).innerHTML;
+function serializar(){
+  const dt = doc.doctype ? `<!DOCTYPE ${doc.doctype.name}${doc.doctype.publicId ? ` PUBLIC "${doc.doctype.publicId}"` : ""}${doc.doctype.systemId ? ` "${doc.doctype.systemId}"` : ""}>` : "<!DOCTYPE html>";
+  return dt + "\n" + limpio(doc.documentElement).outerHTML;
+}
+function cambio(){                                  // llamar DESPUÉS de cada cambio
+  const ahora = foto(); if (ahora === ultimo) return;
+  pasado.push(ultimo); if (pasado.length > 80) pasado.shift();
+  futuro = []; ultimo = ahora; marcar(true); botones();
+}
+function aplicarFoto(f){
+  const ruta = sel ? camino(sel) : null;
+  doc.documentElement.innerHTML = f; ultimo = f; preparar();
+  sel = null; escribiendo = null;
+  if (ruta) { const n = desdeCamino(ruta); if (n) elegir(n, true); else pintarPanel(); } else pintarPanel();
+  marcar(true); botones();
+}
+function deshacer(){ if (escribiendo) terminarTexto(); if (!pasado.length) return; futuro.push(ultimo); aplicarFoto(pasado.pop()); }
+function rehacer(){ if (escribiendo) terminarTexto(); if (!futuro.length) return; pasado.push(ultimo); aplicarFoto(futuro.pop()); }
+function botones(){ $("#b-deshacer").disabled = !pasado.length; $("#b-rehacer").disabled = !futuro.length; }
+function camino(n){ const p = []; while (n && n !== doc.documentElement) { const padre = n.parentElement; if (!padre) break; p.unshift([...padre.children].indexOf(n)); n = padre; } return p; }
+function desdeCamino(p){ let n = doc.documentElement; for (const i of p) { n = n && n.children[i]; } return n || null; }
+function marcar(s){ sucio = s; const e = $("#b-estado"); e.textContent = s ? "Cambios sin guardar" : "Todo guardado"; e.classList.toggle("sucio", s); }
+window.addEventListener("beforeunload", (e) => { if (sucio) { e.preventDefault(); e.returnValue = ""; } });
+
+// ---------------- teclado ----------------
+function teclas(e){
+  const mod = e.ctrlKey || e.metaKey;
+  if (mod && e.key.toLowerCase() === "s") { e.preventDefault(); guardar(); return; }
+  if (escribiendo) {
+    if (e.key === "Escape") { e.preventDefault(); terminarTexto(); }
+    return;                                        // dentro del texto, el deshacer del navegador
+  }
+  const enCampo = e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) && e.target.ownerDocument === document;
+  if (enCampo) return;
+  if (mod && e.key.toLowerCase() === "z" && !e.shiftKey) { e.preventDefault(); deshacer(); }
+  else if (mod && (e.key.toLowerCase() === "y" || (e.key.toLowerCase() === "z" && e.shiftKey))) { e.preventDefault(); rehacer(); }
+  else if (e.key === "Escape" && sel) { e.preventDefault(); const p = elegible(sel.parentElement); if (p) elegir(p); else soltar(); }
+  else if ((e.key === "Delete" || e.key === "Backspace") && sel && e.target.ownerDocument !== document) { e.preventDefault(); borrar(); }
+}
+document.addEventListener("keydown", teclas);
+
+// ---------------- elegir y escribir ----------------
+function elegir(n, sinScroll){
+  $$("[data-obw-sel]", doc).forEach((x) => x.removeAttribute("data-obw-sel"));
+  sel = n; n.setAttribute("data-obw-sel", "");
+  if (!sinScroll) { const r = n.getBoundingClientRect(), h = iframe.clientHeight; if (r.top < 0 || r.top > h - 40) n.scrollIntoView({ block: "center" }); }
+  pintarPanel(); $("#panel").classList.add("abierto");
+}
+function soltar(){ $$("[data-obw-sel]", doc).forEach((x) => x.removeAttribute("data-obw-sel")); sel = null; pintarPanel(); }
+const SIN_TEXTO = new Set(["IMG", "VIDEO", "AUDIO", "IFRAME", "svg", "SVG", "INPUT", "SELECT", "TEXTAREA", "HR", "BR", "PICTURE", "SOURCE", "CANVAS", "OBJECT", "EMBED"]);
+function puedeTexto(n){ return !SIN_TEXTO.has(n.tagName) && (n.textContent || "").trim().length > 0; }
+function empezarTexto(n){
+  if (escribiendo) terminarTexto();
+  escribiendo = n; n.removeAttribute("data-obw-hover");
+  n.setAttribute("contenteditable", "true");
+  if (!n.hasAttribute("spellcheck")) { n.setAttribute("spellcheck", "true"); n.setAttribute("data-obw-spell", ""); }
+  n.focus();
+  try { const r = doc.createRange(); r.selectNodeContents(n); r.collapse(false); const s = doc.getSelection(); s.removeAllRanges(); s.addRange(r); } catch {}
+  pintarPanel();
+}
+function terminarTexto(){
+  const n = escribiendo; if (!n) return; escribiendo = null;
+  n.removeAttribute("contenteditable");
+  if (n.hasAttribute("data-obw-spell")) { n.removeAttribute("spellcheck"); n.removeAttribute("data-obw-spell"); }
+  cambio(); pintarPanel();
+}
+function formato(cmd, val){ if (!escribiendo) return; escribiendo.focus(); doc.execCommand(cmd, false, val); marcar(true); }
+
+// ---------------- panel del elemento ----------------
+const NOMBRES = { H1: "Título principal", H2: "Título", H3: "Subtítulo", H4: "Subtítulo", H5: "Subtítulo", H6: "Subtítulo", P: "Párrafo", A: "Enlace o botón", BUTTON: "Botón", IMG: "Foto", PICTURE: "Foto", SECTION: "Sección", HEADER: "Cabecera", FOOTER: "Pie de página", NAV: "Menú", UL: "Lista", OL: "Lista", LI: "Punto de lista", SPAN: "Texto", STRONG: "Texto en negrita", B: "Texto en negrita", EM: "Texto en cursiva", I: "Texto o icono", SMALL: "Texto pequeño", DIV: "Bloque", ARTICLE: "Bloque", ASIDE: "Bloque lateral", FIGURE: "Foto con pie", FIGCAPTION: "Pie de foto", VIDEO: "Vídeo", IFRAME: "Mapa o vídeo", FORM: "Formulario", INPUT: "Campo del formulario", TEXTAREA: "Campo de texto", LABEL: "Etiqueta", TABLE: "Tabla", TR: "Fila", TD: "Celda", TH: "Celda", MAIN: "Contenido", BLOCKQUOTE: "Cita", svg: "Icono", SVG: "Icono", HR: "Línea separadora" };
+const nombre = (n) => NOMBRES[n.tagName] || "Elemento";
+const hex = (c) => { const m = /rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?/.exec(c || ""); if (!m || (m[4] !== undefined && +m[4] === 0)) return ""; return "#" + [m[1], m[2], m[3]].map((x) => (+x).toString(16).padStart(2, "0")).join(""); };
+
+function pintarPanel(){
+  if (!sel || !doc || !doc.contains(sel)) {
+    sel = null;
+    panel.innerHTML = `<div class="vacio"><svg class="ico"><use href="#i-puntero"/></svg><b>Pincha en lo que quieras cambiar</b><br>Textos, fotos, botones, colores, secciones… Aquí aparecerán sus opciones.<br><br>Para escribir, haz <b>doble clic</b> en un texto.</div>`;
+    return;
+  }
+  const n = sel, cs = iframe.contentWindow.getComputedStyle(n), tag = n.tagName;
+  const enlace = n.closest("a"), img = tag === "IMG" ? n : (tag === "PICTURE" ? n.querySelector("img") : null);
+  const fondoImg = /url\(/.test(cs.backgroundImage) ? cs.backgroundImage : "";
+  const migas = []; let p = n.parentElement; while (p && p !== doc.body && p !== doc.documentElement && migas.length < 5) { migas.push(p); p = p.parentElement; }
+  let h = `<h2>${esc(nombre(n))}</h2><p class="tipo">${esc(resumen(n))}</p>`;
+  if (migas.length) h += `<div class="migas"><span class="nota" style="margin:2px 4px 0 0">Está dentro de:</span>${migas.map((m, i) => `<button data-miga="${i}">${esc(nombre(m))}</button>`).join("")}</div>`;
+
+  // contenido
+  h += `<div class="sec"><h3>Contenido</h3>`;
+  if (escribiendo === n) {
+    h += `<div class="formato"><p>Estás escribiendo. Pulsa fuera o Esc para terminar.</p>
+      <button data-f="bold" title="Negrita"><b>N</b></button><button data-f="italic" title="Cursiva"><i>K</i></button><button data-f="underline" title="Subrayado"><u>S</u></button>
+      <button data-f="link" title="Poner enlace">Enlace</button><button data-f="unlink" title="Quitar enlace">Sin enlace</button><button data-f="removeFormat" title="Quitar formato">Limpiar</button></div>
+      <button class="btn pri ancho" data-a="fin-texto">Terminar de escribir</button>`;
+  } else if (puedeTexto(n)) h += `<button class="btn pri ancho" data-a="texto">Escribir en este texto</button><p class="nota">También puedes hacer doble clic sobre el texto.</p>`;
+  if (img) h += `<img class="foto" src="${esc(img.currentSrc || img.src)}" alt=""><div class="btns"><button class="btn pri" data-a="foto">Cambiar foto</button><button class="btn" data-a="foto-url">Usar enlace</button></div>
+    <div class="fila" style="margin-top:9px"><label>Descripción</label><input class="campo" data-attr-img="alt" value="${esc(img.getAttribute("alt") || "")}" placeholder="Qué se ve en la foto"></div>`;
+  if (fondoImg && !img) h += `<p class="nota" style="margin-bottom:6px">Tiene una imagen de fondo.</p><div class="btns"><button class="btn" data-a="fondo-foto">Cambiar fondo</button><button class="btn" data-a="fondo-quitar">Quitar fondo</button></div>`;
+  if (enlace) {
+    const href = enlace.getAttribute("href") || "";
+    h += `<div class="fila" style="margin-top:10px"><label>Lleva a</label><input class="campo" data-a-href value="${esc(href)}" placeholder="https://… , tel:… o mailto:…"></div>
+      <div class="btns tres" style="margin-bottom:8px"><button class="btn" data-a="wa">WhatsApp</button><button class="btn" data-a="tel">Llamar</button><button class="btn" data-a="mail">Email</button></div>
+      <label class="nota" style="display:flex;gap:6px;align-items:center"><input type="checkbox" data-a-blank ${enlace.getAttribute("target") === "_blank" ? "checked" : ""}> Abrir en otra pestaña</label>`;
+  }
+  if (/^(IFRAME|VIDEO|SOURCE|AUDIO)$/.test(tag)) h += `<div class="fila"><label>Dirección</label><input class="campo" data-attr="src" value="${esc(n.getAttribute("src") || "")}"></div><p class="nota">Para un mapa: Google Maps → Compartir → Insertar un mapa → copia solo lo que va entre comillas en src="…".</p>`;
+  if (tag === "INPUT" || tag === "TEXTAREA") h += `<div class="fila"><label>Texto de ayuda</label><input class="campo" data-attr="placeholder" value="${esc(n.getAttribute("placeholder") || "")}"></div>`;
+  if (!puedeTexto(n) && !img && !enlace && !fondoImg && !/^(IFRAME|VIDEO|SOURCE|AUDIO|INPUT|TEXTAREA)$/.test(tag)) h += `<p class="nota">Este elemento no tiene texto. Puedes cambiar su estilo, moverlo, duplicarlo o borrarlo.</p>`;
+  h += `</div>`;
+
+  // estilo
+  const tam = parseFloat(cs.fontSize) || 16, al = cs.textAlign;
+  h += `<div class="sec"><h3>Estilo</h3>
+    <div class="fila"><label>Color del texto</label><div class="color"><input type="color" data-css="color" value="${hex(cs.color) || "#000000"}"><input class="campo" data-css-txt="color" value="${esc(n.style.color || "")}" placeholder="${hex(cs.color)}"><button class="mini" data-quitar="color" title="Volver al de la web">×</button></div></div>
+    <div class="fila"><label>Color de fondo</label><div class="color"><input type="color" data-css="background-color" value="${hex(cs.backgroundColor) || "#ffffff"}"><input class="campo" data-css-txt="background-color" value="${esc(n.style.backgroundColor || "")}" placeholder="${hex(cs.backgroundColor) || "transparente"}"><button class="mini" data-quitar="background-color" title="Volver al de la web">×</button></div></div>
+    <div class="fila"><label>Tamaño de letra</label><div class="num"><button data-paso="-1" aria-label="Más pequeño">−</button><input class="campo" data-tam value="${Math.round(tam)}" inputmode="numeric"><button data-paso="1" aria-label="Más grande">+</button><button class="mini" data-quitar="font-size">×</button></div></div>
+    <div class="fila"><label>Grosor</label><div class="segm">${[["400", "Normal"], ["600", "Seminegrita"], ["800", "Negrita"]].map(([v, t]) => `<button data-peso="${v}" class="${String(cs.fontWeight) === v ? "on" : ""}">${t}</button>`).join("")}</div></div>
+    <div class="fila"><label>Alineación</label><div class="segm">${[["left", "Izq."], ["center", "Centro"], ["right", "Der."]].map(([v, t]) => `<button data-al="${v}" class="${al === v || (v === "left" && al === "start") ? "on" : ""}">${t}</button>`).join("")}</div></div>
+    <div class="fila"><label>Espacio dentro</label><div class="num"><button data-esp="padding|-4">−</button><input class="campo" data-esp-v="padding" value="${Math.round(parseFloat(cs.paddingTop) || 0)}" inputmode="numeric"><button data-esp="padding|4">+</button></div></div>
+    <div class="fila"><label>Espacio fuera</label><div class="num"><button data-esp="margin|-4">−</button><input class="campo" data-esp-v="margin" value="${Math.round(parseFloat(cs.marginTop) || 0)}" inputmode="numeric"><button data-esp="margin|4">+</button></div></div>
+    <div class="fila"><label>Esquinas</label><div class="num"><button data-esp="border-radius|-2">−</button><input class="campo" data-esp-v="border-radius" value="${Math.round(parseFloat(cs.borderTopLeftRadius) || 0)}" inputmode="numeric"><button data-esp="border-radius|2">+</button></div></div>
+    <button class="btn ancho" data-a="estilo-quitar" style="margin-top:4px">Quitar los cambios de estilo de este elemento</button>
+  </div>`;
+
+  // organizar
+  h += `<div class="sec"><h3>Organizar</h3>
+    <div class="btns"><button class="btn" data-a="subir">↑ Subir</button><button class="btn" data-a="bajar">↓ Bajar</button>
+    <button class="btn" data-a="duplicar">Duplicar</button><button class="btn" data-a="ocultar">${n.hidden ? "Mostrar" : "Ocultar"}</button></div>
+    <div class="fila" style="margin-top:9px"><label>Añadir debajo</label><select class="campo" data-anadir><option value="">Elige…</option><option value="p">Párrafo</option><option value="h2">Título</option><option value="h3">Subtítulo</option><option value="boton">Botón</option><option value="foto">Foto</option><option value="lista">Lista</option><option value="hr">Línea separadora</option><option value="html">Código HTML…</option></select></div>
+    ${n.hidden ? `<p class="nota">Oculto: los visitantes no lo ven. Aquí se ve rayado para que puedas recuperarlo.</p>` : ""}
+    <button class="btn peligro ancho" data-a="borrar" style="margin-top:6px">Borrar ${esc(nombre(n).toLowerCase())}</button>
+  </div>`;
+
+  // avanzado
+  h += `<div class="sec"><h3>Avanzado</h3>
+    <details><summary class="nota" style="cursor:pointer">Código HTML de este elemento</summary>
+    <textarea class="campo" data-html rows="8" style="margin-top:8px">${esc(limpio(n).outerHTML)}</textarea>
+    <button class="btn ancho" data-a="html" style="margin-top:6px">Aplicar el código</button></details>
+    <div class="fila" style="margin-top:9px"><label>Clases CSS</label><input class="campo" data-attr="class" value="${esc((n.getAttribute("class") || ""))}"></div>
+    <div class="fila"><label>Id</label><input class="campo" data-attr="id" value="${esc(n.id || "")}"></div>
+  </div>`;
+  panel.innerHTML = h;
+
+  // eventos
+  $$("[data-miga]", panel).forEach((b) => b.onclick = () => elegir(migas[+b.dataset.miga]));
+  $$("[data-f]", panel).forEach((b) => b.onmousedown = (e) => { e.preventDefault(); const f = b.dataset.f; if (f === "link") { const u = prompt("¿A qué dirección lleva el enlace?", "https://"); if (u) formato("createLink", u); } else formato(f); });
+  $$("[data-a]", panel).forEach((b) => b.onclick = () => accion(b.dataset.a));
+  $$("[data-attr]", panel).forEach((i) => i.onchange = () => { const v = i.value.trim(); if (v) n.setAttribute(i.dataset.attr, v); else n.removeAttribute(i.dataset.attr); if (i.dataset.attr === "class") n.setAttribute("data-obw-sel", ""); cambio(); });
+  $$("[data-attr-img]", panel).forEach((i) => i.onchange = () => { img.setAttribute("alt", i.value.trim()); cambio(); });
+  const ih = $("[data-a-href]", panel); if (ih) ih.onchange = () => { enlace.setAttribute("href", ih.value.trim()); cambio(); };
+  const ib = $("[data-a-blank]", panel); if (ib) ib.onchange = () => { if (ib.checked) { enlace.setAttribute("target", "_blank"); enlace.setAttribute("rel", "noopener"); } else { enlace.removeAttribute("target"); } cambio(); };
+  $$("[data-css]", panel).forEach((i) => i.oninput = () => { n.style.setProperty(i.dataset.css, i.value); const t = $(`[data-css-txt="${i.dataset.css}"]`, panel); if (t) t.value = i.value; marcar(true); });
+  $$("[data-css]", panel).forEach((i) => i.onchange = () => cambio());
+  $$("[data-css-txt]", panel).forEach((i) => i.onchange = () => { if (i.value.trim()) n.style.setProperty(i.dataset.cssTxt, i.value.trim()); else n.style.removeProperty(i.dataset.cssTxt); cambio(); pintarPanel(); });
+  $$("[data-quitar]", panel).forEach((b) => b.onclick = () => { n.style.removeProperty(b.dataset.quitar); if (!n.getAttribute("style")) n.removeAttribute("style"); cambio(); pintarPanel(); });
+  const it = $("[data-tam]", panel);
+  const ponTam = (v) => { v = Math.max(8, Math.min(200, Math.round(v))); n.style.fontSize = v + "px"; it.value = v; cambio(); };
+  it.onchange = () => ponTam(parseFloat(it.value) || tam);
+  $$("[data-paso]", panel).forEach((b) => b.onclick = () => ponTam((parseFloat(it.value) || tam) + (+b.dataset.paso) * (tam >= 30 ? 4 : 1)));
+  $$("[data-peso]", panel).forEach((b) => b.onclick = () => { n.style.fontWeight = b.dataset.peso; cambio(); pintarPanel(); });
+  $$("[data-al]", panel).forEach((b) => b.onclick = () => { n.style.textAlign = b.dataset.al; cambio(); pintarPanel(); });
+  const ponEsp = (prop, v) => { v = Math.max(0, Math.min(400, Math.round(v))); if (prop === "border-radius") n.style.borderRadius = v + "px"; else { n.style.setProperty(prop + "-top", v + "px"); n.style.setProperty(prop + "-bottom", v + "px"); } $(`[data-esp-v="${prop}"]`, panel).value = v; cambio(); };
+  $$("[data-esp]", panel).forEach((b) => b.onclick = () => { const [prop, d] = b.dataset.esp.split("|"); ponEsp(prop, (parseFloat($(`[data-esp-v="${prop}"]`, panel).value) || 0) + (+d)); });
+  $$("[data-esp-v]", panel).forEach((i) => i.onchange = () => ponEsp(i.dataset.espV, parseFloat(i.value) || 0));
+  const an = $("[data-anadir]", panel); an.onchange = () => { const v = an.value; an.value = ""; if (v) anadir(v); };
+}
+function resumen(n){
+  const t = (n.textContent || "").replace(/\s+/g, " ").trim();
+  if (n.tagName === "IMG") return (n.getAttribute("alt") || n.getAttribute("src") || "").slice(0, 60);
+  return t ? "«" + t.slice(0, 60) + (t.length > 60 ? "…" : "") + "»" : "";
+}
+
+// ---------------- acciones ----------------
+async function accion(a){
+  const n = sel; if (!n) return;
+  const enlace = n.closest("a"), img = n.tagName === "IMG" ? n : n.querySelector && n.tagName === "PICTURE" ? n.querySelector("img") : null;
+  switch (a) {
+    case "texto": return empezarTexto(n);
+    case "fin-texto": return terminarTexto();
+    case "foto": { const url = await subirFoto(); if (url) { ponerFoto(img, url); cambio(); pintarPanel(); } return; }
+    case "foto-url": { const u = prompt("Pega la dirección de la foto (https://…)", img.getAttribute("src") || ""); if (u) { ponerFoto(img, u.trim()); cambio(); pintarPanel(); } return; }
+    case "fondo-foto": { const url = await subirFoto(); if (url) { n.style.backgroundImage = `url("${url}")`; if (!n.style.backgroundSize) n.style.backgroundSize = "cover"; cambio(); pintarPanel(); } return; }
+    case "fondo-quitar": n.style.backgroundImage = "none"; cambio(); return pintarPanel();
+    case "wa": { const tel = prompt("Número de WhatsApp con prefijo (por ejemplo 34600111222):", (/wa\.me\/(\d+)/.exec(enlace.href) || [])[1] || "34"); if (!tel) return; const msg = prompt("Mensaje que aparecerá escrito (opcional):", "Hola, vengo de vuestra web"); enlace.setAttribute("href", "https://wa.me/" + tel.replace(/\D/g, "") + (msg ? "?text=" + encodeURIComponent(msg) : "")); enlace.setAttribute("target", "_blank"); enlace.setAttribute("rel", "noopener"); cambio(); return pintarPanel(); }
+    case "tel": { const tel = prompt("Teléfono:", (enlace.getAttribute("href") || "").replace(/^tel:/, "")); if (!tel) return; enlace.setAttribute("href", "tel:" + tel.replace(/[^\d+]/g, "")); enlace.removeAttribute("target"); cambio(); return pintarPanel(); }
+    case "mail": { const m = prompt("Correo electrónico:", (enlace.getAttribute("href") || "").replace(/^mailto:/, "")); if (!m) return; enlace.setAttribute("href", "mailto:" + m.trim()); enlace.removeAttribute("target"); cambio(); return pintarPanel(); }
+    case "estilo-quitar": n.removeAttribute("style"); cambio(); return pintarPanel();
+    case "subir": { const p = n.previousElementSibling; if (p) { p.before(n); cambio(); elegir(n); } else aviso("Ya está arriba del todo dentro de su bloque. Elige el bloque de fuera para moverlo entero."); return; }
+    case "bajar": { const s = n.nextElementSibling; if (s) { s.after(n); cambio(); elegir(n); } else aviso("Ya está abajo del todo dentro de su bloque. Elige el bloque de fuera para moverlo entero."); return; }
+    case "duplicar": { const c = limpio(n); c.removeAttribute("id"); c.querySelectorAll("[id]").forEach((x) => x.removeAttribute("id")); n.after(c); cambio(); return elegir(c); }
+    case "ocultar": n.hidden = !n.hidden; cambio(); return pintarPanel();
+    case "borrar": { if (!confirm(`¿Borrar ${nombre(n).toLowerCase()}? Podrás recuperarlo con «Deshacer».`)) return; const sig = n.nextElementSibling || n.previousElementSibling || n.parentElement; n.remove(); cambio(); const e = elegible(sig); return e ? elegir(e) : soltar(); }
+    case "html": {
+      const t = doc.createElement("template"); t.innerHTML = $("[data-html]", panel).value;
+      const nodos = [...t.content.childNodes]; if (!nodos.length) return aviso("El código está vacío. Para quitarlo usa «Borrar».", true);
+      n.replaceWith(...nodos); cambio(); const pri = nodos.find((x) => x.nodeType === 1); return pri ? elegir(pri) : soltar();
+    }
+  }
+}
+function borrar(){ if (sel) accion("borrar"); }
+function ponerFoto(img, url){
+  img.setAttribute("src", url); img.removeAttribute("srcset"); img.removeAttribute("sizes");
+  const pic = img.closest("picture"); if (pic) pic.querySelectorAll("source").forEach((s) => s.remove());
+}
+async function anadir(tipo){
+  const n = sel; let nuevo;
+  const vecino = (sel) => doc.createElement(sel);
+  if (tipo === "p") { nuevo = vecino("p"); nuevo.textContent = "Escribe aquí tu texto."; }
+  else if (tipo === "h2" || tipo === "h3") { nuevo = vecino(tipo); nuevo.textContent = "Nuevo título"; }
+  else if (tipo === "boton") {
+    const modelo = doc.querySelector("a.btn, a.boton, a.button, a[class*='btn']");
+    nuevo = modelo ? limpio(modelo) : vecino("a"); nuevo.removeAttribute("id"); nuevo.textContent = "Nuevo botón"; nuevo.setAttribute("href", "#");
+    if (!modelo) nuevo.setAttribute("style", "display:inline-block;padding:12px 22px;border-radius:999px;background:#F97316;color:#fff;font-weight:700;text-decoration:none");
+  }
+  else if (tipo === "foto") { const url = await subirFoto(); if (!url) return; nuevo = vecino("img"); nuevo.src = url; nuevo.alt = ""; nuevo.setAttribute("style", "max-width:100%;height:auto;border-radius:12px"); nuevo.setAttribute("loading", "lazy"); }
+  else if (tipo === "lista") { nuevo = vecino("ul"); nuevo.innerHTML = "<li>Primer punto</li><li>Segundo punto</li>"; }
+  else if (tipo === "hr") nuevo = vecino("hr");
+  else if (tipo === "html") { const c = prompt("Pega el código HTML:"); if (!c) return; const t = doc.createElement("template"); t.innerHTML = c; const nodos = [...t.content.childNodes]; n.after(...nodos); cambio(); const pri = nodos.find((x) => x.nodeType === 1); if (pri) elegir(pri); return; }
+  n.after(nuevo); cambio(); elegir(nuevo);
+  if (/^(p|h2|h3)$/.test(tipo)) empezarTexto(nuevo);
+}
+
+// ---------------- fotos: comprimir y subir ----------------
+function elegirArchivo(accept){ return new Promise((res) => { const i = document.createElement("input"); i.type = "file"; i.accept = accept || "image/*"; i.onchange = () => res(i.files[0] || null); i.click(); }); }
+async function comprimir(f){
+  if (!/^image\/(jpeg|png|webp)$/.test(f.type)) return { blob: f, ext: (f.name.split(".").pop() || "bin").toLowerCase() };
+  const url = URL.createObjectURL(f);
+  try {
+    const im = await new Promise((ok, ko) => { const i = new Image(); i.onload = () => ok(i); i.onerror = ko; i.src = url; });
+    const max = 1920, k = Math.min(1, max / Math.max(im.naturalWidth, im.naturalHeight));
+    const c = document.createElement("canvas"); c.width = Math.round(im.naturalWidth * k); c.height = Math.round(im.naturalHeight * k);
+    c.getContext("2d").drawImage(im, 0, 0, c.width, c.height);
+    for (const q of [0.85, 0.75, 0.6, 0.45]) {
+      const b = await new Promise((ok) => c.toBlob(ok, "image/webp", q));
+      if (b && b.type === "image/webp" && b.size < 1_500_000) return { blob: b, ext: "webp" };
+      const j = await new Promise((ok) => c.toBlob(ok, "image/jpeg", q));
+      if (j && j.size < 1_500_000) return { blob: j, ext: "jpg" };
+    }
+  } finally { URL.revokeObjectURL(url); }
+  return { blob: f, ext: (f.name.split(".").pop() || "jpg").toLowerCase() };
+}
+async function subirFoto(){
+  const f = await elegirArchivo("image/*"); if (!f) return null;
+  aviso("Subiendo la foto…");
+  try {
+    const { blob, ext } = await comprimir(f);
+    if (blob.size > 1_900_000) throw new Error("La foto pesa demasiado (máximo 1,9 MB). Prueba con otra.");
+    const nombre = "img/editor/" + new Date().toISOString().slice(0, 10) + "-" + Math.random().toString(36).slice(2, 8) + "." + ext;
+    await api("archivo?ruta=" + encodeURIComponent(nombre), { method: "PUT", body: blob, tipo: blob.type || "application/octet-stream" });
+    aviso("Foto subida");
+    return "/" + nombre;
+  } catch (e) { aviso(e.message, true); return null; }
+}
+
+// ---------------- guardar ----------------
+async function guardar(){
+  if (guardando || !doc) return;
+  if (escribiendo) terminarTexto();
+  guardando = true; const b = $("#b-guardar"); b.disabled = true;
+  try { await api("guardar", { body: { ruta, html: serializar() } }); marcar(false); aviso("Guardado. Ya está publicado en tu web."); }
+  catch (e) { aviso(e.message, true); }
+  finally { guardando = false; b.disabled = false; }
+}
+
+// ---------------- ventanas ----------------
+function ventana(titulo, cuerpo, pie){
+  const v = document.createElement("div"); v.className = "velo";
+  v.innerHTML = `<div class="ventana" role="dialog" aria-modal="true" aria-label="${esc(titulo)}"><header><h2>${esc(titulo)}</h2><button class="btn" data-cerrar aria-label="Cerrar"><svg class="ico"><use href="#i-cerrar"/></svg></button></header><div class="cuerpo">${cuerpo}</div>${pie ? `<footer>${pie}</footer>` : ""}</div>`;
+  const cerrar = () => v.remove();
+  v.addEventListener("click", (e) => { if (e.target === v || e.target.closest("[data-cerrar]")) cerrar(); });
+  v.addEventListener("keydown", (e) => { if (e.key === "Escape") cerrar(); });
+  $("#capa").appendChild(v); const f = v.querySelector("input,textarea,select,button.pri"); if (f) f.focus();
+  return { v, cerrar };
+}
+const metaDe = (sel) => doc.head.querySelector(sel);
+function ponerMeta(attr, clave, valor){
+  let m = metaDe(`meta[${attr}="${clave}"]`);
+  if (!valor) { if (m) m.remove(); return; }
+  if (!m) { m = doc.createElement("meta"); m.setAttribute(attr, clave); doc.head.appendChild(m); }
+  m.setAttribute("content", valor);
+}
+function vPagina(){
+  const t = doc.title || "", d = metaDe('meta[name="description"]')?.content || "", og = metaDe('meta[property="og:image"]')?.content || "";
+  const { v, cerrar } = ventana("Título y Google", `
+    <div class="fila"><label>Título de la pestaña</label><input class="campo" id="m-t" value="${esc(t)}" maxlength="120"></div>
+    <p class="nota" style="margin:-2px 0 12px 104px">Es lo que sale en Google en azul. Mejor de menos de 60 letras, con el nombre del negocio y la ciudad.</p>
+    <div class="fila"><label>Descripción</label><textarea class="campo" id="m-d" rows="3" maxlength="300" style="font-family:inherit">${esc(d)}</textarea></div>
+    <p class="nota" style="margin:-2px 0 12px 104px">El texto que sale debajo en Google. Unas 150 letras.</p>
+    <div class="fila"><label>Imagen al compartir</label><div style="flex:1">${og ? `<img class="foto" src="${esc(og)}" alt="">` : ""}<button class="btn" id="m-og">Elegir imagen</button></div></div>
+    <p class="nota" style="margin:-2px 0 0 104px">La que aparece al mandar el enlace por WhatsApp. Mejor apaisada (1200 × 630).</p>`,
+    `<button class="btn" data-cerrar>Cancelar</button><button class="btn pri" id="m-ok">Aplicar</button>`);
+  let ogNueva = null;
+  $("#m-og", v).onclick = async () => { const u = await subirFoto(); if (u) { ogNueva = location.origin + u; $("#m-og", v).textContent = "Imagen nueva elegida ✓"; } };
+  $("#m-ok", v).onclick = () => {
+    let te = doc.head.querySelector("title"); if (!te) { te = doc.createElement("title"); doc.head.prepend(te); } te.textContent = $("#m-t", v).value.trim();
+    ponerMeta("name", "description", $("#m-d", v).value.trim());
+    if ($("#m-d", v).value.trim()) ponerMeta("property", "og:description", $("#m-d", v).value.trim());
+    if (metaDe('meta[property="og:title"]')) ponerMeta("property", "og:title", $("#m-t", v).value.trim());
+    if (ogNueva) ponerMeta("property", "og:image", ogNueva);
+    cambio(); cerrar(); aviso("Hecho. Pulsa Guardar para publicarlo.");
+  };
+}
+function variablesColor(){
+  const out = new Map();
+  for (const hoja of doc.styleSheets) {
+    let reglas; try { reglas = hoja.cssRules; } catch { continue; }
+    const recorrer = (rs) => { for (const r of rs) { if (r.cssRules && !r.style) { recorrer(r.cssRules); continue; } if (!r.style || !/(^|,)\s*(:root|html)\s*(,|$)/.test(r.selectorText || "")) continue; for (const p of r.style) if (p.startsWith("--")) { const v = r.style.getPropertyValue(p).trim(); if (/^(#[0-9a-f]{3,8}|rgba?\(|hsla?\()/i.test(v)) out.set(p, v); } } };
+    recorrer(reglas);
+  }
+  return out;
+}
+const aHex = (v) => { if (/^#[0-9a-f]{6}$/i.test(v)) return v; if (/^#[0-9a-f]{3}$/i.test(v)) return "#" + [...v.slice(1)].map((c) => c + c).join(""); const t = doc.createElement("i"); t.style.color = v; doc.body.appendChild(t); const r = hex(iframe.contentWindow.getComputedStyle(t).color); t.remove(); return r || "#000000"; };
+const FUENTES = ["", "Plus Jakarta Sans", "Inter", "Poppins", "Montserrat", "Lato", "Open Sans", "Roboto", "Nunito", "Raleway", "Playfair Display", "Merriweather", "Lora", "DM Sans", "Outfit"];
+function vColores(){
+  const vars = variablesColor(); const est = doc.getElementById("obw-ajustes");
+  const actual = (p) => { const m = est && new RegExp(p.replace(/[-]/g, "\\-") + "\\s*:\\s*([^;}]+)").exec(est.textContent); return m ? m[1].trim() : null; };
+  const fuenteAct = (est && (/body\{font-family:"([^"]+)"/.exec(est.textContent) || [])[1]) || "";
+  const fondo = hex(iframe.contentWindow.getComputedStyle(doc.body).backgroundColor) || "#ffffff", texto = hex(iframe.contentWindow.getComputedStyle(doc.body).color) || "#000000";
+  const { v, cerrar } = ventana("Colores y tipo de letra", `
+    ${vars.size ? `<p class="nota" style="margin:0 0 12px">Son los colores de la marca que usa toda la web. Cambia uno y cambia en todas partes.</p><div class="vars">${[...vars].map(([p, val]) => `<div><label>${esc(p.replace(/^--/, ""))}</label><div class="color"><input type="color" data-var="${esc(p)}" value="${aHex(actual(p) || val)}"><input class="campo" data-var-txt="${esc(p)}" value="${esc(actual(p) || "")}" placeholder="${esc(val)}"></div></div>`).join("")}</div>`
+      : `<p class="nota" style="margin:0 0 12px">Esta web no tiene colores de marca definidos. Puedes cambiar el fondo y el texto general, o el color de cada elemento desde su panel.</p>`}
+    <div class="sec"><h3>General</h3>
+      <div class="fila"><label>Fondo de la web</label><div class="color"><input type="color" id="c-fondo" value="${actual("body-bg") ? aHex(actual("body-bg")) : fondo}"></div></div>
+      <div class="fila"><label>Texto general</label><div class="color"><input type="color" id="c-texto" value="${actual("body-color") ? aHex(actual("body-color")) : texto}"></div></div>
+      <div class="fila"><label>Tipo de letra</label><select class="campo" id="c-fuente">${FUENTES.map((f) => `<option value="${esc(f)}" ${f === fuenteAct ? "selected" : ""}>${f ? esc(f) : "El de la web"}</option>`).join("")}</select></div>
+    </div>`,
+    `<button class="btn" data-cerrar>Cancelar</button><button class="btn" id="c-reset">Volver a los originales</button><button class="btn pri" id="c-ok">Aplicar</button>`);
+  $$("[data-var]", v).forEach((i) => i.oninput = () => { $(`[data-var-txt="${i.dataset.var}"]`, v).value = i.value; });
+  const tocado = new Set(); $$("[data-var],[data-var-txt]", v).forEach((i) => i.addEventListener("change", () => tocado.add(i.dataset.var || i.dataset.varTxt)));
+  let fondoT = !!actual("body-bg"), textoT = !!actual("body-color");
+  $("#c-fondo", v).onchange = () => fondoT = true; $("#c-texto", v).onchange = () => textoT = true;
+  $("#c-reset", v).onclick = () => { const e = doc.getElementById("obw-ajustes"); if (e) e.remove(); doc.querySelectorAll("link[data-obw-fuente]").forEach((x) => x.remove()); cambio(); cerrar(); aviso("Colores originales recuperados"); };
+  $("#c-ok", v).onclick = () => {
+    const reglas = [];
+    for (const [p] of vars) { const t = $(`[data-var-txt="${p}"]`, v).value.trim(); if (t) reglas.push(`${p}:${t}`); }
+    if (fondoT) reglas.push(`--body-bg:${$("#c-fondo", v).value}`); if (textoT) reglas.push(`--body-color:${$("#c-texto", v).value}`);
+    const f = $("#c-fuente", v).value;
+    let css = reglas.length ? `:root{${reglas.join(";")}}` : "";
+    if (fondoT) css += `body{background-color:var(--body-bg)!important}`;
+    if (textoT) css += `body{color:var(--body-color)}`;
+    if (f) css += `body{font-family:"${f}",system-ui,sans-serif}`;
+    let e = doc.getElementById("obw-ajustes");
+    if (!css) { if (e) e.remove(); } else { if (!e) { e = doc.createElement("style"); e.id = "obw-ajustes"; doc.head.appendChild(e); } e.textContent = css; }
+    doc.querySelectorAll("link[data-obw-fuente]").forEach((x) => x.remove());
+    if (f && !["Plus Jakarta Sans"].includes(f) || f) { const l = doc.createElement("link"); l.rel = "stylesheet"; l.setAttribute("data-obw-fuente", ""); l.href = "https://fonts.googleapis.com/css2?family=" + encodeURIComponent(f).replace(/%20/g, "+") + ":wght@400;500;600;700;800&display=swap"; if (f) doc.head.appendChild(l); }
+    cambio(); cerrar(); aviso("Hecho. Pulsa Guardar para publicarlo.");
+  };
+}
+function vPaginas(){
+  const { v, cerrar } = ventana("Páginas", `<div class="lista">${estado.paginas.map((p) => `<div class="item"><div class="t"><b>${esc(nombrePagina(p.ruta))}</b><small>/${esc(p.ruta.replace(/(^|\/)index\.html$/, "$1"))}</small></div><button class="btn" data-ir="${esc(p.ruta)}">Editar</button>${p.ruta !== "index.html" ? `<button class="btn peligro" data-borrar="${esc(p.ruta)}">Borrar</button>` : ""}</div>`).join("")}</div>
+    <div class="sec"><h3>Nueva página</h3><div class="fila"><label>Nombre</label><input class="campo" id="p-n" placeholder="por ejemplo: carta, servicios, contacto"></div><p class="nota">Se crea como una copia de la página que estás editando, para que tenga el mismo diseño. Luego cambias lo que quieras.</p></div>`,
+    `<button class="btn pri" id="p-ok">Crear página</button>`);
+  $$("[data-ir]", v).forEach((b) => b.onclick = async () => { if (sucio && !confirm("Tienes cambios sin guardar en esta página. ¿Salir sin guardar?")) return; cerrar(); cargar(b.dataset.ir); });
+  $$("[data-borrar]", v).forEach((b) => b.onclick = async () => { if (!confirm("¿Borrar la página «" + nombrePagina(b.dataset.borrar) + "» y su historial?")) return; try { await api("pagina?ruta=" + encodeURIComponent(b.dataset.borrar), { method: "DELETE" }); estado = await api("estado"); pintarPaginas(); cerrar(); if (ruta === b.dataset.borrar) cargar("index.html"); aviso("Página borrada"); } catch (e) { aviso(e.message, true); } });
+  $("#p-ok", v).onclick = async () => {
+    const n = $("#p-n", v).value.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    if (!n) return aviso("Ponle un nombre a la página", true);
+    const r = n + ".html"; if (estado.paginas.some((p) => p.ruta === r)) return aviso("Ya hay una página con ese nombre", true);
+    try { await api("guardar", { body: { ruta: r, html: serializar() } }); estado = await api("estado"); pintarPaginas(); cerrar(); cargar(r); aviso("Página creada. Para enlazarla, pon /" + n + " en un botón o en el menú."); } catch (e) { aviso(e.message, true); }
+  };
+}
+async function vArchivos(){
+  try { estado = await api("estado"); } catch { return; }
+  const fila = (a) => {
+    const img = /^image\//.test(a.tipo), txt = /^(text\/|application\/(javascript|json))/.test(a.tipo);
+    return `<div class="item">${img ? `<img src="/${esc(a.ruta)}" alt="" loading="lazy">` : ""}<div class="t"><b>${esc(a.ruta)}</b><small>${Math.round((a.tam || 0) / 1024)} KB</small></div>
+      ${txt ? `<button class="btn" data-editar="${esc(a.ruta)}">Editar</button>` : ""}<button class="btn" data-copiar="/${esc(a.ruta)}">Copiar ruta</button><button class="btn" data-cambiar="${esc(a.ruta)}">Cambiar</button><button class="btn peligro" data-quitar="${esc(a.ruta)}" aria-label="Borrar">×</button></div>`;
+  };
+  const { v, cerrar } = ventana("Fotos y archivos", `<p class="nota" style="margin:0 0 12px">Aquí están las fotos, estilos (CSS) y demás archivos de tu web. Si cambias uno, cambia en todas las páginas que lo usan.</p><div class="lista">${estado.archivos.map(fila).join("") || `<p class="nota">Todavía no hay archivos.</p>`}</div>`, `<button class="btn pri" id="a-subir">Subir archivo nuevo</button>`);
+  $$("[data-copiar]", v).forEach((b) => b.onclick = () => { navigator.clipboard?.writeText(b.dataset.copiar).then(() => aviso("Ruta copiada: " + b.dataset.copiar), () => prompt("Copia la ruta:", b.dataset.copiar)); });
+  $$("[data-cambiar]", v).forEach((b) => b.onclick = async () => { const f = await elegirArchivo("*/*"); if (!f) return; if (f.size > 1_900_000) return aviso("Máximo 1,9 MB por archivo", true); try { await api("archivo?ruta=" + encodeURIComponent(b.dataset.cambiar), { method: "PUT", body: f, tipo: f.type || "application/octet-stream" }); cerrar(); recargarConservando(); aviso("Archivo cambiado"); } catch (e) { aviso(e.message, true); } });
+  $$("[data-quitar]", v).forEach((b) => b.onclick = async () => { if (!confirm("¿Borrar " + b.dataset.quitar + "? Si alguna página lo usa, dejará de verse.")) return; try { await api("archivo?ruta=" + encodeURIComponent(b.dataset.quitar), { method: "DELETE" }); b.closest(".item").remove(); aviso("Borrado"); } catch (e) { aviso(e.message, true); } });
+  $$("[data-editar]", v).forEach((b) => b.onclick = async () => { cerrar(); vEditarArchivo(b.dataset.editar); });
+  $("#a-subir", v).onclick = async () => {
+    const f = await elegirArchivo("*/*"); if (!f) return;
+    const esImg = /^image\/(jpeg|png|webp)$/.test(f.type); const { blob, ext } = esImg ? await comprimir(f) : { blob: f, ext: f.name.split(".").pop() };
+    const base = f.name.replace(/\.[^.]+$/, "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "archivo";
+    const r = (esImg ? "img/" : "archivos/") + base + "." + ext;
+    if (blob.size > 1_900_000) return aviso("Máximo 1,9 MB por archivo", true);
+    try { await api("archivo?ruta=" + encodeURIComponent(r), { method: "PUT", body: blob, tipo: blob.type || "application/octet-stream" }); cerrar(); vArchivos(); aviso("Subido: /" + r); } catch (e) { aviso(e.message, true); }
+  };
+}
+async function vEditarArchivo(r){
+  let texto = "";
+  try { texto = await (await api("archivo?ruta=" + encodeURIComponent(r), { crudo: true })).text(); } catch (e) { return aviso(e.message, true); }
+  const { v, cerrar } = ventana("Editar " + r, `<textarea class="campo" id="x-txt" style="min-height:55vh;width:100%" spellcheck="false">${esc(texto)}</textarea><p class="nota">Cuidado: un error aquí puede descolocar la web. Si pasa, vuelve a abrir este archivo y deshaz el cambio.</p>`, `<button class="btn" data-cerrar>Cancelar</button><button class="btn pri" id="x-ok">Guardar archivo</button>`);
+  $("#x-ok", v).onclick = async () => { try { await api("archivo?ruta=" + encodeURIComponent(r), { method: "PUT", body: $("#x-txt", v).value, tipo: "text/plain" }); cerrar(); recargarConservando(); aviso("Archivo guardado. Ya está publicado."); } catch (e) { aviso(e.message, true); } };
+}
+function recargarConservando(){
+  // vuelve a cargar los estilos sin perder lo que no se ha guardado
+  doc.querySelectorAll('link[rel="stylesheet"]').forEach((l) => { const u = new URL(l.href, location.href); if (u.origin === location.origin) { u.searchParams.set("v", Date.now()); l.href = u.pathname + u.search; } });
+  doc.querySelectorAll("img").forEach((i) => { if (i.src.startsWith(location.origin)) { const s = i.getAttribute("src"); i.setAttribute("src", s); } });
+}
+async function vVersiones(){
+  let d; try { d = await api("versiones?ruta=" + encodeURIComponent(ruta)); } catch (e) { return aviso(e.message, true); }
+  const f = (s) => new Date(s).toLocaleString("es-ES", { dateStyle: "medium", timeStyle: "short" });
+  const { v, cerrar } = ventana("Historial de «" + nombrePagina(ruta) + "»", `<p class="nota" style="margin:0 0 12px">Cada vez que guardas se crea una versión. Se guardan las 30 últimas. Si algo sale mal, vuelve a una anterior.</p>
+    <div class="lista">${d.versiones.map((x, i) => `<div class="item"><div class="t"><b>Versión ${x.version}${i === 0 ? " · la publicada ahora" : ""}</b><small>${esc(f(x.fecha))} · ${esc(x.autor || "")}</small></div><a class="btn" href="/${esc(ruta.replace(/(^|\/)index\.html$/, "$1"))}?__version=${x.version}" target="_blank" rel="noopener">Ver</a>${i ? `<button class="btn pri" data-v="${x.version}">Volver a esta</button>` : ""}</div>`).join("")}</div>`);
+  $$("[data-v]", v).forEach((b) => b.onclick = async () => { if (!confirm("¿Volver a la versión " + b.dataset.v + "? Se publicará ahora mismo (la actual queda en el historial).")) return; try { await api("restaurar", { body: { ruta, version: +b.dataset.v } }); cerrar(); sucio = false; cargar(ruta); aviso("Versión " + b.dataset.v + " recuperada y publicada"); } catch (e) { aviso(e.message, true); } });
+}
+function vCodigo(){
+  const { v, cerrar } = ventana("Código de la página", `<textarea class="campo" id="k-txt" style="min-height:58vh;width:100%" spellcheck="false">${esc(serializar())}</textarea><p class="nota">Es todo el HTML de «${esc(nombrePagina(ruta))}». Al aplicar se guarda y se publica.</p>`, `<button class="btn" data-cerrar>Cancelar</button><button class="btn pri" id="k-ok">Guardar y publicar</button>`);
+  $("#k-ok", v).onclick = async () => { const html = $("#k-txt", v).value; if (html.trim().length < 20) return aviso("La página no puede quedar vacía", true); try { await api("guardar", { body: { ruta, html } }); cerrar(); sucio = false; cargar(ruta); aviso("Guardado y publicado"); } catch (e) { aviso(e.message, true); } };
+}
+function vAyuda(){
+  ventana("Cómo se usa", `<ol style="line-height:1.8;padding-left:18px;margin:0">
+    <li><b>Pincha</b> en cualquier cosa de tu web: a la derecha (en el móvil, abajo) salen sus opciones.</li>
+    <li><b>Doble clic</b> en un texto para escribir. Pulsa fuera o Esc para terminar.</li>
+    <li>En una <b>foto</b>, pulsa «Cambiar foto». Se ajusta sola de tamaño.</li>
+    <li>En un <b>botón</b>, cambia a dónde lleva: WhatsApp, llamada, email o una web.</li>
+    <li>Para mover una sección entera, elige el bloque de fuera (en «Está dentro de») y usa Subir o Bajar.</li>
+    <li>Si te equivocas: <b>Deshacer</b> (Ctrl+Z). Y en «Historial de versiones» puedes volver a cualquier versión guardada.</li>
+    <li>Nada se publica hasta que pulsas <b>Guardar</b>.</li></ol>
+    <p class="nota" style="margin-top:14px">¿Algo que no sabes hacer? Escríbenos por WhatsApp al +34 641 409 181 y lo hacemos nosotros.</p>`);
+}
+
+// ---------------- barra ----------------
+$("#b-guardar").onclick = guardar;
+$("#b-deshacer").onclick = deshacer;
+$("#b-rehacer").onclick = rehacer;
+$("#b-pc").onclick = () => { $("#marco").classList.remove("movil"); $("#b-pc").classList.add("on"); $("#b-movil").classList.remove("on"); };
+$("#b-movil").onclick = () => { $("#marco").classList.add("movil"); $("#b-movil").classList.add("on"); $("#b-pc").classList.remove("on"); };
+$("#b-pagina").onchange = (e) => { if (sucio && !confirm("Tienes cambios sin guardar en esta página. ¿Cambiar de página sin guardar?")) { e.target.value = ruta; return; } cargar(e.target.value); };
+const menu = $("#menu-mas");
+$("#b-mas").onclick = (e) => { e.stopPropagation(); menu.hidden = !menu.hidden; $("#b-mas").setAttribute("aria-expanded", String(!menu.hidden)); };
+document.addEventListener("click", (e) => { if (!menu.hidden && !menu.contains(e.target)) { menu.hidden = true; $("#b-mas").setAttribute("aria-expanded", "false"); } });
+menu.addEventListener("click", (e) => {
+  const b = e.target.closest("button[data-v]"); if (!b) return; menu.hidden = true;
+  if (escribiendo) terminarTexto();
+  ({ pagina: vPagina, colores: vColores, paginas: vPaginas, archivos: vArchivos, versiones: vVersiones, codigo: vCodigo, ayuda: vAyuda,
+     ver: () => window.open("/" + ruta.replace(/(^|\/)index\.html$/, "$1"), "_blank", "noopener"),
+     salir: () => { if (sucio && !confirm("Tienes cambios sin guardar. ¿Salir sin guardar?")) return; sucio = false; ses.del(); location.href = "https://obraweb.es/clientes"; } })[b.dataset.v]();
+});
+$(".asa").onclick = () => $("#panel").classList.toggle("abierto");
+
+arrancar();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+---
+tipo: decision
+fecha: 2026-12-22
+---
+# editor-de-webs
+
+Marco quiere que el cliente pueda editar **absolutamente todo** su web sin pedírnoslo. Hecho propio, sobre Cloudflare (Worker `obraweb` + D1), sin WordPress ni Webflow.
+
+## Cómo funciona
+- Cada web de cliente vive en `<slug>.obraweb.es`. Ruta del Worker `*.obraweb.es/*` y DNS comodín `*` (AAAA 100::, con proxy).
+- Los archivos están en D1 (`cloudflare/sitios.js`):
+  - tabla `sitios`;
+  - tabla `paginas` (cada HTML con **historial de 30 versiones**);
+  - tabla `archivos` (CSS, fotos, etc.; máx. 1,9 MB cada uno).
+- **Panel → «Webs»** (`/webs`, solo el admin): crear una web desde el `.zip` que entregamos, copiando una web publicada o en blanco; enlazarla a un cliente; editar, renombrar o borrar.
+- **Área de clientes → «Editar mi web»**: solo sale si el cliente tiene una web enlazada. Abre `<slug>.obraweb.es/__editor` con un ticket de 2 minutos.
+- **Editor** (`web/editor-sitio.html`):
+  - pinchar cualquier cosa y escribir con doble clic;
+  - cambiar fotos (se comprimen a webp), fondos, enlaces (WhatsApp, llamar, email), color, tamaño, grosor, alineación y espacios;
+  - subir, bajar, duplicar, ocultar o borrar, añadir bloques;
+  - HTML de cada elemento y código de toda la página;
+  - título y descripción para Google, imagen al compartir;
+  - colores de marca (variables CSS de `:root`) y tipo de letra;
+  - páginas nuevas, fotos y archivos (y editar el CSS);
+  - deshacer y rehacer, historial, vista de móvil.
+
+## Seguridad (no tocar sin pensarlo)
+- La web se pinta en un iframe `sandbox="allow-same-origin"` **sin** `allow-scripts`: los scripts de la web no corren al editar y se guarda el HTML original.
+- Cada web tiene su propio subdominio, así que su código no puede leer la sesión del panel ni la de otras webs.
+- Tickets y sesiones del editor se firman con `EQUIPO_SECRET + ":sitios"`: nunca valen como sesión del panel, y la del panel no vale en el editor.
+- Rutas con `..` se rechazan.
+
+## Pendiente
+- Probado entero en local (wrangler dev + Playwright, 1440 y 390 px). En producción no se puede probar hasta que Cloudflare active la zona obraweb.es (estaba "pending" el 22/12).
+- Dominio propio del cliente (p. ej. barberia.com) → hará falta Cloudflare for SaaS o añadir su zona.
+- Formularios de las webs de clientes: los de Netlify Forms no funcionan aquí; habría que mandarlos a `formulario.js`.
+
+Relacionado: [[web-en-cloudflare]] [[modelo-web-con-mantenimiento]]

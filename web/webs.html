@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Webs de clientes · OBRAWEB</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--marino:#0B192C;--naranja:#F97316;--naranja-2:#EA580C;--gris:#64748B;--linea:#E2E8F0;--fondo:#F8FAFC;--rojo:#DC2626;--verde:#16A34A}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Plus Jakarta Sans",system-ui,sans-serif;color:var(--marino);background:var(--fondo);font-size:15px}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+[hidden]{display:none!important}
+header{background:var(--marino);color:#fff;padding:14px 16px}
+header .in{max-width:1000px;margin:0 auto;display:flex;align-items:center;gap:12px}
+header b.logo{width:34px;height:34px;border-radius:50%;background:#fff;color:var(--marino);display:flex;align-items:center;justify-content:center;flex:none;font-weight:800;font-size:13px}
+header b.logo i{color:var(--naranja);font-style:normal}
+header h1{font-size:17px;margin:0;flex:1}
+header a{color:#CBD5E1;text-decoration:none;font-size:14px}
+header a:hover{color:#fff}
+main{max-width:1000px;margin:0 auto;padding:24px 16px 60px}
+.caja{background:#fff;border:1px solid var(--linea);border-radius:18px;padding:20px;margin-bottom:18px}
+.caja h2{font-size:17px;margin:0 0 4px}
+.caja>p{color:var(--gris);margin:0 0 16px;line-height:1.55}
+.rej{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label{display:block;font-size:13px;color:var(--gris);margin-bottom:5px;font-weight:600}
+.campo{width:100%;border:1px solid var(--linea);border-radius:12px;padding:10px 12px;background:#fff}
+.campo:focus{outline:none;border-color:var(--naranja);box-shadow:0 0 0 3px rgba(249,115,22,.18)}
+.sufijo{display:flex;align-items:center;border:1px solid var(--linea);border-radius:12px;overflow:hidden;background:#fff}
+.sufijo input{border:0;padding:10px 12px;flex:1;min-width:0}
+.sufijo input:focus{outline:none}
+.sufijo span{padding:0 12px;color:var(--gris);background:var(--fondo);align-self:stretch;display:flex;align-items:center;border-left:1px solid var(--linea)}
+.btn{border:1px solid var(--linea);background:#fff;border-radius:12px;padding:9px 14px;font-weight:600;display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--marino);font-size:14px}
+.btn:hover{border-color:var(--naranja)}
+.btn.pri{background:var(--naranja);border-color:var(--naranja);color:#fff}
+.btn.pri:hover{background:var(--naranja-2)}
+.btn.peligro{color:var(--rojo)}
+.btn:disabled{opacity:.5;cursor:default}
+.fuente{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 10px}
+.fuente label{display:flex;align-items:center;gap:6px;border:1px solid var(--linea);border-radius:999px;padding:7px 12px;margin:0;color:var(--marino);font-weight:500;cursor:pointer}
+.fuente input{accent-color:var(--naranja)}
+.web{display:flex;gap:14px;align-items:center;border:1px solid var(--linea);border-radius:14px;padding:14px;margin-bottom:10px;flex-wrap:wrap}
+.web .t{flex:1;min-width:200px}
+.web .t b{display:block;font-size:16px}
+.web .t a{color:var(--naranja-2);font-size:13.5px;text-decoration:none;word-break:break-all}
+.web .t small{display:block;color:var(--gris);margin-top:3px}
+.web select{max-width:220px}
+.acc{display:flex;gap:6px;flex-wrap:wrap}
+.vacio{color:var(--gris);text-align:center;padding:24px}
+.progreso{margin-top:14px;background:var(--fondo);border:1px solid var(--linea);border-radius:12px;padding:12px;font-size:13px;max-height:220px;overflow:auto;font-family:ui-monospace,monospace;line-height:1.6}
+.progreso .err{color:var(--rojo)}
+.barra{height:8px;border-radius:9px;background:var(--linea);overflow:hidden;margin-top:12px}
+.barra i{display:block;height:100%;width:0;background:var(--naranja);transition:width .2s}
+.entrar{max-width:420px;margin:60px auto;text-align:center}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--marino);color:#fff;padding:11px 16px;border-radius:12px;font-weight:600;z-index:9;max-width:90vw}
+.toast.error{background:var(--rojo)}
+@media (max-width:640px){.rej{grid-template-columns:1fr}.web select{max-width:none;width:100%}}
+</style>
+</head>
+<body>
+<header><div class="in"><b class="logo">O<i>W</i></b><h1>Webs de clientes</h1><a href="/equipo">← Volver al panel</a></div></header>
+<main>
+  <div class="entrar" id="v-no" hidden>
+    <h2>Entra primero en el panel</h2>
+    <p style="color:var(--gris)">Esta página es solo para el administrador. Entra en el panel del equipo y vuelve aquí.</p>
+    <a class="btn pri" href="/equipo">Ir al panel</a>
+  </div>
+
+  <div id="v-app" hidden>
+    <section class="caja">
+      <h2>Nueva web editable</h2>
+      <p>Cada web vive en su propia dirección (por ejemplo <b>peluqueria-ana.obraweb.es</b>) y el cliente la edita desde su área de clientes con «Editar mi web». Más adelante se le puede poner su propio dominio.</p>
+      <form id="f-nueva">
+        <div class="rej">
+          <div><label for="n-nombre">Nombre del negocio</label><input class="campo" id="n-nombre" required maxlength="120" placeholder="Peluquería Ana"></div>
+          <div><label for="n-slug">Dirección</label><div class="sufijo"><input id="n-slug" required maxlength="42" pattern="[a-z0-9]([a-z0-9\-]*[a-z0-9])?" placeholder="peluqueria-ana"><span>.obraweb.es</span></div></div>
+        </div>
+        <label style="margin-top:14px">¿De dónde sale la web?</label>
+        <div class="fuente">
+          <label><input type="radio" name="fuente" value="zip" checked> Subir el .zip que entregamos</label>
+          <label><input type="radio" name="fuente" value="url"> Copiar una web ya publicada</label>
+          <label><input type="radio" name="fuente" value="vacia"> Empezar con una página en blanco</label>
+        </div>
+        <div id="o-zip"><input class="campo" type="file" id="n-zip" accept=".zip,application/zip"></div>
+        <div id="o-url" hidden><input class="campo" id="n-url" type="url" placeholder="https://peluqueria-ana.netlify.app"><p style="color:var(--gris);font-size:13px;margin:6px 0 0">Copiamos las páginas, estilos, fotos y archivos de esa web. Los formularios de Netlify no se copian.</p></div>
+        <div style="margin-top:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+          <div style="flex:1;min-width:220px"><label for="n-cliente">Cliente que la edita (opcional)</label><select class="campo" id="n-cliente"></select></div>
+          <button class="btn pri" id="n-ok" style="align-self:flex-end">Crear la web</button>
+        </div>
+        <div class="barra" id="n-barra" hidden><i></i></div>
+        <div class="progreso" id="n-log" hidden></div>
+      </form>
+    </section>
+
+    <section class="caja">
+      <h2>Webs</h2>
+      <p>Pulsa «Editar» para abrir el editor tú mismo. El cliente enlazado puede editar la suya desde su área.</p>
+      <div id="lista"><div class="vacio">Cargando…</div></div>
+    </section>
+  </div>
+</main>
+
+<script>
+(() => {
+"use strict";
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+let token = null; try { token = localStorage.getItem("obw_token"); } catch {}
+let clientes = [];
+let tt; function aviso(t, e){ $$(".toast").forEach((x) => x.remove()); const d = document.createElement("div"); d.className = "toast" + (e ? " error" : ""); d.textContent = t; document.body.appendChild(d); clearTimeout(tt); tt = setTimeout(() => d.remove(), e ? 6000 : 3000); }
+
+async function api(ruta, o = {}){
+  const h = { authorization: "Bearer " + token };
+  let body = o.body;
+  if (body && !(body instanceof Blob) && !(body instanceof ArrayBuffer) && !(body instanceof Uint8Array)) { h["content-type"] = "application/json"; body = JSON.stringify(body); }
+  const r = await fetch("/api/sitios" + ruta, { method: o.method || (body ? "POST" : "GET"), headers: h, body });
+  const d = await r.json().catch(() => ({}));
+  if (r.status === 401) { $("#v-app").hidden = true; $("#v-no").hidden = false; throw new Error(d.error || "Vuelve a entrar"); }
+  if (!r.ok) throw new Error(d.error || "Error " + r.status);
+  return d;
+}
+
+async function cargar(){
+  if (!token) { $("#v-no").hidden = false; return; }
+  let d; try { d = await api(""); } catch (e) { if (!$("#v-no").hidden) return; $("#v-app").hidden = false; $("#lista").innerHTML = `<div class="vacio">${esc(e.message)}</div>`; return; }
+  $("#v-app").hidden = false; clientes = d.clientes || [];
+  const opts = (sel) => `<option value="">— Sin cliente —</option>` + clientes.map((c) => `<option value="${esc(c.id)}" ${c.id === sel ? "selected" : ""}>${esc(c.negocio || c.id)}</option>`).join("");
+  $("#n-cliente").innerHTML = opts("");
+  const f = (s) => s ? new Date(s).toLocaleString("es-ES", { dateStyle: "medium", timeStyle: "short" }) : "";
+  $("#lista").innerHTML = d.sitios.length ? d.sitios.map((s) => `<div class="web" data-slug="${esc(s.slug)}">
+      <div class="t"><b>${esc(s.nombre)}</b><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.url.replace(/^https?:\/\//, ""))}</a><small>${s.paginas} página${s.paginas === 1 ? "" : "s"} · ${s.archivos} archivos · cambiada ${esc(f(s.actualizado))}</small></div>
+      <select class="campo" data-cliente aria-label="Cliente">${opts(s.cliente)}</select>
+      <div class="acc"><button class="btn pri" data-editar>Editar</button><button class="btn" data-renombrar>Renombrar</button><button class="btn peligro" data-borrar>Borrar</button></div></div>`).join("")
+    : `<div class="vacio">Todavía no hay webs. Crea la primera arriba.</div>`;
+  $$(".web").forEach((w) => {
+    const slug = w.dataset.slug;
+    $("[data-editar]", w).onclick = async () => { const v = window.open("", "_blank"); try { const r = await api("/" + slug + "/editar", { method: "POST", body: {} }); if (v) v.location = r.url; else location.href = r.url; } catch (e) { if (v) v.close(); aviso(e.message, true); } };
+    $("[data-cliente]", w).onchange = async (e) => { try { await api("/" + slug, { body: { cliente: e.target.value } }); aviso("Guardado"); cargar(); } catch (er) { aviso(er.message, true); } };
+    $("[data-renombrar]", w).onclick = async () => { const n = prompt("Nombre del negocio:", $(".t b", w).textContent); if (!n) return; try { await api("/" + slug, { body: { nombre: n } }); cargar(); } catch (e) { aviso(e.message, true); } };
+    $("[data-borrar]", w).onclick = async () => { if (prompt(`Esto borra la web ${slug} entera, con su historial. Escribe ${slug} para confirmar:`) !== slug) return; try { await api("/" + slug, { method: "DELETE" }); aviso("Web borrada"); cargar(); } catch (e) { aviso(e.message, true); } };
+  });
+}
+
+// ---------- formulario ----------
+const normal = (s) => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 42);
+let slugTocado = false;
+$("#n-nombre").oninput = () => { if (!slugTocado) $("#n-slug").value = normal($("#n-nombre").value); };
+$("#n-slug").oninput = () => { slugTocado = true; $("#n-slug").value = $("#n-slug").value.toLowerCase().replace(/[^a-z0-9-]/g, ""); };
+$$("[name=fuente]").forEach((r) => r.onchange = () => { const v = $("[name=fuente]:checked").value; $("#o-zip").hidden = v !== "zip"; $("#o-url").hidden = v !== "url"; });
+const log = (t, err) => { const l = $("#n-log"); l.hidden = false; const p = document.createElement("div"); if (err) p.className = "err"; p.textContent = t; l.appendChild(p); l.scrollTop = l.scrollHeight; };
+const barra = (x) => { $("#n-barra").hidden = false; $("#n-barra i").style.width = Math.round(x * 100) + "%"; };
+
+$("#f-nueva").onsubmit = async (e) => {
+  e.preventDefault();
+  const nombre = $("#n-nombre").value.trim(), slug = $("#n-slug").value.trim(), fuente = $("[name=fuente]:checked").value, cliente = $("#n-cliente").value;
+  if (fuente === "zip" && !$("#n-zip").files[0]) return aviso("Elige el archivo .zip", true);
+  if (fuente === "url" && !/^https?:\/\//.test($("#n-url").value.trim())) return aviso("Pon la dirección completa, con https://", true);
+  const b = $("#n-ok"); b.disabled = true; $("#n-log").innerHTML = ""; $("#n-log").hidden = true; barra(0);
+  try {
+    await api("", { body: { slug, nombre, cliente } });
+    log("Web creada: " + slug + ".obraweb.es");
+    if (fuente === "zip") await desdeZip(slug, $("#n-zip").files[0]);
+    else if (fuente === "url") await desdeUrl(slug, $("#n-url").value.trim());
+    else await subir(slug, "index.html", new TextEncoder().encode(PLANTILLA(nombre)));
+    barra(1); log("Listo ✓");
+    aviso("Web creada"); $("#f-nueva").reset(); slugTocado = false; cargar();
+  } catch (er) { log(er.message, true); aviso(er.message, true); }
+  finally { b.disabled = false; }
+};
+async function subir(slug, ruta, datos){
+  return api("/" + slug + "/archivo?ruta=" + encodeURIComponent(ruta), { method: "PUT", body: datos });
+}
+
+// ---------- .zip (sin librerías: lee el índice del zip y descomprime con DecompressionStream) ----------
+async function leerZip(file){
+  const buf = new Uint8Array(await file.arrayBuffer()), dv = new DataView(buf.buffer);
+  let fin = -1; for (let i = buf.length - 22; i >= Math.max(0, buf.length - 65557); i--) if (dv.getUint32(i, true) === 0x06054b50) { fin = i; break; }
+  if (fin < 0) throw new Error("Ese archivo no es un .zip válido");
+  const total = dv.getUint16(fin + 10, true); let p = dv.getUint32(fin + 16, true);
+  const dec = new TextDecoder(), out = [];
+  for (let k = 0; k < total; k++) {
+    if (dv.getUint32(p, true) !== 0x02014b50) throw new Error("El .zip está dañado");
+    const metodo = dv.getUint16(p + 10, true), comp = dv.getUint32(p + 20, true), nl = dv.getUint16(p + 28, true), el = dv.getUint16(p + 30, true), cl = dv.getUint16(p + 32, true), local = dv.getUint32(p + 42, true);
+    const nombre = dec.decode(buf.subarray(p + 46, p + 46 + nl)); p += 46 + nl + el + cl;
+    if (nombre.endsWith("/")) continue;
+    const ini = local + 30 + dv.getUint16(local + 26, true) + dv.getUint16(local + 28, true);
+    out.push({ nombre, metodo, datos: buf.subarray(ini, ini + comp) });
+  }
+  return out;
+}
+async function descomprimir(e){
+  if (e.metodo === 0) return e.datos;
+  if (e.metodo !== 8) throw new Error(e.nombre + ": formato de compresión no soportado");
+  const s = new Blob([e.datos]).stream().pipeThrough(new DecompressionStream("deflate-raw"));
+  return new Uint8Array(await new Response(s).arrayBuffer());
+}
+async function desdeZip(slug, file){
+  let ent = (await leerZip(file)).filter((e) => !/(^|\/)(__MACOSX|\.DS_Store|Thumbs\.db|\.git)(\/|$)/.test(e.nombre) && !/(^|\/)\./.test(e.nombre));
+  // si todo está dentro de una carpeta (o el index está en una subcarpeta), esa carpeta es la raíz
+  const idx = ent.filter((e) => /(^|\/)index\.html?$/i.test(e.nombre)).sort((a, b) => a.nombre.split("/").length - b.nombre.split("/").length)[0];
+  if (!idx) throw new Error("El .zip no tiene index.html");
+  const raiz = idx.nombre.replace(/index\.html?$/i, "");
+  ent = ent.filter((e) => e.nombre.startsWith(raiz) && !/^(capturas|screenshots)\//i.test(e.nombre.slice(raiz.length)) && !/^readme(\.md|\.txt)?$/i.test(e.nombre.slice(raiz.length)));
+  log(ent.length + " archivos en el .zip");
+  let n = 0;
+  for (const e of ent) {
+    const ruta = e.nombre.slice(raiz.length);
+    try { const d = await descomprimir(e); if (d.byteLength > 1_900_000) throw new Error("pesa más de 1,9 MB, no se sube"); await subir(slug, ruta, d); log("✓ " + ruta); }
+    catch (er) { log("✗ " + ruta + ": " + er.message, true); }
+    barra(++n / ent.length);
+  }
+}
+
+// ---------- copiar desde una web publicada ----------
+async function desdeUrl(slug, inicio){
+  const base = new URL(inicio); base.hash = ""; base.search = "";
+  const visto = new Set(), cola = [{ url: base.href, ruta: "index.html", html: true }];
+  const encolar = (u, desde, esHtml) => {
+    let x; try { x = new URL(u, desde); } catch { return; }
+    if (x.origin !== base.origin || !/^https?:$/.test(x.protocol)) return;
+    x.hash = ""; x.search = "";
+    let ruta = decodeURIComponent(x.pathname.replace(/^\/+/, ""));
+    if (/^(\.netlify|api|cdn-cgi)\//.test(ruta)) return;
+    if (ruta === "" || ruta.endsWith("/")) { ruta += "index.html"; esHtml = true; }
+    else if (!/\.[a-z0-9]{1,5}$/i.test(ruta)) { if (!esHtml) return; ruta += ".html"; }
+    if (esHtml && !/\.html?$/i.test(ruta)) return;
+    if (visto.has(ruta) || cola.some((c) => c.ruta === ruta) || visto.size + cola.length > 400) return;
+    cola.push({ url: x.href, ruta, html: /\.html?$/i.test(ruta) });
+  };
+  const deCss = (css, desde) => { for (const m of css.matchAll(/url\(\s*['"]?([^'")]+)['"]?\s*\)|@import\s+['"]([^'"]+)['"]/g)) { const u = m[1] || m[2]; if (u && !u.startsWith("data:")) encolar(u, desde, false); } };
+  let hechos = 0;
+  while (cola.length) {
+    const c = cola.shift(); if (visto.has(c.ruta)) continue; visto.add(c.ruta);
+    try {
+      const r = await api("/" + slug + "/traer", { body: { url: c.url, ruta: c.ruta } });
+      log("✓ " + r.ruta);
+      if (r.texto && /html/.test(r.tipo)) {
+        const d = new DOMParser().parseFromString(r.texto, "text/html");
+        d.querySelectorAll("link[href]").forEach((l) => { const rel = (l.getAttribute("rel") || "").toLowerCase(); if (/stylesheet|icon|manifest|preload|apple-touch/.test(rel)) encolar(l.getAttribute("href"), c.url, false); });
+        d.querySelectorAll("script[src],img[src],source[src],video[src],audio[src],video[poster],input[src]").forEach((x) => { ["src", "poster"].forEach((a) => x.getAttribute(a) && encolar(x.getAttribute(a), c.url, false)); });
+        d.querySelectorAll("[srcset]").forEach((x) => x.getAttribute("srcset").split(",").forEach((p) => { const u = p.trim().split(/\s+/)[0]; if (u) encolar(u, c.url, false); }));
+        d.querySelectorAll('meta[property="og:image"],meta[name="twitter:image"]').forEach((m) => encolar(m.getAttribute("content"), c.url, false));
+        d.querySelectorAll("a[href]").forEach((a) => { const h = a.getAttribute("href"); if (!/^(mailto:|tel:|javascript:|#|https?:\/\/wa\.me)/i.test(h)) { const ext = (/\.([a-z0-9]{1,5})(?:[?#]|$)/i.exec(h) || [])[1]; encolar(h, c.url, !ext || /^html?$/i.test(ext)); } });
+        d.querySelectorAll("[style]").forEach((x) => deCss(x.getAttribute("style"), c.url));
+        d.querySelectorAll("style").forEach((x) => deCss(x.textContent, c.url));
+      } else if (r.texto && /css/.test(r.tipo)) deCss(r.texto, c.url);
+      else if (r.texto && /manifest|json/.test(r.tipo) && /manifest/.test(c.ruta)) { try { (JSON.parse(r.texto).icons || []).forEach((i) => encolar(i.src, c.url, false)); } catch {} }
+    } catch (er) { log("✗ " + c.ruta + ": " + er.message, true); }
+    hechos++; barra(hechos / (hechos + cola.length));
+  }
+}
+
+const PLANTILLA = (nombre) => `<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(nombre)}</title>
+<meta name="description" content="[Descripción del negocio para Google]">
+<style>
+:root{--principal:#0B192C;--acento:#F97316;--fondo:#ffffff;--texto:#1e293b}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;color:var(--texto);background:var(--fondo);line-height:1.6}
+section{padding:64px 20px}.in{max-width:960px;margin:0 auto}
+.portada{background:var(--principal);color:#fff;text-align:center;padding:96px 20px}
+.portada h1{font-size:clamp(32px,6vw,56px);line-height:1.1;margin:0 0 16px}
+.btn{display:inline-block;padding:14px 26px;border-radius:999px;background:var(--acento);color:#fff;font-weight:700;text-decoration:none}
+h2{font-size:clamp(24px,4vw,34px);margin:0 0 12px}
+footer{background:var(--principal);color:#cbd5e1;text-align:center;padding:28px 20px;font-size:14px}
+</style>
+</head>
+<body>
+<section class="portada"><div class="in"><h1>${esc(nombre)}</h1><p>[Frase que explica qué hacéis y dónde]</p><a class="btn" href="https://wa.me/34000000000">Escríbenos por WhatsApp</a></div></section>
+<section><div class="in"><h2>Qué hacemos</h2><p>[Servicios principales]</p></div></section>
+<section><div class="in"><h2>Dónde estamos</h2><p>[Dirección] · [Horario]</p></div></section>
+<footer>© ${new Date().getFullYear()} ${esc(nombre)}</footer>
+</body>
+</html>`;
+
+cargar();
+})();
+</script>
+</body>
+</html>
