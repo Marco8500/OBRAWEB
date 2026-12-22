@@ -44,8 +44,13 @@
     var caja = $("#opiniones-lista");
     O.forEach(function (o) {
       var f = d.createElement("figure"); f.className = "opinion";
-      var q = d.createElement("blockquote"); q.textContent = "«" + o.texto + "»";
-      var c = d.createElement("figcaption"); c.textContent = o.nombre + (o.negocio ? " · " + o.negocio : "");
+      var q = d.createElement("blockquote"); q.textContent = o.texto;
+      var c = d.createElement("figcaption"), av = d.createElement("span"), quien = d.createElement("span"), nb = d.createElement("b"), ng = d.createElement("small");
+      av.className = "avatar"; av.setAttribute("aria-hidden", "true"); av.textContent = (o.nombre || "?").charAt(0).toUpperCase();
+      nb.textContent = o.nombre; ng.textContent = o.negocio || ""; quien.appendChild(nb); quien.appendChild(ng);
+      c.appendChild(av); c.appendChild(quien);
+      // estrellas solo si el cliente ha dado su nota (campo "estrellas" en datos.js)
+      if (o.estrellas) { var e = d.createElement("p"); e.className = "estrellas"; e.setAttribute("aria-label", o.estrellas + " de 5"); e.textContent = "★★★★★".slice(0, Math.round(o.estrellas)); f.appendChild(e); }
       f.appendChild(q); f.appendChild(c); caja.appendChild(f);
     });
     $("#opiniones").hidden = false;

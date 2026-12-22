@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"/>
-  <link rel="stylesheet" href="/css/estilos.css?v=7"/>
+  <link rel="stylesheet" href="/css/estilos.css?v=8"/>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -158,6 +158,14 @@
   <div class="sectores" aria-label="Sectores con los que trabajamos">
     <div class="ancho"><b>Trabajamos con</b><span>Talleres</span><span>Reformas</span><span>Clínicas y fisios</span><span>Academias</span><span>Estética</span><span>Barberías</span><span>Restaurantes</span><span>Tiendas</span></div>
   </div>
+
+  <!-- ============ OPINIONES (se muestran solo si hay reales en datos.js) ============ -->
+  <section class="bloque" id="opiniones" hidden>
+    <div class="ancho">
+      <div class="cab revela"><p class="ceja">Opiniones</p><h2>Lo que dicen nuestros clientes</h2></div>
+      <div class="opiniones" id="opiniones-lista"></div>
+    </div>
+  </section>
 
   <!-- ============ FRASE QUE SE RELLENA ============ -->
   <section class="frase" id="frase">
@@ -372,14 +380,6 @@
     </div>
   </section>
 
-  <!-- ============ OPINIONES (se muestran solo si hay reales en datos.js) ============ -->
-  <section class="bloque" id="opiniones" hidden>
-    <div class="ancho">
-      <div class="cab"><p class="ceja">Opiniones</p><h2>Lo que dicen nuestros clientes</h2></div>
-      <div class="opiniones" id="opiniones-lista"></div>
-    </div>
-  </section>
-
   <!-- ============ PREGUNTAS ============ -->
   <section class="bloque" id="preguntas">
     <div class="ancho faq-grid">
@@ -505,6 +505,6 @@
 </section>
 
 <script src="datos.js?v=9"></script>
-<script src="/js/app.js?v=5" defer></script>
+<script src="/js/app.js?v=6" defer></script>
 </body>
 </html>
