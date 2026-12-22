@@ -88,7 +88,11 @@ export function slugDeHost(host) {
 export async function servirSitio(req, env, slug) {
   const db = env.DB; await preparar(db);
   const url = new URL(req.url);
-  const sitio = await leerSitio(db, slug);
+  let sitio = await leerSitio(db, slug);
+  if (!sitio && env.SITIO_FIJO === slug) {
+    await db.prepare("INSERT OR IGNORE INTO sitios (slug, nombre, creado, actualizado) VALUES (?, ?, ?, ?)").bind(slug, env.SITIO_NOMBRE || slug, ahora(), ahora()).run();
+    sitio = await leerSitio(db, slug);
+  }
   if (!sitio) return new Response("Esta web todavía no existe.", { status: 404, headers: { "content-type": "text/plain; charset=utf-8" } });
 
   if (url.pathname === "/__editor" || url.pathname === "/__editor/") {
@@ -130,8 +134,14 @@ async function apiSitio(req, env, sitio, url) {
   const accion = url.pathname.slice("/__api/".length);
   if (!secret) return json({ error: "No configurado" }, 503);
 
+  if (accion === "demo" && m === "GET") return json({ demo: !!(env.SITIO_FIJO && env.DEMO_CODIGO) });
   if (accion === "entrar" && m === "POST") {
-    const { ticket } = await req.json().catch(() => ({}));
+    const { ticket, codigo } = await req.json().catch(() => ({}));
+    if (codigo !== undefined) {           // solo en el Worker de prueba (SITIO_FIJO + DEMO_CODIGO)
+      const a = Buffer.from(String(codigo).trim().toUpperCase()), b = Buffer.from(String(env.DEMO_CODIGO || "").toUpperCase());
+      if (!env.SITIO_FIJO || !env.DEMO_CODIGO || a.length !== b.length || !timingSafeEqual(a, b)) return json({ error: "Código incorrecto." }, 401);
+      return json({ token: firmar({ t: "sitio", s: slug, u: "demo", n: "Prueba", exp: Date.now() + 12 * 3600e3 }, secret), nombre: sitio.nombre, sitio: { slug, nombre: sitio.nombre } });
+    }
     const t = verificar(ticket, secret);
     if (!t || t.t !== "ticket" || t.s !== slug) return json({ error: "El enlace ha caducado. Vuelve a pulsar «Editar mi web»." }, 401);
     const nombre = t.u.startsWith("cli:") ? sitio.nombre : ((equipo(env).find((x) => x.id === t.u) || {}).nombre || "OBRAWEB");
@@ -176,7 +186,8 @@ async function apiSitio(req, env, sitio, url) {
     if (m === "PUT") {
       const datos = await req.arrayBuffer();
       if (!datos.byteLength || datos.byteLength > MAX_ARCHIVO) return json({ error: "El archivo está vacío o pesa más de 1,9 MB." }, 400);
-      return json(await guardarArchivo(db, slug, ruta, datos, req.headers.get("content-type")));
+      const ct = (req.headers.get("content-type") || "").split(";")[0].trim();
+      return json(await guardarArchivo(db, slug, ruta, datos, tipoDe(ruta) !== "application/octet-stream" ? tipoDe(ruta) : (/^[a-z]+\/[a-z0-9.+-]+$/i.test(ct) && !/form|octet/.test(ct) ? ct : null)));
     }
     if (m === "GET") {
       const a = await db.prepare("SELECT tipo, datos FROM archivos WHERE slug = ? AND ruta = ?").bind(slug, ruta).first();

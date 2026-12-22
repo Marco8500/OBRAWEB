@@ -22,7 +22,8 @@ export default {
     const url = new URL(request.url);
     if (url.hostname === "www.obraweb.es") { url.hostname = "obraweb.es"; return Response.redirect(url.toString(), 301); }
     // Webs de clientes: <slug>.obraweb.es
-    const slug = slugDeHost(url.hostname);
+    // SITIO_FIJO: un Worker de prueba que sirve una sola web (p. ej. editor-obraweb.<sub>.workers.dev)
+    const slug = env.SITIO_FIJO || slugDeHost(url.hostname);
     if (slug) {
       try { return await servirSitio(request, env, slug); }
       catch (e) { console.error(e); return new Response("Error interno, prueba otra vez.", { status: 500 }); }

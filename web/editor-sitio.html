@@ -236,7 +236,14 @@ async function arrancar(){
     try { const d = await api("entrar", { body: { ticket: decodeURIComponent(m[1]) } }); token = d.token; ses.set(token); }
     catch (e) { return pantalla("No se ha podido entrar", esc(e.message) + '<br><br><a href="https://obraweb.es/clientes">Volver a mi área de clientes</a>'); }
   }
-  if (!token) return pantalla("Entra desde tu área de clientes", 'Para editar tu web, entra en tu <a href="https://obraweb.es/clientes">área de clientes</a> y pulsa «Editar mi web».');
+  if (!token) {
+    let demo = false; try { demo = (await api("demo")).demo; } catch {}
+    if (!demo) return pantalla("Entra desde tu área de clientes", 'Para editar tu web, entra en tu <a href="https://obraweb.es/clientes">área de clientes</a> y pulsa «Editar mi web».');
+    pantalla("Editor de prueba", '<form id="e-demo" style="display:flex;gap:8px;justify-content:center;margin-top:14px"><input id="e-cod" autocomplete="off" placeholder="Código de acceso" style="padding:10px 12px;border-radius:10px;border:0;min-width:0"><button style="padding:10px 16px;border-radius:10px;border:0;background:#F97316;color:#fff;font-weight:700">Entrar</button></form><p id="e-err" style="color:#FCA5A5"></p>');
+    $("#e-cod").focus();
+    $("#e-demo").onsubmit = async (e) => { e.preventDefault(); try { const d = await api("entrar", { body: { codigo: $("#e-cod").value } }); token = d.token; ses.set(token); arrancar(); } catch (er) { $("#e-err").textContent = er.message; } };
+    return;
+  }
   try { estado = await api("estado"); } catch (e) { return; }
   $("#b-nombre").textContent = estado.sitio.nombre;
   document.title = "Editar " + estado.sitio.nombre + " · OBRAWEB";
