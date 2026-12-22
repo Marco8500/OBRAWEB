@@ -34,7 +34,7 @@ window.DATOS = {
   // Opiniones REALES de clientes. Ej: { nombre: "Laura", negocio: "Flor & Atelier", texto: "..." }
   opiniones: [
     { nombre: "SERMAK", negocio: "Relojes personalizados", estrellas: 4.5, texto: "Trabajar con OBRAWEB ha sido una experiencia muy positiva. Nos ayudaron a desarrollar nuestra página web, incorporando herramientas interactivas y un chatbot para mejorar la experiencia de nuestros clientes. El resultado ha sido una web moderna, funcional y adaptada a nuestra marca." },
-    { nombre: "Distintivo", negocio: "Estudio creativo", texto: "Desde OBRAWEB nos ayudaron a dar forma a nuestra presencia online con una página web adaptada a nuestras necesidades. El proceso fue sencillo y el resultado nos permitió contar con una imagen digital más profesional y atractiva para nuestros clientes." },
+    { nombre: "Distintivo", negocio: "Estudio creativo", estrellas: 4, texto: "Desde OBRAWEB nos ayudaron a dar forma a nuestra presencia online con una página web adaptada a nuestras necesidades. El proceso fue sencillo y el resultado nos permitió contar con una imagen digital más profesional y atractiva para nuestros clientes." },
     { nombre: "Entra", negocio: "Plataforma educativa con IA", estrellas: 5, texto: "Estamos muy contentos con el trabajo realizado por OBRAWEB. Nos ayudaron a dar forma a nuestro proyecto y convertir una idea en una plataforma digital enfocada en ayudar a los estudiantes a mejorar sus notas y preparar sus exámenes de una forma más sencilla." }
   ]
 };
