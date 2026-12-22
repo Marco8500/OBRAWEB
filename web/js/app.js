@@ -50,7 +50,14 @@
       nb.textContent = o.nombre; ng.textContent = o.negocio || ""; quien.appendChild(nb); quien.appendChild(ng);
       c.appendChild(av); c.appendChild(quien);
       // estrellas solo si el cliente ha dado su nota (campo "estrellas" en datos.js)
-      if (o.estrellas) { var e = d.createElement("p"); e.className = "estrellas"; e.setAttribute("aria-label", o.estrellas + " de 5"); e.textContent = "★★★★★".slice(0, Math.round(o.estrellas)); f.appendChild(e); }
+      if (o.estrellas) {
+        var e = d.createElement("p"), fondo = d.createElement("span"), lleno = d.createElement("span"), num = d.createElement("b");
+        e.className = "estrellas"; e.setAttribute("aria-label", String(o.estrellas).replace(".", ",") + " de 5 estrellas");
+        fondo.className = "est-fondo"; fondo.setAttribute("aria-hidden", "true"); fondo.textContent = "★★★★★";
+        lleno.className = "est-lleno"; lleno.textContent = "★★★★★"; lleno.style.width = (o.estrellas / 5 * 100) + "%"; fondo.appendChild(lleno);
+        num.setAttribute("aria-hidden", "true"); num.textContent = String(o.estrellas).replace(".", ",");
+        e.appendChild(fondo); e.appendChild(num); f.appendChild(e);
+      }
       f.appendChild(q); f.appendChild(c); caja.appendChild(f);
     });
     $("#opiniones").hidden = false;
