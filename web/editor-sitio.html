@@ -267,7 +267,7 @@ const CSS_EDITOR = `
 [data-obw-hover]{outline:2px dashed #F97316!important;outline-offset:-2px!important;cursor:pointer!important}
 [data-obw-sel]{outline:3px solid #F97316!important;outline-offset:-3px!important}
 [contenteditable="true"]{outline:3px solid #2563EB!important;outline-offset:2px!important;cursor:text!important;min-height:1em}
-html [hidden]{display:block!important;opacity:.35!important;background-image:repeating-linear-gradient(45deg,transparent 0 8px,rgba(100,116,139,.12) 8px 16px)!important}
+html [hidden][data-oculto]{display:block!important;opacity:.35!important;background-image:repeating-linear-gradient(45deg,transparent 0 8px,rgba(100,116,139,.12) 8px 16px)!important}
 html{scroll-behavior:auto!important}
 [data-aos],.reveal,.revela,.wow{opacity:1!important;transform:none!important;filter:none!important}`;
 function preparar(){
@@ -495,7 +495,7 @@ async function accion(a){
     case "subir": { const p = n.previousElementSibling; if (p) { p.before(n); cambio(); elegir(n); } else aviso("Ya está arriba del todo dentro de su bloque. Elige el bloque de fuera para moverlo entero."); return; }
     case "bajar": { const s = n.nextElementSibling; if (s) { s.after(n); cambio(); elegir(n); } else aviso("Ya está abajo del todo dentro de su bloque. Elige el bloque de fuera para moverlo entero."); return; }
     case "duplicar": { const c = limpio(n); c.removeAttribute("id"); c.querySelectorAll("[id]").forEach((x) => x.removeAttribute("id")); n.after(c); cambio(); return elegir(c); }
-    case "ocultar": n.hidden = !n.hidden; cambio(); return pintarPanel();
+    case "ocultar": n.hidden = !n.hidden; if (n.hidden) n.setAttribute("data-oculto", ""); else n.removeAttribute("data-oculto"); cambio(); return pintarPanel();
     case "borrar": { if (!confirm(`¿Borrar ${nombre(n).toLowerCase()}? Podrás recuperarlo con «Deshacer».`)) return; const sig = n.nextElementSibling || n.previousElementSibling || n.parentElement; n.remove(); cambio(); const e = elegible(sig); return e ? elegir(e) : soltar(); }
     case "html": {
       const t = doc.createElement("template"); t.innerHTML = $("[data-html]", panel).value;
