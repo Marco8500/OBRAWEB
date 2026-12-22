@@ -3,6 +3,10 @@
   "name": "obraweb",
   "main": "worker.js",
   "compatibility_date": "2025-06-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "alias": { "@netlify/blobs": "./netlify-blobs-vacio.js" },
+  "vars": { "PANEL_EN_D1": "0" },
+  "d1_databases": [{ "binding": "DB", "database_name": "obraweb-panel", "database_id": "56eefe05-1e6d-4e73-ac68-9593be67fa82" }],
   "account_id": "2ed758a9e9733f749069530482d2765e",
   "workers_dev": true,
   "assets": {

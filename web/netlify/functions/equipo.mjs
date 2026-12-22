@@ -116,7 +116,7 @@ export async function manejar(req, { store, env = process.env }) {
   // --- entrar con código ---
   if (ruta[0] === "login" && metodo === "POST") {
     // Límite de intentos: 10 códigos mal en 15 min desde la misma conexión → bloqueo hasta que pasen los 15 min
-    const ip = req.headers.get("x-nf-client-connection-ip") || req.headers.get("x-forwarded-for")?.split(",")[0].trim() || "desconocida";
+    const ip = req.headers.get("cf-connecting-ip") || req.headers.get("x-nf-client-connection-ip") || req.headers.get("x-forwarded-for")?.split(",")[0].trim() || "desconocida";
     const claveIntentos = "intentos/" + createHmac("sha256", secret).update(ip).digest("hex").slice(0, 32);
     const intentos = await store.get(claveIntentos, { type: "json" }).catch(() => null);
     const vigente = intentos && Date.now() - intentos.desde < INTENTOS_VENTANA_MS ? intentos : null;

@@ -2,7 +2,12 @@
 
 La web (`web/`) se sirve desde el Worker **obraweb** de Cloudflare (cuenta infoentraia), con dominio obraweb.es y www.
 
-- `worker.js`: sirve los archivos y pasa a Netlify (`obratuweb.netlify.app`) lo que todavía vive allí: `/api/*` (panel del equipo y área de clientes, con datos en Netlify Blobs) y el formulario (`POST /`, Netlify Forms).
+- `worker.js`: sirve los archivos, el panel del equipo y el área de clientes (`/api/equipo/*`) y el formulario de presupuesto.
+- El panel usa el mismo código que antes (`web/netlify/functions/equipo.mjs`) con `almacen-d1.js`, que imita Netlify Blobs sobre la base de datos D1 **obraweb-panel** (tabla `kv`). Al empaquetar, `@netlify/blobs` se cambia por `netlify-blobs-vacio.js`.
+- `formulario.js`: cada solicitud del formulario se guarda como lead nuevo en el panel, asignado al administrador.
+- Secretos del Worker (no están en el repo): `EQUIPO_USUARIOS` (copiado de Netlify), `EQUIPO_SECRET` (nuevo). Falta `GROQ_API_KEY` para la IA de candidatos.
+- `migrar-blobs.py` copió los datos de Netlify a D1; `sincronizar-blobs.py` trae lo que se guarde en Netlify después (nuevo o más reciente).
+- Para empaquetar: `npx wrangler@3.114.0 deploy --dry-run --outdir build` (desde esta carpeta, con `npm install` hecho en `web/`). El paso 2 de la subida usa `build/worker.js`.
 - `_headers`: cabeceras de seguridad, sacadas de `web/netlify.toml`. Si cambias una CSP allí, cámbiala aquí también.
 
 ## Publicar un cambio

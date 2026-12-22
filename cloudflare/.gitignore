@@ -1,4 +1,6 @@
-dist/
-node_modules/
+.dev.vars
 .wrangler/
+build/
+dist/
 manifest.json
+node_modules/

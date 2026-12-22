@@ -23,7 +23,7 @@ Se puede abrir esta carpeta como bóveda de **Obsidian** para ver el gráfico, o
 - [[precio-pago-unico-sin-cuota]] — Contexto: último intento de venderle la web a [[invicto-barber-shop]].
 - [[prospectos-en-toda-espana]] — Las búsquedas de negocios sin web se hacen en toda España, no solo en València.
 - [[publicar-en-netlify]] — Las webs son HTML + CSS + JS sin compilación y se publican arrastrando a Netlify Drop (Deploys → Drag and d…
-- [[web-en-cloudflare]] — Desde el 22/12 obraweb.es se publica en un Worker de Cloudflare (Netlify dejó de publicar). Falta cambiar los DNS en IONOS; /api y el formulario aún pasan por Netlify.
+- [[web-en-cloudflare]] — Desde el 22/12 obraweb.es se publica en un Worker de Cloudflare (Netlify dejó de publicar). Panel y área de clientes en D1; el formulario guarda leads en el panel (antes se perdían). DNS cambiados en IONOS el 22/12.
 - [[seguridad-web-checklist]] — Repaso de seguridad (17/12): cabeceras con CSP por página, límite de intentos en el login (10 por IP, 30 en total), solo MP3 en admisión, librerías al día; qué queda asumido.
 - [[sin-precios-en-la-web]] — La web no lleva precios; el chatbot sí da dos desde el 19/11: web 450 € + IVA y web + chatbot 550 € + IVA.
 

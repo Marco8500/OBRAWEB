@@ -14,6 +14,6 @@ req=urllib.request.Request(f"https://api.cloudflare.com/client/v4/accounts/{A}/s
 print(json.load(urllib.request.urlopen(req))["success"])
 json.dump(man,open("manifest.json","w"))
 print(len(man),"archivos")
-extra=[{"key":"__manifest","value":json.dumps(man)},{"key":"__headers","value":open("_headers").read()},{"key":"__worker","value":open("worker.js").read()}]
+extra=[{"key":"__manifest","value":json.dumps(man)},{"key":"__headers","value":open("_headers").read()},{"key":"__worker","value":open("build/worker.js").read()}]
 req=urllib.request.Request(f"https://api.cloudflare.com/client/v4/accounts/{A}/storage/kv/namespaces/{NS}/bulk",data=json.dumps(extra).encode(),method="PUT",headers={"Authorization":"Bearer proxy-injected","content-type":"application/json"})
 print("extra",json.load(urllib.request.urlopen(req))["success"])
