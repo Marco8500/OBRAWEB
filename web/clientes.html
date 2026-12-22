@@ -43,6 +43,27 @@
     @keyframes sube{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
     .sube{animation:sube .6s ease both}.d1{animation-delay:.08s}.d2{animation-delay:.16s}.d3{animation-delay:.24s}
     @media (prefers-reduced-motion:reduce){.sube{animation:none}}
+    /* ---------- bienvenida al entrar ---------- */
+    #intro{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:24px;background:#05070A;overflow:hidden;cursor:pointer;transition:opacity .7s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+    #intro.fuera{opacity:0;transform:scale(1.06);pointer-events:none}
+    #intro::before{content:"";position:absolute;width:900px;height:900px;border-radius:50%;background:radial-gradient(circle,rgba(249,115,22,.22),transparent 60%);opacity:0;animation:i-halo 2.4s .2s ease-out forwards}
+    #intro .i-logo{position:relative;width:96px;height:96px;opacity:0;transform:scale(.6);filter:blur(10px);animation:i-logo 1s .1s cubic-bezier(.2,.7,.2,1) forwards}
+    #intro .i-logo img{width:100%;height:100%;border-radius:50%;box-shadow:0 0 60px -6px rgba(249,115,22,.7)}
+    #intro .i-aro{position:absolute;inset:-6px;border-radius:50%;border:2px solid rgba(249,115,22,.8);opacity:0;animation:i-aro 1.6s .5s ease-out forwards}
+    #intro .i-hola{position:relative;margin-top:34px;font-size:14px;font-weight:700;letter-spacing:.32em;text-transform:uppercase;color:rgba(255,255,255,.6)}
+    #intro .i-hola span{display:inline-block;opacity:0;filter:blur(8px);transform:translateY(8px);animation:i-letra .6s cubic-bezier(.2,.7,.2,1) forwards}
+    #intro .i-negocio{position:relative;margin-top:12px;font-size:clamp(30px,6vw,56px);font-weight:800;letter-spacing:-.04em;line-height:1.05;min-height:1.05em;opacity:0;transform:translateY(12px);animation:i-sube .8s 1.3s cubic-bezier(.2,.7,.2,1) forwards}
+    #intro .i-frase{position:relative;margin-top:22px;max-width:30ch;font-size:clamp(18px,2.6vw,24px);font-weight:600;line-height:1.4;color:rgba(255,255,255,.85)}
+    #intro .i-frase span{display:inline-block;opacity:0;filter:blur(6px);transform:translateY(10px);animation:i-letra .7s cubic-bezier(.2,.7,.2,1) forwards}
+    #intro .i-raya{position:relative;margin-top:30px;width:min(320px,70vw);height:2px;background:linear-gradient(90deg,transparent,#F97316,transparent);transform:scaleX(0);animation:i-raya 1.1s 3s cubic-bezier(.2,.7,.2,1) forwards}
+    #intro .i-saltar{position:absolute;bottom:24px;right:24px;font-size:13px;color:rgba(255,255,255,.4);background:none;border:0;cursor:pointer}
+    #intro .i-saltar:hover{color:#fff}
+    @keyframes i-halo{to{opacity:1}}
+    @keyframes i-logo{to{opacity:1;transform:none;filter:none}}
+    @keyframes i-aro{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(2.2)}}
+    @keyframes i-letra{to{opacity:1;filter:none;transform:none}}
+    @keyframes i-sube{to{opacity:1;transform:none}}
+    @keyframes i-raya{to{transform:scaleX(1)}}
   </style>
 </head>
 <body class="min-h-screen">
@@ -190,13 +211,38 @@
   }
   $("[data-wa-ayuda]").href = wa("Hola, soy cliente de OBRAWEB y necesito mi código del área de clientes.", WA);
 
+  // ---------- bienvenida al entrar (una vez por sesión; se salta con un toque) ----------
+  let intro = null;
+  function bienvenida(){
+    let visto = false; try { visto = sessionStorage.getItem("obw_intro") === "1"; } catch (x) {}
+    if (visto || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    try { sessionStorage.setItem("obw_intro", "1"); } catch (x) {}
+    intro = document.createElement("div"); intro.id = "intro"; intro.setAttribute("role", "dialog"); intro.setAttribute("aria-label", "Bienvenida");
+    const letras = (t, ini, paso) => [...t].map((ch, i) => `<span style="animation-delay:${(ini + i * paso).toFixed(2)}s">${ch === " " ? "&nbsp;" : ch}</span>`).join("");
+    const frase = "Estás un paso más cerca de llevar tu negocio al".split(" ");
+    let k = 0; const pal = (w, cls) => `<span class="${cls || ""}" style="animation-delay:${(1.9 + (k++) * .09).toFixed(2)}s">${w}</span>`;
+    intro.innerHTML =
+      `<div class="i-logo"><img src="/logo.svg" alt=""><i class="i-aro"></i></div>` +
+      `<p class="i-hola">${letras("Bienvenido", .7, .05)}</p>` +
+      `<p class="i-negocio oro" id="i-negocio"></p>` +
+      `<p class="i-frase">${frase.map(w => pal(w)).join(" ")} ${pal("siguiente", "oro")} ${pal("nivel.", "oro")}</p>` +
+      `<div class="i-raya"></div>` +
+      `<button type="button" class="i-saltar">Saltar</button>`;
+    document.body.appendChild(intro);
+    const cerrar = () => { if (!intro) return; const el = intro; intro = null; el.classList.add("fuera"); setTimeout(() => el.remove(), 900); document.removeEventListener("keydown", tecla); };
+    const tecla = (e) => { if (e.key === "Escape" || e.key === "Enter" || e.key === " ") cerrar(); };
+    intro.addEventListener("click", cerrar); document.addEventListener("keydown", tecla);
+    setTimeout(cerrar, 4800);
+  }
+  function nombreIntro(n){ const el = document.getElementById("i-negocio"); if (el) el.textContent = n; }
+
   // ---------- entrar / salir ----------
   $("#f-login").addEventListener("submit", async (e) => {
     e.preventDefault(); const err = $("#login-err"); err.hidden = true;
     try {
       const d = await api("login", { method: "POST", body: { codigo: $("#codigo").value } });
       if (!d.usuario || d.usuario.rol !== "cliente") { store.set("obw_token", d.token); location.replace("/equipo.html"); return; } // es del equipo
-      token = d.token; store.set("obw_cli", token); cargar();
+      token = d.token; store.set("obw_cli", token); bienvenida(); cargar();
     } catch (x) { err.textContent = x.message; err.hidden = false; }
   });
   function salir(){ token = null; store.del("obw_cli"); $("#v-app").hidden = true; $("#v-login").hidden = false; }
@@ -226,7 +272,7 @@
   // ---------- pintar ----------
   function pintar(d){
     const c = d.cliente;
-    $("#negocio").textContent = c.negocio; $("#plan").textContent = c.planNombre || "";
+    $("#negocio").textContent = c.negocio; $("#plan").textContent = c.planNombre || ""; nombreIntro(c.negocio);
     document.title = c.negocio + " · Área de clientes";
     $("#b-web").hidden = !c.web; if (c.web) { $("#b-web").href = c.web; $("#web-txt").textContent = c.web.replace(/^https:\/\//, "").replace(/\/$/, ""); }
     $("#b-wa").href = wa(`Hola, soy de ${c.negocio}. Quería pedir un cambio en mi web: `, WA);
@@ -279,7 +325,7 @@
     document.body.appendChild(av); av.querySelector("button").addEventListener("click", () => av.remove());
     history.replaceState(null, "", location.pathname);
   }
-  if (token) cargar();
+  if (token) { bienvenida(); cargar(); }
 })();
 </script>
 </body>
