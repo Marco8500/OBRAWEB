@@ -261,7 +261,7 @@ export async function manejar(req, { store, env = process.env }) {
         const nom = (id) => (todos.find((u) => u.id === id) || {}).nombre || id;
         const cierra = lead.presenta && lead.presenta !== lead.closer ? lead.presenta : lead.closer;
         const lineas = ["🎉 VENTA CERRADA", "Negocio: " + lead.negocio,
-          "Contacto: " + (lead.telefono || "—"), "Servicio: " + (lead.servicio || "—") + " (+ IVA)",
+          "Contacto: " + (lead.telefono || "—"), "Servicio: " + (lead.servicio || "—"),
           "Anticipo del 50 %: cobrado", "Cerrado por: " + nom(cierra) + " · Agendado por: " + nom(lead.closer)];
         if (lead.notas) lineas.push("Notas: " + lead.notas.slice(0, 600));
         lineas.push("👉 Fundador: llamar al cliente en 48 h para arrancar producción.");

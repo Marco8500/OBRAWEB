@@ -29,7 +29,7 @@ export const RECURSOS_BASE = [
   { id: "base-cambios", tipo: "guia", titulo: "Cómo pedir cambios en tu web", planes: ["web", "chatbot"],
     texto: "No tienes que tocar nada: escríbenos por WhatsApp con el botón de esta página.\n\nPara que sea rápido, dinos:\n• Qué quieres cambiar (texto, foto, horario, precio…).\n• Dónde está en la web (o mándanos una captura).\n• El texto o la foto nueva.\n\nLos primeros 30 días tras publicar la web, los pequeños ajustes están incluidos." },
   { id: "base-asistente", tipo: "guia", titulo: "Qué hace tu asistente virtual", planes: ["chatbot"],
-    texto: "Tu asistente contesta al momento, a cualquier hora, las preguntas de siempre: horarios, servicios, precios orientativos o cómo llegar, y lleva al cliente a llamarte, escribirte o pedir cita.\n\nSi cambia algo de tu negocio (horario, servicios, precios), avísanos por WhatsApp y actualizamos lo que responde.\n\nEl primer mes está incluido; después cuesta 15 € + IVA al mes, sin permanencia." },
+    texto: "Tu asistente contesta al momento, a cualquier hora, las preguntas de siempre: horarios, servicios, precios orientativos o cómo llegar, y lleva al cliente a llamarte, escribirte o pedir cita.\n\nSi cambia algo de tu negocio (horario, servicios, precios), avísanos por WhatsApp y actualizamos lo que responde.\n\nEl primer mes está incluido; después cuesta 18 € al mes (IVA incluido), sin permanencia." },
 ];
 
 const pub = (c) => ({ id: c.id, negocio: c.negocio, contacto: c.contacto, plan: c.plan, web: c.web, resenas: c.resenas, notas: c.notas, activo: c.activo !== false, creado: c.creado, ultimoAcceso: c.ultimoAcceso || null });

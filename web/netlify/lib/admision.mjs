@@ -21,7 +21,7 @@ export const RUBRICAS = {
       { id: "experiencia", texto: "Experiencia en atención al público o teleoperación", peso: 1, imp: false },
     ] },
   closer: { nombre: "Closer (presenta y cierra)",
-    descripcion: "Presenta la muestra de la web en una llamada de 15 minutos, conecta la web con el dinero del cliente, da el precio cerrado (450/550 € + IVA, sin descuentos), resuelve objeciones y cobra el anticipo en la misma llamada.",
+    descripcion: "Presenta la muestra de la web en una llamada de 15 minutos, conecta la web con el dinero del cliente, da el precio cerrado (540/660 € con IVA incluido, sin descuentos), resuelve objeciones y cobra el anticipo en la misma llamada.",
     criterios: [
       { id: "escucha", texto: "Escucha y hace preguntas antes de hablar", peso: 3, imp: true },
       { id: "pide", texto: "Pide el dinero sin miedo ni rodeos", peso: 3, imp: true },
@@ -107,7 +107,7 @@ const ESQUEMA = {
 };
 
 function instrucciones(r) {
-  return `Eres la persona responsable de selección de OBRAWEB, una empresa que vende páginas web (450 € y 550 € + IVA) a pequeños negocios locales en España.
+  return `Eres la persona responsable de selección de OBRAWEB, una empresa que vende páginas web (540 € y 660 €, IVA incluido) a pequeños negocios locales en España.
 Vas a evaluar a un candidato para el puesto: ${r.nombre}. ${r.descripcion}
 Recibirás la transcripción de una grabación (entrevista, roleplay o llamada). Evalúa SOLO con lo que se oye en la transcripción:
 - "cumple" es true únicamente si hay evidencia clara en la transcripción. Si no hay información suficiente, false y evidencia "Sin evidencia en la grabación".

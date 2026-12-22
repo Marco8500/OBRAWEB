@@ -5,15 +5,15 @@ origen: sesión principal de OBRAWEB
 ---
 # modelo web con mantenimiento
 
-**Oferta cerrada (19/11)**. Solo dos paquetes, precios fijos y siempre + IVA, sin presupuestos:
-- **Página web completa**: 450 € + IVA (544,50 €). Pago único, **sin cuota mensual**.
-- **Web completa + asistente virtual (chatbot)**: 550 € + IVA (665,50 €). Primer mes del asistente incluido; después **15 € + IVA al mes** (18,15 €), que cubre su funcionamiento. Sin permanencia: se quita cuando se quiera y la web sigue funcionando.
+**Oferta cerrada (19/11; precios con IVA incluido desde el 22/12)**. Solo dos paquetes, precios fijos y redondos con IVA incluido, sin presupuestos:
+- **Página web completa**: **540 €** IVA incluido. **Sin cuota mensual**.
+- **Web completa + asistente virtual (chatbot)**: **660 €** IVA incluido. Primer mes del asistente incluido; después **18 € al mes** IVA incluido, que cubre su funcionamiento. Sin permanencia: se quita cuando se quiera y la web sigue funcionando.
 
-**Pago**: 50 % al empezar y 50 % al terminar, por transferencia y con factura.
+**Pago**: en dos partes, 50 % al empezar y 50 % al entregar (270 + 270 € o 330 + 330 €), por transferencia y con factura.
 **Plazo**: 10-15 días laborables desde que tenemos la información del negocio.
 **Incluye**: web adaptada al móvil y preparada para Google, primer año de dominio, 30 días de soporte tras el lanzamiento. La web, el dominio, los contenidos y los contactos son del cliente.
 **Muestra gratis**: antes de pagar nada se prepara una muestra. La cita se pide por WhatsApp y la muestra se enseña en una llamada de 15 minutos. Nunca se envía por escrito.
-**IVA**: si preguntan si está incluido: "No, los precios son sin IVA. Con IVA: web 544,50 €; web + asistente 665,50 €."
+**IVA**: está incluido en los tres precios (Marco lo pidió el 22/12 para que queden redondos). Sin IVA salen unos 446 €, 545 € y 14,88 €/mes.
 **Chatbot**: no termina todas las respuestas con la misma pregunta; ofrece la muestra solo de vez en cuando y con frases distintas.
 **No hacemos** automatizaciones ni ningún otro servicio.
 **Contacto**: WhatsApp +34 641 409 181, respuesta en menos de 24 h.
