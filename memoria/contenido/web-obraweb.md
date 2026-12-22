@@ -11,3 +11,5 @@ origen: sesión "Sitio web: eliminar precios y agregar presupuesto/WhatsApp"
 - Datos editables en `datos.js` (WhatsApp, chatbot, legales, portfolio). Sección Opiniones oculta hasta tener reseñas reales.
 
 Relacionado: [[web-con-estilo-de-plantilla-ia]], [[sin-precios-en-la-web]], [[portfolio]], [[paleta-de-marca]], [[chatbot-con-make]], [[pendientes-obraweb]]
+
+**22/12**: Entra sale en "Trabajos" como proyecto propio (capturas `entra.jpg` y `entra-larga.jpg`, enlace a entra.entraia.workers.dev). La sección de opiniones ya se ve, con las de SERMAK y Distintivo (en `web/datos.js`). La opinión de "Entra AI" no se puso: Entra es nuestro y presentarla como cliente sería una reseña falsa. SERMAK aún no tiene tarjeta en "Trabajos": su proyecto de Netlify (sermak-s2wo) no tiene nada publicado, falta saber la dirección de su web.
