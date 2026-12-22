@@ -30,6 +30,11 @@ Marco quiere que el cliente pueda editar **absolutamente todo** su web sin pedí
 - Tickets y sesiones del editor se firman con `EQUIPO_SECRET + ":sitios"`: nunca valen como sesión del panel, y la del panel no vale en el editor.
 - Rutas con `..` se rechazan.
 
+## Prueba mientras obraweb.es no está en Cloudflare
+- Worker `editor-obraweb` (https://editor-obraweb.entraia.workers.dev) con `SITIO_FIJO=obraweb-demo`: sirve solo esa web, una copia de la de OBRAWEB.
+- En obraweb.entraia.workers.dev/clientes, el cliente «Cliente de prueba» (código en el panel, se puede borrar) tiene enlazada esa web, y «Editar mi web» le abre ese Worker (`SITIO_PRUEBA`/`SITIO_PRUEBA_URL`).
+- Los dos Workers comparten el secreto `SITIOS_SECRET` para los tickets. El de prueba tiene además `DEMO_CODIGO`, para entrar con código directamente en /__editor.
+
 ## Pendiente
 - Probado entero en local (wrangler dev + Playwright, 1440 y 390 px). En producción no se puede probar hasta que Cloudflare active la zona obraweb.es (estaba "pending" el 22/12).
 - Dominio propio del cliente (p. ej. barberia.com) → hará falta Cloudflare for SaaS o añadir su zona.

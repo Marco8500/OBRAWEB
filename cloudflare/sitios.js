@@ -130,7 +130,7 @@ export async function servirSitio(req, env, slug) {
 }
 
 async function apiSitio(req, env, sitio, url) {
-  const db = env.DB, slug = sitio.slug, secret = env.EQUIPO_SECRET && env.EQUIPO_SECRET + ":sitios", m = req.method;
+  const db = env.DB, slug = sitio.slug, secret = (env.SITIOS_SECRET || (env.EQUIPO_SECRET && env.EQUIPO_SECRET + ":sitios")), m = req.method;
   const accion = url.pathname.slice("/__api/".length);
   if (!secret) return json({ error: "No configurado" }, 503);
 
@@ -205,7 +205,7 @@ export async function apiAdminSitios(req, env) {
   const db = env.DB; await preparar(db);
   // La sesión del panel se firma con EQUIPO_SECRET; tickets y sesiones del editor, con una
   // clave derivada, para que nunca valgan como sesión del panel.
-  const secret = env.EQUIPO_SECRET && env.EQUIPO_SECRET + ":sitios", url = new URL(req.url), m = req.method;
+  const secret = (env.SITIOS_SECRET || (env.EQUIPO_SECRET && env.EQUIPO_SECRET + ":sitios")), url = new URL(req.url), m = req.method;
   if (!secret) return json({ error: "No configurado" }, 503);
   const ruta = url.pathname.replace(/^\/api\/sitios\/?/, "").split("/").filter(Boolean);
   const ses = verificar(bearer(req), env.EQUIPO_SECRET);
@@ -213,6 +213,8 @@ export async function apiAdminSitios(req, env) {
   const subdominio = (s) => {
     const host = url.hostname;
     if (host.endsWith("localhost") || host === "127.0.0.1") return `http://${s}.localhost${url.port ? ":" + url.port : ""}`;
+    // Mientras obraweb.es no está en Cloudflare: la web de prueba vive en su propio Worker
+    if (host.endsWith(".workers.dev") && env.SITIO_PRUEBA_URL && s === env.SITIO_PRUEBA) return env.SITIO_PRUEBA_URL;
     return `https://${s}.obraweb.es`;
   };
   const ticket = (s, u) => subdominio(s) + "/__editor#t=" + encodeURIComponent(firmar({ t: "ticket", s, u, exp: Date.now() + 120e3 }, secret));
