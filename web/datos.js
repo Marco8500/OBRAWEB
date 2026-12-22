@@ -18,14 +18,16 @@ window.DATOS = {
     "Flor & Atelier": "/img/trabajos/flor-atelier-larga.jpg",
     "Distintivo": "/img/trabajos/distintivo-larga.jpg",
     "Empresa de reformas": "/img/trabajos/reformas-larga.jpg",
-    "INVICTO Barber Shop": "/img/trabajos/invicto-larga.jpg"
+    "INVICTO Barber Shop": "/img/trabajos/invicto-larga.jpg",
+    "Entra": "/img/trabajos/entra-larga.jpg"
   },
   // Enlaces a las webs del portfolio (vacío = no se muestra el botón "Ver la web")
   portfolio: {
     "Flor & Atelier": "https://floristeriademo.netlify.app/",
     "Distintivo": "https://somosdistintivo.netlify.app/",
     "Empresa de reformas": "https://reformademo.netlify.app/",
-    "INVICTO Barber Shop": "https://ehebhchgqbghcbh.netlify.app/"
+    "INVICTO Barber Shop": "https://ehebhchgqbghcbh.netlify.app/",
+    "Entra": "https://entra.entraia.workers.dev/"
   },
   // Opiniones REALES de clientes. Ej: { nombre: "Laura", negocio: "Flor & Atelier", texto: "..." }
   opiniones: []
