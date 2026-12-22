@@ -41,3 +41,12 @@ Marco quiere que el cliente pueda editar **absolutamente todo** su web sin pedí
 - Formularios de las webs de clientes: los de Netlify Forms no funcionan aquí; habría que mandarlos a `formulario.js`.
 
 Relacionado: [[web-en-cloudflare]] [[modelo-web-con-mantenimiento]]
+
+## Editor estilo GemPages (dic 2026)
+
+Marco pidió que fuera "como GemPages, muy sencillo". Así está ahora `web/editor-sitio.html`:
+- **Opciones según el tipo** de lo que se pincha (título, texto, botón, imagen, icono, vídeo, mapa, lista, separador, espacio, campo, pregunta, sección/bloque), con pestañas Contenido / Estilo / Avanzado. El botón tiene "Al pulsarlo": WhatsApp (número + mensaje), llamar, email, ir a una sección, otra página u otra web.
+- **Barra encima** de lo elegido: arrastrar, elegir el contenedor, subir, bajar, duplicar y borrar.
+- **Arrastrar y soltar** dentro de la web (con línea azul que marca dónde cae) y desde el panel **+ Añadir** (18 bloques: básicos, multimedia y secciones). Los textos de ejemplo van como `[...]`, sin datos inventados.
+- Lección técnica: en la página del sitio hay que cancelar `dragstart` (si no, el arrastre nativo de fotos/enlaces cuelga el editor) y capturar el puntero (`setPointerCapture`) en los bloques de la biblioteca para que el arrastre siga al pasar por encima del iframe.
+- Pruebas en local: `t-gem.js` (tipos, barra, subir/deshacer, añadir por clic y arrastrando, guardar sin restos, móvil 390 px sin desbordes).

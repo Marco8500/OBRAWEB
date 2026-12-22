@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--marino:#0B192C;--marino-2:#13263f;--naranja:#F97316;--naranja-2:#EA580C;--gris:#64748B;--linea:#E2E8F0;--fondo:#F1F5F9;--azul:#2563EB;--rojo:#DC2626;--verde:#16A34A}
+:root{--marino:#0B192C;--naranja:#F97316;--naranja-2:#EA580C;--gris:#64748B;--linea:#E2E8F0;--fondo:#F1F5F9;--azul:#2563EB;--rojo:#DC2626}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%}
 body{font-family:"Plus Jakarta Sans",system-ui,sans-serif;color:var(--marino);background:var(--fondo);font-size:14px;-webkit-tap-highlight-color:transparent;overflow:hidden}
@@ -19,11 +19,11 @@ button{cursor:pointer}
 .ico{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 
 /* ---- barra ---- */
-.barra{height:56px;background:var(--marino);color:#fff;display:flex;align-items:center;gap:8px;padding:0 12px;position:relative;z-index:5}
+.barra{height:56px;background:var(--marino);color:#fff;display:flex;align-items:center;gap:8px;padding:0 12px;position:relative;z-index:30}
 .marca{display:flex;align-items:center;gap:10px;min-width:0;margin-right:auto}
 .marca b{width:32px;height:32px;border-radius:50%;background:#fff;color:var(--marino);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;flex:none}
 .marca b i{color:var(--naranja);font-style:normal}
-.marca span{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:220px}
+.marca span{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:220px;display:block}
 .marca small{display:block;font-weight:500;color:#94A3B8;font-size:12px}
 .bb{height:36px;min-width:36px;padding:0 10px;border-radius:10px;border:1px solid rgba(255,255,255,.14);background:transparent;color:#fff;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}
 .bb:hover{background:rgba(255,255,255,.08)}
@@ -31,41 +31,80 @@ button{cursor:pointer}
 .bb.on{background:#fff;color:var(--marino)}
 .bb.pri{background:var(--naranja);border-color:var(--naranja);font-weight:700}
 .bb.pri:hover{background:var(--naranja-2)}
+.bb.anadir{background:#fff;color:var(--marino);font-weight:700;border-color:#fff}
+.bb.anadir.on{background:var(--naranja);color:#fff;border-color:var(--naranja)}
 .grupo{display:flex;gap:4px}
 select.bb{appearance:none;padding-right:28px;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.5'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 9px center;max-width:170px}
 select.bb option{color:var(--marino)}
 .estado{font-size:12px;color:#94A3B8;white-space:nowrap}
 .estado.sucio{color:#FDBA74}
-.menu-mas{position:absolute;right:12px;top:52px;background:#fff;color:var(--marino);border-radius:14px;box-shadow:0 20px 50px -10px rgba(11,25,44,.35);padding:6px;min-width:230px;z-index:20}
+.menu-mas{position:absolute;right:12px;top:52px;background:#fff;color:var(--marino);border-radius:14px;box-shadow:0 20px 50px -10px rgba(11,25,44,.35);padding:6px;min-width:230px;z-index:40}
 .menu-mas button{display:flex;width:100%;align-items:center;gap:10px;padding:10px 12px;border:0;background:none;border-radius:10px;text-align:left}
 .menu-mas button:hover{background:var(--fondo)}
 .menu-mas hr{border:0;border-top:1px solid var(--linea);margin:4px 0}
 
-/* ---- zona de trabajo ---- */
+/* ---- zona ---- */
 .zona{position:absolute;inset:56px 0 0 0;display:flex}
 .lienzo{flex:1;display:flex;flex-direction:column;align-items:center;overflow:hidden;min-width:0}
-.ayuda{font-size:12.5px;color:var(--gris);padding:8px 12px;text-align:center}
+.ayuda{font-size:12.5px;color:var(--gris);padding:8px 12px;text-align:center;margin:0}
 .marco{flex:1;width:100%;display:flex;justify-content:center;padding:0 12px 12px;min-height:0}
-.marco iframe{border:0;background:#fff;width:100%;height:100%;border-radius:12px;box-shadow:0 10px 30px -12px rgba(11,25,44,.25);transition:width .25s}
-.marco.movil iframe{width:390px;max-width:100%}
+.caja-lienzo{position:relative;width:100%;height:100%;transition:width .25s}
+.marco.movil .caja-lienzo{width:390px;max-width:100%}
+.caja-lienzo iframe{border:0;background:#fff;width:100%;height:100%;border-radius:12px;box-shadow:0 10px 30px -12px rgba(11,25,44,.25);display:block}
+#sobre{position:absolute;inset:0;pointer-events:none;overflow:hidden;border-radius:12px}
+.etq{position:absolute;background:var(--naranja);color:#fff;font-size:11px;font-weight:700;padding:2px 7px;border-radius:6px 6px 0 0;white-space:nowrap;transform:translateY(-100%)}
+.etq.hover{background:rgba(249,115,22,.85)}
+.herr{position:absolute;display:flex;align-items:center;background:var(--marino);color:#fff;border-radius:10px;box-shadow:0 8px 24px -6px rgba(11,25,44,.5);pointer-events:auto;padding:3px;gap:2px;z-index:3}
+.herr .tipo{font-size:11.5px;font-weight:700;padding:0 8px 0 6px;color:#FDBA74;white-space:nowrap}
+.herr button{width:30px;height:30px;border:0;border-radius:8px;background:transparent;color:#fff;display:grid;place-items:center}
+.herr button:hover{background:rgba(255,255,255,.12)}
+.herr button.borrar:hover{background:var(--rojo)}
+.herr .asa-arr{cursor:grab;touch-action:none}
+.herr .asa-arr:active{cursor:grabbing}
+.herr .ico{width:16px;height:16px}
+.raya{position:absolute;background:var(--azul);border-radius:3px;box-shadow:0 0 0 2px rgba(37,99,235,.25)}
+.raya::before,.raya::after{content:"";position:absolute;width:9px;height:9px;border-radius:50%;background:var(--azul);top:50%;transform:translate(-50%,-50%)}
+.raya::before{left:0}.raya::after{left:100%}
+.raya.v::before,.raya.v::after{left:50%;top:0}.raya.v::after{top:100%}
+.dentro{position:absolute;border:2px dashed var(--azul);background:rgba(37,99,235,.08);border-radius:8px}
+.fantasma{position:fixed;z-index:80;pointer-events:none;background:var(--marino);color:#fff;font-weight:700;font-size:12.5px;padding:7px 12px;border-radius:10px;box-shadow:0 10px 30px -8px rgba(0,0,0,.45);transform:translate(12px,12px);white-space:nowrap}
+
+/* ---- añadir ---- */
+.libreria{width:290px;flex:none;background:#fff;border-right:1px solid var(--linea);overflow-y:auto;padding:16px 14px 40px}
+.libreria h2{font-size:16px;margin:0 0 2px}
+.libreria>p{color:var(--gris);font-size:12.5px;margin:0 0 14px;line-height:1.5}
+.libreria h3{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--gris);margin:16px 0 8px}
+.bloques{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.bloque{border:1px solid var(--linea);background:#fff;border-radius:12px;padding:12px 6px 10px;display:flex;flex-direction:column;align-items:center;gap:7px;font-size:12.5px;font-weight:600;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+.bloque:hover{border-color:var(--naranja);background:#FFF7ED}
+.bloque .ico{width:24px;height:24px;color:var(--naranja)}
 
 /* ---- panel ---- */
-.panel{width:340px;flex:none;background:#fff;border-left:1px solid var(--linea);overflow-y:auto;padding:16px 16px 40px}
-.panel h2{font-size:16px;margin:0 0 2px}
-.panel .tipo{color:var(--gris);font-size:12.5px;margin:0 0 12px}
+.panel{width:330px;flex:none;background:#fff;border-left:1px solid var(--linea);overflow-y:auto;padding:16px 16px 40px}
+.cab{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.cab .ic{width:36px;height:36px;border-radius:10px;background:#FFF7ED;color:var(--naranja);display:grid;place-items:center;flex:none}
+.cab h2{font-size:16px;margin:0}
+.cab p{color:var(--gris);font-size:12px;margin:2px 0 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:220px}
+.pestanas{display:flex;background:var(--fondo);border-radius:10px;padding:3px;margin-bottom:12px}
+.pestanas button{flex:1;border:0;background:none;border-radius:8px;padding:7px 0;font-weight:600;color:var(--gris)}
+.pestanas button.on{background:#fff;color:var(--marino);box-shadow:0 1px 3px rgba(11,25,44,.12)}
 .vacio{color:var(--gris);text-align:center;padding:40px 10px;line-height:1.6}
 .vacio svg{width:40px;height:40px;color:var(--naranja);display:block;margin:0 auto 10px}
-.migas{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:12px}
+.migas{display:flex;flex-wrap:wrap;gap:4px;margin:-4px 0 12px}
 .migas button{border:1px solid var(--linea);background:var(--fondo);border-radius:999px;padding:3px 9px;font-size:11.5px;color:var(--gris)}
 .migas button:hover{border-color:var(--naranja);color:var(--marino)}
 .sec{border-top:1px solid var(--linea);padding-top:12px;margin-top:12px}
+.sec:first-child{border-top:0;padding-top:0;margin-top:0}
 .sec>h3{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--gris);margin:0 0 10px}
 .fila{display:flex;align-items:center;gap:8px;margin-bottom:9px}
-.fila>label:first-child{flex:0 0 96px;color:var(--gris);font-size:12.5px}
+.fila>label:first-child{flex:0 0 92px;color:var(--gris);font-size:12.5px}
+.col{margin-bottom:10px}
+.col>label{display:block;color:var(--gris);font-size:12.5px;margin-bottom:5px}
 .campo{width:100%;border:1px solid var(--linea);border-radius:10px;padding:8px 10px;background:#fff;min-width:0}
 .campo:focus{outline:none;border-color:var(--naranja);box-shadow:0 0 0 3px rgba(249,115,22,.18)}
-textarea.campo{resize:vertical;min-height:80px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;line-height:1.5}
-.btn{border:1px solid var(--linea);background:#fff;border-radius:10px;padding:8px 12px;display:inline-flex;align-items:center;justify-content:center;gap:6px;font-weight:600;font-size:13px}
+textarea.campo{resize:vertical;min-height:70px;line-height:1.5}
+textarea.cod{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;min-height:120px}
+.btn{border:1px solid var(--linea);background:#fff;border-radius:10px;padding:8px 12px;display:inline-flex;align-items:center;justify-content:center;gap:6px;font-weight:600;font-size:13px;text-decoration:none;color:var(--marino)}
 .btn:hover{border-color:var(--naranja)}
 .btn.pri{background:var(--naranja);border-color:var(--naranja);color:#fff}
 .btn.pri:hover{background:var(--naranja-2)}
@@ -77,20 +116,33 @@ textarea.campo{resize:vertical;min-height:80px;font-family:ui-monospace,SFMono-R
 .color{display:flex;gap:6px;align-items:center;width:100%}
 .color input[type=color]{width:38px;height:34px;border:1px solid var(--linea);border-radius:8px;padding:2px;background:#fff;flex:none}
 .color .campo{font-family:ui-monospace,monospace;font-size:12.5px}
-.mini{border:0;background:none;color:var(--gris);font-size:12px;padding:4px;white-space:nowrap}
+.mini{border:0;background:none;color:var(--gris);font-size:15px;padding:4px;white-space:nowrap}
 .mini:hover{color:var(--rojo)}
 .foto{width:100%;max-height:160px;object-fit:contain;background:var(--fondo);border-radius:10px;border:1px solid var(--linea);margin-bottom:8px}
 .nota{font-size:12px;color:var(--gris);line-height:1.5;margin:6px 0 0}
-.formato{display:flex;gap:4px;flex-wrap:wrap;background:#EFF6FF;border:1px solid #BFDBFE;border-radius:12px;padding:8px;margin-bottom:12px}
+.formato{display:flex;gap:4px;flex-wrap:wrap;background:#EFF6FF;border:1px solid #BFDBFE;border-radius:12px;padding:8px;margin-bottom:10px}
 .formato p{width:100%;margin:0 0 6px;font-size:12.5px;color:var(--azul);font-weight:600}
 .formato button{border:1px solid #BFDBFE;background:#fff;border-radius:8px;min-width:34px;height:32px;padding:0 8px}
 .segm{display:flex;border:1px solid var(--linea);border-radius:10px;overflow:hidden;width:100%}
-.segm button{flex:1;border:0;background:#fff;padding:7px 0}
+.segm button{flex:1;border:0;background:#fff;padding:7px 0;font-size:12.5px}
 .segm button+button{border-left:1px solid var(--linea)}
 .segm button.on{background:var(--marino);color:#fff}
-.num{display:flex;align-items:center;gap:4px;width:100%}
-.num .campo{text-align:center}
-.num button{width:32px;height:34px;border:1px solid var(--linea);border-radius:8px;background:#fff;flex:none}
+.rango{display:flex;align-items:center;gap:8px;width:100%}
+.rango input[type=range]{flex:1;accent-color:var(--naranja);min-width:0}
+.rango output{min-width:44px;text-align:right;font-variant-numeric:tabular-nums;font-size:12.5px;color:var(--gris)}
+.items{display:flex;flex-direction:column;gap:6px;margin-bottom:8px}
+.items .it{display:flex;gap:4px}
+.items .it button{width:32px;flex:none;border:1px solid var(--linea);background:#fff;border-radius:8px}
+.iconos{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.iconos button{aspect-ratio:1;border:1px solid var(--linea);background:#fff;border-radius:8px;display:grid;place-items:center;color:var(--marino)}
+.iconos button:hover{border-color:var(--naranja);color:var(--naranja)}
+.iconos .ico{width:20px;height:20px}
+.interruptor{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px;font-size:13px}
+.interruptor input{width:38px;height:22px;appearance:none;background:var(--linea);border-radius:99px;position:relative;cursor:pointer;flex:none;transition:background .2s}
+.interruptor input::after{content:"";position:absolute;width:18px;height:18px;border-radius:50%;background:#fff;top:2px;left:2px;transition:left .2s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.interruptor input:checked{background:var(--naranja)}
+.interruptor input:checked::after{left:18px}
+details summary{cursor:pointer;color:var(--gris);font-size:12.5px}
 
 /* ---- ventanas ---- */
 .velo{position:fixed;inset:0;background:rgba(11,25,44,.45);display:grid;place-items:center;z-index:50;padding:16px}
@@ -98,9 +150,9 @@ textarea.campo{resize:vertical;min-height:80px;font-family:ui-monospace,SFMono-R
 .ventana header{display:flex;align-items:center;gap:10px;padding:16px 18px;border-bottom:1px solid var(--linea)}
 .ventana header h2{margin:0;font-size:17px;flex:1}
 .ventana .cuerpo{padding:16px 18px;overflow-y:auto}
-.ventana footer{padding:12px 18px;border-top:1px solid var(--linea);display:flex;justify-content:flex-end;gap:8px}
+.ventana footer{padding:12px 18px;border-top:1px solid var(--linea);display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}
 .lista{display:flex;flex-direction:column;gap:6px}
-.item{display:flex;align-items:center;gap:10px;border:1px solid var(--linea);border-radius:12px;padding:9px 12px}
+.item{display:flex;align-items:center;gap:10px;border:1px solid var(--linea);border-radius:12px;padding:9px 12px;flex-wrap:wrap}
 .item .t{flex:1;min-width:0}
 .item .t b{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .item .t small{color:var(--gris)}
@@ -121,20 +173,21 @@ textarea.campo{resize:vertical;min-height:80px;font-family:ui-monospace,SFMono-R
 
 /* ---- móvil ---- */
 .solo-movil{display:none}
-@media (max-width:860px){
+.asa{display:none}
+@media (max-width:900px){
   .solo-escritorio{display:none!important}
   .solo-movil{display:inline-flex}
-  .marca span{max-width:120px}
+  .marca span{max-width:110px}
   .marca small{display:none}
-  .zona{flex-direction:column}
   .marco{padding:0 6px 6px}
-  .marco iframe{border-radius:8px}
-  .panel{position:fixed;left:0;right:0;bottom:0;width:auto;max-height:58vh;border-left:0;border-top:1px solid var(--linea);border-radius:18px 18px 0 0;box-shadow:0 -14px 40px -12px rgba(11,25,44,.35);z-index:10;padding-top:8px;transform:translateY(calc(100% - 52px));transition:transform .25s}
-  .panel.abierto{transform:none}
-  .panel .asa{display:block;width:44px;height:5px;border-radius:9px;background:var(--linea);margin:4px auto 10px}
+  .caja-lienzo iframe,#sobre{border-radius:8px}
   .ayuda{display:none}
+  .panel,.libreria{position:fixed;left:0;right:0;bottom:0;width:auto;max-height:60vh;border:0;border-top:1px solid var(--linea);border-radius:18px 18px 0 0;box-shadow:0 -14px 40px -12px rgba(11,25,44,.35);z-index:20;padding-top:8px}
+  .panel{transform:translateY(calc(100% - 46px));transition:transform .25s}
+  .panel.abierto{transform:none}
+  .asa{display:block;width:44px;height:5px;border-radius:9px;background:var(--linea);margin:4px auto 10px;border:0;padding:0}
+  .bloques{grid-template-columns:repeat(3,1fr)}
 }
-.panel .asa{display:none}
 </style>
 </head>
 <body>
@@ -145,13 +198,39 @@ textarea.campo{resize:vertical;min-height:80px;font-family:ui-monospace,SFMono-R
   <symbol id="i-pc" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></symbol>
   <symbol id="i-movil" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></symbol>
   <symbol id="i-mas" viewBox="0 0 24 24"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
   <symbol id="i-guardar" viewBox="0 0 24 24"><path d="M5 21h14a2 2 0 0 0 2-2V8l-5-5H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2Z"/><path d="M17 21v-8H7v8M7 3v5h8"/></symbol>
   <symbol id="i-puntero" viewBox="0 0 24 24"><path d="m3 3 7.07 16.97 2.51-7.39 7.39-2.51L3 3z"/><path d="m13 13 6 6"/></symbol>
   <symbol id="i-cerrar" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
-  <symbol id="i-ojo" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-arrastrar" viewBox="0 0 24 24"><circle cx="9" cy="5" r="1"/><circle cx="9" cy="12" r="1"/><circle cx="9" cy="19" r="1"/><circle cx="15" cy="5" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="15" cy="19" r="1"/></symbol>
+  <symbol id="i-arriba" viewBox="0 0 24 24"><path d="m18 15-6-6-6 6"/></symbol>
+  <symbol id="i-abajo" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-duplicar" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+  <symbol id="i-papelera" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></symbol>
+  <symbol id="i-padre" viewBox="0 0 24 24"><path d="M14 9 9 4 4 9"/><path d="M20 20h-7a4 4 0 0 1-4-4V4"/></symbol>
+  <symbol id="i-titulo" viewBox="0 0 24 24"><path d="M6 4v16M18 4v16M6 12h12"/></symbol>
+  <symbol id="i-texto" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></symbol>
+  <symbol id="i-boton" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="10" rx="5"/><path d="M8 12h8"/></symbol>
+  <symbol id="i-imagen" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></symbol>
+  <symbol id="i-estrella" viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></symbol>
+  <symbol id="i-video" viewBox="0 0 24 24"><rect x="2" y="5" width="15" height="14" rx="2"/><path d="m17 10 5-3v10l-5-3"/></symbol>
+  <symbol id="i-mapa" viewBox="0 0 24 24"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+  <symbol id="i-lista" viewBox="0 0 24 24"><path d="M9 6h12M9 12h12M9 18h12"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></symbol>
+  <symbol id="i-linea" viewBox="0 0 24 24"><path d="M3 12h18"/></symbol>
+  <symbol id="i-espacio" viewBox="0 0 24 24"><path d="M12 3v18M8 7l4-4 4 4M8 17l4 4 4-4"/></symbol>
+  <symbol id="i-seccion" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h10M7 13h6"/></symbol>
+  <symbol id="i-columnas" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16"/></symbol>
+  <symbol id="i-tarjetas" viewBox="0 0 24 24"><rect x="2" y="5" width="6" height="14" rx="1.5"/><rect x="9" y="5" width="6" height="14" rx="1.5"/><rect x="16" y="5" width="6" height="14" rx="1.5"/></symbol>
+  <symbol id="i-galeria" viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></symbol>
+  <symbol id="i-pregunta" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></symbol>
+  <symbol id="i-cita" viewBox="0 0 24 24"><path d="M3 21c3 0 7-1 7-8V5H3v7h4c0 4-2 6-4 6zM14 21c3 0 7-1 7-8V5h-7v7h4c0 4-2 6-4 6z"/></symbol>
+  <symbol id="i-reloj" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24"><path d="M3 21l1.7-5A9 9 0 1 1 8 19.3z"/><path d="M9 10c0 3 2 5 5 5l1.5-1.5-2-1-1 1c-1-.5-2-1.5-2.5-2.5l1-1-1-2z"/></symbol>
+  <symbol id="i-campo" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="10" rx="2"/><path d="M7 12h.01"/></symbol>
+  <symbol id="i-codigo" viewBox="0 0 24 24"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></symbol>
+  <symbol id="i-bloque" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2" stroke-dasharray="3 3"/></symbol>
 </svg>
 
-<!-- entrar -->
 <div class="entrar" id="v-entrar">
   <div class="caja">
     <div class="girar" id="e-girar"></div>
@@ -160,9 +239,9 @@ textarea.campo{resize:vertical;min-height:80px;font-family:ui-monospace,SFMono-R
   </div>
 </div>
 
-<!-- barra -->
 <header class="barra" id="v-barra" hidden>
   <div class="marca"><b>O<i>W</i></b><div><span id="b-nombre">Mi web</span><small>Editar mi web</small></div></div>
+  <button class="bb anadir" id="b-anadir" title="Añadir elementos" aria-pressed="false"><svg class="ico"><use href="#i-plus"/></svg><span class="solo-escritorio">Añadir</span></button>
   <select class="bb solo-escritorio" id="b-pagina" aria-label="Página"></select>
   <div class="grupo">
     <button class="bb" id="b-deshacer" title="Deshacer (Ctrl+Z)" aria-label="Deshacer" disabled><svg class="ico"><use href="#i-deshacer"/></svg></button>
@@ -172,7 +251,7 @@ textarea.campo{resize:vertical;min-height:80px;font-family:ui-monospace,SFMono-R
     <button class="bb on" id="b-pc" title="Ver como en ordenador" aria-label="Ordenador"><svg class="ico"><use href="#i-pc"/></svg></button>
     <button class="bb" id="b-movil" title="Ver como en el móvil" aria-label="Móvil"><svg class="ico"><use href="#i-movil"/></svg></button>
   </div>
-  <span class="estado solo-escritorio" id="b-estado">Sin cambios</span>
+  <span class="estado solo-escritorio" id="b-estado">Todo guardado</span>
   <button class="bb pri" id="b-guardar" title="Guardar y publicar (Ctrl+S)"><svg class="ico"><use href="#i-guardar"/></svg><span class="solo-escritorio">Guardar</span></button>
   <button class="bb" id="b-mas" aria-label="Más opciones" aria-expanded="false"><svg class="ico"><use href="#i-mas"/></svg></button>
   <div class="menu-mas" id="menu-mas" hidden>
@@ -190,24 +269,27 @@ textarea.campo{resize:vertical;min-height:80px;font-family:ui-monospace,SFMono-R
 </header>
 
 <div class="zona" id="v-zona" hidden>
+  <aside class="libreria" id="libreria" hidden aria-label="Añadir elementos"><button class="asa" data-cerrar-lib aria-label="Cerrar"></button><div id="libreria-in"></div></aside>
   <div class="lienzo">
-    <p class="ayuda">Pincha en cualquier cosa para elegirla · doble clic en un texto para escribir · los cambios se publican al pulsar <b>Guardar</b></p>
-    <div class="marco" id="marco"><iframe id="lienzo" title="Tu web" sandbox="allow-same-origin"></iframe></div>
+    <p class="ayuda">Pincha en cualquier cosa para editarla · arrástrala para moverla · doble clic en un texto para escribir</p>
+    <div class="marco" id="marco"><div class="caja-lienzo"><iframe id="lienzo" title="Tu web" sandbox="allow-same-origin"></iframe><div id="sobre"></div></div></div>
   </div>
-  <aside class="panel" id="panel" aria-label="Opciones"><span class="asa"></span><div id="panel-in"></div></aside>
+  <aside class="panel" id="panel" aria-label="Opciones"><button class="asa" id="asa-panel" aria-label="Abrir o cerrar opciones"></button><div id="panel-in"></div></aside>
 </div>
 
 <div id="capa"></div>
-
 <script>
 (() => {
 "use strict";
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const ses = { get(){ try { return sessionStorage.getItem("obw_sitio"); } catch { return null; } }, set(v){ try { sessionStorage.setItem("obw_sitio", v); } catch {} }, del(){ try { sessionStorage.removeItem("obw_sitio"); } catch {} } };
-let token = ses.get(), estado = null, ruta = "index.html", doc = null, sel = null, escribiendo = null;
+let token = ses.get(), estado = null, ruta = "index.html", doc = null, sel = null, escribiendo = null, hover = null, pestana = "contenido";
 let pasado = [], futuro = [], ultimo = "", sucio = false, guardando = false;
-const iframe = $("#lienzo"), panel = $("#panel-in");
+const iframe = $("#lienzo"), panel = $("#panel-in"), sobre = $("#sobre");
+const win = () => iframe.contentWindow;
+const hex = (c) => { const m = /rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?/.exec(c || ""); if (!m || (m[4] !== undefined && +m[4] === 0)) return ""; return "#" + [m[1], m[2], m[3]].map((x) => (+x).toString(16).padStart(2, "0")).join(""); };
+const svgUse = (id, cls = "ico") => `<svg class="${cls}"><use href="#i-${id}"/></svg>`;
 
 // ---------------- avisos ----------------
 let tt;
@@ -259,51 +341,296 @@ function pintarPaginas(){
 }
 const nombrePagina = (r) => r === "index.html" ? "Inicio" : r.replace(/\/index\.html$/, "").replace(/\.html?$/, "").replace(/[-_]/g, " ");
 
+
+
 // ---------------- cargar la página en el lienzo ----------------
 function cargar(r){
-  ruta = r; $("#b-pagina").value = r; sel = null; escribiendo = null; pasado = []; futuro = []; marcar(false);
-  pintarPanel();
+  ruta = r; $("#b-pagina").value = r; sel = null; hover = null; escribiendo = null; pasado = []; futuro = []; marcar(false);
+  pintarPanel(); pintarSobre();
   iframe.src = "/" + r.replace(/(^|\/)index\.html$/, "$1") + "?__editar=" + Date.now();
 }
 iframe.addEventListener("load", () => {
   doc = iframe.contentDocument; if (!doc || !doc.documentElement) return;
   preparar();
-  ultimo = foto(); botones();
+  ultimo = foto(); botones(); pintarSobre();
 });
 const CSS_EDITOR = `
 [data-obw-hover]{outline:2px dashed #F97316!important;outline-offset:-2px!important;cursor:pointer!important}
-[data-obw-sel]{outline:3px solid #F97316!important;outline-offset:-3px!important}
+[data-obw-sel]{outline:2px solid #F97316!important;outline-offset:-2px!important}
 [contenteditable="true"]{outline:3px solid #2563EB!important;outline-offset:2px!important;cursor:text!important;min-height:1em}
 html [hidden][data-oculto]{display:block!important;opacity:.35!important;background-image:repeating-linear-gradient(45deg,transparent 0 8px,rgba(100,116,139,.12) 8px 16px)!important}
+[data-obw-oculto-movil],[data-obw-oculto-escritorio]{display:revert!important;opacity:.4!important}
 html{scroll-behavior:auto!important}
+iframe{pointer-events:none!important}
+*{user-select:none;-webkit-user-select:none;-webkit-user-drag:none}
+[contenteditable="true"],[contenteditable="true"] *{user-select:text;-webkit-user-select:text}
 [data-aos],.reveal,.revela,.wow{opacity:1!important;transform:none!important;filter:none!important}`;
+let tocadoSinClick = false;
 function preparar(){
   if (!doc.querySelector("style[data-obw]")) { const st = doc.createElement("style"); st.setAttribute("data-obw", ""); st.textContent = CSS_EDITOR; (doc.head || doc.documentElement).appendChild(st); }
   if (doc.__obw) return; doc.__obw = true;
-  doc.addEventListener("mouseover", (e) => { const t = elegible(e.target); $$("[data-obw-hover]", doc).forEach((x) => x.removeAttribute("data-obw-hover")); if (t && t !== escribiendo && !escribiendo?.contains(t)) t.setAttribute("data-obw-hover", ""); }, true);
-  doc.addEventListener("mouseleave", () => $$("[data-obw-hover]", doc).forEach((x) => x.removeAttribute("data-obw-hover")), true);
+  doc.addEventListener("mouseover", (e) => { if (arr) return; const t = elegible(e.target); if (t !== hover) { hover = t; pintarHover(); } }, true);
+  doc.addEventListener("mouseleave", () => { hover = null; pintarHover(); }, true);
   doc.addEventListener("click", (e) => {
+    if (tocadoSinClick) { tocadoSinClick = false; e.preventDefault(); return; }
     if (escribiendo && escribiendo.contains(e.target)) { if (e.target.closest("a")) e.preventDefault(); return; }
     e.preventDefault(); e.stopPropagation();
     if (escribiendo) terminarTexto();
-    const t = elegible(e.target); if (t) elegir(t);
+    const t = incrustadoEn(e.clientX, e.clientY) || elegible(e.target);
+    if (t) elegir(t, true);
   }, true);
-  doc.addEventListener("dblclick", (e) => { const t = elegible(e.target); if (t && puedeTexto(t)) { e.preventDefault(); elegir(t); empezarTexto(t); } }, true);
+  doc.addEventListener("dblclick", (e) => { const t = elegible(e.target); if (t && puedeEscribir(t)) { e.preventDefault(); elegir(t, true); empezarTexto(t); } }, true);
   doc.addEventListener("submit", (e) => e.preventDefault(), true);
+  doc.addEventListener("dragstart", (e) => { if (!escribiendo) e.preventDefault(); }, true);   // sin arrastre nativo de fotos y enlaces
   doc.addEventListener("keydown", teclas, true);
-  doc.addEventListener("input", () => marcar(true), true);
+  doc.addEventListener("input", () => { marcar(true); pintarSobre(); }, true);
   doc.addEventListener("paste", (e) => {           // pegar solo texto, sin el formato de otras webs
     if (!escribiendo) return; e.preventDefault();
-    const t = (e.clipboardData || window.clipboardData).getData("text/plain");
-    doc.execCommand("insertText", false, t);
+    doc.execCommand("insertText", false, (e.clipboardData || window.clipboardData).getData("text/plain"));
   }, true);
+  doc.addEventListener("load", () => pintarSobre(), true);   // fotos que terminan de cargar
+  // arrastrar directamente lo que está elegido (con ratón)
+  doc.addEventListener("pointerdown", (e) => {
+    if (e.button !== 0 || e.pointerType === "touch" || escribiendo) return;
+    const t = elegible(e.target); if (!t) return;
+    const el = sel && sel.contains(t) ? sel : t;
+    inicioPagina = { x: e.clientX, y: e.clientY, el };
+  }, true);
+  doc.addEventListener("pointermove", (e) => {
+    if (arr) { const fr = iframe.getBoundingClientRect(); moverArrastre(e.clientX + fr.left, e.clientY + fr.top); return; }
+    if (!inicioPagina || !(e.buttons & 1)) { inicioPagina = null; return; }
+    if (Math.hypot(e.clientX - inicioPagina.x, e.clientY - inicioPagina.y) > 7) {
+      const el = inicioPagina.el; inicioPagina = null;
+      if (el.parentElement === doc.body && !puedeMover(el)) return;
+      elegir(el, true); empezarArrastre({ modo: "mover", el, nombre: TIPOS[tipo(el)].n });
+      const fr = iframe.getBoundingClientRect(); moverArrastre(e.clientX + fr.left, e.clientY + fr.top);
+    }
+  }, true);
+  doc.addEventListener("pointerup", () => { inicioPagina = null; if (arr) { tocadoSinClick = true; soltarArrastre(); setTimeout(() => tocadoSinClick = false, 50); } }, true);
+  win().addEventListener("scroll", pintarSobre, { passive: true });
+  win().addEventListener("resize", pintarSobre);
 }
+let inicioPagina = null;
 function elegible(n){
-  if (!n || n.nodeType !== 1) n = n && n.parentElement;
   if (!n) return null;
-  const svg = n.closest && n.closest("svg"); if (svg) n = svg;
-  if (n === doc.documentElement || n === doc.body || n.hasAttribute("data-obw")) return null;
+  if (n.nodeType !== 1) n = n.parentElement;
+  if (!n || !doc || n.ownerDocument !== doc) return null;
+  const svg = n.closest("svg"); if (svg) n = svg;
+  // trozos de texto (una palabra en color, una negrita…) → se elige el texto entero
+  while (n.tagName !== "svg" && LINEA.test(n.tagName) && !(typeof n.className === "string" && RE_ICONO.test(n.className)) && n.parentElement && n.parentElement !== doc.body) n = n.parentElement;
+  if (n === doc.documentElement || n === doc.body || n.hasAttribute("data-obw") || /^(HEAD|SCRIPT|STYLE|LINK|META|TITLE|NOSCRIPT)$/.test(n.tagName)) return null;
   return n;
+}
+function incrustadoEn(x, y){   // iframes (mapas, vídeos) no reciben clics: se buscan por posición
+  for (const f of doc.querySelectorAll("iframe")) {
+    const r = f.getBoundingClientRect();
+    if (x >= r.left && x <= r.right && y >= r.top && y <= r.bottom) { const p = f.parentElement; return p && p !== doc.body && /^(video|mapa)$/.test(tipo(p)) ? p : f; }
+  }
+  return null;
+}
+const puedeMover = (n) => !!n.parentElement && n !== doc.body;
+
+// ---------------- tipos de elemento ----------------
+const TIPOS = {
+  titulo: { n: "Título", i: "titulo" }, texto: { n: "Texto", i: "texto" }, boton: { n: "Botón", i: "boton" }, imagen: { n: "Imagen", i: "imagen" },
+  icono: { n: "Icono", i: "estrella" }, video: { n: "Vídeo", i: "video" }, mapa: { n: "Mapa", i: "mapa" }, lista: { n: "Lista", i: "lista" },
+  elemento: { n: "Punto de lista", i: "lista" }, separador: { n: "Separador", i: "linea" }, espacio: { n: "Espacio", i: "espacio" },
+  campo: { n: "Campo de formulario", i: "campo" }, formulario: { n: "Formulario", i: "campo" }, pregunta: { n: "Pregunta", i: "pregunta" },
+  tabla: { n: "Tabla", i: "lista" }, seccion: { n: "Sección", i: "seccion" }, bloque: { n: "Bloque", i: "bloque" },
+};
+const RE_ICONO = /(^|\s)(ms|material-icons[\w-]*|material-symbols[\w-]*|fa[srlbdk]?|fa-[\w-]+|bi|bi-[\w-]+|icon|icono|lucide[\w-]*|glyphicon[\w-]*)(\s|$)/;
+const LINEA = /^(SPAN|STRONG|EM|B|I|SMALL|U|BR|SUP|SUB|MARK|ABBR|CITE|CODE|S|DEL|INS|Q|TIME)$/;
+function tipo(n){
+  const t = n.tagName.toUpperCase(), cls = typeof n.className === "string" ? n.className : "";
+  if (/^H[1-6]$/.test(t)) return "titulo";
+  if (t === "A" || t === "BUTTON" || (t === "INPUT" && /^(submit|button)$/i.test(n.type))) return "boton";
+  if (t === "IMG" || t === "PICTURE") { const r = n.getBoundingClientRect(); return r.width && r.width <= 64 && r.height <= 64 ? "icono" : "imagen"; }
+  if (t === "SVG" || ((t === "I" || t === "SPAN") && RE_ICONO.test(cls) && !n.children.length && n.textContent.trim().length < 40)) return "icono";
+  if (t === "IFRAME") return /maps/.test(n.getAttribute("src") || "") ? "mapa" : "video";
+  if (t === "VIDEO") return "video";
+  if (n.children.length === 1 && !n.textContent.trim() && n.children[0].tagName === "IFRAME") return /maps/.test(n.children[0].getAttribute("src") || "") ? "mapa" : "video";
+  if (t === "UL" || t === "OL") return "lista";
+  if (t === "LI") return n.querySelector("p,h1,h2,h3,h4,div,img,ul") ? "bloque" : "elemento";
+  if (t === "HR") return "separador";
+  if (n.hasAttribute("data-obw-espacio")) return "espacio";
+  if (/^(INPUT|TEXTAREA|SELECT)$/.test(t)) return "campo";
+  if (t === "FORM") return "formulario";
+  if (t === "DETAILS") return "pregunta";
+  if (t === "TABLE") return "tabla";
+  if (/^(SECTION|HEADER|FOOTER|NAV|MAIN)$/.test(t) || n.parentElement === doc.body) return "seccion";
+  if (/^(P|LABEL|BLOCKQUOTE|FIGCAPTION|TD|TH|SUMMARY|DT|DD|ADDRESS)$/.test(t) || LINEA.test(t)) return "texto";
+  if (n.textContent.trim() && [...n.children].every((c) => LINEA.test(c.tagName) || c.tagName === "A")) return "texto";
+  return "bloque";
+}
+const esTextual = (tp) => /^(titulo|texto|boton|elemento|pregunta)$/.test(tp);
+const textoSimple = (n) => !n.children.length || [...n.children].every((c) => c.tagName === "BR");
+function puedeEscribir(n){ const tp = tipo(n); return (esTextual(tp) || tp === "bloque" && !n.children.length) && n.tagName !== "INPUT" && (n.textContent || "").trim().length > 0; }
+
+// ---------------- dibujar selección y barra ----------------
+let rafSobre = 0;
+function pintarSobre(){ cancelAnimationFrame(rafSobre); rafSobre = requestAnimationFrame(pintarSobreYa); }
+function pintarHover(){
+  if (!doc) return;
+  $$("[data-obw-hover]", doc).forEach((x) => x.removeAttribute("data-obw-hover"));
+  if (hover && hover !== sel && hover !== escribiendo && !(escribiendo && escribiendo.contains(hover))) hover.setAttribute("data-obw-hover", "");
+  pintarSobre();
+}
+function pintarSobreYa(){
+  if (arr) { $$(".herr,.etq", sobre).forEach((x) => x.style.visibility = "hidden"); return; }   // la barra se esconde pero no se quita: puede tener el puntero capturado
+  sobre.innerHTML = "";
+  if (!doc) return;
+  const W = sobre.clientWidth, H = sobre.clientHeight;
+  if (hover && hover !== sel && doc.contains(hover) && !arr) {
+    const r = hover.getBoundingClientRect();
+    if (r.bottom > 0 && r.top < H) { const e = document.createElement("div"); e.className = "etq hover"; e.textContent = TIPOS[tipo(hover)].n; e.style.left = Math.max(0, r.left) + "px"; e.style.top = Math.max(18, r.top) + "px"; sobre.appendChild(e); }
+  }
+  if (sel && doc.contains(sel) && !arr) {
+    const r = sel.getBoundingClientRect();
+    if (r.bottom < 0 || r.top > H) return;
+    const tb = document.createElement("div"); tb.className = "herr";
+    tb.innerHTML = `<span class="tipo">${esc(TIPOS[tipo(sel)].n)}</span>
+      <button class="asa-arr" data-h="arrastrar" title="Arrastrar para mover" aria-label="Arrastrar">${svgUse("arrastrar")}</button>
+      ${elegible(sel.parentElement) ? `<button data-h="padre" title="Elegir lo que lo contiene" aria-label="Elegir el contenedor">${svgUse("padre")}</button>` : ""}
+      <button data-h="subir" title="Subir" aria-label="Subir">${svgUse("arriba")}</button>
+      <button data-h="bajar" title="Bajar" aria-label="Bajar">${svgUse("abajo")}</button>
+      <button data-h="duplicar" title="Duplicar (Ctrl+D)" aria-label="Duplicar">${svgUse("duplicar")}</button>
+      <button class="borrar" data-h="borrar" title="Borrar (Supr)" aria-label="Borrar">${svgUse("papelera")}</button>`;
+    sobre.appendChild(tb);
+    const tw = tb.offsetWidth, th = tb.offsetHeight;
+    let top = r.top - th - 6; if (top < 4) top = r.bottom + 6 + th < H ? r.bottom + 6 : Math.max(4, r.top + 4);
+    tb.style.top = top + "px"; tb.style.left = Math.min(Math.max(4, r.left), Math.max(4, W - tw - 4)) + "px";
+    $$("button[data-h]", tb).forEach((b) => {
+      if (b.dataset.h === "arrastrar") {
+        b.addEventListener("pointerdown", (e) => { e.preventDefault(); b.setPointerCapture?.(e.pointerId); empezarArrastre({ modo: "mover", el: sel, nombre: TIPOS[tipo(sel)].n, desdeFuera: true }); moverArrastre(e.clientX, e.clientY); });
+        b.addEventListener("pointermove", (e) => { if (arr) moverArrastre(e.clientX, e.clientY); });
+        b.addEventListener("pointerup", () => { if (arr) soltarArrastre(); });
+        b.addEventListener("pointercancel", () => { if (arr) cancelarArrastre(); });
+      } else b.onclick = (e) => { e.stopPropagation(); accion(b.dataset.h); };
+    });
+  }
+}
+window.addEventListener("resize", pintarSobre);
+
+// ---------------- arrastrar y soltar ----------------
+let arr = null;
+function empezarArrastre(o){
+  if (escribiendo) terminarTexto();
+  arr = o; hover = null; pintarHover(); pintarSobreYa();
+  const f = document.createElement("div"); f.className = "fantasma"; f.textContent = o.nombre; document.body.appendChild(f); arr.fantasma = f;
+  document.body.style.cursor = "grabbing";
+}
+function moverArrastre(cx, cy){
+  if (!arr || !doc) return;
+  arr.fantasma.style.left = cx + "px"; arr.fantasma.style.top = cy + "px";
+  const fr = iframe.getBoundingClientRect(), x = cx - fr.left, y = cy - fr.top;
+  if (x < 0 || y < 0 || x > fr.width || y > fr.height) { arr.dest = null; pintarDestino(); return; }
+  if (y < 50) win().scrollBy(0, -Math.ceil((50 - y) / 3)); else if (y > fr.height - 50) win().scrollBy(0, Math.ceil((y - fr.height + 50) / 3));
+  arr.dest = destino(x, y); pintarDestino();
+}
+const esSeccionNodo = (n) => n && (/^(SECTION|HEADER|FOOTER|NAV|MAIN)$/.test(n.tagName) || n.parentElement === doc.body);
+function destino(x, y){
+  let t = doc.elementFromPoint(x, y);
+  const arrastrado = arr.modo === "mover" ? arr.el : null;
+  const deSeccion = arr.seccion || (arrastrado && esSeccionNodo(arrastrado));
+  if (!t || t === doc.documentElement || t === doc.body) {
+    const hijos = [...doc.body.children].filter((c) => !/^(SCRIPT|STYLE|NOSCRIPT)$/.test(c.tagName));
+    const ult = hijos[hijos.length - 1]; return ult && ult !== arrastrado ? { ref: ult, pos: "despues", fila: false } : null;
+  }
+  t = elegible(t); if (!t) return null;
+  if (arrastrado && (arrastrado === t || arrastrado.contains(t))) return null;
+  if (t.contains(arrastrado) && arrastrado) return null;
+  if (deSeccion) { while (t.parentElement && t.parentElement !== doc.body && !(t.parentElement.tagName === "MAIN" && t.parentElement.parentElement === doc.body)) t = t.parentElement; }
+  else {
+    const esLi = arrastrado && arrastrado.tagName === "LI";
+    while (t.parentElement && t.parentElement !== doc.body && (LINEA.test(t.tagName) || t.tagName === "svg" && t.parentElement.closest("a,button") || (!esLi && t.tagName === "LI" && tipo(t) === "elemento") || /^(P|H[1-6]|A|BUTTON|LABEL|SUMMARY)$/.test(t.parentElement.tagName))) t = t.parentElement;
+    if (t.tagName === "LI" && !esLi && tipo(t) === "elemento") t = t.parentElement;
+  }
+  if (arrastrado && (arrastrado === t || arrastrado.contains(t) || t.contains(arrastrado))) return null;
+  const tp = tipo(t);
+  if ((tp === "bloque" || tp === "seccion") && !deSeccion && !t.children.length && !t.textContent.trim()) return { ref: t, pos: "dentro" };
+  const r = t.getBoundingClientRect(), p = t.parentElement, pcs = win().getComputedStyle(p);
+  const fila = (/flex/.test(pcs.display) && !/column/.test(pcs.flexDirection)) || (/grid/.test(pcs.display) && pcs.gridTemplateColumns.trim().split(/\s+/).length > 1);
+  return { ref: t, pos: (fila ? x < r.left + r.width / 2 : y < r.top + r.height / 2) ? "antes" : "despues", fila };
+}
+function pintarDestino(){
+  $$(".raya,.dentro", sobre).forEach((x) => x.remove());
+  if (!arr || !arr.dest) return;
+  const d = arr.dest, r = d.ref.getBoundingClientRect(), e = document.createElement("div");
+  if (d.pos === "dentro") { e.className = "dentro"; Object.assign(e.style, { left: r.left + "px", top: r.top + "px", width: r.width + "px", height: Math.max(r.height, 24) + "px" }); }
+  else if (d.fila) { e.className = "raya v"; Object.assign(e.style, { left: (d.pos === "antes" ? r.left : r.right) - 2 + "px", top: r.top + "px", width: "4px", height: r.height + "px" }); }
+  else { e.className = "raya"; Object.assign(e.style, { left: r.left + "px", top: (d.pos === "antes" ? r.top : r.bottom) - 2 + "px", width: r.width + "px", height: "4px" }); }
+  sobre.appendChild(e);
+}
+function soltarArrastre(){
+  if (!arr) return;
+  const a = arr; cancelarArrastre();
+  if (!a.dest) return;
+  const nodo = a.modo === "mover" ? a.el : crearNodo(a.html());
+  if (!nodo) return;
+  colocar(nodo, a.dest);
+  cambio(); elegir(nodo, true);
+  if (a.modo === "nuevo") despuesDeAnadir(nodo, a.clave);
+}
+function cancelarArrastre(){ if (!arr) return; arr.fantasma.remove(); arr = null; document.body.style.cursor = ""; $$(".raya,.dentro", sobre).forEach((x) => x.remove()); pintarHover(); }
+function colocar(nodo, d){ if (d.pos === "dentro") d.ref.appendChild(nodo); else if (d.pos === "antes") d.ref.before(nodo); else d.ref.after(nodo); }
+document.addEventListener("pointermove", (e) => { if (arr && arr.desdeFuera) moverArrastre(e.clientX, e.clientY); });
+document.addEventListener("pointerup", () => { if (arr && arr.desdeFuera) soltarArrastre(); });
+document.addEventListener("keydown", (e) => { if (arr && e.key === "Escape") cancelarArrastre(); });
+
+// ---------------- teclado ----------------
+function teclas(e){
+  const mod = e.ctrlKey || e.metaKey, k = e.key.toLowerCase();
+  if (mod && k === "s") { e.preventDefault(); guardar(); return; }
+  if (escribiendo) { if (e.key === "Escape") { e.preventDefault(); terminarTexto(); } return; }
+  const enCampo = e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) && e.target.ownerDocument === document;
+  if (enCampo) return;
+  if (mod && k === "z" && !e.shiftKey) { e.preventDefault(); deshacer(); }
+  else if (mod && (k === "y" || (k === "z" && e.shiftKey))) { e.preventDefault(); rehacer(); }
+  else if (mod && k === "d" && sel) { e.preventDefault(); accion("duplicar"); }
+  else if (e.key === "Escape" && sel) { e.preventDefault(); accion("padre"); }
+  else if ((e.key === "Delete" || e.key === "Backspace") && sel) { e.preventDefault(); accion("borrar"); }
+  else if (e.key === "Enter" && sel && puedeEscribir(sel)) { e.preventDefault(); empezarTexto(sel); }
+}
+document.addEventListener("keydown", teclas);
+
+// ---------------- elegir y escribir ----------------
+function elegir(n, sinScroll){
+  if (!n || !doc.contains(n)) return soltar();
+  $$("[data-obw-sel]", doc).forEach((x) => x.removeAttribute("data-obw-sel"));
+  if (sel !== n) pestana = "contenido";
+  sel = n; n.setAttribute("data-obw-sel", ""); n.removeAttribute("data-obw-hover");
+  if (!sinScroll) { const r = n.getBoundingClientRect(), h = iframe.clientHeight; if (r.top < 0 || r.top > h - 60) n.scrollIntoView({ block: "center" }); }
+  pintarPanel(); pintarSobre(); $("#panel").classList.add("abierto");
+  if (window.matchMedia("(max-width:900px)").matches && !$("#libreria").hidden && !destinoDentro) cerrarLibreria();
+}
+function soltar(){ if (doc) $$("[data-obw-sel]", doc).forEach((x) => x.removeAttribute("data-obw-sel")); sel = null; pintarPanel(); pintarSobre(); }
+function empezarTexto(n){
+  if (escribiendo) terminarTexto();
+  escribiendo = n; n.removeAttribute("data-obw-hover");
+  n.setAttribute("contenteditable", "true");
+  if (!n.hasAttribute("spellcheck")) { n.setAttribute("spellcheck", "true"); n.setAttribute("data-obw-spell", ""); }
+  n.focus();
+  try { const r = doc.createRange(); r.selectNodeContents(n); r.collapse(false); const s = doc.getSelection(); s.removeAllRanges(); s.addRange(r); } catch {}
+  pintarPanel(); pintarSobre();
+}
+function terminarTexto(){
+  const n = escribiendo; if (!n) return; escribiendo = null;
+  n.removeAttribute("contenteditable");
+  if (n.hasAttribute("data-obw-spell")) { n.removeAttribute("spellcheck"); n.removeAttribute("data-obw-spell"); }
+  cambio(); pintarPanel(); pintarSobre();
+}
+function formato(cmd, val){ if (!escribiendo) return; escribiendo.focus(); doc.execCommand(cmd, false, val); marcar(true); }
+
+// ---------------- acciones de la barra ----------------
+function accion(a){
+  const n = sel; if (!n) return;
+  switch (a) {
+    case "padre": { const p = elegible(n.parentElement); if (p) elegir(p); return; }
+    case "subir": { let p = n.previousElementSibling; while (p && /^(SCRIPT|STYLE)$/.test(p.tagName)) p = p.previousElementSibling; if (p) { p.before(n); cambio(); elegir(n); } else aviso("Ya está arriba del todo dentro de su bloque. Pulsa el icono ↰ para elegir el bloque entero."); return; }
+    case "bajar": { let s = n.nextElementSibling; while (s && /^(SCRIPT|STYLE)$/.test(s.tagName)) s = s.nextElementSibling; if (s) { s.after(n); cambio(); elegir(n); } else aviso("Ya está abajo del todo dentro de su bloque. Pulsa el icono ↰ para elegir el bloque entero."); return; }
+    case "duplicar": { const c = limpio(n); c.removeAttribute("id"); c.querySelectorAll("[id]").forEach((x) => x.removeAttribute("id")); n.after(c); cambio(); return elegir(c); }
+    case "borrar": { const sig = n.nextElementSibling || n.previousElementSibling || n.parentElement; n.remove(); cambio(); aviso("Borrado. Si te has equivocado, pulsa Deshacer."); const e = elegible(sig); return e ? elegir(e, true) : soltar(); }
+  }
 }
 
 // ---------------- fotos para deshacer ----------------
@@ -338,201 +665,456 @@ function desdeCamino(p){ let n = doc.documentElement; for (const i of p) { n = n
 function marcar(s){ sucio = s; const e = $("#b-estado"); e.textContent = s ? "Cambios sin guardar" : "Todo guardado"; e.classList.toggle("sucio", s); }
 window.addEventListener("beforeunload", (e) => { if (sucio) { e.preventDefault(); e.returnValue = ""; } });
 
-// ---------------- teclado ----------------
-function teclas(e){
-  const mod = e.ctrlKey || e.metaKey;
-  if (mod && e.key.toLowerCase() === "s") { e.preventDefault(); guardar(); return; }
-  if (escribiendo) {
-    if (e.key === "Escape") { e.preventDefault(); terminarTexto(); }
-    return;                                        // dentro del texto, el deshacer del navegador
-  }
-  const enCampo = e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) && e.target.ownerDocument === document;
-  if (enCampo) return;
-  if (mod && e.key.toLowerCase() === "z" && !e.shiftKey) { e.preventDefault(); deshacer(); }
-  else if (mod && (e.key.toLowerCase() === "y" || (e.key.toLowerCase() === "z" && e.shiftKey))) { e.preventDefault(); rehacer(); }
-  else if (e.key === "Escape" && sel) { e.preventDefault(); const p = elegible(sel.parentElement); if (p) elegir(p); else soltar(); }
-  else if ((e.key === "Delete" || e.key === "Backspace") && sel && e.target.ownerDocument !== document) { e.preventDefault(); borrar(); }
-}
-document.addEventListener("keydown", teclas);
 
-// ---------------- elegir y escribir ----------------
-function elegir(n, sinScroll){
-  $$("[data-obw-sel]", doc).forEach((x) => x.removeAttribute("data-obw-sel"));
-  sel = n; n.setAttribute("data-obw-sel", "");
-  if (!sinScroll) { const r = n.getBoundingClientRect(), h = iframe.clientHeight; if (r.top < 0 || r.top > h - 40) n.scrollIntoView({ block: "center" }); }
-  pintarPanel(); $("#panel").classList.add("abierto");
-}
-function soltar(){ $$("[data-obw-sel]", doc).forEach((x) => x.removeAttribute("data-obw-sel")); sel = null; pintarPanel(); }
-const SIN_TEXTO = new Set(["IMG", "VIDEO", "AUDIO", "IFRAME", "svg", "SVG", "INPUT", "SELECT", "TEXTAREA", "HR", "BR", "PICTURE", "SOURCE", "CANVAS", "OBJECT", "EMBED"]);
-function puedeTexto(n){ return !SIN_TEXTO.has(n.tagName) && (n.textContent || "").trim().length > 0; }
-function empezarTexto(n){
-  if (escribiendo) terminarTexto();
-  escribiendo = n; n.removeAttribute("data-obw-hover");
-  n.setAttribute("contenteditable", "true");
-  if (!n.hasAttribute("spellcheck")) { n.setAttribute("spellcheck", "true"); n.setAttribute("data-obw-spell", ""); }
-  n.focus();
-  try { const r = doc.createRange(); r.selectNodeContents(n); r.collapse(false); const s = doc.getSelection(); s.removeAllRanges(); s.addRange(r); } catch {}
-  pintarPanel();
-}
-function terminarTexto(){
-  const n = escribiendo; if (!n) return; escribiendo = null;
-  n.removeAttribute("contenteditable");
-  if (n.hasAttribute("data-obw-spell")) { n.removeAttribute("spellcheck"); n.removeAttribute("data-obw-spell"); }
-  cambio(); pintarPanel();
-}
-function formato(cmd, val){ if (!escribiendo) return; escribiendo.focus(); doc.execCommand(cmd, false, val); marcar(true); }
 
-// ---------------- panel del elemento ----------------
-const NOMBRES = { H1: "Título principal", H2: "Título", H3: "Subtítulo", H4: "Subtítulo", H5: "Subtítulo", H6: "Subtítulo", P: "Párrafo", A: "Enlace o botón", BUTTON: "Botón", IMG: "Foto", PICTURE: "Foto", SECTION: "Sección", HEADER: "Cabecera", FOOTER: "Pie de página", NAV: "Menú", UL: "Lista", OL: "Lista", LI: "Punto de lista", SPAN: "Texto", STRONG: "Texto en negrita", B: "Texto en negrita", EM: "Texto en cursiva", I: "Texto o icono", SMALL: "Texto pequeño", DIV: "Bloque", ARTICLE: "Bloque", ASIDE: "Bloque lateral", FIGURE: "Foto con pie", FIGCAPTION: "Pie de foto", VIDEO: "Vídeo", IFRAME: "Mapa o vídeo", FORM: "Formulario", INPUT: "Campo del formulario", TEXTAREA: "Campo de texto", LABEL: "Etiqueta", TABLE: "Tabla", TR: "Fila", TD: "Celda", TH: "Celda", MAIN: "Contenido", BLOCKQUOTE: "Cita", svg: "Icono", SVG: "Icono", HR: "Línea separadora" };
-const nombre = (n) => NOMBRES[n.tagName] || "Elemento";
-const hex = (c) => { const m = /rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?/.exec(c || ""); if (!m || (m[4] !== undefined && +m[4] === 0)) return ""; return "#" + [m[1], m[2], m[3]].map((x) => (+x).toString(16).padStart(2, "0")).join(""); };
+// ---------------- controles del panel ----------------
+let enlaces = [];
+const B = (fn) => { enlaces.push(fn); return `data-b="${enlaces.length - 1}"`; };
+const cs = (n) => win().getComputedStyle(n);
+const px = (v) => Math.round(parseFloat(v) || 0);
+function quitarEstilo(n, ...props){ props.forEach((p) => n.style.removeProperty(p)); if (!n.getAttribute("style")) n.removeAttribute("style"); }
+function cColor(label, n, prop, def){
+  const v = hex(cs(n).getPropertyValue(prop));
+  return `<div class="fila"><label>${label}</label><div class="color" ${B((d) => {
+    const c = d.querySelector("input[type=color]"), t = d.querySelector(".campo"), x = d.querySelector(".mini");
+    c.oninput = () => { n.style.setProperty(prop, c.value); t.value = c.value; marcar(true); pintarSobre(); };
+    c.onchange = () => cambio();
+    t.onchange = () => { if (t.value.trim()) n.style.setProperty(prop, t.value.trim()); else quitarEstilo(n, prop); cambio(); pintarPanel(); };
+    x.onclick = () => { quitarEstilo(n, prop); cambio(); pintarPanel(); };
+  })}><input type="color" value="${v || def || "#000000"}" aria-label="${esc(label)}"><input class="campo" value="${esc(n.style.getPropertyValue(prop))}" placeholder="${v || "sin color"}" aria-label="${esc(label)} (código)"><button class="mini" title="Volver al original" aria-label="Quitar">×</button></div></div>`;
+}
+function cRango(label, valor, min, max, unidad, aplicar, paso = 1){
+  valor = Math.max(min, Math.min(max, Math.round(valor)));
+  return `<div class="fila"><label>${label}</label><div class="rango" ${B((d) => {
+    const r = d.querySelector("input"), o = d.querySelector("output");
+    r.oninput = () => { aplicar(+r.value); o.textContent = r.value + unidad; marcar(true); pintarSobre(); };
+    r.onchange = () => cambio();
+  })}><input type="range" min="${min}" max="${max}" step="${paso}" value="${valor}" aria-label="${esc(label)}"><output>${valor}${unidad}</output></div></div>`;
+}
+function cSegm(label, opciones, actual, elegirV){
+  return `<div class="fila"><label>${label}</label><div class="segm" ${B((d) => $$("button", d).forEach((b) => b.onclick = () => { elegirV(b.dataset.v); cambio(); pintarPanel(); pintarSobre(); }))}>${opciones.map(([v, t]) => `<button data-v="${esc(v)}" class="${String(actual) === String(v) ? "on" : ""}">${t}</button>`).join("")}</div></div>`;
+}
+function cInter(label, activo, poner){
+  return `<label class="interruptor">${label}<input type="checkbox" ${activo ? "checked" : ""} ${B((i) => i.onchange = () => { poner(i.checked); cambio(); pintarPanel(); pintarSobre(); })}></label>`;
+}
+function cTexto(label, valor, poner, o = {}){
+  const attrs = `class="campo" ${o.ph ? `placeholder="${esc(o.ph)}"` : ""} ${B((i) => { i.oninput = () => { poner(i.value); marcar(true); pintarSobre(); }; i.onchange = () => { cambio(); if (o.repintar) pintarPanel(); }; })}`;
+  return `<div class="col"><label>${label}</label>${o.area ? `<textarea rows="${o.filas || 3}" ${attrs}>${esc(valor)}</textarea>` : `<input ${attrs} value="${esc(valor)}">`}${o.nota ? `<p class="nota">${o.nota}</p>` : ""}</div>`;
+}
+const cBoton = (texto, fn, clase = "") => `<button class="btn ancho ${clase}" style="margin-bottom:8px" ${B((b) => b.onclick = fn)}>${texto}</button>`;
+const seccion = (titulo, html) => html ? `<div class="sec">${titulo ? `<h3>${titulo}</h3>` : ""}${html}</div>` : "";
 
+// ---------------- panel según el tipo ----------------
 function pintarPanel(){
+  enlaces = [];
   if (!sel || !doc || !doc.contains(sel)) {
     sel = null;
-    panel.innerHTML = `<div class="vacio"><svg class="ico"><use href="#i-puntero"/></svg><b>Pincha en lo que quieras cambiar</b><br>Textos, fotos, botones, colores, secciones… Aquí aparecerán sus opciones.<br><br>Para escribir, haz <b>doble clic</b> en un texto.</div>`;
+    panel.innerHTML = `<div class="vacio"><svg class="ico"><use href="#i-puntero"/></svg><b>Pincha en lo que quieras cambiar</b><br>Cada cosa tiene sus opciones: un texto, un botón, una foto, una sección…<br><br>Para mover algo, <b>arrástralo</b>. Para añadir cosas nuevas, pulsa <b>+ Añadir</b>.</div>`;
     return;
   }
-  const n = sel, cs = iframe.contentWindow.getComputedStyle(n), tag = n.tagName;
-  const enlace = n.closest("a"), img = tag === "IMG" ? n : (tag === "PICTURE" ? n.querySelector("img") : null);
-  const fondoImg = /url\(/.test(cs.backgroundImage) ? cs.backgroundImage : "";
-  const migas = []; let p = n.parentElement; while (p && p !== doc.body && p !== doc.documentElement && migas.length < 5) { migas.push(p); p = p.parentElement; }
-  let h = `<h2>${esc(nombre(n))}</h2><p class="tipo">${esc(resumen(n))}</p>`;
-  if (migas.length) h += `<div class="migas"><span class="nota" style="margin:2px 4px 0 0">Está dentro de:</span>${migas.map((m, i) => `<button data-miga="${i}">${esc(nombre(m))}</button>`).join("")}</div>`;
-
-  // contenido
-  h += `<div class="sec"><h3>Contenido</h3>`;
-  if (escribiendo === n) {
-    h += `<div class="formato"><p>Estás escribiendo. Pulsa fuera o Esc para terminar.</p>
-      <button data-f="bold" title="Negrita"><b>N</b></button><button data-f="italic" title="Cursiva"><i>K</i></button><button data-f="underline" title="Subrayado"><u>S</u></button>
-      <button data-f="link" title="Poner enlace">Enlace</button><button data-f="unlink" title="Quitar enlace">Sin enlace</button><button data-f="removeFormat" title="Quitar formato">Limpiar</button></div>
-      <button class="btn pri ancho" data-a="fin-texto">Terminar de escribir</button>`;
-  } else if (puedeTexto(n)) h += `<button class="btn pri ancho" data-a="texto">Escribir en este texto</button><p class="nota">También puedes hacer doble clic sobre el texto.</p>`;
-  if (img) h += `<img class="foto" src="${esc(img.currentSrc || img.src)}" alt=""><div class="btns"><button class="btn pri" data-a="foto">Cambiar foto</button><button class="btn" data-a="foto-url">Usar enlace</button></div>
-    <div class="fila" style="margin-top:9px"><label>Descripción</label><input class="campo" data-attr-img="alt" value="${esc(img.getAttribute("alt") || "")}" placeholder="Qué se ve en la foto"></div>`;
-  if (fondoImg && !img) h += `<p class="nota" style="margin-bottom:6px">Tiene una imagen de fondo.</p><div class="btns"><button class="btn" data-a="fondo-foto">Cambiar fondo</button><button class="btn" data-a="fondo-quitar">Quitar fondo</button></div>`;
-  if (enlace) {
-    const href = enlace.getAttribute("href") || "";
-    h += `<div class="fila" style="margin-top:10px"><label>Lleva a</label><input class="campo" data-a-href value="${esc(href)}" placeholder="https://… , tel:… o mailto:…"></div>
-      <div class="btns tres" style="margin-bottom:8px"><button class="btn" data-a="wa">WhatsApp</button><button class="btn" data-a="tel">Llamar</button><button class="btn" data-a="mail">Email</button></div>
-      <label class="nota" style="display:flex;gap:6px;align-items:center"><input type="checkbox" data-a-blank ${enlace.getAttribute("target") === "_blank" ? "checked" : ""}> Abrir en otra pestaña</label>`;
-  }
-  if (/^(IFRAME|VIDEO|SOURCE|AUDIO)$/.test(tag)) h += `<div class="fila"><label>Dirección</label><input class="campo" data-attr="src" value="${esc(n.getAttribute("src") || "")}"></div><p class="nota">Para un mapa: Google Maps → Compartir → Insertar un mapa → copia solo lo que va entre comillas en src="…".</p>`;
-  if (tag === "INPUT" || tag === "TEXTAREA") h += `<div class="fila"><label>Texto de ayuda</label><input class="campo" data-attr="placeholder" value="${esc(n.getAttribute("placeholder") || "")}"></div>`;
-  if (!puedeTexto(n) && !img && !enlace && !fondoImg && !/^(IFRAME|VIDEO|SOURCE|AUDIO|INPUT|TEXTAREA)$/.test(tag)) h += `<p class="nota">Este elemento no tiene texto. Puedes cambiar su estilo, moverlo, duplicarlo o borrarlo.</p>`;
-  h += `</div>`;
-
-  // estilo
-  const tam = parseFloat(cs.fontSize) || 16, al = cs.textAlign;
-  h += `<div class="sec"><h3>Estilo</h3>
-    <div class="fila"><label>Color del texto</label><div class="color"><input type="color" data-css="color" value="${hex(cs.color) || "#000000"}"><input class="campo" data-css-txt="color" value="${esc(n.style.color || "")}" placeholder="${hex(cs.color)}"><button class="mini" data-quitar="color" title="Volver al de la web">×</button></div></div>
-    <div class="fila"><label>Color de fondo</label><div class="color"><input type="color" data-css="background-color" value="${hex(cs.backgroundColor) || "#ffffff"}"><input class="campo" data-css-txt="background-color" value="${esc(n.style.backgroundColor || "")}" placeholder="${hex(cs.backgroundColor) || "transparente"}"><button class="mini" data-quitar="background-color" title="Volver al de la web">×</button></div></div>
-    <div class="fila"><label>Tamaño de letra</label><div class="num"><button data-paso="-1" aria-label="Más pequeño">−</button><input class="campo" data-tam value="${Math.round(tam)}" inputmode="numeric"><button data-paso="1" aria-label="Más grande">+</button><button class="mini" data-quitar="font-size">×</button></div></div>
-    <div class="fila"><label>Grosor</label><div class="segm">${[["400", "Normal"], ["600", "Seminegrita"], ["800", "Negrita"]].map(([v, t]) => `<button data-peso="${v}" class="${String(cs.fontWeight) === v ? "on" : ""}">${t}</button>`).join("")}</div></div>
-    <div class="fila"><label>Alineación</label><div class="segm">${[["left", "Izq."], ["center", "Centro"], ["right", "Der."]].map(([v, t]) => `<button data-al="${v}" class="${al === v || (v === "left" && al === "start") ? "on" : ""}">${t}</button>`).join("")}</div></div>
-    <div class="fila"><label>Espacio dentro</label><div class="num"><button data-esp="padding|-4">−</button><input class="campo" data-esp-v="padding" value="${Math.round(parseFloat(cs.paddingTop) || 0)}" inputmode="numeric"><button data-esp="padding|4">+</button></div></div>
-    <div class="fila"><label>Espacio fuera</label><div class="num"><button data-esp="margin|-4">−</button><input class="campo" data-esp-v="margin" value="${Math.round(parseFloat(cs.marginTop) || 0)}" inputmode="numeric"><button data-esp="margin|4">+</button></div></div>
-    <div class="fila"><label>Esquinas</label><div class="num"><button data-esp="border-radius|-2">−</button><input class="campo" data-esp-v="border-radius" value="${Math.round(parseFloat(cs.borderTopLeftRadius) || 0)}" inputmode="numeric"><button data-esp="border-radius|2">+</button></div></div>
-    <button class="btn ancho" data-a="estilo-quitar" style="margin-top:4px">Quitar los cambios de estilo de este elemento</button>
-  </div>`;
-
-  // organizar
-  h += `<div class="sec"><h3>Organizar</h3>
-    <div class="btns"><button class="btn" data-a="subir">↑ Subir</button><button class="btn" data-a="bajar">↓ Bajar</button>
-    <button class="btn" data-a="duplicar">Duplicar</button><button class="btn" data-a="ocultar">${n.hidden ? "Mostrar" : "Ocultar"}</button></div>
-    <div class="fila" style="margin-top:9px"><label>Añadir debajo</label><select class="campo" data-anadir><option value="">Elige…</option><option value="p">Párrafo</option><option value="h2">Título</option><option value="h3">Subtítulo</option><option value="boton">Botón</option><option value="foto">Foto</option><option value="lista">Lista</option><option value="hr">Línea separadora</option><option value="html">Código HTML…</option></select></div>
-    ${n.hidden ? `<p class="nota">Oculto: los visitantes no lo ven. Aquí se ve rayado para que puedas recuperarlo.</p>` : ""}
-    <button class="btn peligro ancho" data-a="borrar" style="margin-top:6px">Borrar ${esc(nombre(n).toLowerCase())}</button>
-  </div>`;
-
-  // avanzado
-  h += `<div class="sec"><h3>Avanzado</h3>
-    <details><summary class="nota" style="cursor:pointer">Código HTML de este elemento</summary>
-    <textarea class="campo" data-html rows="8" style="margin-top:8px">${esc(limpio(n).outerHTML)}</textarea>
-    <button class="btn ancho" data-a="html" style="margin-top:6px">Aplicar el código</button></details>
-    <div class="fila" style="margin-top:9px"><label>Clases CSS</label><input class="campo" data-attr="class" value="${esc((n.getAttribute("class") || ""))}"></div>
-    <div class="fila"><label>Id</label><input class="campo" data-attr="id" value="${esc(n.id || "")}"></div>
-  </div>`;
+  const n = sel, tp = tipo(n), info = TIPOS[tp];
+  const migas = []; let p = n.parentElement; while (p && p !== doc.body && p !== doc.documentElement && migas.length < 4) { migas.push(p); p = p.parentElement; }
+  let h = `<div class="cab"><span class="ic">${svgUse(info.i)}</span><div><h2>${esc(info.n)}</h2><p>${esc(resumen(n))}</p></div></div>`;
+  if (migas.length) h += `<div class="migas">${migas.map((m, i) => `<button ${B((b) => b.onclick = () => elegir(migas[i]))}>${esc(TIPOS[tipo(m)].n)}</button>`).join("")}</div>`;
+  h += `<div class="pestanas">${[["contenido", "Contenido"], ["estilo", "Estilo"], ["avanzado", "Avanzado"]].map(([k, t]) => `<button class="${pestana === k ? "on" : ""}" ${B((b) => b.onclick = () => { pestana = k; pintarPanel(); })}>${t}</button>`).join("")}</div>`;
+  h += pestana === "contenido" ? panelContenido(n, tp) : pestana === "estilo" ? panelEstilo(n, tp) : panelAvanzado(n, tp);
   panel.innerHTML = h;
-
-  // eventos
-  $$("[data-miga]", panel).forEach((b) => b.onclick = () => elegir(migas[+b.dataset.miga]));
-  $$("[data-f]", panel).forEach((b) => b.onmousedown = (e) => { e.preventDefault(); const f = b.dataset.f; if (f === "link") { const u = prompt("¿A qué dirección lleva el enlace?", "https://"); if (u) formato("createLink", u); } else formato(f); });
-  $$("[data-a]", panel).forEach((b) => b.onclick = () => accion(b.dataset.a));
-  $$("[data-attr]", panel).forEach((i) => i.onchange = () => { const v = i.value.trim(); if (v) n.setAttribute(i.dataset.attr, v); else n.removeAttribute(i.dataset.attr); if (i.dataset.attr === "class") n.setAttribute("data-obw-sel", ""); cambio(); });
-  $$("[data-attr-img]", panel).forEach((i) => i.onchange = () => { img.setAttribute("alt", i.value.trim()); cambio(); });
-  const ih = $("[data-a-href]", panel); if (ih) ih.onchange = () => { enlace.setAttribute("href", ih.value.trim()); cambio(); };
-  const ib = $("[data-a-blank]", panel); if (ib) ib.onchange = () => { if (ib.checked) { enlace.setAttribute("target", "_blank"); enlace.setAttribute("rel", "noopener"); } else { enlace.removeAttribute("target"); } cambio(); };
-  $$("[data-css]", panel).forEach((i) => i.oninput = () => { n.style.setProperty(i.dataset.css, i.value); const t = $(`[data-css-txt="${i.dataset.css}"]`, panel); if (t) t.value = i.value; marcar(true); });
-  $$("[data-css]", panel).forEach((i) => i.onchange = () => cambio());
-  $$("[data-css-txt]", panel).forEach((i) => i.onchange = () => { if (i.value.trim()) n.style.setProperty(i.dataset.cssTxt, i.value.trim()); else n.style.removeProperty(i.dataset.cssTxt); cambio(); pintarPanel(); });
-  $$("[data-quitar]", panel).forEach((b) => b.onclick = () => { n.style.removeProperty(b.dataset.quitar); if (!n.getAttribute("style")) n.removeAttribute("style"); cambio(); pintarPanel(); });
-  const it = $("[data-tam]", panel);
-  const ponTam = (v) => { v = Math.max(8, Math.min(200, Math.round(v))); n.style.fontSize = v + "px"; it.value = v; cambio(); };
-  it.onchange = () => ponTam(parseFloat(it.value) || tam);
-  $$("[data-paso]", panel).forEach((b) => b.onclick = () => ponTam((parseFloat(it.value) || tam) + (+b.dataset.paso) * (tam >= 30 ? 4 : 1)));
-  $$("[data-peso]", panel).forEach((b) => b.onclick = () => { n.style.fontWeight = b.dataset.peso; cambio(); pintarPanel(); });
-  $$("[data-al]", panel).forEach((b) => b.onclick = () => { n.style.textAlign = b.dataset.al; cambio(); pintarPanel(); });
-  const ponEsp = (prop, v) => { v = Math.max(0, Math.min(400, Math.round(v))); if (prop === "border-radius") n.style.borderRadius = v + "px"; else { n.style.setProperty(prop + "-top", v + "px"); n.style.setProperty(prop + "-bottom", v + "px"); } $(`[data-esp-v="${prop}"]`, panel).value = v; cambio(); };
-  $$("[data-esp]", panel).forEach((b) => b.onclick = () => { const [prop, d] = b.dataset.esp.split("|"); ponEsp(prop, (parseFloat($(`[data-esp-v="${prop}"]`, panel).value) || 0) + (+d)); });
-  $$("[data-esp-v]", panel).forEach((i) => i.onchange = () => ponEsp(i.dataset.espV, parseFloat(i.value) || 0));
-  const an = $("[data-anadir]", panel); an.onchange = () => { const v = an.value; an.value = ""; if (v) anadir(v); };
+  $$("[data-b]", panel).forEach((el) => enlaces[+el.dataset.b](el));
 }
 function resumen(n){
+  if (n.tagName === "IMG") return n.getAttribute("alt") || (n.getAttribute("src") || "").split("/").pop().slice(0, 50);
   const t = (n.textContent || "").replace(/\s+/g, " ").trim();
-  if (n.tagName === "IMG") return (n.getAttribute("alt") || n.getAttribute("src") || "").slice(0, 60);
-  return t ? "«" + t.slice(0, 60) + (t.length > 60 ? "…" : "") + "»" : "";
+  return t ? "«" + t.slice(0, 50) + (t.length > 50 ? "…" : "") + "»" : "";
 }
 
-// ---------------- acciones ----------------
-async function accion(a){
-  const n = sel; if (!n) return;
-  const enlace = n.closest("a"), img = n.tagName === "IMG" ? n : n.querySelector && n.tagName === "PICTURE" ? n.querySelector("img") : null;
-  switch (a) {
-    case "texto": return empezarTexto(n);
-    case "fin-texto": return terminarTexto();
-    case "foto": { const url = await subirFoto(); if (url) { ponerFoto(img, url); cambio(); pintarPanel(); } return; }
-    case "foto-url": { const u = prompt("Pega la dirección de la foto (https://…)", img.getAttribute("src") || ""); if (u) { ponerFoto(img, u.trim()); cambio(); pintarPanel(); } return; }
-    case "fondo-foto": { const url = await subirFoto(); if (url) { n.style.backgroundImage = `url("${url}")`; if (!n.style.backgroundSize) n.style.backgroundSize = "cover"; cambio(); pintarPanel(); } return; }
-    case "fondo-quitar": n.style.backgroundImage = "none"; cambio(); return pintarPanel();
-    case "wa": { const tel = prompt("Número de WhatsApp con prefijo (por ejemplo 34600111222):", (/wa\.me\/(\d+)/.exec(enlace.href) || [])[1] || "34"); if (!tel) return; const msg = prompt("Mensaje que aparecerá escrito (opcional):", "Hola, vengo de vuestra web"); enlace.setAttribute("href", "https://wa.me/" + tel.replace(/\D/g, "") + (msg ? "?text=" + encodeURIComponent(msg) : "")); enlace.setAttribute("target", "_blank"); enlace.setAttribute("rel", "noopener"); cambio(); return pintarPanel(); }
-    case "tel": { const tel = prompt("Teléfono:", (enlace.getAttribute("href") || "").replace(/^tel:/, "")); if (!tel) return; enlace.setAttribute("href", "tel:" + tel.replace(/[^\d+]/g, "")); enlace.removeAttribute("target"); cambio(); return pintarPanel(); }
-    case "mail": { const m = prompt("Correo electrónico:", (enlace.getAttribute("href") || "").replace(/^mailto:/, "")); if (!m) return; enlace.setAttribute("href", "mailto:" + m.trim()); enlace.removeAttribute("target"); cambio(); return pintarPanel(); }
-    case "estilo-quitar": n.removeAttribute("style"); cambio(); return pintarPanel();
-    case "subir": { const p = n.previousElementSibling; if (p) { p.before(n); cambio(); elegir(n); } else aviso("Ya está arriba del todo dentro de su bloque. Elige el bloque de fuera para moverlo entero."); return; }
-    case "bajar": { const s = n.nextElementSibling; if (s) { s.after(n); cambio(); elegir(n); } else aviso("Ya está abajo del todo dentro de su bloque. Elige el bloque de fuera para moverlo entero."); return; }
-    case "duplicar": { const c = limpio(n); c.removeAttribute("id"); c.querySelectorAll("[id]").forEach((x) => x.removeAttribute("id")); n.after(c); cambio(); return elegir(c); }
-    case "ocultar": n.hidden = !n.hidden; if (n.hidden) n.setAttribute("data-oculto", ""); else n.removeAttribute("data-oculto"); cambio(); return pintarPanel();
-    case "borrar": { if (!confirm(`¿Borrar ${nombre(n).toLowerCase()}? Podrás recuperarlo con «Deshacer».`)) return; const sig = n.nextElementSibling || n.previousElementSibling || n.parentElement; n.remove(); cambio(); const e = elegible(sig); return e ? elegir(e) : soltar(); }
-    case "html": {
-      const t = doc.createElement("template"); t.innerHTML = $("[data-html]", panel).value;
-      const nodos = [...t.content.childNodes]; if (!nodos.length) return aviso("El código está vacío. Para quitarlo usa «Borrar».", true);
-      n.replaceWith(...nodos); cambio(); const pri = nodos.find((x) => x.nodeType === 1); return pri ? elegir(pri) : soltar();
-    }
-  }
+function bloqueEscribir(n){
+  if (escribiendo === n) return `<div class="formato"><p>Estás escribiendo en la web. Pulsa fuera o Esc para terminar.</p>
+    ${[["bold", "<b>N</b>", "Negrita"], ["italic", "<i>K</i>", "Cursiva"], ["underline", "<u>S</u>", "Subrayado"], ["link", "Enlace", "Poner enlace"], ["unlink", "Sin enlace", "Quitar enlace"], ["removeFormat", "Limpiar", "Quitar formato"]].map(([c, t, ti]) => `<button title="${ti}" ${B((b) => b.onmousedown = (e) => { e.preventDefault(); if (c === "link") { const u = prompt("¿A qué dirección lleva el enlace?", "https://"); if (u) formato("createLink", u); } else formato(c); })}>${t}</button>`).join("")}</div>
+    ${cBoton("Terminar de escribir", () => terminarTexto(), "pri")}`;
+  if (textoSimple(n) && n.tagName !== "BUTTON") return cTexto("Texto", n.innerText.replace(/\n$/, ""), (v) => { n.innerText = v; }, { area: true, filas: Math.min(6, Math.max(2, Math.ceil((n.textContent || "").length / 34))), nota: "O haz doble clic sobre el texto para escribir directamente en la web." });
+  return cBoton("Escribir en este texto", () => empezarTexto(n), "pri") + `<p class="nota" style="margin:-2px 0 8px">Tiene partes con otro estilo (por ejemplo, palabras en color). Escribe directamente en la web para conservarlas.</p>`;
 }
-function borrar(){ if (sel) accion("borrar"); }
+
+function panelContenido(n, tp){
+  let h = "";
+  if (tp === "titulo") {
+    h += bloqueEscribir(n);
+    h += cSegm("Tamaño", [["H1", "H1"], ["H2", "H2"], ["H3", "H3"], ["H4", "H4"]], n.tagName, (v) => { if (v !== n.tagName) { const m = cambiarEtiqueta(n, v); sel = m; m.setAttribute("data-obw-sel", ""); } });
+    h += `<p class="nota" style="margin-top:-4px">Usa un solo H1 por página (el título principal); ayuda a Google.</p>`;
+  }
+  else if (tp === "texto" || tp === "elemento") { h += bloqueEscribir(n); if (tp === "elemento") h += cBoton("Editar la lista entera", () => elegir(n.parentElement)); }
+  else if (tp === "boton") h += panelBoton(n);
+  else if (tp === "imagen") h += panelImagen(n);
+  else if (tp === "icono") h += panelIcono(n);
+  else if (tp === "video") h += panelVideo(n);
+  else if (tp === "mapa") h += panelMapa(n);
+  else if (tp === "lista") h += panelLista(n);
+  else if (tp === "espacio") h += cRango("Altura", px(cs(n).height), 4, 300, " px", (v) => { n.style.height = v + "px"; });
+  else if (tp === "separador") h += `<p class="nota">Una línea para separar partes. Cambia su color y grosor en «Estilo».</p>`;
+  else if (tp === "campo") h += panelCampo(n);
+  else if (tp === "formulario") h += `<p class="nota">Pincha en cada campo o en el botón para cambiarlos. Para saber a dónde llegan los mensajes de este formulario, escríbenos y lo revisamos contigo.</p>`;
+  else if (tp === "pregunta") {
+    const s = n.querySelector("summary"), resto = [...n.children].filter((c) => c !== s);
+    if (s && textoSimple(s)) h += cTexto("Pregunta", s.textContent, (v) => { s.textContent = v; });
+    if (resto.length === 1 && textoSimple(resto[0])) h += cTexto("Respuesta", resto[0].innerText, (v) => { resto[0].innerText = v; }, { area: true, filas: 4 });
+    else h += `<p class="nota">Pincha en la respuesta para cambiarla.</p>`;
+  }
+  else if (tp === "tabla") h += `<p class="nota">Haz doble clic en cualquier casilla para escribir. Para añadir una fila, pincha en una fila y usa «Duplicar» en la barra.</p>`;
+  else h += panelContenedor(n, tp);
+  return h || `<p class="nota">Este elemento no tiene contenido propio. Cambia su aspecto en «Estilo».</p>`;
+}
+
+// --- botón ---
+function accionDe(href){
+  if (/^https?:\/\/(wa\.me|api\.whatsapp\.com|web\.whatsapp\.com)/i.test(href)) return "whatsapp";
+  if (/^tel:/i.test(href)) return "llamar";
+  if (/^mailto:/i.test(href)) return "email";
+  if (/^#/.test(href)) return "seccion";
+  const limpioHref = href.replace(/^\//, "").replace(/\/$/, "/index.html");
+  if (href && estado && estado.paginas.some((p) => p.ruta === limpioHref || p.ruta === limpioHref + ".html" || (href === "/" && p.ruta === "index.html"))) return "pagina";
+  return "enlace";
+}
+function panelBoton(n){
+  let h = bloqueEscribir(n);
+  if (n.tagName !== "A") return h + `<p class="nota">Es el botón de un formulario: envía lo que el visitante ha escrito.</p>`;
+  const href = n.getAttribute("href") || "", ac = accionDe(href);
+  const ir = (nuevo, blanco) => { n.setAttribute("href", nuevo); if (blanco) { n.setAttribute("target", "_blank"); n.setAttribute("rel", "noopener"); } else { n.removeAttribute("target"); } };
+  h += `<div class="sec"><h3>Al pulsarlo</h3>`;
+  h += `<div class="col"><select class="campo" ${B((s) => s.onchange = () => {
+    const v = s.value;
+    if (v === "whatsapp") ir("https://wa.me/34", true); else if (v === "llamar") ir("tel:", false); else if (v === "email") ir("mailto:", false);
+    else if (v === "seccion") ir("#", false); else if (v === "pagina") ir("/", false); else ir("https://", true);
+    cambio(); pintarPanel();
+  })}>${[["whatsapp", "Abrir WhatsApp"], ["llamar", "Llamar por teléfono"], ["email", "Enviar un email"], ["seccion", "Ir a una parte de esta página"], ["pagina", "Ir a otra página de la web"], ["enlace", "Abrir otra web"]].map(([v, t]) => `<option value="${v}" ${v === ac ? "selected" : ""}>${t}</option>`).join("")}</select></div>`;
+  if (ac === "whatsapp") {
+    let num = (/wa\.me\/(\d+)/.exec(href) || /phone=(\d+)/.exec(href) || [])[1] || "", msg = "";
+    try { msg = new URL(href).searchParams.get("text") || ""; } catch {}
+    const rehacerWa = () => ir("https://wa.me/" + num.replace(/\D/g, "") + (msg ? "?text=" + encodeURIComponent(msg) : ""), true);
+    h += cTexto("Número (con prefijo, sin +)", num, (v) => { num = v; rehacerWa(); }, { ph: "34600111222" });
+    h += cTexto("Mensaje que ya sale escrito", msg, (v) => { msg = v; rehacerWa(); }, { area: true, filas: 2, ph: "Hola, vengo de vuestra web" });
+  } else if (ac === "llamar") h += cTexto("Teléfono", href.replace(/^tel:/i, ""), (v) => ir("tel:" + v.replace(/[^\d+]/g, ""), false), { ph: "+34 600 111 222" });
+  else if (ac === "email") h += cTexto("Correo", href.replace(/^mailto:/i, ""), (v) => ir("mailto:" + v.trim(), false), { ph: "hola@tunegocio.es" });
+  else if (ac === "seccion") {
+    const partes = $$("[id]", doc).filter((x) => !/^(SCRIPT|STYLE|INPUT|TEXTAREA|SELECT|OPTION)$/.test(x.tagName) && !x.closest("head"));
+    h += `<div class="col"><label>Parte de la página</label><select class="campo" ${B((s) => s.onchange = () => { ir("#" + s.value, false); cambio(); })}><option value="">Elige…</option>${partes.map((x) => `<option value="${esc(x.id)}" ${href === "#" + x.id ? "selected" : ""}>${esc(x.id)}${resumen(x) ? " · " + esc(resumen(x).slice(0, 34)) : ""}</option>`).join("")}</select><p class="nota">¿No sale la que buscas? Pincha en esa sección, ve a «Avanzado» y ponle un nombre.</p></div>`;
+  } else if (ac === "pagina") {
+    h += `<div class="col"><label>Página</label><select class="campo" ${B((s) => s.onchange = () => { ir(s.value, false); cambio(); })}>${estado.paginas.map((p) => { const u = p.ruta === "index.html" ? "/" : "/" + p.ruta.replace(/\.html$/, "").replace(/\/index$/, "/"); return `<option value="${esc(u)}" ${href === u ? "selected" : ""}>${esc(nombrePagina(p.ruta))}</option>`; }).join("")}</select></div>`;
+  } else {
+    h += cTexto("Dirección", href, (v) => n.setAttribute("href", v.trim()), { ph: "https://…" });
+    h += cInter("Abrir en otra pestaña", n.getAttribute("target") === "_blank", (on) => { if (on) { n.setAttribute("target", "_blank"); n.setAttribute("rel", "noopener"); } else n.removeAttribute("target"); });
+  }
+  return h + `</div>`;
+}
+
+// --- imagen ---
+function panelImagen(n){
+  const img = n.tagName === "PICTURE" ? n.querySelector("img") : n;
+  if (!img) return "";
+  let h = `<img class="foto" src="${esc(img.currentSrc || img.src)}" alt="">`;
+  h += `<div class="btns" style="margin-bottom:10px"><button class="btn pri" ${B((b) => b.onclick = async () => { const u = await subirFoto(); if (u) { ponerFoto(img, u); cambio(); pintarPanel(); pintarSobre(); } })}>Cambiar foto</button><button class="btn" ${B((b) => b.onclick = () => { const u = prompt("Pega la dirección de la foto (https://…)", img.getAttribute("src") || ""); if (u) { ponerFoto(img, u.trim()); cambio(); pintarPanel(); } })}>Usar un enlace</button></div>`;
+  h += cTexto("Qué se ve en la foto", img.getAttribute("alt") || "", (v) => img.setAttribute("alt", v), { ph: "Por ejemplo: corte degradado en nuestra barbería", nota: "Lo leen Google y las personas con poca visión." });
+  const a = img.closest("a");
+  h += cTexto("Al pulsar la foto, ir a (opcional)", a ? a.getAttribute("href") || "" : "", (v) => {
+    const actual = img.closest("a");
+    if (v.trim()) { if (actual) actual.setAttribute("href", v.trim()); else { const nuevo = doc.createElement("a"); nuevo.setAttribute("href", v.trim()); img.replaceWith(nuevo); nuevo.appendChild(img); } }
+    else if (actual && actual.children.length === 1) actual.replaceWith(img);
+  }, { ph: "https://… o déjalo vacío" });
+  return h;
+}
 function ponerFoto(img, url){
   img.setAttribute("src", url); img.removeAttribute("srcset"); img.removeAttribute("sizes");
   const pic = img.closest("picture"); if (pic) pic.querySelectorAll("source").forEach((s) => s.remove());
 }
-async function anadir(tipo){
-  const n = sel; let nuevo;
-  const vecino = (sel) => doc.createElement(sel);
-  if (tipo === "p") { nuevo = vecino("p"); nuevo.textContent = "Escribe aquí tu texto."; }
-  else if (tipo === "h2" || tipo === "h3") { nuevo = vecino(tipo); nuevo.textContent = "Nuevo título"; }
-  else if (tipo === "boton") {
-    const modelo = doc.querySelector("a.btn, a.boton, a.button, a[class*='btn']");
-    nuevo = modelo ? limpio(modelo) : vecino("a"); nuevo.removeAttribute("id"); nuevo.textContent = "Nuevo botón"; nuevo.setAttribute("href", "#");
-    if (!modelo) nuevo.setAttribute("style", "display:inline-block;padding:12px 22px;border-radius:999px;background:#F97316;color:#fff;font-weight:700;text-decoration:none");
-  }
-  else if (tipo === "foto") { const url = await subirFoto(); if (!url) return; nuevo = vecino("img"); nuevo.src = url; nuevo.alt = ""; nuevo.setAttribute("style", "max-width:100%;height:auto;border-radius:12px"); nuevo.setAttribute("loading", "lazy"); }
-  else if (tipo === "lista") { nuevo = vecino("ul"); nuevo.innerHTML = "<li>Primer punto</li><li>Segundo punto</li>"; }
-  else if (tipo === "hr") nuevo = vecino("hr");
-  else if (tipo === "html") { const c = prompt("Pega el código HTML:"); if (!c) return; const t = doc.createElement("template"); t.innerHTML = c; const nodos = [...t.content.childNodes]; n.after(...nodos); cambio(); const pri = nodos.find((x) => x.nodeType === 1); if (pri) elegir(pri); return; }
-  n.after(nuevo); cambio(); elegir(nuevo);
-  if (/^(p|h2|h3)$/.test(tipo)) empezarTexto(nuevo);
+
+// --- icono ---
+const ICONOS = {
+  telefono: '<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/>',
+  whatsapp: '<path d="M3 21l1.7-5A9 9 0 1 1 8 19.3z"/><path d="M9 10c0 3 2 5 5 5l1.5-1.5-2-1-1 1c-1-.5-2-1.5-2.5-2.5l1-1-1-2z"/>',
+  email: '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/>',
+  ubicacion: '<path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/>',
+  reloj: '<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
+  calendario: '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
+  estrella: '<path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/>',
+  check: '<path d="M20 6 9 17l-5-5"/>',
+  corazon: '<path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7z"/>',
+  tijeras: '<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/>',
+  casa: '<path d="M3 10 12 3l9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/>',
+  usuario: '<path d="M20 21a8 8 0 0 0-16 0"/><circle cx="12" cy="8" r="5"/>',
+  carrito: '<circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/>',
+  instagram: '<rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/>',
+  facebook: '<path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>',
+  flecha: '<path d="M5 12h14M12 5l7 7-7 7"/>',
+  info: '<circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>',
+  escudo: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>',
+  herramienta: '<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/>',
+  cafe: '<path d="M17 8h1a4 4 0 1 1 0 8h-1M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4zM6 2v2M10 2v2M14 2v2"/>',
+  cubiertos: '<path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3zm0 0v7"/>',
+  coche: '<path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9L18 10l-2.7-3.6A2 2 0 0 0 13.7 6H7.4a2 2 0 0 0-1.8 1.1L4 10l-1.5.6A2 2 0 0 0 1 12.5V16c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/><path d="M9 17h6"/>',
+  brillo: '<path d="M9.9 15.5 8 21l-1.9-5.5L1 13.6l5.1-1.9L8 6l1.9 5.7 5.1 1.9zM18 2l1 3 3 1-3 1-1 3-1-3-3-1 3-1z"/>',
+  euro: '<path d="M4 10h12M4 14h9M19 6a7.7 7.7 0 0 0-5.2-2A7.9 7.9 0 0 0 6 12c0 4.4 3.5 8 7.8 8 2 0 3.8-.8 5.2-2"/>',
+};
+const svgIcono = (k, tam = 32, color = "") => `<svg xmlns="http://www.w3.org/2000/svg" width="${tam}" height="${tam}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"${color ? ` style="color:${color}"` : ""}>${ICONOS[k]}</svg>`;
+function panelIcono(n){
+  const r = n.getBoundingClientRect(), tam = Math.round(Math.max(r.width, r.height)) || 32;
+  let h = `<div class="col"><label>Elige un icono</label><div class="iconos">${Object.keys(ICONOS).map((k) => `<button title="${k}" ${B((b) => b.onclick = () => {
+    const color = n.style.color || "";
+    const t = doc.createElement("template"); t.innerHTML = svgIcono(k, tam, color);
+    const nuevo = t.content.firstElementChild; n.replaceWith(nuevo); cambio(); elegir(nuevo, true);
+  })}><svg viewBox="0 0 24 24" class="ico">${ICONOS[k]}</svg></button>`).join("")}</div></div>`;
+  if (n.tagName !== "svg" && n.tagName !== "IMG") h += cTexto("Nombre del icono (avanzado)", n.textContent.trim(), (v) => { n.textContent = v; }, { nota: "Este icono es de una colección de letras. Puedes escribir otro nombre o elegir uno de arriba." });
+  if (n.tagName === "IMG") h += cBoton("Cambiar por una imagen tuya", async () => { const u = await subirFoto(); if (u) { n.setAttribute("src", u); cambio(); pintarPanel(); } });
+  return h;
 }
+
+// --- vídeo y mapa ---
+const marcoDe = (n) => n.tagName === "IFRAME" || n.tagName === "VIDEO" ? n : n.querySelector("iframe,video");
+function aEmbed(u){
+  let m;
+  if ((m = /(?:youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/|live\/)|youtu\.be\/)([\w-]{11})/.exec(u))) return "https://www.youtube-nocookie.com/embed/" + m[1];
+  if ((m = /vimeo\.com\/(?:video\/)?(\d+)/.exec(u))) return "https://player.vimeo.com/video/" + m[1];
+  return u;
+}
+function panelVideo(n){
+  const f = marcoDe(n); if (!f) return "";
+  let h = cTexto("Enlace del vídeo", f.getAttribute("src") || "", (v) => {
+    v = v.trim(); const em = aEmbed(v);
+    if (f.tagName === "VIDEO" && em !== v) { const fr = doc.createElement("iframe"); fr.setAttribute("src", em); fr.setAttribute("style", "width:100%;aspect-ratio:16/9;border:0;border-radius:12px"); fr.setAttribute("allowfullscreen", ""); fr.setAttribute("title", "Vídeo"); f.replaceWith(fr); }
+    else f.setAttribute("src", em);
+  }, { ph: "https://www.youtube.com/watch?v=…", nota: "Pega el enlace de YouTube o Vimeo tal cual. Aquí el vídeo sale en negro; en la web publicada se ve normal.", repintar: true });
+  if (f.tagName === "VIDEO") h += cBoton("Subir un vídeo (máx. 1,9 MB)", async () => { const a = await elegirArchivo("video/mp4,video/webm"); if (!a) return; if (a.size > 1_900_000) return aviso("El vídeo pesa demasiado. Súbelo a YouTube y pega aquí el enlace.", true); const nombre = "videos/" + Date.now() + "." + (a.name.split(".").pop() || "mp4"); try { await api("archivo?ruta=" + encodeURIComponent(nombre), { method: "PUT", body: a, tipo: a.type }); f.setAttribute("src", "/" + nombre); cambio(); pintarPanel(); } catch (e) { aviso(e.message, true); } });
+  return h;
+}
+function panelMapa(n){
+  const f = marcoDe(n); if (!f) return "";
+  let q = ""; try { q = new URL(f.getAttribute("src")).searchParams.get("q") || ""; } catch {}
+  return cTexto("Dirección", q, (v) => { if (v.trim()) f.setAttribute("src", "https://www.google.com/maps?q=" + encodeURIComponent(v.trim()) + "&output=embed"); }, { ph: "Calle, número, ciudad", nota: "Escribe la dirección y el mapa se actualiza. En el editor puede salir en blanco; en la web publicada se ve." })
+    + cRango("Altura", px(cs(f).height), 150, 700, " px", (v) => { f.style.height = v + "px"; });
+}
+
+// --- lista ---
+function panelLista(n){
+  const items = [...n.children].filter((c) => c.tagName === "LI");
+  const simples = items.every(textoSimple);
+  let h = "";
+  if (simples) {
+    h += `<div class="col"><label>Puntos</label><div class="items" ${B((d) => {
+      $$("input", d).forEach((i, k) => { i.oninput = () => { items[k].textContent = i.value; marcar(true); }; i.onchange = () => cambio(); });
+      $$("[data-quitar]", d).forEach((b) => b.onclick = () => { items[+b.dataset.quitar].remove(); cambio(); pintarPanel(); });
+    })}>${items.map((li, k) => `<div class="it"><input class="campo" value="${esc(li.textContent)}"><button data-quitar="${k}" title="Quitar" aria-label="Quitar">×</button></div>`).join("")}</div></div>`;
+    h += cBoton("+ Añadir un punto", () => { const mod = items[items.length - 1]; const li = mod ? limpio(mod) : doc.createElement("li"); li.removeAttribute("id"); li.textContent = "Nuevo punto"; n.appendChild(li); cambio(); pintarPanel(); });
+  } else h += `<p class="nota">Pincha en cada punto para cambiarlo. Para añadir uno, elige un punto y pulsa «Duplicar» en la barra.</p>`;
+  return h;
+}
+
+// --- campo de formulario ---
+function panelCampo(n){
+  let h = "";
+  const lab = n.id ? doc.querySelector(`label[for="${CSS.escape(n.id)}"]`) : n.closest("label");
+  if (lab && textoSimple(lab)) h += cTexto("Etiqueta", lab.textContent, (v) => { lab.textContent = v; });
+  if (n.tagName !== "SELECT") h += cTexto("Texto de ejemplo dentro", n.getAttribute("placeholder") || "", (v) => { if (v) n.setAttribute("placeholder", v); else n.removeAttribute("placeholder"); });
+  h += cInter("Obligatorio", n.required, (on) => { n.required = on; });
+  if (n.tagName === "SELECT") {
+    const ops = [...n.options];
+    h += cTexto("Opciones (una por línea)", ops.map((o) => o.textContent).join("\n"), (v) => { n.innerHTML = ""; v.split("\n").map((x) => x.trim()).filter(Boolean).forEach((x) => { const o = doc.createElement("option"); o.textContent = x; n.appendChild(o); }); }, { area: true, filas: 4 });
+  }
+  return h;
+}
+
+// --- sección o bloque ---
+function panelContenedor(n, tp){
+  const fondoImg = /url\(/.test(cs(n).backgroundImage);
+  let h = `<div class="col"><label>Imagen de fondo</label><div class="btns"><button class="btn" ${B((b) => b.onclick = async () => { const u = await subirFoto(); if (u) { n.style.backgroundImage = `url("${u}")`; if (!n.style.backgroundSize) { n.style.backgroundSize = "cover"; n.style.backgroundPosition = "center"; } cambio(); pintarPanel(); } })}>${fondoImg ? "Cambiar" : "Poner foto"}</button><button class="btn" ${fondoImg ? "" : "disabled"} ${B((b) => b.onclick = () => { n.style.backgroundImage = "none"; cambio(); pintarPanel(); })}>Quitar</button></div></div>`;
+  h += cBoton("+ Añadir algo aquí dentro", () => { destinoDentro = n; abrirLibreria(true); aviso("Elige qué añadir: irá al final de este bloque."); });
+  const hijos = [...n.children].filter((c) => !/^(SCRIPT|STYLE)$/.test(c.tagName));
+  if (hijos.length) h += `<div class="col"><label>Lo que tiene dentro</label><div class="migas" style="margin:0">${hijos.slice(0, 14).map((c) => `<button ${B((b) => b.onclick = () => elegir(c))}>${esc(TIPOS[tipo(c)].n)}</button>`).join("")}</div></div>`;
+  return h;
+}
+
+// ---------------- estilo según el tipo ----------------
+function estiloTexto(n){
+  const c = cs(n), tam = px(c.fontSize) || 16;
+  return cColor("Color", n, "color")
+    + cRango("Tamaño", tam, 10, Math.max(96, tam), " px", (v) => { n.style.fontSize = v + "px"; })
+    + cSegm("Grosor", [["400", "Normal"], ["600", "Media"], ["800", "Negrita"]], String(Math.round(+c.fontWeight / 100) * 100 >= 700 ? 800 : +c.fontWeight >= 500 ? 600 : 400), (v) => { n.style.fontWeight = v; })
+    + cSegm("Alineación", [["left", "Izq."], ["center", "Centro"], ["right", "Der."]], c.textAlign === "start" ? "left" : c.textAlign === "end" ? "right" : c.textAlign, (v) => { n.style.textAlign = v; })
+    + cRango("Interlineado", Math.round((parseFloat(c.lineHeight) / tam || 1.4) * 10), 8, 25, "", (v) => { n.style.lineHeight = (v / 10).toFixed(1); })
+    + cInter("Cursiva", c.fontStyle === "italic", (on) => { n.style.fontStyle = on ? "italic" : "normal"; })
+    + cInter("Todo en mayúsculas", c.textTransform === "uppercase", (on) => { n.style.textTransform = on ? "uppercase" : "none"; });
+}
+function estiloCaja(n, o = {}){
+  const c = cs(n);
+  let h = cColor("Fondo", n, "background-color", "#ffffff");
+  if (o.colorTexto) h += cColor("Color del texto", n, "color");
+  h += cRango("Relleno arriba y abajo", px(c.paddingTop), 0, 200, " px", (v) => { n.style.paddingTop = v + "px"; n.style.paddingBottom = v + "px"; });
+  h += cRango("Relleno a los lados", px(c.paddingLeft), 0, 120, " px", (v) => { n.style.paddingLeft = v + "px"; n.style.paddingRight = v + "px"; });
+  h += cRango("Esquinas redondeadas", px(c.borderTopLeftRadius), 0, 60, " px", (v) => { n.style.borderRadius = v + "px"; });
+  h += cInter("Sombra", c.boxShadow !== "none", (on) => { n.style.boxShadow = on ? "0 14px 34px -14px rgba(11,25,44,.35)" : "none"; });
+  h += cInter("Borde", c.borderTopStyle !== "none" && px(c.borderTopWidth) > 0, (on) => { n.style.border = on ? "1px solid #E2E8F0" : "none"; });
+  if (o.alinear) h += cSegm("Alinear el contenido", [["left", "Izq."], ["center", "Centro"], ["right", "Der."]], c.textAlign === "start" ? "left" : c.textAlign, (v) => { n.style.textAlign = v; });
+  return h;
+}
+const estiloSeparacion = (n) => seccion("Separación", cRango("Hueco encima", px(cs(n).marginTop), 0, 200, " px", (v) => { n.style.marginTop = v + "px"; }) + cRango("Hueco debajo", px(cs(n).marginBottom), 0, 200, " px", (v) => { n.style.marginBottom = v + "px"; }));
+function panelEstilo(n, tp){
+  let h = "";
+  if (tp === "titulo" || tp === "texto" || tp === "elemento" || tp === "pregunta") h += seccion("", estiloTexto(n));
+  else if (tp === "boton") {
+    const c = cs(n);
+    h += seccion("Colores", cColor("Fondo", n, "background-color", "#F97316") + cColor("Texto", n, "color", "#ffffff") + cColor("Borde", n, "border-color"));
+    h += seccion("Forma", cRango("Esquinas", px(c.borderTopLeftRadius), 0, 60, " px", (v) => { n.style.borderRadius = v + "px"; })
+      + cRango("Tamaño de letra", px(c.fontSize), 10, 40, " px", (v) => { n.style.fontSize = v + "px"; })
+      + cRango("Relleno", px(c.paddingTop), 0, 40, " px", (v) => { n.style.padding = v + "px " + Math.round(v * 1.8) + "px"; })
+      + cInter("Ocupa todo el ancho", c.width === cs(n.parentElement).width || n.style.width === "100%", (on) => { if (on) { n.style.display = "flex"; n.style.justifyContent = "center"; n.style.width = "100%"; n.style.boxSizing = "border-box"; } else quitarEstilo(n, "width", "display", "justify-content", "box-sizing"); })
+      + cSegm("Grosor", [["400", "Normal"], ["600", "Media"], ["800", "Negrita"]], +c.fontWeight >= 700 ? "800" : +c.fontWeight >= 500 ? "600" : "400", (v) => { n.style.fontWeight = v; }));
+  }
+  else if (tp === "imagen") {
+    const img = n.tagName === "PICTURE" ? n.querySelector("img") || n : n, c = cs(img), anchoPadre = n.parentElement.getBoundingClientRect().width || 1;
+    h += seccion("", cRango("Ancho", Math.round(img.getBoundingClientRect().width / anchoPadre * 100), 5, 100, " %", (v) => { img.style.width = v + "%"; img.style.height = "auto"; img.style.maxWidth = "100%"; })
+      + cRango("Esquinas", px(c.borderTopLeftRadius), 0, 200, " px", (v) => { img.style.borderRadius = v + "px"; })
+      + cSegm("Encaje", [["cover", "Recortar"], ["contain", "Entera"]], c.objectFit === "contain" ? "contain" : "cover", (v) => { img.style.objectFit = v; })
+      + cInter("Sombra", c.boxShadow !== "none", (on) => { img.style.boxShadow = on ? "0 18px 40px -16px rgba(11,25,44,.45)" : "none"; })
+      + cSegm("Posición", [["izq", "Izq."], ["centro", "Centro"], ["der", "Der."]], img.style.marginLeft === "auto" && img.style.marginRight === "auto" ? "centro" : img.style.marginLeft === "auto" ? "der" : "izq", (v) => { img.style.display = "block"; img.style.marginLeft = v === "izq" ? "0" : "auto"; img.style.marginRight = v === "der" ? "0" : "auto"; }));
+  }
+  else if (tp === "icono") {
+    const r = n.getBoundingClientRect();
+    h += seccion("", cColor("Color", n, "color") + cRango("Tamaño", Math.round(Math.max(r.width, r.height)) || 24, 10, 160, " px", (v) => {
+      if (n.tagName === "svg") { n.setAttribute("width", v); n.setAttribute("height", v); n.style.width = v + "px"; n.style.height = v + "px"; }
+      else if (n.tagName === "IMG") { n.style.width = v + "px"; n.style.height = "auto"; }
+      else n.style.fontSize = v + "px";
+    }));
+  }
+  else if (tp === "video" || tp === "mapa") {
+    const ancho = n.parentElement.getBoundingClientRect().width || 1;
+    h += seccion("", cRango("Ancho", Math.round(n.getBoundingClientRect().width / ancho * 100), 20, 100, " %", (v) => { n.style.width = v + "%"; n.style.marginLeft = "auto"; n.style.marginRight = "auto"; })
+      + cRango("Esquinas", px(cs(n).borderTopLeftRadius), 0, 40, " px", (v) => { n.style.borderRadius = v + "px"; n.style.overflow = "hidden"; }));
+  }
+  else if (tp === "separador") {
+    const c = cs(n);
+    h += seccion("", cColor("Color", n, "border-top-color", "#E2E8F0") + cRango("Grosor", px(c.borderTopWidth) || 1, 1, 12, " px", (v) => { n.style.border = "0"; n.style.borderTop = v + "px solid " + (n.style.borderTopColor || c.borderTopColor); })
+      + cRango("Ancho", Math.round(n.getBoundingClientRect().width / (n.parentElement.getBoundingClientRect().width || 1) * 100), 5, 100, " %", (v) => { n.style.width = v + "%"; n.style.marginLeft = "auto"; n.style.marginRight = "auto"; }));
+  }
+  else if (tp === "espacio") h += seccion("", cRango("Altura", px(cs(n).height), 4, 300, " px", (v) => { n.style.height = v + "px"; }));
+  else if (tp === "lista") {
+    h += seccion("", estiloTexto(n) + cSegm("Viñetas", [["disc", "•"], ["decimal", "1."], ["check", "✓"], ["none", "Sin"]], n.getAttribute("data-obw-vineta") || cs(n).listStyleType, (v) => {
+      n.removeAttribute("data-obw-vineta");
+      if (v === "check") { n.style.listStyle = "none"; n.style.paddingLeft = "0"; [...n.children].forEach((li) => { li.style.paddingLeft = "28px"; li.style.background = "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%2316A34A' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E\") no-repeat 0 .2em"; }); n.setAttribute("data-obw-vineta", "check"); }
+      else { [...n.children].forEach((li) => quitarEstilo(li, "padding-left", "background")); n.style.listStyle = v; n.style.paddingLeft = v === "none" ? "0" : "1.3em"; }
+    }));
+  }
+  else if (tp === "campo") h += seccion("", cColor("Fondo", n, "background-color", "#ffffff") + cColor("Borde", n, "border-color") + cRango("Esquinas", px(cs(n).borderTopLeftRadius), 0, 30, " px", (v) => { n.style.borderRadius = v + "px"; }));
+  else h += seccion("", estiloCaja(n, { colorTexto: true, alinear: true }));
+  h += estiloSeparacion(n);
+  h += `<div class="sec">${cBoton("Quitar los cambios de estilo", () => { n.removeAttribute("style"); cambio(); pintarPanel(); pintarSobre(); })}</div>`;
+  return h;
+}
+
+// ---------------- avanzado ----------------
+function asegurarVisibilidad(){
+  if (doc.getElementById("obw-visibilidad")) return;
+  const s = doc.createElement("style"); s.id = "obw-visibilidad";
+  s.textContent = "@media (max-width:767px){[data-obw-oculto-movil]{display:none!important}}@media (min-width:768px){[data-obw-oculto-escritorio]{display:none!important}}";
+  doc.head.insertBefore(s, doc.head.querySelector("style[data-obw]"));
+}
+function panelAvanzado(n, tp){
+  let h = seccion("Quién lo ve",
+    cInter("Ocultarlo a todos", n.hidden, (on) => { n.hidden = on; if (on) n.setAttribute("data-oculto", ""); else n.removeAttribute("data-oculto"); })
+    + cInter("Ocultar en el móvil", n.hasAttribute("data-obw-oculto-movil"), (on) => { asegurarVisibilidad(); n.toggleAttribute("data-obw-oculto-movil", on); })
+    + cInter("Ocultar en el ordenador", n.hasAttribute("data-obw-oculto-escritorio"), (on) => { asegurarVisibilidad(); n.toggleAttribute("data-obw-oculto-escritorio", on); })
+    + `<p class="nota">Lo oculto se ve transparente aquí en el editor para que puedas recuperarlo.</p>`);
+  h += seccion("Nombre para enlazar", cTexto("Nombre (sin espacios)", n.id || "", (v) => { const x = v.trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9_-]+/g, "-"); if (x) n.id = x; else n.removeAttribute("id"); }, { ph: "por ejemplo: servicios", nota: "Sirve para que un botón lleve hasta aquí («Ir a una parte de esta página»)." }));
+  h += seccion("Código", `<details><summary>Ver y cambiar el código HTML</summary><textarea class="campo cod" rows="9" style="margin-top:8px" spellcheck="false" ${B((t) => t.value = limpio(n).outerHTML)}></textarea>${cBoton("Aplicar el código", () => {
+    const t = doc.createElement("template"); t.innerHTML = $("textarea.cod", panel).value;
+    const nodos = [...t.content.childNodes]; if (!nodos.some((x) => x.nodeType === 1 || x.textContent.trim())) return aviso("El código está vacío. Para quitarlo usa la papelera.", true);
+    n.replaceWith(...nodos); cambio(); const pri = nodos.find((x) => x.nodeType === 1); pri ? elegir(pri, true) : soltar();
+  })}</details>` + cTexto("Clases CSS", n.getAttribute("class") || "", (v) => { if (v.trim()) n.setAttribute("class", v.trim()); else n.removeAttribute("class"); }));
+  return h;
+}
+function cambiarEtiqueta(n, tag){
+  const m = doc.createElement(tag);
+  for (const a of n.attributes) m.setAttribute(a.name, a.value);
+  while (n.firstChild) m.appendChild(n.firstChild);
+  n.replaceWith(m); return m;
+}
+
+// ---------------- añadir elementos ----------------
+let destinoDentro = null;
+const FOTO_VACIA = "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="800" height="560" viewBox="0 0 800 560"><rect width="800" height="560" fill="#E2E8F0"/><g fill="none" stroke="#94A3B8" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"><rect x="300" y="170" width="200" height="170" rx="18"/><circle cx="355" cy="225" r="18"/><path d="m500 300-55-55-145 95"/></g><text x="400" y="420" font-family="Arial,sans-serif" font-size="32" fill="#64748B" text-anchor="middle">Pulsa en la foto y «Cambiar foto»</text></svg>');
+function acento(){
+  for (const hoja of doc.styleSheets) {
+    let reglas; try { reglas = hoja.cssRules; } catch { continue; }
+    for (const r of reglas) if (r.style && /(^|,)\s*:root\s*(,|$)/.test(r.selectorText || "")) for (const p of r.style) if (/acento|accent|primar|principal|naranja|brand|marca|main/i.test(p)) { const v = r.style.getPropertyValue(p).trim(); if (/^#|^rgb|^hsl/.test(v)) return `var(${p})`; }
+  }
+  const b = doc.querySelector("a.btn, a.boton, a.button, a[class*='btn'], button[class*='btn']");
+  const c = b && hex(cs(b).backgroundColor); return c || "#F97316";
+}
+function botonHtml(texto, href, wa){
+  const modelo = !wa && doc.querySelector("a.btn, a.boton, a.button, a[class*='btn-'], a[class*='boton']");
+  if (modelo) { const c = limpio(modelo); c.removeAttribute("id"); c.textContent = texto; c.setAttribute("href", href); c.removeAttribute("target"); c.removeAttribute("data-obw-sel"); return c.outerHTML; }
+  return `<a href="${href}"${wa ? ' target="_blank" rel="noopener"' : ""} style="display:inline-flex;align-items:center;gap:8px;padding:14px 26px;border-radius:999px;background:${wa ? "#25D366" : acento()};color:#fff;font-weight:700;text-decoration:none">${texto}</a>`;
+}
+const BLOQUES = [
+  { g: "Básicos", k: "titulo", n: "Título", i: "titulo", html: () => `<h2>Escribe tu título</h2>` },
+  { g: "Básicos", k: "texto", n: "Texto", i: "texto", html: () => `<p>Escribe aquí tu texto. Haz doble clic para cambiarlo.</p>` },
+  { g: "Básicos", k: "boton", n: "Botón", i: "boton", html: () => botonHtml("Botón", "#") },
+  { g: "Básicos", k: "whatsapp", n: "WhatsApp", i: "wa", html: () => botonHtml(svgIcono("whatsapp", 20) + "Escríbenos por WhatsApp", "https://wa.me/34", true) },
+  { g: "Básicos", k: "imagen", n: "Imagen", i: "imagen", html: () => `<img src="${FOTO_VACIA}" alt="" loading="lazy" style="display:block;width:100%;max-width:640px;height:auto;border-radius:16px">` },
+  { g: "Básicos", k: "icono", n: "Icono", i: "estrella", html: () => svgIcono("estrella", 40, acento()) },
+  { g: "Básicos", k: "lista", n: "Lista", i: "lista", html: () => `<ul><li>Primer punto</li><li>Segundo punto</li><li>Tercer punto</li></ul>` },
+  { g: "Básicos", k: "separador", n: "Separador", i: "linea", html: () => `<hr style="border:0;border-top:1px solid #E2E8F0;margin:24px 0">` },
+  { g: "Básicos", k: "espacio", n: "Espacio", i: "espacio", html: () => `<div data-obw-espacio="" style="height:40px"></div>` },
+  { g: "Multimedia", k: "video", n: "Vídeo", i: "video", html: () => `<div style="position:relative;width:100%;max-width:800px;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#0B192C;margin:0 auto"><iframe src="https://www.youtube-nocookie.com/embed/" title="Vídeo" loading="lazy" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe></div>` },
+  { g: "Multimedia", k: "mapa", n: "Mapa", i: "mapa", html: () => `<div style="width:100%;border-radius:16px;overflow:hidden"><iframe src="https://www.google.com/maps?q=Espa%C3%B1a&amp;output=embed" title="Mapa" loading="lazy" style="display:block;width:100%;height:360px;border:0"></iframe></div>` },
+  { g: "Multimedia", k: "galeria", n: "Galería", i: "galeria", html: () => `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px">${Array(4).fill(`<img src="${FOTO_VACIA}" alt="" loading="lazy" style="width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;display:block">`).join("")}</div>` },
+  { g: "Secciones", k: "seccion", n: "Sección", i: "seccion", s: true, html: () => `<section style="padding:64px 20px"><div style="max-width:1000px;margin:0 auto;text-align:center"><h2 style="margin:0 0 12px">Título de la sección</h2><p style="margin:0 auto 24px;max-width:640px">Cuenta aquí lo que quieras: un servicio, una promoción, quiénes sois…</p>${botonHtml("Más información", "#")}</div></section>` },
+  { g: "Secciones", k: "columnas", n: "Foto y texto", i: "columnas", s: true, html: () => `<section style="padding:64px 20px"><div style="max-width:1000px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:36px;align-items:center"><img src="${FOTO_VACIA}" alt="" loading="lazy" style="display:block;width:100%;height:auto;border-radius:16px"><div><h2 style="margin:0 0 12px">Título</h2><p style="margin:0 0 20px">Explica aquí lo que se ve en la foto.</p>${botonHtml("Reservar", "#")}</div></div></section>` },
+  { g: "Secciones", k: "tarjetas", n: "3 tarjetas", i: "tarjetas", s: true, html: () => `<section style="padding:64px 20px"><div style="max-width:1100px;margin:0 auto"><h2 style="margin:0 0 28px;text-align:center">Nuestros servicios</h2><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px">${["Servicio 1", "Servicio 2", "Servicio 3"].map((t) => `<div style="padding:26px;border-radius:16px;background:#fff;border:1px solid #E2E8F0">${svgIcono("check", 32, acento())}<h3 style="margin:14px 0 6px">${t}</h3><p style="margin:0">Descripción breve del servicio.</p></div>`).join("")}</div></div></section>` },
+  { g: "Secciones", k: "preguntas", n: "Preguntas", i: "pregunta", s: true, html: () => `<section style="padding:64px 20px"><div style="max-width:760px;margin:0 auto"><h2 style="margin:0 0 24px;text-align:center">Preguntas frecuentes</h2><div style="display:grid;gap:10px">${[1, 2, 3].map(() => `<details style="border:1px solid #E2E8F0;border-radius:14px;padding:16px 20px;background:#fff"><summary style="font-weight:700;cursor:pointer">¿Escribe aquí una pregunta?</summary><p style="margin:10px 0 0">Y aquí la respuesta.</p></details>`).join("")}</div></div></section>` },
+  { g: "Secciones", k: "opinion", n: "Opinión", i: "cita", html: () => `<blockquote style="margin:0 auto;max-width:640px;padding:26px 28px;border-radius:16px;background:#F8FAFC;border-left:4px solid ${acento()}"><p style="margin:0 0 12px;font-size:18px;font-style:italic">«[Copia aquí una opinión real de un cliente]»</p><cite style="font-style:normal;font-weight:700">[Nombre del cliente]</cite></blockquote>` },
+  { g: "Secciones", k: "horario", n: "Horario", i: "reloj", html: () => `<table style="width:100%;max-width:480px;border-collapse:collapse"><tbody>${["Lunes a viernes", "Sábado", "Domingo"].map((d) => `<tr><td style="padding:10px 0;border-bottom:1px solid #E2E8F0">${d}</td><td style="padding:10px 0;border-bottom:1px solid #E2E8F0;text-align:right">[Horario]</td></tr>`).join("")}</tbody></table>` },
+  { g: "Avanzado", k: "html", n: "Código HTML", i: "codigo", html: () => { const c = prompt("Pega el código HTML (por ejemplo, el de un widget de reservas):"); if (!c || !c.trim()) return null; const t = document.createElement("template"); t.innerHTML = c.trim(); return t.content.childNodes.length === 1 && t.content.firstElementChild ? c.trim() : `<div>${c.trim()}</div>`; } },
+];
+function crearNodo(html){ if (!html) return null; const t = doc.createElement("template"); t.innerHTML = html.trim(); return t.content.firstElementChild; }
+function pintarLibreria(){
+  const grupos = [...new Set(BLOQUES.map((b) => b.g))];
+  $("#libreria-in").innerHTML = `<h2>Añadir</h2><p>Pincha un elemento para ponerlo debajo de lo que tengas elegido, o <b>arrástralo</b> al sitio exacto de la web.</p>`
+    + grupos.map((g) => `<h3>${g}</h3><div class="bloques">${BLOQUES.filter((b) => b.g === g).map((b) => `<div class="bloque" role="button" tabindex="0" data-k="${b.k}">${svgUse(b.i)}${esc(b.n)}</div>`).join("")}</div>`).join("");
+  $$(".bloque", $("#libreria-in")).forEach((el) => {
+    const b = BLOQUES.find((x) => x.k === el.dataset.k);
+    let ini = null;
+    el.addEventListener("pointerdown", (e) => { if (e.pointerType === "touch" || e.button !== 0) return; ini = { x: e.clientX, y: e.clientY }; try { el.setPointerCapture(e.pointerId); } catch {} });
+    el.addEventListener("pointermove", (e) => {
+      if (!ini || arr) return;
+      if (Math.hypot(e.clientX - ini.x, e.clientY - ini.y) > 6) { ini = null; el.__arr = true; empezarArrastre({ modo: "nuevo", html: b.html, nombre: b.n, seccion: !!b.s, clave: b.k, desdeFuera: true }); moverArrastre(e.clientX, e.clientY); }
+    });
+    el.addEventListener("pointerup", () => { ini = null; });
+    el.addEventListener("click", () => { if (el.__arr) { el.__arr = false; return; } if (!arr) anadirBloque(b); });
+    el.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); anadirBloque(b); } });
+  });
+}
+function anadirBloque(b){
+  if (!doc) return;
+  if (escribiendo) terminarTexto();
+  const nodo = crearNodo(b.html()); if (!nodo) return;
+  if (destinoDentro && doc.contains(destinoDentro)) { destinoDentro.appendChild(nodo); destinoDentro = null; }
+  else if (sel && doc.contains(sel)) {
+    let ref = sel;
+    if (b.s) { while (ref.parentElement && ref.parentElement !== doc.body && !(ref.parentElement.tagName === "MAIN" && ref.parentElement.parentElement === doc.body)) ref = ref.parentElement; ref.after(nodo); }
+    else if (/^(seccion|bloque|formulario)$/.test(tipo(ref)) && ref.children.length) { let c = ref; while (c.children.length === 1 && /^(DIV|SECTION|ARTICLE)$/.test(c.children[0].tagName)) c = c.children[0]; c.appendChild(nodo); }
+    else { while (ref.parentElement && ref.parentElement !== doc.body && (LINEA.test(ref.tagName) || /^(P|H[1-6]|A|BUTTON|LABEL|SUMMARY|LI)$/.test(ref.parentElement.tagName) || (ref.tagName === "LI" && tipo(ref) === "elemento"))) ref = ref.parentElement; if (ref.tagName === "LI") ref = ref.parentElement; ref.after(nodo); }
+  } else {
+    const pie = [...doc.body.children].find((c) => c.tagName === "FOOTER"), main = doc.querySelector("body > main");
+    if (main && !b.s) main.appendChild(nodo); else if (pie) pie.before(nodo); else doc.body.appendChild(nodo);
+  }
+  cambio(); elegir(nodo); despuesDeAnadir(nodo, b.k);
+  if (window.matchMedia("(max-width:900px)").matches) cerrarLibreria();
+}
+function despuesDeAnadir(nodo, k){
+  if (/^(titulo|texto)$/.test(k)) empezarTexto(nodo);
+  else if (k === "imagen") aviso("Ya está. Pulsa «Cambiar foto» en el panel para poner la tuya.");
+  else if (k === "video") aviso("Pega el enlace de YouTube en el panel.");
+  else if (k === "mapa") aviso("Escribe la dirección en el panel.");
+}
+function abrirLibreria(forzar){ const l = $("#libreria"); if (!l.hidden && !forzar) return cerrarLibreria(); pintarLibreria(); l.hidden = false; if (window.matchMedia("(max-width:900px)").matches) $("#panel").classList.remove("abierto"); $("#b-anadir").classList.add("on"); $("#b-anadir").setAttribute("aria-pressed", "true"); pintarSobre(); }
+function cerrarLibreria(){ $("#libreria").hidden = true; $("#b-anadir").classList.remove("on"); $("#b-anadir").setAttribute("aria-pressed", "false"); destinoDentro = null; pintarSobre(); }
 
 // ---------------- fotos: comprimir y subir ----------------
 function elegirArchivo(accept){ return new Promise((res) => { const i = document.createElement("input"); i.type = "file"; i.accept = accept || "image/*"; i.onchange = () => res(i.files[0] || null); i.click(); }); }
@@ -716,14 +1298,15 @@ function vCodigo(){
   const { v, cerrar } = ventana("Código de la página", `<textarea class="campo" id="k-txt" style="min-height:58vh;width:100%" spellcheck="false">${esc(serializar())}</textarea><p class="nota">Es todo el HTML de «${esc(nombrePagina(ruta))}». Al aplicar se guarda y se publica.</p>`, `<button class="btn" data-cerrar>Cancelar</button><button class="btn pri" id="k-ok">Guardar y publicar</button>`);
   $("#k-ok", v).onclick = async () => { const html = $("#k-txt", v).value; if (html.trim().length < 20) return aviso("La página no puede quedar vacía", true); try { await api("guardar", { body: { ruta, html } }); cerrar(); sucio = false; cargar(ruta); aviso("Guardado y publicado"); } catch (e) { aviso(e.message, true); } };
 }
+
 function vAyuda(){
   ventana("Cómo se usa", `<ol style="line-height:1.8;padding-left:18px;margin:0">
-    <li><b>Pincha</b> en cualquier cosa de tu web: a la derecha (en el móvil, abajo) salen sus opciones.</li>
+    <li><b>Pincha</b> en cualquier cosa de tu web. Según lo que sea (texto, botón, foto, icono, sección…) verás sus opciones a la derecha (en el móvil, abajo).</li>
+    <li>Encima de lo elegido sale una <b>barra</b>: arrastrar ⠿, elegir el bloque que lo contiene ↰, subir, bajar, duplicar y borrar.</li>
+    <li>Para <b>moverlo</b>, arrástralo con el ratón (o desde ⠿) y suéltalo donde marque la línea azul.</li>
     <li><b>Doble clic</b> en un texto para escribir. Pulsa fuera o Esc para terminar.</li>
-    <li>En una <b>foto</b>, pulsa «Cambiar foto». Se ajusta sola de tamaño.</li>
-    <li>En un <b>botón</b>, cambia a dónde lleva: WhatsApp, llamada, email o una web.</li>
-    <li>Para mover una sección entera, elige el bloque de fuera (en «Está dentro de») y usa Subir o Bajar.</li>
-    <li>Si te equivocas: <b>Deshacer</b> (Ctrl+Z). Y en «Historial de versiones» puedes volver a cualquier versión guardada.</li>
+    <li><b>+ Añadir</b>: títulos, textos, botones, WhatsApp, fotos, iconos, vídeos, mapas, secciones… Pincha uno o arrástralo a la web.</li>
+    <li>Si te equivocas: <b>Deshacer</b> (Ctrl+Z). Y en «Historial de versiones» vuelves a cualquier versión guardada.</li>
     <li>Nada se publica hasta que pulsas <b>Guardar</b>.</li></ol>
     <p class="nota" style="margin-top:14px">¿Algo que no sabes hacer? Escríbenos por WhatsApp al +34 641 409 181 y lo hacemos nosotros.</p>`);
 }
@@ -732,8 +1315,10 @@ function vAyuda(){
 $("#b-guardar").onclick = guardar;
 $("#b-deshacer").onclick = deshacer;
 $("#b-rehacer").onclick = rehacer;
-$("#b-pc").onclick = () => { $("#marco").classList.remove("movil"); $("#b-pc").classList.add("on"); $("#b-movil").classList.remove("on"); };
-$("#b-movil").onclick = () => { $("#marco").classList.add("movil"); $("#b-movil").classList.add("on"); $("#b-pc").classList.remove("on"); };
+$("#b-anadir").onclick = () => abrirLibreria();
+$$("[data-cerrar-lib]").forEach((b) => b.onclick = cerrarLibreria);
+$("#b-pc").onclick = () => { $("#marco").classList.remove("movil"); $("#b-pc").classList.add("on"); $("#b-movil").classList.remove("on"); setTimeout(pintarSobre, 300); };
+$("#b-movil").onclick = () => { $("#marco").classList.add("movil"); $("#b-movil").classList.add("on"); $("#b-pc").classList.remove("on"); setTimeout(pintarSobre, 300); };
 $("#b-pagina").onchange = (e) => { if (sucio && !confirm("Tienes cambios sin guardar en esta página. ¿Cambiar de página sin guardar?")) { e.target.value = ruta; return; } cargar(e.target.value); };
 const menu = $("#menu-mas");
 $("#b-mas").onclick = (e) => { e.stopPropagation(); menu.hidden = !menu.hidden; $("#b-mas").setAttribute("aria-expanded", String(!menu.hidden)); };
@@ -745,7 +1330,7 @@ menu.addEventListener("click", (e) => {
      ver: () => window.open("/" + ruta.replace(/(^|\/)index\.html$/, "$1"), "_blank", "noopener"),
      salir: () => { if (sucio && !confirm("Tienes cambios sin guardar. ¿Salir sin guardar?")) return; sucio = false; ses.del(); location.href = "https://obraweb.es/clientes"; } })[b.dataset.v]();
 });
-$(".asa").onclick = () => $("#panel").classList.toggle("abierto");
+$("#asa-panel").onclick = () => $("#panel").classList.toggle("abierto");
 
 arrancar();
 })();
