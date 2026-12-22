@@ -10,13 +10,13 @@ origen: sesión del 22/12/2026 (Netlify dejó de publicar)
 - Worker **obraweb** en la cuenta de Cloudflare infoentraia, con la web como archivos estáticos. Código y cabeceras en `cloudflare/` (ver su README).
 - Prueba: https://obraweb.entraia.workers.dev
 - Zona obraweb.es creada en Cloudflare con los registros de IONOS copiados (MX, SPF, DKIM s1/s2, DMARC, autodiscover, verificación de Google). Worker conectado a obraweb.es y www.
-- **Falta**: que Marco cambie en IONOS los servidores DNS a `melina.ns.cloudflare.com` y `tadeo.ns.cloudflare.com`.
+- **Hecho (22/12, 21:50 UTC)**: DNS en `melina/tadeo.ns.cloudflare.com`; obraweb.es, www (301 a obraweb.es), /clientes, /equipo y /api responden desde Cloudflare con HTTPS válido. Las webs de clientes van en `<slug>.obraweb.es` (comodín `*` proxied).
 - **Panel y área de clientes también en Cloudflare (22/12)**: datos copiados de Netlify Blobs a D1 `obraweb-panel` (533 registros, 391 leads). Mismo código con un adaptador (`cloudflare/almacen-d1.js`). Se eligió D1 y no KV porque KV gratis solo permite 1.000 escrituras al día y el panel apunta actividad a menudo.
 - Códigos del equipo copiados de Netlify sin pasar por el chat. La firma de sesión es nueva: todos vuelven a entrar una vez.
 - Netlify no deja leer sus secretos (los devuelve tapados): la clave de Groq hay que crearla de nuevo y añadirla en Cloudflare (Workers → obraweb → Settings → Variables and Secrets → `GROQ_API_KEY`).
 - **El código del cliente que ya existía deja de valer** (se guardaba con la firma vieja): regenerarlo en el panel y mandárselo.
 - **El formulario de presupuesto nunca guardó nada en Netlify** (0 formularios y 0 envíos): las solicitudes se perdían. Desde el 22/12 cada envío es un lead nuevo en el panel, asignado al administrador (`cloudflare/formulario.js`).
-- Al terminar el cambio de DNS, ejecutar `cloudflare/sincronizar-blobs.py` para traer lo guardado en Netlify mientras tanto.
+- `cloudflare/sincronizar-blobs.py` ejecutado tras el cambio de DNS (22/12): 0 nuevas, 0 actualizadas. Ya no hace falta.
 
 **Regla**:
 - Publicar = Cloudflare, no Netlify.

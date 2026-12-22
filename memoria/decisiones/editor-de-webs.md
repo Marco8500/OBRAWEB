@@ -36,7 +36,7 @@ Marco quiere que el cliente pueda editar **absolutamente todo** su web sin pedí
 - Los dos Workers comparten el secreto `SITIOS_SECRET` para los tickets. El de prueba tiene además `DEMO_CODIGO`, para entrar con código directamente en /__editor.
 
 ## Pendiente
-- Probado entero en local (wrangler dev + Playwright, 1440 y 390 px). En producción no se puede probar hasta que Cloudflare active la zona obraweb.es (estaba "pending" el 22/12).
+- Probado entero en local (wrangler dev + Playwright, 1440 y 390 px). En producción probado el 22/12: desde obraweb.es/clientes el botón «Editar mi web» abre `https://obraweb-demo.obraweb.es/__editor`. Quedan clientes de prueba en el panel ("Cliente de prueba") que se pueden borrar.
 - Dominio propio del cliente (p. ej. barberia.com) → hará falta Cloudflare for SaaS o añadir su zona.
 - Formularios de las webs de clientes: los de Netlify Forms no funcionan aquí; habría que mandarlos a `formulario.js`.
 
