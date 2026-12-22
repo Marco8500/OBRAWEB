@@ -19,7 +19,8 @@ window.DATOS = {
     "Distintivo": "/img/trabajos/distintivo-larga.jpg",
     "Empresa de reformas": "/img/trabajos/reformas-larga.jpg",
     "INVICTO Barber Shop": "/img/trabajos/invicto-larga.jpg",
-    "Entra": "/img/trabajos/entra-larga.jpg"
+    "Entra": "/img/trabajos/entra-larga.jpg",
+    "SERMAK": "/img/trabajos/sermak-larga.jpg"
   },
   // Enlaces a las webs del portfolio (vacío = no se muestra el botón "Ver la web")
   portfolio: {
@@ -27,11 +28,13 @@ window.DATOS = {
     "Distintivo": "https://somosdistintivo.netlify.app/",
     "Empresa de reformas": "https://reformademo.netlify.app/",
     "INVICTO Barber Shop": "https://ehebhchgqbghcbh.netlify.app/",
-    "Entra": "https://entra.entraia.workers.dev/"
+    "Entra": "https://entra.entraia.workers.dev/",
+    "SERMAK": "https://sermak.netlify.app/"
   },
   // Opiniones REALES de clientes. Ej: { nombre: "Laura", negocio: "Flor & Atelier", texto: "..." }
   opiniones: [
     { nombre: "SERMAK", negocio: "Relojes personalizados", texto: "Trabajar con OBRAWEB ha sido una experiencia muy positiva. Nos ayudaron a desarrollar nuestra página web, incorporando herramientas interactivas y un chatbot para mejorar la experiencia de nuestros clientes. El resultado ha sido una web moderna, funcional y adaptada a nuestra marca." },
-    { nombre: "Distintivo", negocio: "Estudio creativo", texto: "Desde OBRAWEB nos ayudaron a dar forma a nuestra presencia online con una página web adaptada a nuestras necesidades. El proceso fue sencillo y el resultado nos permitió contar con una imagen digital más profesional y atractiva para nuestros clientes." }
+    { nombre: "Distintivo", negocio: "Estudio creativo", texto: "Desde OBRAWEB nos ayudaron a dar forma a nuestra presencia online con una página web adaptada a nuestras necesidades. El proceso fue sencillo y el resultado nos permitió contar con una imagen digital más profesional y atractiva para nuestros clientes." },
+    { nombre: "Entra", negocio: "Plataforma educativa con IA", texto: "Estamos muy contentos con el trabajo realizado por OBRAWEB. Nos ayudaron a dar forma a nuestro proyecto y convertir una idea en una plataforma digital enfocada en ayudar a los estudiantes a mejorar sus notas y preparar sus exámenes de una forma más sencilla." }
   ]
 };

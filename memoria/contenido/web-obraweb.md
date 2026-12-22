@@ -12,4 +12,4 @@ origen: sesión "Sitio web: eliminar precios y agregar presupuesto/WhatsApp"
 
 Relacionado: [[web-con-estilo-de-plantilla-ia]], [[sin-precios-en-la-web]], [[portfolio]], [[paleta-de-marca]], [[chatbot-con-make]], [[pendientes-obraweb]]
 
-**22/12**: Entra sale en "Trabajos" como proyecto propio (capturas `entra.jpg` y `entra-larga.jpg`, enlace a entra.entraia.workers.dev). La sección de opiniones ya se ve, con las de SERMAK y Distintivo (en `web/datos.js`). La opinión de "Entra AI" no se puso: Entra es nuestro y presentarla como cliente sería una reseña falsa. SERMAK aún no tiene tarjeta en "Trabajos": su proyecto de Netlify (sermak-s2wo) no tiene nada publicado, falta saber la dirección de su web.
+**22/12**: en "Trabajos" entran **SERMAK** (sermak.netlify.app; el proyecto de Netlify `sermak-s2wo` está vacío y no es esa web) y **Entra** (entra.entraia.workers.dev), con capturas en `web/img/trabajos/`. Entra no se presenta como proyecto propio: lo lleva otra persona y cuenta como cliente. La sección de opiniones ya se ve, con las de SERMAK, Distintivo y Entra, tal cual las mandaron (en `web/datos.js`).
