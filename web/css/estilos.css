@@ -269,7 +269,7 @@ h3{font-size:21px;line-height:1.3;letter-spacing:-.02em;font-weight:700}
 .garantias span{font-size:14px;color:var(--gris)}
 
 /* ---------- opiniones ---------- */
-.opiniones{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.opiniones{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
 .opinion{background:#fff;border:1px solid var(--linea);border-radius:20px;padding:28px}
 .opinion blockquote{font-size:18px;line-height:1.5;font-weight:500}
 .opinion figcaption{margin-top:16px;font-size:14px;color:var(--gris)}

@@ -30,5 +30,8 @@ window.DATOS = {
     "Entra": "https://entra.entraia.workers.dev/"
   },
   // Opiniones REALES de clientes. Ej: { nombre: "Laura", negocio: "Flor & Atelier", texto: "..." }
-  opiniones: []
+  opiniones: [
+    { nombre: "SERMAK", negocio: "Relojes personalizados", texto: "Trabajar con OBRAWEB ha sido una experiencia muy positiva. Nos ayudaron a desarrollar nuestra página web, incorporando herramientas interactivas y un chatbot para mejorar la experiencia de nuestros clientes. El resultado ha sido una web moderna, funcional y adaptada a nuestra marca." },
+    { nombre: "Distintivo", negocio: "Estudio creativo", texto: "Desde OBRAWEB nos ayudaron a dar forma a nuestra presencia online con una página web adaptada a nuestras necesidades. El proceso fue sencillo y el resultado nos permitió contar con una imagen digital más profesional y atractiva para nuestros clientes." }
+  ]
 };
