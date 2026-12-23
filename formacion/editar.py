@@ -12,15 +12,20 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 D = os.path.dirname(os.path.abspath(__file__))
 GUION, PANTALLA, SALIDA = (os.path.abspath(a) for a in sys.argv[1:4])
+MARCAS = {m["n"]: m for m in json.load(open(sys.argv[4]))} if len(sys.argv) > 4 else {}
+ORDEN = sorted(MARCAS.values(), key=lambda m: m["t"])
 B = os.path.join(os.environ.get("TMPDIR", "/tmp"), "obw-edicion", os.path.splitext(os.path.basename(GUION))[0])
 os.makedirs(B, exist_ok=True)
-W, H, FPS, SR = 1080, 1920, 30, 24000
+G = json.load(open(GUION)); E = G["escenas"]
+HORIZ = G.get("formato") == "horizontal"
+W, H, FPS, SR = (1920, 1080, 30, 24000) if HORIZ else (1080, 1920, 30, 24000)
 PIPER = os.path.join(D, "..", "instagram", "scripts", "modelos", "vits-piper-es_ES-davefx-medium", "es_ES-davefx-medium.onnx")
 FNT = lambda peso, t: ImageFont.truetype(os.path.join(D, "fuentes", f"PlusJakartaSans-{peso}.ttf"), t)
 
 NAVY, NAVY2, CARD = (6, 16, 40), (12, 30, 72), (18, 36, 78)
 NARANJA, BLANCO, GRIS, VERDE = (249, 115, 22), (255, 255, 255), (176, 190, 220), (37, 211, 102)
-CX0, CY0, CW, CH = 40, 330, 1000, 1250            # tarjeta de la pantalla (4:5)
+CX0, CY0, CW, CH = (36, 36, 1848, 1008) if HORIZ else (40, 330, 1000, 1250)   # tarjeta donde va la pantalla
+SUB_Y, SUB_T = (H - 130, 64) if HORIZ else (1700, 92)
 
 ease = lambda x: 1 - (1 - min(max(x, 0.0), 1.0)) ** 3
 inout = lambda x: (lambda x: 3 * x * x - 2 * x * x * x)(min(max(x, 0.0), 1.0))
@@ -28,7 +33,17 @@ def back(x, c=1.9):
     x = min(max(x, 0.0), 1.0); return 1 + (c + 1) * (x - 1) ** 3 + c * (x - 1) ** 2
 sh = lambda *a: subprocess.run(a, check=True, capture_output=True)
 
-G = json.load(open(GUION)); E = G["escenas"]
+# escenas de pantalla por marca: trozo [marca, siguiente marca] y foco calculado de la caja
+for e in E:
+    if "marca" in e:
+        m = MARCAS[e["marca"]]; sig = next((x for x in ORDEN if x["t"] > m["t"]), None)
+        e["pantalla"] = e.get("pantalla") or [m["t"], sig["t"] if sig else m["t"] + 4]
+        if "foco" not in e and m.get("r"):
+            r = m["r"]; sw, shh = 1920, 1080
+            z = min(sw / max(r["width"] * 1.35, 1), shh / max(r["height"] * 1.35, 1), 2.1)
+            e["foco"] = [(r["x"] + r["width"] / 2) / sw, (r["y"] + r["height"] / 2) / shh, max(1.0, z)]
+            e["caja"] = r
+        e.setdefault("foco", [0.5, 0.5, 1.0])
 
 # ---------------- voz ----------------
 def leer(p):
@@ -37,6 +52,8 @@ def leer(p):
 voces = []
 for i, e in enumerate(E):
     v = os.path.join(B, f"v{i}.wav")
+    if not e.get("texto"):
+        voces.append(np.zeros(int(SR * 1.5), np.float32)); continue
     if not os.path.exists(v):
         raw = os.path.join(B, f"raw{i}.wav")
         subprocess.run(["piper", "-m", PIPER, "-c", PIPER + ".json", "--length_scale", "0.86", "--sentence_silence", "0.08", "-f", raw],
@@ -46,8 +63,10 @@ for i, e in enumerate(E):
     voces.append(leer(v))
 HUECO = 0.18
 ini, t = [], 0.25                                   # el golpe de la intro va antes de la voz
-for v in voces:
-    ini.append(t); t += len(v) / SR + HUECO
+for e, v in zip(E, voces):
+    ini.append(t); dv = len(v) / SR + HUECO
+    if "pantalla" in e: dv = max(dv, min(e["pantalla"][1] - e["pantalla"][0], dv * 1.8))
+    t += dv
 FIN_VOZ = t; TOTAL = FIN_VOZ + 1.2
 voz = np.zeros(int(TOTAL * SR) + SR, np.float32)
 for s, v in zip(ini, voces):
@@ -62,6 +81,7 @@ else:
     m = WhisperModel("small", device="cpu", compute_type="int8")
     palabras = []
     for i, v in enumerate(voces):
+        if not E[i].get("texto"): continue
         a16 = os.path.join(B, f"w{i}.wav"); sh("ffmpeg", "-y", "-i", os.path.join(B, f"v{i}.wav"), "-ar", "16000", "-ac", "1", a16)
         segs, _ = m.transcribe(leer(a16), language="es", word_timestamps=True, initial_prompt=E[i]["texto"])
         for sgm in segs:
@@ -84,17 +104,17 @@ for k, tz in enumerate(trozos):
     tz["clave"] = any(norm(x["w"]) in claves for x in tz["ps"])
 
 def img_trozo(tz):
-    f = FNT(800, 92)
+    f = FNT(800, SUB_T)
     while True:
         tam = [f.getlength(x["w"]) for x in tz["ps"]]; esp = f.getlength(" ")
         ancho = sum(tam) + esp * (len(tam) - 1)
-        if ancho < 980 or f.size < 50: break
+        if ancho < W - 100 or f.size < 40: break
         f = FNT(800, f.size - 6)
     im = Image.new("RGBA", (int(ancho) + 40, f.size + 60), (0, 0, 0, 0)); d = ImageDraw.Draw(im); x = 20
     claves = {norm(c) for c in E[tz["e"]].get("clave", [])}
     for p, a in zip(tz["ps"], tam):
         col = NARANJA if norm(p["w"]) in claves else BLANCO
-        d.text((x, 18), p["w"], font=f, fill=col, stroke_width=7, stroke_fill=(5, 10, 25))
+        d.text((x, 18), p["w"], font=f, fill=col, stroke_width=max(5, f.size // 12), stroke_fill=(5, 10, 25))
         x += a + esp
     sombra = Image.new("RGBA", im.size, (0, 0, 0, 0)); sombra.putalpha(im.getchannel("A").filter(ImageFilter.GaussianBlur(10)).point(lambda v: v * 0.6))
     out = Image.new("RGBA", im.size, (0, 0, 0, 0)); out.alpha_composite(sombra, (0, 8)); out.alpha_composite(im)
@@ -122,10 +142,27 @@ fondo = Image.fromarray(fondo.astype(np.uint8)).convert("RGBA")
 brillo = Image.new("RGBA", (900, 900), (0, 0, 0, 0)); ImageDraw.Draw(brillo).ellipse((150, 150, 750, 750), fill=NARANJA + (70,))
 brillo = brillo.filter(ImageFilter.GaussianBlur(140))
 cab = Image.new("RGBA", (W, 300), (0, 0, 0, 0)); d = ImageDraw.Draw(cab)
-f = FNT(800, 64); wo = f.getlength("OBRA"); x0 = (W - wo - f.getlength("WEB")) / 2
-d.text((x0, 120), "OBRA", font=f, fill=BLANCO); d.text((x0 + wo, 120), "WEB", font=f, fill=NARANJA)
-fp = FNT(600, 30); tw = fp.getlength(G["serie"]); d.rounded_rectangle(((W - tw) / 2 - 24, 210, (W + tw) / 2 + 24, 262), 26, outline=(255, 255, 255, 70), width=2)
-d.text(((W - tw) / 2, 217), G["serie"], font=fp, fill=GRIS)
+if HORIZ:                                             # marca de agua arriba a la derecha
+    f = FNT(800, 34); wo = f.getlength("OBRA"); wt = wo + f.getlength("WEB"); x0 = CX0 + CW - wt - 46
+    d.rounded_rectangle((x0 - 22, CY0 + 22, x0 + wt + 22, CY0 + 82), 30, fill=(6, 16, 40, 200))
+    d.text((x0, CY0 + 31), "OBRA", font=f, fill=BLANCO); d.text((x0 + wo, CY0 + 31), "WEB", font=f, fill=NARANJA)
+else:
+    f = FNT(800, 64); wo = f.getlength("OBRA"); x0 = (W - wo - f.getlength("WEB")) / 2
+    d.text((x0, 120), "OBRA", font=f, fill=BLANCO); d.text((x0 + wo, 120), "WEB", font=f, fill=NARANJA)
+    fp = FNT(600, 30); tw = fp.getlength(G["serie"]); d.rounded_rectangle(((W - tw) / 2 - 24, 210, (W + tw) / 2 + 24, 262), 26, outline=(255, 255, 255, 70), width=2)
+    d.text(((W - tw) / 2, 217), G["serie"], font=fp, fill=GRIS)
+n_cap = 0
+for e in E:
+    if e["tipo"] == "capitulo": n_cap += 1; e["n"] = n_cap
+    e["cap"] = n_cap
+CAPS = {e["n"]: e["titulo"] for e in E if e["tipo"] == "capitulo"}
+def pastilla(n):                                      # capítulo actual, arriba a la izquierda
+    if n not in CAPS: return None
+    f = FNT(800, 30); txt = f"{n:02d}  ·  {CAPS[n]}"; tw = f.getlength(txt)
+    im = Image.new("RGBA", (int(tw) + 60, 64), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.rounded_rectangle((0, 0, im.width - 1, 63), 32, fill=(6, 16, 40, 215)); d.text((30, 14), f"{n:02d}", font=f, fill=NARANJA)
+    d.text((30 + f.getlength(f"{n:02d}"), 14), f"  ·  {CAPS[n]}", font=f, fill=BLANCO); return im
+PAST = {n: pastilla(n) for n in CAPS}
 mascara = Image.new("L", (CW, CH), 0); ImageDraw.Draw(mascara).rounded_rectangle((0, 0, CW - 1, CH - 1), 36, fill=255)
 sombra = Image.new("RGBA", (CW + 160, CH + 160), (0, 0, 0, 0)); ImageDraw.Draw(sombra).rounded_rectangle((80, 100, CW + 80, CH + 100), 40, fill=(0, 0, 0, 150))
 sombra = sombra.filter(ImageFilter.GaussianBlur(30))
@@ -133,30 +170,41 @@ borde = Image.new("RGBA", (CW, CH), (0, 0, 0, 0)); ImageDraw.Draw(borde).rounded
 
 def tarjeta_pantalla(i, lt):
     e = E[i]; a, b = e["pantalla"]; dur = (ini[i + 1] if i + 1 < len(E) else FIN_VOZ) - ini[i]
-    src_t = a + (b - a) * min(lt / dur, 1)
-    prev = next((E[j]["foco"] for j in range(i - 1, -1, -1) if "foco" in E[j]), e["foco"])
+    src_t = a + min(lt * max(1.0, (b - a) / dur), b - a)
+    prev = E[i - 1]["foco"] if i > 0 and "foco" in E[i - 1] else [0.5, 0.5, 1.0]
     k = inout(lt / 0.5)
     cx, cy, z = (p + (q - p) * k for p, q in zip(prev, e["foco"]))
     z *= 1 + 0.05 * min(lt / dur, 1)                  # empuje lento
     ch = SH / z; cw = ch * CW / CH
     if cw > SW: cw = SW; ch = cw * CH / CW
     x = min(max(cx * SW - cw / 2, 0), SW - cw); y = min(max(cy * SH - ch / 2, 0), SH - ch)
-    return fotograma(src_t).resize((CW, CH), Image.BICUBIC, box=(x, y, x + cw, y + ch))
+    src = fotograma(src_t)
+    for tx, ty, tw_, th in e.get("tapar", []):        # códigos y datos que no deben verse
+        src = src.copy(); zona = (int(tx), int(ty), int(tx + tw_), int(ty + th))
+        src.paste(src.crop(zona).filter(ImageFilter.GaussianBlur(18)).filter(ImageFilter.GaussianBlur(18)), zona[:2])
+    im = src.resize((CW, CH), Image.BICUBIC, box=(x, y, x + cw, y + ch)).convert("RGBA")
+    if e.get("caja") and 0.35 < lt < 3.2:             # resalta lo que se toca
+        r = e["caja"]; k = CW / cw; al = min(1, (lt - 0.35) / 0.2) * min(1, (3.2 - lt) / 0.3); g = 6 + 4 * math.sin(lt * 7)
+        x0, y0 = (r["x"] - x) * k - g, (r["y"] - y) * k - g; x1, y1 = x0 + r["width"] * k + 2 * g, y0 + r["height"] * k + 2 * g
+        capa = Image.new("RGBA", im.size, (0, 0, 0, 0)); dd = ImageDraw.Draw(capa)
+        dd.rounded_rectangle((x0, y0, x1, y1), 16, outline=NARANJA + (int(255 * al),), width=6)
+        im.alpha_composite(capa)
+    return im
 
-fondo_intro = fotograma(20.0).resize((CW, CH), Image.BICUBIC, box=(0, 0, SH * CW / CH, SH)).filter(ImageFilter.GaussianBlur(14))
+_bw = min(SW, SH * CW / CH); fondo_intro = fotograma(20.0).resize((CW, CH), Image.BICUBIC, box=(0, 0, _bw, _bw * CH / CW)).filter(ImageFilter.GaussianBlur(14))
 fondo_intro = Image.blend(fondo_intro, Image.new("RGB", (CW, CH), CARD), 0.72)
 def tarjeta_intro(lt):
     im = fondo_intro.copy().convert("RGBA"); d = ImageDraw.Draw(im)
     for n, (txt, t0, col) in enumerate(zip(G["titulo"], (0.05, 0.4), (BLANCO, NARANJA))):
         if lt < t0: continue
-        s = 1 + 0.9 * (1 - ease((lt - t0) / 0.18)); f = FNT(800, 128)
+        s = 1 + 0.9 * (1 - ease((lt - t0) / 0.18)); f = FNT(800, 150 if HORIZ else 128)
         capa = Image.new("RGBA", (CW, 200), (0, 0, 0, 0)); ImageDraw.Draw(capa).text((CW / 2, 100), txt, font=f, fill=col, anchor="mm", stroke_width=4, stroke_fill=(5, 10, 25))
         if s != 1: capa = capa.resize((int(CW * s), int(200 * s)), Image.BILINEAR)
         capa.putalpha(capa.getchannel("A").point(lambda v: int(v * min(1, (lt - t0) / 0.08))))
-        im.alpha_composite(capa, (int((CW - capa.width) / 2), int(430 + n * 170 - (capa.height - 200) / 2)))
+        im.alpha_composite(capa, (int((CW - capa.width) / 2), int(CH * 0.5 - 230 + n * 185 - (capa.height - 200) / 2)))
     if lt > 0.9:
         f = FNT(600, 44); al = int(255 * ease((lt - 0.9) / 0.3))
-        d.text((CW / 2, 860), "Sin pedirnos nada", font=f, fill=GRIS + (al,), anchor="mm")
+        d.text((CW / 2, CH * 0.5 + 200), G.get("subtitulo", ""), font=f, fill=GRIS + (al,), anchor="mm")
     return im
 def tarjeta_outro(lt):
     im = Image.new("RGBA", (CW, CH), CARD + (255,)); s = back(lt / 0.45)
@@ -165,13 +213,26 @@ def tarjeta_outro(lt):
     d.text((10, 10), "OBRA", font=f, fill=BLANCO); d.text((10 + wo, 10), "WEB", font=f, fill=NARANJA)
     if s > 0.02:
         c2 = capa.resize((max(1, int(capa.width * s)), max(1, int(capa.height * s))), Image.BILINEAR)
-        im.alpha_composite(c2, (int((CW - c2.width) / 2), int(420 - c2.height / 2)))
+        im.alpha_composite(c2, (int((CW - c2.width) / 2), int(CH * 0.38 - c2.height / 2)))
     d = ImageDraw.Draw(im); al = int(255 * ease((lt - 0.5) / 0.3))
-    d.text((CW / 2, 640), "¿Dudas? Escríbenos", font=FNT(600, 50), fill=GRIS + (al,), anchor="mm")
+    d.text((CW / 2, CH * 0.38 + 150), "¿Dudas? Escríbenos", font=FNT(600, 50), fill=GRIS + (al,), anchor="mm")
     if lt > 0.8:
         k = back((lt - 0.8) / 0.4); bw, bh = 640 * k, 120 * k
-        d.rounded_rectangle((CW / 2 - bw / 2, 790 - bh / 2, CW / 2 + bw / 2, 790 + bh / 2), 60, fill=VERDE)
-        if k > 0.9: d.text((CW / 2, 790), "WhatsApp 641 409 181", font=FNT(800, 46), fill=BLANCO, anchor="mm")
+        yb = CH * 0.38 + 290; d.rounded_rectangle((CW / 2 - bw / 2, yb - bh / 2, CW / 2 + bw / 2, yb + bh / 2), 60, fill=VERDE)
+        if k > 0.9: d.text((CW / 2, yb), "WhatsApp 641 409 181", font=FNT(800, 46), fill=BLANCO, anchor="mm")
+    return im
+
+def tarjeta_capitulo(e, lt):
+    im = Image.new("RGBA", (CW, CH), CARD + (255,)); d = ImageDraw.Draw(im)
+    for k in range(0, CW, 80): d.line((k, 0, k, CH), fill=(255, 255, 255, 8))
+    s = 1 + 1.2 * (1 - ease(lt / 0.2)); f = FNT(800, 260 if HORIZ else 220)
+    capa = Image.new("RGBA", (700, 320), (0, 0, 0, 0)); ImageDraw.Draw(capa).text((350, 160), f"{e['n']:02d}", font=f, fill=NARANJA, anchor="mm")
+    capa = capa.resize((int(700 * s), int(320 * s)), Image.BILINEAR)
+    im.alpha_composite(capa, (int(CW / 2 - capa.width / 2), int(CH * 0.36 - capa.height / 2)))
+    if lt > 0.22:
+        al = int(255 * ease((lt - 0.22) / 0.25)); dy = 40 * (1 - ease((lt - 0.22) / 0.3))
+        d.text((CW / 2, CH * 0.36 + 210 + dy), e["titulo"], font=FNT(800, 100 if HORIZ else 84), fill=BLANCO + (al,), anchor="mm")
+        d.text((CW / 2, CH * 0.36 - 190), "CAPÍTULO", font=FNT(600, 34), fill=GRIS + (al,), anchor="mm")
     return im
 
 # ---------------- render ----------------
@@ -182,28 +243,36 @@ def escena(t):
 N = int(TOTAL * FPS)
 enc = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
                         "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p", os.path.join(B, "video.mp4")], stdin=subprocess.PIPE)
-golpes = [0.05, 0.4]
+golpes = [0.05, 0.4] + [ini[i] - 0.12 + 0.02 for i, e in enumerate(E) if e["tipo"] == "capitulo"]
 for n in range(N):
     t = n / FPS; i = escena(t); e = E[i]; lt = t - (ini[i] - (0.25 if i == 0 else 0.12))
     fr = fondo.copy()
     fr.alpha_composite(brillo, (int(W / 2 - 450 + 260 * math.sin(t * 0.5)), int(H / 2 - 450 + 300 * math.cos(t * 0.37))))
-    fr.alpha_composite(cab)
-    card = {"intro": lambda: tarjeta_intro(lt), "outro": lambda: tarjeta_outro(lt)}.get(e["tipo"], lambda: tarjeta_pantalla(i, lt))().convert("RGBA")
+    if not HORIZ: fr.alpha_composite(cab)
+    card = {"intro": lambda: tarjeta_intro(lt), "outro": lambda: tarjeta_outro(lt), "capitulo": lambda: tarjeta_capitulo(e, lt)}.get(e["tipo"], lambda: tarjeta_pantalla(i, lt))().convert("RGBA")
     k = ease(lt / 0.22); esc = 0.93 + 0.07 * k             # entrada de cada plano
     card.putalpha(mascara); card.alpha_composite(borde)
     if esc < 0.999:
         card = card.resize((int(CW * esc), int(CH * esc)), Image.BILINEAR)
     ox, oy = CX0 + (CW - card.width) // 2, CY0 + (CH - card.height) // 2
     fr.alpha_composite(sombra, (CX0 - 80, CY0 - 80)); fr.alpha_composite(card, (ox, oy))
+    if HORIZ:
+        if e["tipo"] != "pantalla": fr.alpha_composite(cab)
+        if e["tipo"] == "pantalla" and PAST.get(e["cap"]): fr.alpha_composite(PAST[e["cap"]], (CX0 + 26, CY0 + 22))
     for tz in trozos:                                         # subtítulo activo
         if tz["a"] <= t < tz["b"]:
             p = back((t - tz["a"]) / 0.16) if tz["clave"] else ease((t - tz["a"]) / 0.12)
             s = 0.55 + 0.45 * p; im = tz["img"]
             im = im.resize((max(1, int(im.width * s)), max(1, int(im.height * s))), Image.BILINEAR)
-            fr.alpha_composite(im, (int((W - im.width) / 2), int(1700 - im.height / 2)))
+            if HORIZ:                                 # fondo oscuro para leer sobre la web blanca
+                bg = Image.new("RGBA", (im.width + 20, int(im.height * 0.85)), (0, 0, 0, 0))
+                ImageDraw.Draw(bg).rounded_rectangle((0, 0, bg.width - 1, bg.height - 1), 26, fill=(6, 16, 40, 205))
+                fr.alpha_composite(bg, (int((W - bg.width) / 2), int(SUB_Y - bg.height / 2 + 4)))
+            fr.alpha_composite(im, (int((W - im.width) / 2), int(SUB_Y - im.height / 2)))
             break
-    d = ImageDraw.Draw(fr); d.rounded_rectangle((60, 1866, W - 60, 1876), 5, fill=(255, 255, 255, 40))
-    d.rounded_rectangle((60, 1866, 60 + (W - 120) * min(t / FIN_VOZ, 1), 1876), 5, fill=NARANJA)
+    yb = H - 22 if HORIZ else 1866
+    d = ImageDraw.Draw(fr); d.rounded_rectangle((60, yb, W - 60, yb + 8), 4, fill=(255, 255, 255, 40))
+    d.rounded_rectangle((60, yb, 60 + (W - 120) * min(t / FIN_VOZ, 1), yb + 8), 4, fill=NARANJA)
     temblor = max((1 - (t - g) / 0.3 for g in golpes if 0 <= t - g < 0.3), default=0)
     out = fr.convert("RGB")
     if temblor:
@@ -243,3 +312,9 @@ with wave.open(os.path.join(B, "audio.wav"), "w") as w:
 sh("ffmpeg", "-y", "-i", os.path.join(B, "video.mp4"), "-i", os.path.join(B, "audio.wav"), "-af", "loudnorm=I=-14:TP=-1.5:LRA=11",
    "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-shortest", "-movflags", "+faststart", SALIDA)
 print("hecho", SALIDA, round(TOTAL, 1), "s")
+
+# capítulos para la descripción de YouTube
+caps = [(ini[i] - 0.12, e["titulo"]) for i, e in enumerate(E) if e["tipo"] == "capitulo"]
+if caps:
+    lineas = ["0:00 Intro"] + [f"{int(t // 60)}:{int(t % 60):02d} {n}" for t, n in caps]
+    open(os.path.splitext(SALIDA)[0] + "-capitulos.txt", "w").write("\n".join(lineas) + "\n"); print("\n".join(lineas))

@@ -1,0 +1,301 @@
+{
+ "formato": "horizontal",
+ "titulo": [
+  "EDITA TU WEB",
+  "TÚ MISMO"
+ ],
+ "subtitulo": "Curso rápido del editor · 11 pasos",
+ "serie": "MINI FORMACIÓN · 1/3",
+ "escenas": [
+  {
+   "tipo": "intro",
+   "texto": "En este vídeo te enseñamos a cambiar tu web tú mismo, sin pedirnos nada y sin saber de informática. Vamos paso a paso.",
+   "clave": [
+    "tú",
+    "paso"
+   ]
+  },
+  {
+   "tipo": "capitulo",
+   "titulo": "Entrar en el editor",
+   "texto": ""
+  },
+  {
+   "tipo": "pantalla",
+   "marca": "entrar",
+   "texto": "Entras desde tu área de cliente, en el botón Editar mi web. Si te pide un código, es el mismo con el que entras al área.",
+   "clave": [
+    "editar",
+    "código"
+   ],
+   "pantalla": [
+    1.8,
+    5.4
+   ],
+   "tapar": [
+    [
+     820.984375,
+     542.796875,
+     197,
+     38.390625
+    ]
+   ]
+  },
+  {
+   "tipo": "capitulo",
+   "titulo": "Conoce la pantalla",
+   "texto": ""
+  },
+  {
+   "tipo": "pantalla",
+   "marca": "pantalla",
+   "texto": "La pantalla tiene tres partes.",
+   "clave": [
+    "tres"
+   ]
+  },
+  {
+   "tipo": "pantalla",
+   "marca": "barra",
+   "texto": "Arriba está la barra. Aquí añades cosas, cambias de página, deshaces, ves cómo queda en el móvil y guardas.",
+   "clave": [
+    "añades",
+    "deshaces",
+    "móvil",
+    "guardas"
+   ]
+  },
+  {
+   "tipo": "pantalla",
+   "marca": "lienzo",
+   "texto": "En el centro está tu web, tal y como la ve la gente.",
+   "clave": [
+    "web"
+   ]
+  },
+  {
+   "tipo": "pantalla",
+   "marca": "panel",
+   "texto": "Y a la derecha, el panel. Aquí salen las opciones de lo que toques.",
+   "clave": [
+    "panel",
+    "opciones"
+   ]
+  },
+  {
+   "tipo": "capitulo",
+   "titulo": "Cambiar textos",
+   "texto": ""
+  },
+  {
+   "tipo": "pantalla",
+   "marca": "elegir",
+   "texto": "Para cambiar algo, pínchalo. Se marca con un recuadro, y encima sale una barrita con herramientas.",
+   "clave": [
+    "pínchalo",
+    "recuadro"
+   ]
+  },
+  {
+   "tipo": "pantalla",
+   "marca": "opciones",
+   "texto": "Fíjate en que el panel cambia según lo que tocas. No es lo mismo un título que una foto o un botón.",
+   "clave": [
+    "cambia"
+   ]
+  },
+  {
+   "tipo": "pantalla",
+   "marca": "escribir",
+   "texto": "Para escribir, haz doble clic sobre el texto y escribe encima, como en un documento. Cuando acabes, pulsa Escape o pincha fuera.",
+   "clave": [
+    "doble",
+    "escribe",
+    "escape"
+   ]
+  },
+  {
+   "tipo": "capitulo",
+   "titulo": "Colores y tamaños",
+   "texto": ""
+  },
+  {
+   "tipo": "pantalla",
+   "marca": "estilo",
+   "texto": "En la pestaña Estilo cambias el color, el tamaño de la letra, el grosor y la alineación. Lo ves en directo mientras lo mueves.",
+   "clave": [
+    "estilo",
+    "color",
+    "tamaño",
+    "directo"
+   ]
+  },
+  {
+   "tipo": "capitulo",
+   "titulo": "Cambiar fotos",
+   "texto": ""
+  },
+  {
+   "tipo": "pantalla",
+   "marca": "foto",
+   "texto": "Para cambiar una foto, pínchala y pulsa Cambiar foto. Eliges una del ordenador o del móvil, y se sube ya optimizada para que tu web no vaya lenta.",
+   "clave": [
+    "foto",
+    "optimizada"
+   ]
+  },
+  {
+   "tipo": "pantalla",
+   "marca": "foto-alt",
+   "texto": "Debajo puedes escribir qué se ve en la foto. Ayuda a Google y a las personas que usan un lector de pantalla.",
+   "clave": [
+    "google"
+   ]
+  },
+  {
+   "tipo": "capitulo",
+   "titulo": "Botones y WhatsApp",
+   "texto": ""
+  },
+  {
+   "tipo": "pantalla",
+   "marca": "boton",
+   "texto": "Los botones son lo más importante de tu web, porque es donde la gente te escribe o te llama. Pincha uno y elige qué pasa al pulsarlo.",
+   "clave": [
+    "botones",
+    "importante"
+   ]
+  },
+  {
+   "tipo": "pantalla",
+   "marca": "wa-num",
+   "texto": "Si eliges WhatsApp, pon tu número con el treinta y cuatro delante, y el mensaje que te llegará ya escrito.",
+   "clave": [
+    "whatsapp",
+    "número",
+    "mensaje"
+   ]
+  },
+  {
+   "tipo": "capitulo",
+   "titulo": "Añadir cosas nuevas",
+   "texto": ""
+  },
+  {
+   "tipo": "pantalla",
+   "marca": "anadir",
+   "texto": "Para añadir algo nuevo, pulsa Añadir.",
+   "clave": [
+    "añadir"
+   ]
+  },
+  {
+   "tipo": "pantalla",
+   "marca": "libreria",
+   "texto": "Tienes de todo: títulos, textos, botones, fotos, vídeos, un mapa, preguntas frecuentes, opiniones o tu horario.",
+   "clave": [
+    "mapa",
+    "horario"
+   ]
+  },
+  {
+   "tipo": "pantalla",
+   "marca": "arrastrar",
+   "texto": "Pincha uno y arrástralo a tu web. La línea te marca dónde va a caer. Lo que no sabemos de tu negocio sale entre corchetes, para que lo cambies.",
+   "clave": [
+    "arrástralo",
+    "línea",
+    "corchetes"
+   ]
+  },
+  {
+   "tipo": "capitulo",
+   "titulo": "Mover, duplicar y borrar",
+   "texto": ""
+  },
+  {
+   "tipo": "pantalla",
+   "marca": "herramientas",
+   "texto": "Con la barrita de cada elemento lo mueves arrastrando, lo subes, lo bajas, lo duplicas o lo borras.",
+   "clave": [
+    "mueves",
+    "duplicas",
+    "borras"
+   ]
+  },
+  {
+   "tipo": "pantalla",
+   "marca": "borrar",
+   "texto": "Borrar es así de fácil.",
+   "clave": [
+    "fácil"
+   ]
+  },
+  {
+   "tipo": "pantalla",
+   "marca": "deshacer",
+   "texto": "Y si te equivocas, no pasa nada. Pulsa Deshacer y vuelve a estar como antes.",
+   "clave": [
+    "deshacer"
+   ]
+  },
+  {
+   "tipo": "capitulo",
+   "titulo": "Ocultar en el móvil",
+   "texto": ""
+  },
+  {
+   "tipo": "pantalla",
+   "marca": "avanzado",
+   "texto": "En la pestaña Avanzado puedes ocultar algo solo en el móvil o solo en el ordenador. Va bien cuando una parte queda muy cargada en pantalla pequeña.",
+   "clave": [
+    "avanzado",
+    "ocultar"
+   ]
+  },
+  {
+   "tipo": "capitulo",
+   "titulo": "Ver cómo queda en el móvil",
+   "texto": ""
+  },
+  {
+   "tipo": "pantalla",
+   "marca": "movil",
+   "texto": "Antes de guardar, mira siempre cómo queda en el móvil con este botón.",
+   "clave": [
+    "móvil"
+   ]
+  },
+  {
+   "tipo": "pantalla",
+   "marca": "movil-ver",
+   "texto": "La mayoría de tus clientes te van a ver desde el móvil, así que es lo que más importa.",
+   "clave": [
+    "mayoría"
+   ]
+  },
+  {
+   "tipo": "capitulo",
+   "titulo": "Guardar y publicar",
+   "texto": ""
+  },
+  {
+   "tipo": "pantalla",
+   "marca": "guardar",
+   "texto": "Cuando te guste, pulsa Guardar, y en ese momento ya está publicado. Y si algún día quieres volver atrás, en el menú de los tres puntos tienes el historial de versiones.",
+   "clave": [
+    "guardar",
+    "publicado",
+    "historial"
+   ]
+  },
+  {
+   "tipo": "outro",
+   "texto": "Y si algo no te sale, o prefieres que lo hagamos nosotros, escríbenos por WhatsApp desde tu área de cliente y lo cambiamos.",
+   "clave": [
+    "whatsapp",
+    "nosotros"
+   ]
+  }
+ ]
+}

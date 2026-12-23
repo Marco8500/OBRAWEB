@@ -1,22 +1,21 @@
 # Mini formación OBRAWEB (3 vídeos)
 
-Tres vídeos cortos para los clientes: se ven en su área de cliente y se pueden subir a Instagram.
-Marco graba; la edición (cortes, subtítulos animados, zooms, intro, sonido) la hace `editar.py`.
+Tres vídeos **horizontales (1920×1080), de 4 a 6 minutos, por capítulos**, para que el cliente aprenda de verdad a usar lo que le dejamos. Se ven en su área de cliente (sección Recursos) y en YouTube como ocultos. De cada uno se pueden sacar después 2 o 3 reels verticales cortos para Instagram.
 
-| N.º | Título | Para qué | Duración |
-|---|---|---|---|
-| 1 | **Edita tu web en 1 minuto** | Que el cliente cambie textos, fotos y botones sin pedirnos nada | 60–75 s |
-| 2 | **Tu área de cliente, explicada** | Que sepa dónde está todo: ver su web, editarla, pedirnos cambios, su QR y sus reseñas | 45–60 s |
-| 3 | **Qué hace tu asistente cuando no estás** | Que entienda el chatbot y el formulario: qué contesta, qué le llega y qué tiene que hacer él | 45–60 s |
+| N.º | Título | Para qué | Capítulos | Duración |
+|---|---|---|---|---|
+| 1 | **Edita tu web tú mismo** | Cambiar textos, fotos, botones y añadir cosas sin pedirnos nada | 11 | 4–5 min |
+| 2 | **Tu área de cliente, a fondo** | Dónde está todo y cómo usarlo para conseguir reseñas y que te encuentren | 7 | 4 min |
+| 3 | **Tu asistente y tus avisos** | Qué contesta el chatbot, qué te llega y qué tienes que hacer tú | 6 | 3–4 min |
 
-Reglas (las mismas de siempre): hablamos en plural ("te lo dejamos", "escríbenos"), sin tecnicismos, sin prometer más clientes ni ventas, y en los vídeos de Instagram sin decir el precio.
+Reglas (las de siempre): hablamos en plural ("te lo dejamos", "escríbenos"), sin tecnicismos, sin prometer más clientes ni ventas. En la versión de YouTube/área de cliente sí se puede decir lo que incluye cada plan; en los reels de Instagram, sin precio.
 
----
+Cada capítulo empieza con una cortinilla (número grande + título) y en pantalla siempre se ve en qué capítulo estás. YouTube permite poner los capítulos en la descripción (`0:00 Intro`, `0:12 Entrar en el editor`…): los saca `editar.py` al terminar.
 
 ## Cómo grabar (5 minutos de preparación)
 
 **Cara (lo importante)**
-- Móvil en **vertical**, a la altura de los ojos, a un brazo de distancia. Cámara trasera si puedes (se ve mejor).
+- Móvil en **horizontal** (los vídeos son horizontales), a la altura de los ojos, a un brazo de distancia. Cámara trasera si puedes (se ve mejor).
 - Luz de frente: delante de una ventana, nunca de espaldas a ella.
 - Sonido: habitación pequeña con cosas (sofá, cortinas), sin eco. Si tienes micro de solapa, mejor; si no, el móvil a menos de 1 metro.
 - Mira a la lente, no a la pantalla.
@@ -34,61 +33,48 @@ Reglas (las mismas de siempre): hablamos en plural ("te lo dejamos", "escríbeno
 
 ---
 
-## Vídeo 1 · Edita tu web en 1 minuto
+## Vídeo 1 · Edita tu web tú mismo (horizontal, 11 capítulos)
 
-> Plano de cara salvo donde dice PANTALLA. Lo que va entre [corchetes] lo pongo yo en la edición.
+El texto completo, frase a frase, está en `guiones/1-editor-largo.json` (es lo que dice la demo). Para grabar, léelo en voz alta con tus palabras; no hace falta decirlo exacto.
 
-1. **Gancho** (cara, con energía): "¿Quieres cambiar un precio de tu web y no sabes cómo? Lo haces tú, en un minuto. Mira."
-   [Destello + título grande "EDITA TU WEB TÚ MISMO"]
-2. (cara) "Entra en tu área de cliente y pulsa **Editar mi web**."
-   PANTALLA: área de cliente → botón Editar mi web.
-3. (PANTALLA) "Toca cualquier cosa de tu web: un título, un texto, una foto. A la derecha te salen sus opciones."
-   [Zoom al título y al panel]
-4. (PANTALLA) "Para cambiar un texto, escribe encima. Para una foto, toca **Cambiar foto** y elige una del móvil."
-5. (PANTALLA) "Los botones de WhatsApp también: pones tu número y el mensaje que te llega."
-   [Zoom al campo del número]
-6. (PANTALLA) "¿Quieres añadir algo? Pulsa **Añadir** y arrástralo donde quieras: unas tarjetas, una pregunta frecuente, un mapa…"
-   [Zoom al arrastre, sonido "whoosh"]
-7. (PANTALLA) "Con estas flechas lo subes, lo bajas, lo duplicas o lo borras. Y si te equivocas, **deshacer**."
-8. (PANTALLA) "Mira cómo queda en el móvil con este botón…"
-9. (cara) "…y cuando te guste, **Guardar**. Ya está publicado."
-10. **Cierre** (cara): "Y si algo no te sale, escríbenos por WhatsApp desde tu área y lo hacemos nosotros."
-    [Logo OBRAWEB + "¿Dudas? Escríbenos por WhatsApp"]
+- **Intro** (cara): "En este vídeo te enseñamos a cambiar tu web tú mismo, sin pedirnos nada y sin saber de informática. Vamos paso a paso."
+- **01 · Entrar en el editor**: área de cliente → Editar mi web → código.
+- **02 · Conoce la pantalla**: barra de arriba, tu web en el centro, panel a la derecha.
+- **03 · Cambiar textos**: pinchar, el panel cambia según lo que tocas, doble clic para escribir, Escape para terminar.
+- **04 · Colores y tamaños**: pestaña Estilo (color, tamaño, grosor, alineación) en directo.
+- **05 · Cambiar fotos**: Cambiar foto, se sube optimizada; texto de la foto para Google.
+- **06 · Botones y WhatsApp**: qué pasa al pulsarlo; WhatsApp con el 34 y mensaje ya escrito.
+- **07 · Añadir cosas nuevas**: Añadir, la biblioteca, arrastrar; lo que no sabemos sale entre [corchetes].
+- **08 · Mover, duplicar y borrar**: la barrita; Deshacer si te equivocas.
+- **09 · Ocultar en el móvil**: pestaña Avanzado.
+- **10 · Ver cómo queda en el móvil**: el botón del móvil; la mayoría te ve desde ahí.
+- **11 · Guardar y publicar**: Guardar = publicado; historial de versiones en el menú ⋮.
+- **Cierre** (cara): "Si algo no te sale o prefieres que lo hagamos nosotros, escríbenos por WhatsApp desde tu área de cliente."
 
-## Vídeo 2 · Tu área de cliente, explicada
+## Vídeo 2 · Tu área de cliente, a fondo (horizontal, 7 capítulos)
 
-1. **Gancho** (cara): "Todo lo de tu web está en un solo sitio. Te lo enseño en 40 segundos."
-   [Título "TU ÁREA DE CLIENTE"]
-2. (cara) "Entras en obraweb.es, abajo del todo, **Área de clientes**, con el código que te dimos."
-   PANTALLA: pie de la web → Área de clientes → código.
-3. (PANTALLA) "Aquí arriba: **Ver mi web**, para abrirla como la ve la gente."
-4. (PANTALLA) "**Editar mi web**, para cambiar lo que quieras tú mismo. Lo tienes en el otro vídeo."
-5. (PANTALLA) "Y **Escribir por WhatsApp**: nos llega directamente y te contestamos nosotros."
-6. (PANTALLA) "Más abajo tienes tu **código QR**: imprímelo y ponlo en el mostrador para que te encuentren."
-7. (PANTALLA) "Y el enlace para **pedir reseñas en Google**: lo copias y se lo mandas a tus clientes después de atenderlos."
-8. **Cierre** (cara): "Guárdate el enlace del área de cliente en el móvil y lo tienes siempre a mano."
-   [Logo + "Guarda este vídeo"]
+- **Intro** (cara): "Todo lo de tu web está en un solo sitio: tu área de cliente. Te enseñamos qué hay y cómo sacarle partido."
+- **01 · Entrar** (pantalla): obraweb.es → abajo, Área de clientes → código. "Guárdatela en el móvil: en el navegador, Compartir → Añadir a pantalla de inicio. Así la abres como una app."
+- **02 · Ver tu web**: "Ver mi web la abre tal y como la ve la gente. Úsalo para enseñarla o copiar el enlace."
+- **03 · Editar tu web**: "Editar mi web abre el editor. Lo tienes explicado paso a paso en el otro vídeo." (corte rápido a 3 segundos del editor)
+- **04 · Pedirnos cambios**: "Si prefieres que lo hagamos nosotros, el botón de WhatsApp nos escribe directamente. Cuéntanos qué quieres cambiar y, si puedes, mándanos la foto o el texto."
+- **05 · Tu código QR**: "Imprímelo y ponlo en el mostrador, en la tarjeta o en la furgoneta. Quien lo escanea va directo a tu web." (mostrar el QR impreso en un mostrador, si lo tienes)
+- **06 · Pedir reseñas en Google**: "Este es el enlace directo a dejarte una reseña. Mándalo por WhatsApp después de atender a alguien, que es cuando más contento está. Con un botón lo envías y con el otro lo copias." Consejo en pantalla: "Pídela el mismo día. Al día siguiente ya se olvida."
+- **07 · La placa NFC** (solo si el cliente la tiene): "Acercan el móvil a la placa y se abre tu reseña o tu web, sin escribir nada."
+- **Cierre** (cara): "Cualquier duda, por WhatsApp. Y si quieres que mejoremos algo de tu web, nos lo dices."
 
-> Antes de grabar el 2, mirar que lo que se enseña siga igual en `web/clientes.html` (botones Ver mi web, Editar mi web, WhatsApp, QR, reseñas, placa NFC). La placa NFC solo se enseña si el cliente la tiene.
+> Antes de grabar, mirar que todo siga igual en `web/clientes.html`.
 
-## Vídeo 3 · Qué hace tu asistente cuando no estás
+## Vídeo 3 · Tu asistente y tus avisos (horizontal, 6 capítulos, solo plan con asistente)
 
-1. **Gancho** (cara): "Son las once de la noche y alguien pregunta por tu negocio. ¿Quién le contesta?"
-   [Reloj 23:00 + móvil vibrando]
-2. (cara) "Tu asistente. Es el botón que sale abajo en tu web."
-   PANTALLA (lo grabo yo): se abre el chat.
-3. (PANTALLA) "Contesta lo que le hemos enseñado: tus servicios, tu horario, dónde estás y cómo pedir cita."
-   [Se ve una pregunta y la respuesta]
-4. (cara) "Lo que no sabe no se lo inventa: le dice que te escriba por WhatsApp."
-5. (cara) "Y si alguien rellena el formulario de tu web, te llega el aviso al momento con su nombre y su teléfono."
-   [Notificación entrando]
-6. (cara) "Tú solo tienes que hacer una cosa: **llamarle o escribirle cuanto antes**. Eso lo hace el asistente por ti hasta que llegas."
-7. **Cierre** (cara): "Si quieres que conteste algo nuevo, una oferta o un horario de verano, nos escribes y se lo enseñamos."
-   [Logo + "Escríbenos por WhatsApp"]
-
-> El 3 solo vale para clientes con el paquete web + asistente. A los de solo web no se les enseña.
-
----
+- **Intro** (cara): "Son las once de la noche y alguien pregunta por tu negocio. ¿Quién le contesta? En este vídeo te explicamos cómo funciona tu asistente y qué te toca hacer a ti."
+- **01 · Dónde está**: "Es el botón redondo de abajo en tu web. Se abre un chat como el de WhatsApp." (PANTALLA: se abre el chat)
+- **02 · Qué contesta**: "Contesta lo que le hemos enseñado de tu negocio: servicios, horario, dónde estás y cómo pedir cita." (PANTALLA: 2 preguntas reales y sus respuestas)
+- **03 · Qué no hace**: "No se inventa nada. Si no sabe algo, o le preguntan un precio que no tenemos, le dice que te escriba por WhatsApp." (PANTALLA: pregunta rara → deriva a WhatsApp)
+- **04 · Los avisos**: "Cuando alguien rellena el formulario de tu web, te llega el aviso con su nombre, su teléfono y lo que necesita."
+- **05 · Lo que haces tú**: "Llámale o escríbele cuanto antes, mejor en la primera hora. El asistente atiende mientras tú trabajas, pero cerrar la cita es cosa tuya." Consejo en pantalla: "Contesta el mismo día".
+- **06 · Enseñarle cosas nuevas**: "¿Ofertas, horario de verano, un servicio nuevo? Nos lo dices por WhatsApp y se lo enseñamos. Cuanto más sepa de tu negocio, mejor contesta."
+- **Cierre** (cara): "Si ves que contesta algo raro, haz captura y mándanosla. Lo corregimos."
 
 ## La edición (lo que hace `editar.py`)
 
