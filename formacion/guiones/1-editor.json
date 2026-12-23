@@ -1,0 +1,16 @@
+{
+  "titulo": ["EDITA TU WEB", "TÚ MISMO"],
+  "serie": "MINI FORMACIÓN · 1/3",
+  "escenas": [
+    {"tipo": "intro", "texto": "¿Quieres cambiar algo de tu web y no sabes cómo? Lo haces tú, en un minuto.", "clave": ["tú", "minuto"]},
+    {"tipo": "pantalla", "pantalla": [7.6, 10.3], "foco": [0.32, 0.45, 1.0], "texto": "Desde tu área de cliente pulsas Editar mi web, y se abre así.", "clave": ["editar"]},
+    {"tipo": "pantalla", "pantalla": [10.3, 12.9], "foco": [0.2, 0.4, 1.7], "texto": "Toca cualquier cosa de tu web: un título, un texto o una foto.", "clave": ["toca", "título", "foto"]},
+    {"tipo": "pantalla", "pantalla": [12.9, 17.7], "foco": [0.2, 0.42, 1.45], "texto": "Para cambiar un texto, escribe encima.", "clave": ["escribe"]},
+    {"tipo": "pantalla", "pantalla": [17.7, 22.5], "foco": [0.9, 0.38, 1.7], "texto": "En Estilo eliges el color, el tamaño y la letra.", "clave": ["estilo", "color", "tamaño"]},
+    {"tipo": "pantalla", "pantalla": [27.0, 35.6], "foco": [0.25, 0.5, 1.0], "texto": "¿Quieres añadir algo? Pulsa Añadir y arrástralo donde quieras.", "clave": ["añadir", "arrástralo"]},
+    {"tipo": "pantalla", "pantalla": [35.6, 37.9], "foco": [0.42, 0.38, 1.25], "texto": "Con estas flechas lo subes, lo bajas o lo borras.", "clave": ["subes", "bajas", "borras"]},
+    {"tipo": "pantalla", "pantalla": [37.9, 43.3], "foco": [0.27, 0.5, 1.0], "texto": "Mira cómo queda en el móvil.", "clave": ["móvil"]},
+    {"tipo": "pantalla", "pantalla": [43.3, 47.0], "foco": [0.86, 0.12, 2.0], "texto": "Y cuando te guste, pulsa Guardar. Ya está publicado.", "clave": ["guardar", "publicado"]},
+    {"tipo": "outro", "texto": "Si algo no te sale, escríbenos por WhatsApp y lo hacemos nosotros.", "clave": ["whatsapp", "nosotros"]}
+  ]
+}

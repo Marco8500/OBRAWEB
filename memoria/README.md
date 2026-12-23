@@ -68,3 +68,5 @@ Se puede abrir esta carpeta como bóveda de **Obsidian** para ver el gráfico, o
 - [[pendientes-obraweb]] — - [ ] Rellenar los datos legales en `datos.js` (titular, NIF, domicilio, email): las páginas legales muestr…
 - [[pendientes-ventas]] — Decidir precios y reparto con el productor de ventas; compartirle el dossier.
 - [[prospectos-noviembre]] — 119 negocios sin web de Google Maps (19 de València + 100 de toda España en 5 tandas) para contactar.
+- [[mini-formacion-en-video]] — 3 vídeos de formación para clientes: guiones, grabación y edición automática
+- [[revision-obraweb-es-diciembre]] — revisión completa de obraweb.es: HTTPS, CSP, teléfono, sitemap
