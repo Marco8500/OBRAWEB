@@ -5,7 +5,7 @@ La lista de negocios **no va en este repo** (es público y lleva correos de pers
 
 ## Reglas para que no acabe en spam (ni en una denuncia)
 
-1. **Dominio y buzón aparte**, nunca obraweb.es ni infoobraweb@gmail.com. Por ejemplo un dominio parecido en IONOS y un buzón de Google Workspace (~7 €/mes).
+1. **Desde infoobraweb@gmail.com** (decisión de Marco, 23/12). Es el correo principal: ir despacio y parar si Google avisa.
 2. **Calentar 2 semanas**: la primera semana, 5-10 correos al día escritos a mano a conocidos que contesten. Luego 20 al día, y subir hasta 50 al día como máximo por buzón.
 3. **Solo correos de negocio publicados** en su web o en su ficha. Nada de listas compradas ni particulares.
 4. **Cada correo con algo suyo** en la primera frase (su nombre, su barrio, que no tienen web, que solo tienen Instagram…).
