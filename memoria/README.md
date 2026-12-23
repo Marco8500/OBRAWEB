@@ -19,6 +19,7 @@ Se puede abrir esta carpeta como bóveda de **Obsidian** para ver el gráfico, o
 - [[paleta-de-marca]] — La marca es naranja #F97316 + azul oscuro #0B192C + blanco + gris #64748B, con Plus Jakarta Sans. El verde del 21/12 se descartó. No cambiar la identidad sin permiso de Marco.
 - [[direccion-diseno-web]] — Rediseño 21/12 inspirado en Silvero y Luvalia: base blanca, titulares enormes, portada con el sistema animado (web → asistente → WhatsApp → lista), 5 servicios, demo en pestañas. Sin efectos de relleno.
 - [[sin-promesas-de-resultados]] — Nunca prometer más clientes, más ventas ni salir primero en Google (web, anuncios, guiones). Se describe lo que hace la herramienta.
+- [[correo-en-frio]] — Correo en frío para agendar llamadas: buzón aparte, 50/día como máximo, solo correos de negocio publicados, sin vender y con baja. Riesgo LSSI asumido por Marco. Listas fuera del repo.
 - [[plantilla-barberia]] — La web de INVICTO se convirtió en una plantilla genérica "TU BARBERÍA" (monograma TB) sin rastro de INVICTO…
 - [[precio-pago-unico-sin-cuota]] — Contexto: último intento de venderle la web a [[invicto-barber-shop]].
 - [[prospectos-en-toda-espana]] — Las búsquedas de negocios sin web se hacen en toda España, no solo en València.
