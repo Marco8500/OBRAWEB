@@ -6,8 +6,8 @@ const ONB=[
  {t:'Sobre ti',p:'Lo justo para calcular tu punto de partida.',h:d=>`
   ${field('¿Cómo te llamas?','name',d.name,'maxlength="40" required autocomplete="given-name"')}
   <div class="g3">${field('Edad','age',d.age,'inputmode="numeric" required')}${field('Altura (cm)','height',d.height,'inputmode="numeric" required')}${field('Peso (kg)','weight',d.weight,dec+' required')}</div>
-  ${fs('Sexo (solo para la fórmula de calorías)',chips('sex',[['h','Hombre'],['m','Mujer'],['x','Prefiero no decirlo']],d.sex))}`,
-  v:d=>!d.name?.trim()?'Escribe tu nombre.':!(d.age>=14&&d.age<=90)?'La edad tiene que estar entre 14 y 90 años.':!(d.height>=130&&d.height<=220)?'Revisa la altura: en centímetros, entre 130 y 220.':!(d.weight>=35&&d.weight<=250)?'Revisa el peso: en kilos, entre 35 y 250.':!d.sex?'Elige una opción para la fórmula.':''},
+  ${fs('Sexo',chips('sex',[['h','Hombre'],['m','Mujer']],d.sex))}`,
+  v:d=>!d.name?.trim()?'Escribe tu nombre.':!(d.age>=14&&d.age<=90)?'La edad tiene que estar entre 14 y 90 años.':!(d.height>=130&&d.height<=220)?'Revisa la altura: en centímetros, entre 130 y 220.':!(d.weight>=35&&d.weight<=250)?'Revisa el peso: en kilos, entre 35 y 250.':!['h','m'].includes(d.sex)?'Elige hombre o mujer.':''},
  {t:'¿Qué quieres conseguir?',p:'Elige lo principal ahora. Podrás cambiarlo.',h:d=>opts('goal',Object.entries(GOALS).map(([k,v])=>[k,v[0],v[1]]),d.goal)+(d.age<18?note('Al tener menos de 18 años, EVOLVE no pone déficits ni objetivos de peso. El plan se centra en comer suficiente, crecer, ganar fuerza y dormir.'):''),v:d=>d.goal?'':'Elige un objetivo.'},
  {t:'Tu entrenamiento',p:'Con dos o tres días ya se progresa.',h:d=>`${fs('Actividad en el día a día, sin contar el entreno',opts('activity',Object.entries(ACTIVITY).map(([k,v])=>[k,v[0]]),d.activity))}
   <div class="wdays">${fs('¿Qué días puedes entrenar?',chips('days',WD.map((w,i)=>[i,w]),d.days,'checkbox'))}</div>

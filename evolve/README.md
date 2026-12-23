@@ -37,6 +37,7 @@ La web no recibe datos: cada persona los tiene en su navegador. La versión de C
 - El objetivo de calorías nunca baja del gasto en reposo ni de 1.500 kcal (1.300 en mujeres). Con IMC por debajo de 20 no se aplica déficit.
 - Los alimentos de la lista son valores aproximados y se marcan como tales. Los exactos los crea el usuario con la etiqueta.
 - La rutina de mandíbula no promete cambios en la cara: se dice en pantalla que no está demostrado.
+- En el cuestionario, sexo: solo Hombre o Mujer (decisión de Marco).
 - Una racha perdona un día suelto.
 - Las fotos de la piel solo viven en el dispositivo (IndexedDB). Los audios no se guardan.
 
