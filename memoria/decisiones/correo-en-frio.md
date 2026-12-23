@@ -16,3 +16,7 @@ fecha: 2026-12-23
 Primera lista (23/12): negocios de peluquería, estética, masaje, fisio y oficios de toda España sacados de OpenStreetMap + su web.
 
 Relacionado: [[sin-promesas-de-resultados]]
+
+**Envíos**:
+- 23/12: primera tanda de 19 desde infoobraweb@gmail.com (enviados por Claude con el conector de Gmail; negocios sin web de varias ciudades). 1 rebote (dominio inexistente). Antes de cada tanda: comprobar que el dominio del correo tiene MX (se quitaron 51 así) y mirar `from:mailer-daemon` después.
+- El registro de a quién se escribió es la carpeta Enviados de Gmail: buscar `in:sent to:<correo>` antes de volver a escribir a alguien.
