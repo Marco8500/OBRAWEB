@@ -59,6 +59,7 @@ memoria/                  segundo cerebro (notas enlazadas)
 dev/grafo-memoria.py      genera el gráfico de memoria/ a partir de la plantilla
 dev/grafo-memoria.html    plantilla del gráfico
 ventas/dossier-ventas.html  dossier visual para el productor de ventas (sin precios todavía)
+evolve/                   app personal EVOLVE, con marca propia (no es OBRAWEB); ver su README
 instagram/                normas de estilo, guiones y scripts de vídeo e imagen (de la sesión "Instagram OBRAWEB")
 ```
 

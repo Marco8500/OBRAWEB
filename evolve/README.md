@@ -1,0 +1,39 @@
+# EVOLVE
+
+Aplicación personal de mejora diaria: nutrición, entrenamiento, cuidado facial, presencia y comunicación.
+Producto independiente de OBRAWEB, con marca propia (salvia `#A3E4C1` sobre `#111827`, Plus Jakarta Sans, iconos Lucide).
+
+HTML, CSS y JS sin compilación. Para verla en local:
+
+```sh
+python3 -m http.server 8000 --directory evolve
+```
+
+Para publicarla fuera de Claude, se arrastra la carpeta `evolve/` a Netlify Drop. Se puede instalar en el móvil y abre sin conexión.
+
+## Archivos
+
+| Archivo | Qué hay |
+|---|---|
+| `js/data.js` | Alimentos, ejercicios, rutinas, retos y guías |
+| `js/logic.js` | Plan nutricional, hábitos, rachas y estadísticas |
+| `js/store.js` | Guardado: navegador y, dentro de Claude, cuenta privada |
+| `js/ui.js` | Tarjetas, hojas, gráficas y calendario |
+| `js/views-main.js` | Onboarding, Inicio, Hábitos, Mi evolución, Perfil |
+| `js/views-body.js` | Nutrición y Entrenamiento |
+| `js/views-self.js` | Cuidado, Presencia, Comunicación |
+| `js/app.js` | Navegación, eventos, recordatorios y arranque |
+
+## Reglas que no hay que romper
+
+- Menores de 18: sin calorías, sin déficit y sin gráfica de peso (`minor()` y `hideNum()` en `logic.js`).
+- El objetivo de calorías nunca baja del gasto en reposo ni de 1.500 kcal (1.300 en mujeres). Con IMC por debajo de 20 no se aplica déficit.
+- Los alimentos de la lista son valores aproximados y se marcan como tales. Los exactos los crea el usuario con la etiqueta.
+- Una racha perdona un día suelto.
+- Las fotos de la piel solo viven en el dispositivo (IndexedDB). Los audios no se guardan.
+
+## Pendiente
+
+- Supabase (cuentas propias): crear un objeto como `Cloud` en `store.js`; el resto de la app no cambia.
+- Avisos con la app cerrada: harían falta notificaciones push con servidor. Mientras tanto, los recordatorios se pasan al calendario con un archivo `.ics`.
+- Base de datos de alimentos por código de barras: necesita una API externa.
