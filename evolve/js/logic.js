@@ -52,9 +52,12 @@ const CORE=[
  {id:'dev',n:'Reto de desarrollo personal',i:'shield',g:'char',go:'presencia'},
  {id:'talk',n:'Tener una conversación nueva',i:'message-circle',g:'soc',go:'comunicacion'},
  {id:'pm',n:'Rutina facial de noche',i:'moon',g:'care',go:'cuidado'},
+ {id:'jaw',n:'Rutina de mandíbula',i:'smile',g:'care',go:'cuidado'},
  {id:'sleep',n:'Dormir las horas recomendadas',i:'timer',g:'body',go:null}];
 const PILLARS=[['body','Físico'],['care','Cuidado'],['char','Carácter'],['soc','Social']];
 const habit=id=>S.habits.find(h=>h.id===id);
+// Perfiles creados antes de un hábito de sistema nuevo: se añade desde hoy. Solo tras leer lo guardado en la nube.
+function addNewCore(){if(!S.profile)return false;const n=CORE.filter(c=>!habit(c.id));for(const h of n)S.habits.push({id:h.id,core:1,freq:'d',n:h.n,g:h.g,created:today(),off:null});return n.length>0}
 const trainDay=s=>!!S.profile?.days?.includes(wd(s));
 const start=()=>S.profile?.created||today();
 const activeOn=(h,s)=>h.created<=s&&(!h.off||s<h.off);
@@ -72,6 +75,7 @@ function done(id,s){
   case'train':return S.workouts.some(w=>w.date===s);
   case'dev':return CH.some(c=>d.ch?.[c.id]);
   case'talk':return S.convos.some(v=>v.date===s);
+  case'jaw':return!!d.jaw;
   case'sleep':return(d.sleep?.h||0)>=sleepGoal()-.5;
  }
  return false;

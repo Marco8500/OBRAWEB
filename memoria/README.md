@@ -28,7 +28,7 @@ Se puede abrir esta carpeta como bóveda de **Obsidian** para ver el gráfico, o
 - [[editor-de-webs]] — editor propio: cada cliente edita su web entera en <slug>.obraweb.es (panel «Webs» + «Editar mi web»)
 - [[seguridad-web-checklist]] — Repaso de seguridad (17/12): cabeceras con CSP por página, límite de intentos en el login (10 por IP, 30 en total), solo MP3 en admisión, librerías al día; qué queda asumido.
 - [[sin-precios-en-la-web]] — La web no lleva precios; el chatbot sí da dos desde el 19/11: web 450 € + IVA y web + chatbot 550 € + IVA.
-- [[evolve-app-independiente]] — EVOLVE (`evolve/`) es una app personal aparte de OBRAWEB, con marca propia; guarda en el navegador y en la cuenta de Claude; Supabase pendiente.
+- [[evolve-app-independiente]] — EVOLVE (`evolve/`) es una app personal aparte de OBRAWEB, con marca propia; en Cloudflare (evolve.entraia.workers.dev), instalable; guarda en el navegador; Supabase pendiente.
 
 ## Errores y lecciones (no repetirlos)
 - [[chatbot-no-se-veia-por-cache]] — Síntoma: tras subir la web a Netlify no aparecía el chatbot.

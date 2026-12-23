@@ -31,6 +31,19 @@ let rw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==rw){rw=innerWid
 function remote(){const f=document.activeElement;if(ui.onb&&ui.onb.step<0&&S.profile)ui.onb=null;if(ui.onb||$('#sheet').open||f?.matches?.('input,textarea,select')){pending=true;return}render()}
 document.addEventListener('focusout',()=>setTimeout(()=>{if(pending&&!ui.onb&&!$('#sheet').open&&!document.activeElement?.matches?.('input,textarea,select')){pending=false;render()}},300));
 
+// Instalación como app. Android y ordenador: aviso del navegador. iPhone: a mano desde Compartir.
+let instEv=null;
+const instalada=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const esIOS=()=>/iPhone|iPad|iPod/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1;
+const puedeInstalar=()=>!window.claude&&self===top&&!instalada();
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e});
+addEventListener('appinstalled',()=>{instEv=null;LS.set('inst','1');toast('EVOLVE instalada');if(S.profile)remote()});
+A.install=async()=>{
+ if(instEv){const e=instEv;instEv=null;e.prompt();return}
+ const pasos=esIOS()?['Abre esta página en Safari','Toca Compartir, el cuadrado con la flecha','Elige «Añadir a pantalla de inicio» y confirma']:/Android/.test(navigator.userAgent)?['Abre el menú del navegador, los tres puntos','Elige «Instalar aplicación» o «Añadir a pantalla de inicio»','Confirma']:['Abre esta página en Chrome o Edge','Pulsa el icono de instalar, a la derecha de la barra de direcciones','Si no aparece, búscalo en el menú: «Instalar EVOLVE»'];
+ sheet('Instalar EVOLVE',`<ol class="list">${pasos.map((t,i)=>`<li><span class="tag num">${i+1}</span><div class="x">${t}</div></li>`).join('')}</ol>${esIOS()&&S.profile?note('En iPhone la app instalada guarda sus datos aparte de Safari. Descarga antes una copia en Perfil y restáurala al abrirla.'):''}${btn('Entendido','close','','p w')}`)};
+A.noinst=()=>{LS.set('inst','1');render()};
+
 // Recordatorios y cambio de día con la app abierta
 let dayShown=today();
 function minute(){
@@ -44,13 +57,14 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden){minute();
 async function boot(){
  loadLocal();
  const show=()=>{const h=location.hash.slice(1);if(V[h])ui.v=h;render(true);minute()};
- if(!Cloud.available())return show();
+ if(!Cloud.available()){if(addNewCore())save();return show()}
  if(S.profile)show();else $('#app').innerHTML='<p class="boot">Buscando tus datos…</p>';
  let settled=!!S.profile;
  const slow=setTimeout(()=>{if(!settled)$('#app').innerHTML=`<div class="onb"><div class="wel"><h1 style="font-size:30px">Tus datos tardan en llegar</h1><p class="m">Puedes esperar un poco más o recargar. Si ya tenías un perfil, no empieces otro: aparecerá cuando vuelva la conexión.</p></div></div>`},12000);
  const r=await Cloud.start(()=>{if(settled)remote()}).catch(()=>{Cloud.state='error';return'error'});
  clearTimeout(slow);if(!settled&&r==='error'){$('#app').innerHTML='<div class="onb"><div class="wel"><h1 style="font-size:30px">No se han podido leer tus datos</h1><p class="m">Recarga la página para volver a intentarlo.</p></div></div>';return}
+ if(r!=='error'&&addNewCore())save();
  if(!settled){settled=true;show()}else remote();
 }
 boot();
-if('serviceWorker'in navigator&&self===top&&!window.claude&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+if('serviceWorker'in navigator&&self===top&&!window.claude&&isSecureContext){navigator.serviceWorker.register('sw.js').catch(()=>{});navigator.storage?.persist?.().catch(()=>{})}

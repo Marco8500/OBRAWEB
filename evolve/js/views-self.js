@@ -1,11 +1,12 @@
 // Cuidado facial, presencia y comunicación.
 
 // ---- Cuidado
-V.cuidado=()=>head('Cuidado')+segs('cuidado',[['rutina','Rutina'],['seguimiento','Seguimiento'],['productos','Productos'],['aprender','Aprender']])+KV[ui.seg.cuidado]();
+V.cuidado=()=>head('Cuidado')+segs('cuidado',[['rutina','Rutina'],['mandibula','Mandíbula'],['seguimiento','Seguimiento'],['productos','Productos'],['aprender','Aprender']])+KV[ui.seg.cuidado]();
 const stepCard=(k,t,i)=>{const s=today(),d=D(s)[k]||{},l=S[k],n=l.filter(x=>d[x.id]).length;return`<section class="card"><div class="row"><span style="color:var(--sage)">${ic(i)}</span><h2 class="x">${t}</h2><span class="tag num">${n} de ${l.length}</span>${ib('pencil','Editar '+t.toLowerCase(),'steps',k)}</div><ul class="list">${l.map(x=>{const p=S.products.filter(p=>p.step===x.id);return`<li class="${d[x.id]?'isdone':''}">${ck(d[x.id],x.n,'step',k,x.id)}<div class="x"><b>${esc(x.n)}</b>${p.length?`<small>${p.map(p=>esc(p.n)).join(', ')}</small>`:''}</div></li>`}).join('')||'<li class="empty">Sin pasos. Añádelos con el lápiz.</li>'}</ul></section>`};
 const ACNE=['Sin acné','Muy leve','Leve','Moderado','Intenso'],PUFF=['Nada','Algo','Bastante','Mucho'];
 const KV={
 rutina(){const p=S.profile;return`<div class="cols eq">${stepCard('am','Mañana','sun')}${stepCard('pm','Noche','moon')}</div><div style="margin-top:16px" class="stack">${note((p.issues?.includes('acne')?'Para el paso de tratamiento, en acné leve suele empezarse con un solo producto y en noches alternas. ':'El tratamiento es opcional: si tu piel está bien, basta con limpiar e hidratar. ')+(minor()?'Pregunta en la farmacia o a tu médico antes de elegirlo, y cuéntaselo en casa. ':'')+'Lee las advertencias en Aprender.')}${btn('Recordatorios','go','perfil','q','bell')}</div>`},
+mandibula(){const n=weekCount('jaw',today());return`<div class="cols"><section class="card stack" id="jaw">${jawUI()}</section><div class="stack"><section class="card"><h2>Los tres ejercicios</h2><ul class="list">${JAW.map(e=>`<li><div class="x"><b>${e.n}</b><small>${e.d}</small></div><span class="tag num">${jawDose(e)}</span></li>`).join('')}</ul><p class="s m num" style="margin-top:14px">${n} de 7 días esta semana</p></section>${note('Sin apretar los dientes y con un boli limpio, sin capuchón suelto. Para si notas dolor, chasquidos en la mandíbula o mareo. Si ya tienes molestias de mandíbula o cuello, consulta antes.',1)}${note('Trabaja los músculos y la movilidad, pero no está demostrado que marque la mandíbula ni que quite hinchazón o grasa de la cara. Ahí pesan más el sueño, la sal, el alcohol y tu grasa corporal.')}</div></div>`},
 seguimiento(){const t=today(),k=D(t).skin||{};return`<div class="cols eq"><section class="card"><h2>¿Cómo está tu piel hoy?</h2><form data-f="skin" class="stack">${fs('Acné',chips('a',ACNE.map((n,i)=>[i,n]),k.a))}${fs('Hinchazón',chips('p',PUFF.map((n,i)=>[i,n]),k.p))}<label class="f">Nota (opcional)<textarea name="n" maxlength="300" placeholder="Producto nuevo, dormí poco, zona irritada…">${esc(k.n)}</textarea></label><p class="err" role="alert"></p><button class="btn p w">Guardar</button></form></section>
  <div class="stack"><section class="card">${calendar('skin',s=>{const a=D(s).skin?.a;return{l:a==null?0:4-Math.min(3,a),t:a==null?'sin registro':ACNE[a]}},'skinview',['Más acné','Menos'])}</section>
  <section class="card stack"><div class="row between"><div><h2>Fotos</h2><p class="s m">Opcional. Solo en este dispositivo.</p></div><label class="btn sm file">${ic('camera')}Añadir<input type="file" accept="image/*" data-c="photo" aria-label="Añadir foto"></label></div><div id="photos"></div></section></div></div>`},
@@ -31,6 +32,41 @@ A.cmp=()=>{const n=urls.length-1;sheet('Comparación',`<div class="cmp">${[0,n].
 A.prod=id=>{const p=S.products.find(p=>p.id===id)||{since:today()};sheet(id?'Editar producto':'Nuevo producto',`<form data-f="prod" data-x="${esc(id||'')}" class="stack">${field('Nombre','n',p.n,'maxlength="70" required')}<label class="f">Paso de la rutina<select name="step" id="f-step"><option value="">Ninguno</option>${[['am','Mañana'],['pm','Noche']].map(([k,t])=>S[k].map(x=>`<option value="${x.id}" ${x.id===p.step?'selected':''}>${t}: ${esc(x.n)}</option>`).join('')).join('')}</select></label>${field('Lo uso desde','since',p.since,`type="date" max="${today()}"`)}${field('Nota (opcional)','note',p.note,'maxlength="120" placeholder="Noches alternas"')}<p class="err" role="alert"></p><button class="btn p w">Guardar</button></form>`)};
 F.prod=(x,f,id)=>{const o=Object.fromEntries(x);o.n=o.n.trim();if(!o.n)return $('.err',f).textContent='Ponle un nombre.';const p=S.products.find(p=>p.id===id);if(p)Object.assign(p,o);else S.products.unshift({id:'p'+uid(),...o});closeSheet();commit();toast('Producto guardado')};
 A.proddel=id=>undoable('Producto eliminado',()=>{S.products=S.products.filter(p=>p.id!==id)});
+
+// ---- Rutina de mandíbula guiada. p: segundos por repetición; hold: segundos aguantando.
+const JAW=[
+ {n:'Boli arriba y abajo',s:5,r:10,p:2.5,d:'Sujeta el boli por un extremo con los labios. Súbelo y bájalo despacio.',c:['Arriba','Abajo']},
+ {n:'Aguantar el boli',s:1,hold:60,d:'Saca los labios y sujeta el boli entre el labio de arriba y la nariz. Respira por la nariz.'},
+ {n:'Estirar el cuello',s:5,r:5,p:6,d:'Boli en la boca, manos en las clavículas y barbilla algo arriba. Lleva la cabeza de lado a lado, sin rebotes.',c:['Hacia un lado','Hacia el otro']}];
+const jawDose=e=>e.hold?'1 min':`${e.s} × ${e.r}`,JREST=15;
+const J={i:0,s:0,ph:'ready',left:0,end:0}; // ph: ready, run, rest, done
+const jawLen=()=>JAW[J.i].hold||JAW[J.i].r*JAW[J.i].p;
+const jawLeft=()=>J.end?Math.max(0,(J.end-Date.now())/1000):J.left;
+function jawRead(){const e=JAW[J.i],l=jawLeft(),len=J.ph==='rest'?JREST:jawLen();if(J.ph==='rest'||e.hold)return{big:Math.ceil(l),sub:J.ph==='rest'?'segundos de descanso':'segundos',v:1-l/len};
+ const t=len-l,r=Math.min(e.r,Math.floor(t/e.p)+1);return{big:r,sub:`de ${e.r} · ${e.c[t%e.p<e.p/2?0:1]}`,v:t/len}}
+function jawUI(){
+ if(J.ph==='done')return`<div><h2>Rutina completada</h2><p class="m" style="margin-top:4px">Afloja la mandíbula: labios juntos y dientes separados.</p></div>${btn('Repetir','jawreset','','q w','repeat')}`;
+ const e=JAW[J.i],ready=J.ph==='ready',top_=`<div><p class="s m num">Ejercicio ${J.i+1} de ${JAW.length}${e.s>1?` · Serie ${J.s+1} de ${e.s}`:''}</p><h2 style="font-size:24px;margin-top:4px">${e.n}</h2><p class="m" style="margin-top:6px">${e.d}</p></div>`;
+ if(ready)return top_+`<div class="big">${jawDose(e)} <small>${e.hold?'aguantando':'series y repeticiones'}</small></div>${btn('Empezar','jawgo','','p w','play')}${J.i||J.s?btn('Volver al principio','jawreset','','q w'):D(today()).jaw?'<p class="s m">Hoy ya la has hecho.</p>':''}`;
+ const x=jawRead();return top_+`<div style="text-align:center"><div class="big num" id="jb" style="font-size:84px">${x.big}</div><p class="m" id="js">${x.sub}</p></div><div class="bar"><i id="jp" style="width:${x.v*100}%;transition:none"></i></div><div class="g2">${J.end?btn('Pausa','jawpause'):btn('Seguir','jawgo','','p','play')}${btn(J.ph==='rest'?'Saltar descanso':'Saltar serie','jawskip','','q')}</div>`}
+const paintJaw=()=>{const e=$('#jaw');if(e)e.innerHTML=jawUI()};
+const buzz=n=>{try{navigator.vibrate?.(n)}catch{}};
+let jwake=null;const jawAwake=async on=>{try{if(on&&!jwake)jwake=await navigator.wakeLock?.request('screen');else if(!on&&jwake){const w=jwake;jwake=null;await w.release()}}catch{jwake=null}};
+A.jawgo=()=>{if(J.ph==='ready'){J.ph='run';J.left=jawLen()}J.end=Date.now()+J.left*1000;jawAwake(true);paintJaw()};
+A.jawpause=()=>{J.left=jawLeft();J.end=0;jawAwake(false);paintJaw()};
+A.jawreset=()=>{Object.assign(J,{i:0,s:0,ph:'ready',left:0,end:0});jawAwake(false);paintJaw()};
+A.jawskip=()=>jawNext(true);
+function jawNext(skip){const e=JAW[J.i];buzz(200);
+ if(J.ph==='rest'){J.ph='run';J.left=jawLen();J.end=Date.now()+J.left*1000}
+ else if(J.s+1<e.s){J.s++;J.ph='rest';J.left=JREST;J.end=Date.now()+JREST*1000;J.sk||=skip}
+ else{J.sk||=skip;J.end=0;jawAwake(false);if(J.i+1<JAW.length){J.i++;J.s=0;J.ph='ready'}
+  else{const sk=J.sk;J.sk=false;J.i=0;J.s=0;
+   if(sk){J.ph='ready';toast('Has saltado series. Márcala en HOY si la das por hecha')}
+   else{J.ph='done';const d=day(today());d.jaw=true;if(d.t)delete d.t.jaw;commit();toast('Rutina de mandíbula hecha');return}}}
+ paintJaw()}
+let jlast='';
+setInterval(()=>{if(!J.end)return;if(!$('#jaw')||document.hidden)return A.jawpause();if(jawLeft()<=0)return jawNext();
+ const x=jawRead(),k=x.big+x.sub;$('#jb').textContent=x.big;$('#js').textContent=x.sub;$('#jp').style.width=x.v*100+'%';if(k!==jlast){if(J.ph==='run'&&!JAW[J.i].hold)buzz(30);jlast=k}},100);
 
 // ---- Presencia
 const chRow=(c,s=today())=>{const ok=D(s).ch?.[c.id],n=chCount(c.id);return`<li class="${ok?'isdone':''}">${ck(ok,c.t,'ch',c.id)}<div class="x"><b>${c.t}</b>${n?`<small class="num">Hecho ${n} ${n===1?'vez':'veces'}</small>`:''}</div></li>`};

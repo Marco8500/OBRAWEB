@@ -9,7 +9,14 @@ HTML, CSS y JS sin compilación. Para verla en local:
 python3 -m http.server 8000 --directory evolve
 ```
 
-Para publicarla fuera de Claude, se arrastra la carpeta `evolve/` a Netlify Drop. Se puede instalar en el móvil y abre sin conexión.
+Publicada en https://evolve.entraia.workers.dev (Worker `evolve`, aparte del de OBRAWEB). Para subir cambios:
+
+```sh
+python3 evolve/publicar.py
+```
+
+Se instala como app en móvil y ordenador, y abre sin conexión. Si se añade un archivo, apuntarlo también en `FILES` de `sw.js`.
+La web no recibe datos: cada persona los tiene en su navegador. La versión de Claude y la de Cloudflare no comparten datos; se pasan con la copia de Perfil.
 
 ## Archivos
 
@@ -29,6 +36,7 @@ Para publicarla fuera de Claude, se arrastra la carpeta `evolve/` a Netlify Drop
 - Menores de 18: sin calorías, sin déficit y sin gráfica de peso (`minor()` y `hideNum()` en `logic.js`).
 - El objetivo de calorías nunca baja del gasto en reposo ni de 1.500 kcal (1.300 en mujeres). Con IMC por debajo de 20 no se aplica déficit.
 - Los alimentos de la lista son valores aproximados y se marcan como tales. Los exactos los crea el usuario con la etiqueta.
+- La rutina de mandíbula no promete cambios en la cara: se dice en pantalla que no está demostrado.
 - Una racha perdona un día suelto.
 - Las fotos de la piel solo viven en el dispositivo (IndexedDB). Los audios no se guardan.
 

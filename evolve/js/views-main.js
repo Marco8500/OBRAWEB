@@ -20,7 +20,7 @@ const ONB=[
 C.confv=v=>{$('#cv').textContent=v};
 function onboarding(){
  const o=ui.onb??=DR.load()||{step:-1,d:{}},n=o.step;
- if(n<0)return`<div class="onb"><div class="brand">${mark}EVOLVE</div><div class="wel">${mark}<h1>Mejor cada día.</h1><p class="m">Alimentación, entrenamiento, cuidado, carácter y comunicación en una sola lista diaria. Cinco preguntas y tienes tu plan.</p></div><div class="foot">${btn('Empezar','onb',0,'p')}</div><p class="s m" style="text-align:center">Become better. Every day.</p></div>`;
+ if(n<0)return`<div class="onb"><div class="brand">${mark}EVOLVE</div><div class="wel">${mark}<h1>Mejor cada día.</h1><p class="m">Alimentación, entrenamiento, cuidado, carácter y comunicación en una sola lista diaria. Cinco preguntas y tienes tu plan.</p></div><div class="foot">${btn('Empezar','onb',0,'p')}</div>${puedeInstalar()?btn('Instalar como app','install','','q w','download'):''}<p class="s m" style="text-align:center">Become better. Every day.</p></div>`;
  if(n>=ONB.length)return onbPlan(o);
  const s=ONB[n];
  return`<div class="onb"><div class="steps" role="img" aria-label="Paso ${n+1} de ${ONB.length}">${ONB.map((_,i)=>`<i class="${i<=n?'on':''}"></i>`).join('')}</div><form data-f="onb" novalidate><div><h1>${s.t}</h1><p class="m" style="margin-top:6px">${s.p}</p></div>${s.h(o.d)}<p class="err" role="alert"></p><div class="foot">${btn(n||!S.profile?'Atrás':'Cancelar','onb',n-1,'q')}<button class="btn p">Continuar</button></div></form></div>`;
@@ -45,18 +45,20 @@ A.onbok=()=>{
 
 // ---- Inicio
 const coreOf=id=>CORE.find(c=>c.id===id);
+const ok_jaw=d=>d.jaw?'Completada':'Tres ejercicios con un boli, unos 8 minutos';
 function taskSub(h,s){
  const d=D(s);switch(h.id){
  case'food':{const n=mealsLogged(s);return n?`${n} ${n===1?'comida registrada':'comidas registradas'}`:'Registra al menos tres comidas'}
  case'train':return done('train',s)?'Hecho':S.active?'Entreno en marcha':nextRoutine().n;
  case'am':case'pm':return`${S[h.id].filter(x=>d[h.id]?.[x.id]).length} de ${S[h.id].length} pasos`;
  case'sleep':return d.sleep?`${fmt(d.sleep.h,1)} h la última noche`:'¿Cuánto has dormido esta noche?';
+ case'jaw':return ok_jaw(d);
  case'dev':return dailyCh(s).t;case'talk':return dailySocial(s).t}
  return h.freq==='w'?`${weekCount(h.id,s)} de ${h.times} esta semana`:'Hábito propio';
 }
 function taskRow(h,s){const ok=done(h.id,s),c=coreOf(h.id);return`<li class="${ok?'isdone':''}">${ck(ok,h.n,'task',h.id,s)}<button type="button" class="x" style="min-height:44px" ${act('open',h.id,s)}><b>${esc(h.n)}</b><small>${esc(taskSub(h,s))}</small></button>${ib('chevron-right','Abrir '+h.n,'open',h.id,'',s)}</li>`}
 A.task=(id,s)=>{if(id==='sleep')return sleepSheet(s);const b=pct(s);const v=toggle(id,s);ui.pop=v?id:null;commit();if(v&&s===today()&&pct(s)===1&&b<1)toast('Día completo')};
-A.open=(id,s)=>{const c=coreOf(id);if(id==='sleep')return sleepSheet(s);if(!c)return go('habitos');closeSheet();if(id==='talk')ui.seg.comunicacion='hoy';if(id==='am'||id==='pm')ui.seg.cuidado='rutina';go(c.go)};
+A.open=(id,s)=>{const c=coreOf(id);if(id==='sleep')return sleepSheet(s);if(!c)return go('habitos');closeSheet();if(id==='talk')ui.seg.comunicacion='hoy';if(id==='am'||id==='pm')ui.seg.cuidado='rutina';if(id==='jaw')ui.seg.cuidado='mandibula';go(c.go)};
 function sleepSheet(s){const d=D(s).sleep||{};sheet('Sueño',`<form data-f="sleep" data-x="${s}" class="gap" style="gap:16px">${field(`Horas dormidas (${s===today()?'la última noche':dShort(s)})`,'h',d.h!=null?fmt(d.h,2):'',dec+' required placeholder="7,5"')}${fs('¿Cómo has descansado?',chips('q',[[1,'Mal'],[2,'Regular'],[3,'Bien'],[4,'Muy bien']],d.q))}<p class="err" role="alert"></p><button class="btn p w">Guardar</button></form><p class="s m">Referencia para ti: ${minor()?'8-10':'7-9'} horas.</p>`)}
 F.sleep=(x,f,s)=>{const h=num(x.get('h'));if(!(h>=0&&h<=16)){$('.err',f).textContent='Indica entre 0 y 16 horas.';return}day(s).sleep={h,q:+x.get('q')||null};closeSheet();commit();toast('Sueño guardado')};
 function weightSheet(){sheet('Peso',`<form data-f="weight" class="gap" style="gap:16px">${field('Peso de hoy (kg)','w',D(today()).weight?fmt(D(today()).weight,1):'',dec+' required')}<p class="err" role="alert"></p><button class="btn p w">Guardar</button></form><p class="s m">Mejor en ayunas y tres o cuatro días por semana. Un día suelto sube o baja por agua y sal: mira la tendencia.</p>`)}
@@ -70,6 +72,7 @@ V.inicio=()=>{
  const ws=Object.keys(S.days).filter(s=>S.days[s].weight).sort(),w0=ws.length>1?S.days[ws.at(-1)].weight-S.days[ws[0]].weight:null;
  const weekly=S.habits.filter(x=>x.freq==='w'&&activeOn(x,t));
  return head(`${h<6?'Buenas noches':h<13?'Buenos días':h<21?'Buenas tardes':'Buenas noches'}, ${esc(S.profile.name)}`,dLong(t))+
+ (puedeInstalar()&&!LS.get('inst')?`<div class="note" style="margin-bottom:16px;align-items:center">${ic('download')}<div class="x" style="flex:1">Pon EVOLVE en tu pantalla de inicio y ábrela como una app.</div>${btn('Instalar','install','','p sm')}${ib('x','Ocultar','noinst')}</div>`:'')+
  `<div class="cols"><div class="stack"><section class="card hero"><div class="ring" role="img" aria-label="Hoy ${pc(p)}"><svg viewBox="0 0 100 100">${arcs(PILLARS.map(([g])=>pillar(g,[t])))}</svg><div class="c"><b class="big">${pc(p)}</b><span class="s m">de hoy</span></div></div>
  <div class="stack" style="width:100%"><p style="color:var(--ink);font-size:18px;font-weight:600;line-height:1.35">${message()}</p><div class="pil">${PILLARS.map(([g,nm])=>`<div>${nm}<b>${pc(pillar(g,w7))}</b></div>`).join('')}</div><p class="s">Anillo: hoy. Cifras: últimos 7 días.</p></div></section>
  <section class="card"><div class="row between"><h2>HOY</h2><span class="s m num">${left.length?`${left.length===1?'Queda 1':'Quedan '+left.length} de ${l.length}`:'Todo hecho'}</span></div><ul class="list">${l.map(x=>taskRow(x,t)).join('')||'<li class="empty">No tienes hábitos activos. Añade uno en Hábitos.</li>'}</ul></section>
@@ -128,7 +131,7 @@ V.perfil=()=>{const p=S.profile;
  ${p.goals?.length?`<section class="card"><h2>Lo que quieres trabajar</h2><div class="chips">${p.goals.map(g=>`<span class="tag" style="min-height:0;padding:7px 12px">${PERSONAL[g]}</span>`).join('')}</div></section>`:''}
  <section class="card"><h2>Recordatorios</h2><p class="s m">Avisan mientras EVOLVE está abierta. Para que suenen siempre, pásalos a tu calendario.</p><ul class="list">${S.settings.rem.map(r=>`<li><button class="x" ${act('rem',r.id)}><b>${esc(r.n)}</b><small class="num">Cada día a las ${r.t}</small></button>${sw(r.on,r.n,'remon',r.id)}</li>`).join('')}</ul><div class="row wrap" style="margin-top:14px">${btn('Añadir','rem','','q sm','plus')}${btn('Pasar al calendario','ics','','q sm','calendar-days')}</div></section></div>
  <div class="stack">${mods()}<section class="card"><h2>Ajustes</h2><ul class="list">${minor()?'':`<li><div class="x"><b>Ocultar calorías y peso</b><small>Quedan la proteína y las comidas del día</small></div>${sw(S.settings.hideNum,'Ocultar calorías y peso','hide')}</li>`}<li><button class="x" ${act('waterset')}><b>Objetivo de agua</b><small class="num">${fmt(S.settings.water/1000,2)} litros al día</small></button>${ic('chevron-right')}</li></ul></section>
- <section class="card stack"><div><h2>Tus datos</h2><p class="s m" id="sync">${syncText()}</p></div><div class="g2">${btn('Descargar copia','export','','q sm','download')}<label class="btn q sm file">${ic('upload')}Restaurar<input type="file" accept="application/json,.json" data-c="import" aria-label="Restaurar copia"></label></div><p class="s m">Las fotos de la piel no salen de este dispositivo ni entran en la copia. Pendiente de conectar: cuentas propias con Supabase.</p>${btn('Borrar todos mis datos','reset','','q sm')}</section></div></div>`};
+ <section class="card stack"><div><h2>Tus datos</h2><p class="s m" id="sync">${syncText()}</p></div><div class="g2">${btn('Descargar copia','export','','q sm','download')}<label class="btn q sm file">${ic('upload')}Restaurar<input type="file" accept="application/json,.json" data-c="import" aria-label="Restaurar copia"></label></div><p class="s m">Las fotos de la piel no salen de este dispositivo ni entran en la copia. Pendiente de conectar: cuentas propias con Supabase.</p>${puedeInstalar()?btn('Instalar como app','install','','sm','download'):''}${btn('Borrar todos mis datos','reset','','q sm')}</section></div></div>`};
 A.editp=()=>{ui.onb={step:0,d:{...clone(S.profile),age:age(),weight:curWeight()}};render(true)};
 A.hide=()=>{S.settings.hideNum=!S.settings.hideNum;commit()};
 A.waterset=()=>sheet('Objetivo de agua',`<form data-f="waterset" class="stack">${field('Litros al día','w',fmt(S.settings.water/1000,2),dec)}<p class="s m">Orientativo. Necesitas más con calor o ejercicio. La sed y una orina clara son buena guía.</p><p class="err" role="alert"></p><button class="btn p w">Guardar</button></form>`);
