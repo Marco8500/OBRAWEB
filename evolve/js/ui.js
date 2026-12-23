@@ -75,7 +75,7 @@ function calendar(id,fn,a,legend){
  const title=dt(first).toLocaleDateString('es-ES',{month:'long',year:'numeric'});
  return`<div class="row between"><h2>${title[0].toUpperCase()+title.slice(1)}</h2><div class="row" style="gap:0">${ib('chevron-left','Mes anterior','month',id,'',-1)}${m<t.slice(0,7)?ib('chevron-right','Mes siguiente','month',id,'',1):'<span class="ib"></span>'}</div></div>
  <div class="cal">${WD.map(d=>`<span>${d}</span>`).join('')}${'<i></i>'.repeat(wd(first))}${Array.from({length:last},(_,i)=>{const s=m+'-'+pad(i+1),off=s>t||s<start(),o=off?{l:0,t:''}:fn(s);return`<button type="button" ${off?'disabled':''} class="l${o.l} ${s===t?'now':''}" aria-label="${dLong(s)}${o.t?': '+esc(o.t):''}" ${act(a,s)}>${i+1}</button>`}).join('')}</div>
- <div class="leg">${legend[0]}${[0,1,2,3,4].map(i=>`<i class="l${i}"></i>`).join('')}${legend[1]}</div>`;
+ <div class="leg">${typeof legend==='string'?legend:legend[0]}${typeof legend==='string'?'':[0,1,2,3,4].map(i=>`<i class="l${i}"></i>`).join('')+legend[1]}</div>`;
 }
 A.month=(id,n)=>{const[y,m]=ui.month[id].split('-').map(Number);ui.month[id]=iso(new Date(y,m-1+ +n,1,12)).slice(0,7);render()};
 A.seg=(v,k)=>{ui.seg[v]=k;render(true)};

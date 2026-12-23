@@ -95,6 +95,9 @@ function streak(id){ // perdona un día suelto: no suma, pero no rompe
  for(s=addD(s,-1);s>=start();s=addD(s,-1)){if(skip(s))continue;if(good(s)){n++;miss=0}else if(++miss>1)break}
  return n;
 }
+// Color del día y de cada hábito: g cumplido, r no cumplido, n aún a tiempo (hoy), '' no cuenta.
+const dayState=s=>{if(!inPlan(s))return'';const v=pct(s);return v==null?'':v>=OKDAY?'g':s===today()?'n':'r'};
+const habState=(h,s)=>!inPlan(s)?'':done(h.id,s)?'g':!expected(h,s)?'':s===today()?'n':'r';
 const activeDays=()=>Object.keys(S.days).filter(s=>inPlan(s)&&S.habits.some(h=>done(h.id,s))).length;
 const weekCount=(id,s)=>range(addD(monday(s),6),7).filter(x=>done(id,x)).length;
 const pillar=(g,dates)=>{let e=0,ok=0;for(const s of dates)if(inPlan(s))for(const h of listFor(s))if(h.g===g){e++;if(done(h.id,s))ok++}return e?ok/e:0};

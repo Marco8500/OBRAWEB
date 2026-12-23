@@ -39,6 +39,7 @@ La web no recibe datos: cada persona los tiene en su navegador. La versión de C
 - La rutina de mandíbula no promete cambios en la cara: se dice en pantalla que no está demostrado.
 - «Perder grasa y mantener músculo»: déficit del 18 % y 2,1 g/kg de proteína. No se ofrece a menores de 18.
 - En el cuestionario, sexo: solo Hombre o Mujer (decisión de Marco).
+- Color de los días: verde desde el 60 % de los hábitos (`OKDAY`), rojo por debajo; hoy nunca sale en rojo.
 - Una racha perdona un día suelto.
 - Las fotos de la piel solo viven en el dispositivo (IndexedDB). Los audios no se guardan.
 

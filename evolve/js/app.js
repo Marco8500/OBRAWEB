@@ -6,11 +6,12 @@ function render(top){
  const app=$('#app');CH_Q=[];
  if(!S.profile||ui.onb){app.innerHTML=onboarding();$('#float').innerHTML='';if(top)scrollTo(0,0);return}
  const f=document.activeElement,key=f?.dataset?.a&&app.contains(f)?`[data-a="${f.dataset.a}"]${f.dataset.x!=null?`[data-x="${CSS.escape(f.dataset.x)}"]`:''}${f.dataset.y!=null?`[data-y="${CSS.escape(f.dataset.y)}"]`:''}`:f?.id&&app.contains(f)?'#'+CSS.escape(f.id):null;
- const seg=$('.seg')?.scrollLeft||0,same=ui.last===ui.v;document.body.classList.toggle('still',same&&!top);
+ const trk=$('.trk')?.scrollLeft,seg=$('.seg')?.scrollLeft||0,same=ui.last===ui.v;document.body.classList.toggle('still',same&&!top);
  const nb=([v,i,n],on)=>`<button type="button" ${act('go',v)} ${on?'aria-current="page"':''}>${ic(i)}<span>${n}</span></button>`;
  const inTabs=NAV.some(n=>n[0]===ui.v);
  app.innerHTML=`<div class="shell"><nav class="side" aria-label="Secciones"><div class="brand">${mark}EVOLVE</div>${SIDE.map(n=>nb(n,n[0]===ui.v)).join('')}<p>Become better.<br>Every day.</p></nav><main>${inTabs?'':`<button class="link back" style="margin:-8px 0 6px" ${act('go','inicio')}>${ic('chevron-left')}Inicio</button>`}${V[ui.v]()}</main><nav class="tabs" aria-label="Principal">${NAV.map(n=>nb(n[0]==='entreno'?[n[0],n[1],'Entreno']:n,n[0]===ui.v||!inTabs&&n[0]==='inicio')).join('')}</nav></div>`;
  if(same&&$('.seg'))$('.seg').scrollLeft=seg;const sel=$('.seg [aria-selected=true]');if(sel&&top){const s=sel.parentNode;s.scrollLeft=sel.offsetLeft-s.offsetLeft-60}
+ const tk=$('.trk');if(tk){const n=$('.now',tk);tk.scrollLeft=same&&trk!=null&&ui.tkm===ui.month.hab?trk:n?n.offsetLeft-tk.clientWidth/2-40:0;ui.tkm=ui.month.hab}
  if(top&&!same)scrollTo(0,0);ui.last=ui.v;
  if(ui.pop){$(`.ck[data-x="${CSS.escape(ui.pop)}"]`)?.classList.add('pop');ui.pop=null}
  if(key&&!$('#sheet').open)$(key,app)?.focus({preventScroll:true});
