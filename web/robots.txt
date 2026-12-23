@@ -2,6 +2,11 @@ User-agent: *
 Disallow: /equipo.html
 Disallow: /clientes.html
 Disallow: /gracias.html
+Disallow: /equipo
+Disallow: /clientes
+Disallow: /gracias
+Disallow: /webs
+Disallow: /editor-sitio
 Disallow: /api/
 
 Sitemap: https://obraweb.es/sitemap.xml

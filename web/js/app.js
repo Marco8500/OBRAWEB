@@ -11,7 +11,7 @@
   var tel = (D.telefono || "").replace(/\s/g, ""), wa = (D.whatsapp || "").replace(/\D/g, "");
   var WA_MSG = "Hola, vengo de vuestra web y me gustaría pedir información";
   $$("[data-wa]").forEach(function (a) { a.href = "https://wa.me/" + (wa || "34641409181") + "?text=" + encodeURIComponent(WA_MSG); });
-  $$("[data-tel]").forEach(function (a) { if (tel) a.href = "tel:" + tel; else a.parentNode.removeChild(a); });
+  $$("[data-tel]").forEach(function (a) { if (tel) a.href = "tel:" + (/^\+/.test(tel) ? tel : "+34" + tel); else a.parentNode.removeChild(a); });
   $$("[data-tel-text]").forEach(function (e) { e.textContent = D.telefono ? "Teléfono · " + D.telefono : ""; });
   $$("[data-email]").forEach(function (a) { if (D.email) a.href = "mailto:" + D.email; else a.parentNode.removeChild(a); });
   $$("[data-email-text]").forEach(function (e) { e.textContent = D.email || ""; });
