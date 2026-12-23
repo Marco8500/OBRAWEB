@@ -28,13 +28,13 @@ function nutrition(p=S.profile,w=curWeight()){
  const a=age(p),b=bmi(w,p.height);
  if(a<18)return{minor:true,p:Math.round(w*1.5),pr:[Math.round(w*1.4),Math.round(w*1.6)]};
  const sex={h:5,m:-161}[p.sex]??-78,bmr=10*w+6.25*p.height-5*a+sex,tdee=bmr*ACTIVITY[p.activity][1];
- let adj={musculo:.08,comp:-.12,fuerza:0,condicion:0}[p.goal],note='';
+ let adj={musculo:.08,definir:-.18,comp:-.12,fuerza:0,condicion:0}[p.goal],note='';
  if(adj<0&&b<20){adj=0;note='Tu peso ya está en la parte baja para tu altura, así que el plan no recorta calorías. Si quieres bajar, háblalo antes con un profesional.'}
  if(b<18.5)note='Tu peso está por debajo de lo habitual para tu altura. Coméntalo con tu médico o un dietista antes de seguir un plan.';
  const k=Math.round(Math.max(tdee*(1+adj),bmr,p.sex==='m'?1300:1500)/10)*10;
  const ref=b>27?25*(p.height/100)**2:w; // con mucho peso, la referencia evita objetivos disparados
- const pr=Math.round(ref*(p.goal==='comp'?2:1.8)),f=Math.round(ref*.9),c=Math.max(0,Math.round((k-pr*4-f*9)/4));
- return{k,p:pr,c,f,bmr:Math.round(bmr),tdee:Math.round(tdee),adj,note};
+ const pr=Math.round(ref*({definir:2.1,comp:2}[p.goal]||1.8)),f=Math.round(ref*.9),c=Math.max(0,Math.round((k-pr*4-f*9)/4));
+ return{k,p:pr,c,f,bmr:Math.round(bmr),tdee:Math.round(tdee),adj:Math.round((k/tdee-1)*100)/100,note};
 }
 const targets=()=>{const n=nutrition();return n.minor?n:{...n,...(S.settings.targets||{})}};
 const minTargetK=()=>{const n=nutrition();return n.minor?0:Math.max(n.bmr,S.profile.sex==='m'?1300:1500)};

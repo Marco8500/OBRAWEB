@@ -62,7 +62,7 @@ r('hT','Torso','h','split',[['Flexiones',4,10,90],['Remo con mochila',4,12,90],[
 r('hP','Pierna','h','split',[['Sentadilla con mochila',4,12,90],['Zancadas',3,10,90],['Rumano con mochila',3,12,90],['Puente de glúteo',3,15,60],['Gemelo de pie',3,20,45]])
 ];
 
-const GOALS = {musculo:['Ganar músculo','Superávit pequeño y fuerza progresiva'],comp:['Mejorar composición corporal','Más músculo, menos grasa, sin prisas'],fuerza:['Mantener peso y ganar fuerza','Comer lo que gastas y subir cargas'],condicion:['Mejorar condición física','Más energía, movilidad y resistencia']};
+const GOALS = {musculo:['Ganar músculo','Superávit pequeño y fuerza progresiva'],definir:['Perder grasa y mantener músculo','Déficit moderado, proteína alta y fuerza'],comp:['Mejorar composición corporal','Ganar algo de músculo y perder grasa poco a poco'],fuerza:['Mantener peso y ganar fuerza','Comer lo que gastas y subir cargas'],condicion:['Mejorar condición física','Más energía, movilidad y resistencia']};
 const ACTIVITY = {bajo:['Casi siempre sentado',1.3],ligero:['Algo de movimiento',1.45],medio:['Activo, camino bastante',1.6],alto:['Trabajo físico o mucho deporte',1.75]};
 const SKIN = {normal:'Normal',seca:'Seca',grasa:'Grasa',mixta:'Mixta',sensible:'Sensible'};
 const ISSUES = {acne:'Acné',marcas:'Marcas',brillos:'Brillos',sequedad:'Sequedad',rojeces:'Rojeces',hinchazon:'Hinchazón'};
