@@ -104,3 +104,8 @@ En el área de cliente ya existe la sección **"Recursos para sacarle partido"**
 
 ## Curso del editor (12 min, paso a paso)
 `web/cursos/editor-1..4.mp4` (el curso partido en 4 trozos de ~10 MB por capítulos): 15 capítulos, cada botón de la barra, cada bloque y cada opción del panel se ven hechos mientras la voz lo explica. Se rehace con `grabacion/` (ver `grabacion/editor-curso.js`): textos → voces → grabación al ritmo de la voz → `hacer-guion.py` → `editar.py`. El código de acceso se pasa por la variable CODIGO y sale difuminado.
+
+## Cursos 2 y 3 y teaser (24/12)
+- `web/cursos/area.mp4`: tu área de cliente (3:21). `web/cursos/asistente.mp4`: tu asistente (2:11, solo plan con asistente). Capítulos en `demos/2-area-capitulos.txt` y `demos/3-asistente-capitulos.txt`.
+- Se rehacen igual que el del editor: `node area-curso.js textos` → `voz-pasos.py` → `node area-curso.js grabar` → `hacer-guion.py` → `editar.py`.
+- `teaser.py`: 29 s sin voz con trozos de los tres cursos, para la web pública (`web/cursos/teaser.mp4`).

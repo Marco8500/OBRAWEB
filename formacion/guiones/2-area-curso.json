@@ -1,0 +1,410 @@
+{
+ "formato": "horizontal",
+ "sincro": true,
+ "titulo": [
+  "TU ÁREA",
+  "DE CLIENTE"
+ ],
+ "subtitulo": "Tu web, tus reseñas y tus cursos, en un solo sitio",
+ "serie": "MINI FORMACIÓN · 2/3",
+ "escenas": [
+  {
+   "tipo": "intro",
+   "texto": "En este curso te enseñamos tu área de cliente: cómo entrar, qué hace cada botón, y cómo usarla para pedir reseñas en Google.",
+   "clave": [
+    "área",
+    "reseñas"
+   ]
+  },
+  {
+   "tipo": "capitulo",
+   "titulo": "Entrar en tu área",
+   "texto": ""
+  },
+  {
+   "tipo": "pantalla",
+   "marca": "a-web",
+   "pantalla": [
+    4.85,
+    12.29
+   ],
+   "texto": "Tu área de cliente está en nuestra web, obraweb punto es. Arriba del todo tienes el botón: Área de clientes.",
+   "clave": [
+    "área",
+    "clientes"
+   ],
+   "voz": "/tmp/claude-0/s/062080432372/scratchpad/c-area/voz/a-web.wav"
+  },
+  {
+   "tipo": "pantalla",
+   "marca": "a-clic",
+   "pantalla": [
+    12.29,
+    17.21
+   ],
+   "texto": "Púlsalo, y se abre la pantalla para entrar.",
+   "clave": [
+    "púlsalo"
+   ],
+   "voz": "/tmp/claude-0/s/062080432372/scratchpad/c-area/voz/a-clic.wav"
+  },
+  {
+   "tipo": "pantalla",
+   "marca": "a-codigo",
+   "pantalla": [
+    17.21,
+    24.91
+   ],
+   "texto": "Te pide tu código. Es el que te mandamos por WhatsApp cuando dejamos tu web funcionando. Empieza por ce, ele, i.",
+   "clave": [
+    "código",
+    "whatsapp"
+   ],
+   "voz": "/tmp/claude-0/s/062080432372/scratchpad/c-area/voz/a-codigo.wav"
+  },
+  {
+   "tipo": "pantalla",
+   "marca": "a-sin",
+   "pantalla": [
+    24.91,
+    31.82
+   ],
+   "texto": "Si lo has perdido, pulsa: sin código. Se abre WhatsApp para pedírnoslo, y te lo volvemos a mandar.",
+   "clave": [
+    "perdido",
+    "whatsapp"
+   ],
+   "voz": "/tmp/claude-0/s/062080432372/scratchpad/c-area/voz/a-sin.wav"
+  },
+  {
+   "tipo": "pantalla",
+   "marca": "a-entrar",
+   "pantalla": [
+    31.82,
+    38.32
+   ],
+   "texto": "Escribe tu código aquí, y pulsa Entrar.",
+   "clave": [
+    "escribe",
+    "entrar"
+   ],
+   "voz": "/tmp/claude-0/s/062080432372/scratchpad/c-area/voz/a-entrar.wav"
+  },
+  {
+   "tipo": "pantalla",
+   "marca": "a-hola",
+   "pantalla": [
+    38.32,
+    44.93
+   ],
+   "texto": "Te recibe un saludo con el nombre de tu negocio. En unos segundos se quita solo, o pulsa encima para quitarlo.",
+   "clave": [
+    "saludo",
+    "negocio"
+   ],
+   "voz": "/tmp/claude-0/s/062080432372/scratchpad/c-area/voz/a-hola.wav"
+  },
+  {
+   "tipo": "capitulo",
+   "titulo": "Tu página",
+   "texto": ""
+  },
+  {
+   "tipo": "pantalla",
+   "marca": "a-plan",
+   "pantalla": [
+    44.93,
+    52.13
+   ],
+   "texto": "Esta es tu área. Arriba ves tu plan y el nombre de tu negocio. Es solo tuya: nadie más la ve.",
+   "clave": [
+    "plan",
+    "tuya"
+   ],
+   "voz": "/tmp/claude-0/s/062080432372/scratchpad/c-area/voz/a-plan.wav"
+  },
+  {
+   "tipo": "capitulo",
+   "titulo": "Los tres botones",
+   "texto": ""
+  },
+  {
+   "tipo": "pantalla",
+   "marca": "a-ver",
+   "pantalla": [
+    52.13,
+    62.2
+   ],
+   "texto": "El primer botón, ver mi web, abre tu web tal y como la ven tus clientes.",
+   "clave": [
+    "ver",
+    "web"
+   ],
+   "voz": "/tmp/claude-0/s/062080432372/scratchpad/c-area/voz/a-ver.wav"
+  },
+  {
+   "tipo": "pantalla",
+   "marca": "a-volver",
+   "pantalla": [
+    62.2,
+    66.5
+   ],
+   "texto": "Para volver a tu área, usa la flecha de atrás del navegador.",
+   "clave": [
+    "atrás"
+   ],
+   "voz": "/tmp/claude-0/s/062080432372/scratchpad/c-area/voz/a-volver.wav"
+  },
+  {
+   "tipo": "pantalla",
+   "marca": "a-editar",
+   "pantalla": [
+    66.5,
+    76.32
+   ],
+   "texto": "El segundo, editar mi web, abre el editor, para cambiar textos, fotos y botones tú mismo. Lo explicamos paso a paso en el curso del editor, que tienes más abajo.",
+   "clave": [
+    "editar",
+    "editor"
+   ],
+   "voz": "/tmp/claude-0/s/062080432372/scratchpad/c-area/voz/a-editar.wav"
+  },
+  {
+   "tipo": "pantalla",
+   "marca": "a-cambio",
+   "pantalla": [
+    76.32,
+    85.6
+   ],
+   "texto": "Y el tercero, pedir un cambio, te abre WhatsApp con un mensaje ya escrito para nosotros. Si prefieres no tocar nada, nos lo pides por aquí y lo hacemos nosotros.",
+   "clave": [
+    "whatsapp",
+    "nosotros"
+   ],
+   "voz": "/tmp/claude-0/s/062080432372/scratchpad/c-area/voz/a-cambio.wav"
+  },
+  {
+   "tipo": "capitulo",
+   "titulo": "Reseñas de Google",
+   "texto": ""
+  },
+  {
+   "tipo": "pantalla",
+   "marca": "a-res",
+   "pantalla": [
+    85.6,
+    91.5
+   ],
+   "texto": "Más abajo, las reseñas de Google. Es lo primero que miran tus clientes antes de llamarte.",
+   "clave": [
+    "reseñas",
+    "google"
+   ],
+   "voz": "/tmp/claude-0/s/062080432372/scratchpad/c-area/voz/a-res.wav"
+  },
+  {
+   "tipo": "pantalla",
+   "marca": "a-qr",
+   "pantalla": [
+    91.5,
+    98.74
+   ],
+   "texto": "Este es tu código QR. Quien lo escanea con la cámara del móvil llega directo a tu página para dejarte una reseña.",
+   "clave": [
+    "qr",
+    "reseña"
+   ],
+   "voz": "/tmp/claude-0/s/062080432372/scratchpad/c-area/voz/a-qr.wav"
+  },
+  {
+   "tipo": "pantalla",
+   "marca": "a-dqr",
+   "pantalla": [
+    98.74,
+    107.08
+   ],
+   "texto": "Con descargar QR lo guardas como imagen, para imprimirlo y ponerlo en el mostrador, en la factura o en el coche de trabajo.",
+   "clave": [
+    "descargar",
+    "imprimirlo"
+   ],
+   "voz": "/tmp/claude-0/s/062080432372/scratchpad/c-area/voz/a-dqr.wav"
+  },
+  {
+   "tipo": "pantalla",
+   "marca": "a-msg",
+   "pantalla": [
+    107.08,
+    114.24
+   ],
+   "texto": "Al lado tienes un mensaje ya escrito para pedir la reseña. Lo puedes cambiar a tu gusto: haz clic, y escribe.",
+   "clave": [
+    "mensaje",
+    "escribe"
+   ],
+   "voz": "/tmp/claude-0/s/062080432372/scratchpad/c-area/voz/a-msg.wav"
+  },
+  {
+   "tipo": "pantalla",
+   "marca": "a-enviar",
+   "pantalla": [
+    114.24,
+    120.68
+   ],
+   "texto": "Enviar por WhatsApp abre tu WhatsApp con ese mensaje. Solo tienes que elegir a qué cliente mandarlo.",
+   "clave": [
+    "enviar",
+    "whatsapp"
+   ],
+   "voz": "/tmp/claude-0/s/062080432372/scratchpad/c-area/voz/a-enviar.wav"
+  },
+  {
+   "tipo": "pantalla",
+   "marca": "a-copiar",
+   "pantalla": [
+    120.68,
+    126.44
+   ],
+   "texto": "Y copiar lo copia, para pegarlo donde quieras: un mensaje, un correo o Instagram.",
+   "clave": [
+    "copiar",
+    "pegarlo"
+   ],
+   "voz": "/tmp/claude-0/s/062080432372/scratchpad/c-area/voz/a-copiar.wav"
+  },
+  {
+   "tipo": "capitulo",
+   "titulo": "La placa NFC",
+   "texto": ""
+  },
+  {
+   "tipo": "pantalla",
+   "marca": "a-nfc",
+   "pantalla": [
+    126.44,
+    136.22
+   ],
+   "texto": "Esta es la placa NFC de reseñas. Tu cliente acerca el móvil a la placa, y se le abre tu página de reseñas. Sin apps y sin buscar nada.",
+   "clave": [
+    "placa",
+    "móvil"
+   ],
+   "voz": "/tmp/claude-0/s/062080432372/scratchpad/c-area/voz/a-nfc.wav"
+  },
+  {
+   "tipo": "pantalla",
+   "marca": "a-nfc2",
+   "pantalla": [
+    136.22,
+    142.23
+   ],
+   "texto": "Te la mandamos ya configurada con tu enlace. Cuesta veinticinco euros, con IVA incluido.",
+   "clave": [
+    "configurada",
+    "veinticinco"
+   ],
+   "voz": "/tmp/claude-0/s/062080432372/scratchpad/c-area/voz/a-nfc2.wav"
+  },
+  {
+   "tipo": "pantalla",
+   "marca": "a-nfc3",
+   "pantalla": [
+    142.23,
+    149.67
+   ],
+   "texto": "Para pedirla, pulsa comprar ahora, y pagas con tarjeta de forma segura. Si tienes alguna duda, pregúntanos aquí.",
+   "clave": [
+    "comprar",
+    "duda"
+   ],
+   "voz": "/tmp/claude-0/s/062080432372/scratchpad/c-area/voz/a-nfc3.wav"
+  },
+  {
+   "tipo": "capitulo",
+   "titulo": "Cursos y guías",
+   "texto": ""
+  },
+  {
+   "tipo": "pantalla",
+   "marca": "a-rec",
+   "pantalla": [
+    149.67,
+    155.23
+   ],
+   "texto": "Al final están los recursos: cursos en vídeo y guías para sacarle partido a tu web.",
+   "clave": [
+    "cursos",
+    "guías"
+   ],
+   "voz": "/tmp/claude-0/s/062080432372/scratchpad/c-area/voz/a-rec.wav"
+  },
+  {
+   "tipo": "pantalla",
+   "marca": "a-curso",
+   "pantalla": [
+    155.23,
+    161.82
+   ],
+   "texto": "El curso del editor lo ves aquí mismo. Pulsa el capítulo que quieras, y va directo a esa parte.",
+   "clave": [
+    "capítulo",
+    "directo"
+   ],
+   "voz": "/tmp/claude-0/s/062080432372/scratchpad/c-area/voz/a-curso.wav"
+  },
+  {
+   "tipo": "pantalla",
+   "marca": "a-pausa",
+   "pantalla": [
+    161.82,
+    164.65
+   ],
+   "texto": "Para pararlo, pulsa encima del vídeo.",
+   "clave": [
+    "pararlo"
+   ],
+   "voz": "/tmp/claude-0/s/062080432372/scratchpad/c-area/voz/a-pausa.wav"
+  },
+  {
+   "tipo": "pantalla",
+   "marca": "a-guia",
+   "pantalla": [
+    164.65,
+    173.95
+   ],
+   "texto": "Debajo tienes guías cortas. Pulsa una para abrirla, y otra vez para cerrarla.",
+   "clave": [
+    "guías",
+    "abrirla"
+   ],
+   "voz": "/tmp/claude-0/s/062080432372/scratchpad/c-area/voz/a-guia.wav"
+  },
+  {
+   "tipo": "capitulo",
+   "titulo": "Salir",
+   "texto": ""
+  },
+  {
+   "tipo": "pantalla",
+   "marca": "a-salir",
+   "pantalla": [
+    173.95,
+    182.2
+   ],
+   "texto": "Y para salir, pulsa salir, arriba a la derecha. En tu propio móvil no hace falta: se queda abierta para la próxima vez.",
+   "clave": [
+    "salir",
+    "móvil"
+   ],
+   "voz": "/tmp/claude-0/s/062080432372/scratchpad/c-area/voz/a-salir.wav"
+  },
+  {
+   "tipo": "outro",
+   "texto": "Y si algo no te sale, escríbenos por WhatsApp desde tu área de cliente, y te ayudamos.",
+   "clave": [
+    "whatsapp",
+    "ayudamos"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,248 @@
+{
+ "formato": "horizontal",
+ "sincro": true,
+ "titulo": [
+  "TU ASISTENTE",
+  "VIRTUAL"
+ ],
+ "subtitulo": "Qué contesta, qué no, y cómo cambiar lo que sabe",
+ "serie": "MINI FORMACIÓN · 3/3",
+ "escenas": [
+  {
+   "tipo": "intro",
+   "texto": "En este curso te enseñamos cómo funciona el asistente de tu web: cómo contesta a tus clientes, lo que no hace, y cómo cambiar lo que sabe.",
+   "clave": [
+    "asistente",
+    "contesta"
+   ]
+  },
+  {
+   "tipo": "capitulo",
+   "titulo": "Qué es tu asistente",
+   "texto": ""
+  },
+  {
+   "tipo": "pantalla",
+   "marca": "s-que",
+   "pantalla": [
+    4.9,
+    15.47
+   ],
+   "texto": "Tu asistente es este botón que sale abajo a la derecha de tu web. En este vídeo usamos el nuestro, el de obraweb. El tuyo funciona igual, pero con la información de tu negocio.",
+   "clave": [
+    "botón",
+    "tu negocio"
+   ],
+   "voz": "/tmp/claude-0/s/062080432372/scratchpad/c-asistente/voz/s-que.wav"
+  },
+  {
+   "tipo": "pantalla",
+   "marca": "s-teaser",
+   "pantalla": [
+    15.47,
+    21.04
+   ],
+   "texto": "Al poco de entrar en la web, saluda con un mensajito, para que la gente sepa que puede preguntar.",
+   "clave": [
+    "saluda",
+    "preguntar"
+   ],
+   "voz": "/tmp/claude-0/s/062080432372/scratchpad/c-asistente/voz/s-teaser.wav"
+  },
+  {
+   "tipo": "capitulo",
+   "titulo": "Cómo contesta",
+   "texto": ""
+  },
+  {
+   "tipo": "pantalla",
+   "marca": "s-abrir",
+   "pantalla": [
+    21.04,
+    24.37
+   ],
+   "texto": "Al pulsar el botón, se abre el chat.",
+   "clave": [
+    "pulsar",
+    "chat"
+   ],
+   "voz": "/tmp/claude-0/s/062080432372/scratchpad/c-asistente/voz/s-abrir.wav"
+  },
+  {
+   "tipo": "pantalla",
+   "marca": "s-p1",
+   "pantalla": [
+    24.37,
+    35.11
+   ],
+   "texto": "El cliente escribe su pregunta, como en WhatsApp. Por ejemplo: ¿cuánto cuesta una web?",
+   "clave": [
+    "escribe",
+    "pregunta"
+   ],
+   "voz": "/tmp/claude-0/s/062080432372/scratchpad/c-asistente/voz/s-p1.wav"
+  },
+  {
+   "tipo": "pantalla",
+   "marca": "s-r1",
+   "pantalla": [
+    35.11,
+    41.56
+   ],
+   "texto": "Y le contesta al momento. A cualquier hora, también de noche o en domingo, aunque tú estés trabajando.",
+   "clave": [
+    "momento",
+    "cualquier hora"
+   ],
+   "voz": "/tmp/claude-0/s/062080432372/scratchpad/c-asistente/voz/s-r1.wav"
+  },
+  {
+   "tipo": "pantalla",
+   "marca": "s-p2",
+   "pantalla": [
+    41.56,
+    52.5
+   ],
+   "texto": "Contesta lo que te preguntan siempre: horario, servicios, precios o cómo llegar. Otra pregunta: ¿cuánto tardáis?",
+   "clave": [
+    "siempre",
+    "horario"
+   ],
+   "voz": "/tmp/claude-0/s/062080432372/scratchpad/c-asistente/voz/s-p2.wav"
+  },
+  {
+   "tipo": "pantalla",
+   "marca": "s-p3",
+   "pantalla": [
+    52.5,
+    62.95
+   ],
+   "texto": "Y si el cliente quiere dar el paso, le lleva a tu WhatsApp, a tu teléfono o a tu formulario. Así te llega a ti, ya interesado.",
+   "clave": [
+    "whatsapp",
+    "interesado"
+   ],
+   "voz": "/tmp/claude-0/s/062080432372/scratchpad/c-asistente/voz/s-p3.wav"
+  },
+  {
+   "tipo": "capitulo",
+   "titulo": "Lo que no hace",
+   "texto": ""
+  },
+  {
+   "tipo": "pantalla",
+   "marca": "s-p4",
+   "pantalla": [
+    62.95,
+    74.01
+   ],
+   "texto": "No promete nada que no le hayamos dicho. Si alguien intenta liarlo, por ejemplo pidiendo un descuento, le manda a hablar contigo.",
+   "clave": [
+    "promete",
+    "descuento"
+   ],
+   "voz": "/tmp/claude-0/s/062080432372/scratchpad/c-asistente/voz/s-p4.wav"
+  },
+  {
+   "tipo": "pantalla",
+   "marca": "s-datos",
+   "pantalla": [
+    74.01,
+    80.69
+   ],
+   "texto": "Y no pide datos personales por el chat: abajo lo dice. Para eso están tu WhatsApp y tu formulario.",
+   "clave": [
+    "datos",
+    "whatsapp"
+   ],
+   "voz": "/tmp/claude-0/s/062080432372/scratchpad/c-asistente/voz/s-datos.wav"
+  },
+  {
+   "tipo": "pantalla",
+   "marca": "s-cerrar",
+   "pantalla": [
+    80.69,
+    83.22
+   ],
+   "texto": "Para cerrarlo, la equis de arriba.",
+   "clave": [
+    "cerrarlo"
+   ],
+   "voz": "/tmp/claude-0/s/062080432372/scratchpad/c-asistente/voz/s-cerrar.wav"
+  },
+  {
+   "tipo": "capitulo",
+   "titulo": "Cambiar lo que sabe",
+   "texto": ""
+  },
+  {
+   "tipo": "pantalla",
+   "marca": "s-area",
+   "pantalla": [
+    83.22,
+    91.68
+   ],
+   "texto": "Si cambia algo de tu negocio, un horario, un precio o un servicio nuevo, entra en tu área de cliente.",
+   "clave": [
+    "cambia",
+    "área"
+   ],
+   "voz": "/tmp/claude-0/s/062080432372/scratchpad/c-asistente/voz/s-area.wav"
+  },
+  {
+   "tipo": "pantalla",
+   "marca": "s-wa",
+   "pantalla": [
+    91.68,
+    98.11
+   ],
+   "texto": "Y pulsa pedir un cambio. Nos escribes por WhatsApp, y actualizamos lo que responde tu asistente.",
+   "clave": [
+    "cambio",
+    "actualizamos"
+   ],
+   "voz": "/tmp/claude-0/s/062080432372/scratchpad/c-asistente/voz/s-wa.wav"
+  },
+  {
+   "tipo": "capitulo",
+   "titulo": "Lo que cuesta",
+   "texto": ""
+  },
+  {
+   "tipo": "pantalla",
+   "marca": "s-guia",
+   "pantalla": [
+    98.11,
+    104.69
+   ],
+   "texto": "En tus recursos tienes una guía: qué hace tu asistente virtual. Ábrela cuando quieras repasarlo.",
+   "clave": [
+    "guía",
+    "asistente"
+   ],
+   "voz": "/tmp/claude-0/s/062080432372/scratchpad/c-asistente/voz/s-guia.wav"
+  },
+  {
+   "tipo": "pantalla",
+   "marca": "s-precio",
+   "pantalla": [
+    104.69,
+    115.09
+   ],
+   "texto": "El primer mes del asistente va incluido. Después cuesta dieciocho euros al mes, con IVA. Sin permanencia: lo quitas cuando quieras, y tu web sigue funcionando.",
+   "clave": [
+    "dieciocho",
+    "permanencia"
+   ],
+   "voz": "/tmp/claude-0/s/062080432372/scratchpad/c-asistente/voz/s-precio.wav"
+  },
+  {
+   "tipo": "outro",
+   "texto": "Y si tienes cualquier duda con tu asistente, escríbenos por WhatsApp desde tu área de cliente.",
+   "clave": [
+    "whatsapp",
+    "duda"
+   ]
+  }
+ ]
+}
