@@ -44,6 +44,23 @@ export default {
       try { return await formulario(request, env, env.DB); }
       catch (e) { console.error(e); return new Response("No se ha podido enviar. Escríbenos por WhatsApp al +34 641 409 181.", { status: 500 }); }
     }
+    if (url.pathname.startsWith("/cursos/") && url.pathname.endsWith(".mp4")) return conRango(request, await env.ASSETS.fetch(request));
     return env.ASSETS.fetch(request);
   },
 };
+
+// Los vídeos de los cursos necesitan respuestas por trozos (Range) para poder saltar a un capítulo.
+async function conRango(request, res) {
+  const h = new Headers(res.headers); h.set("accept-ranges", "bytes");
+  const rango = request.headers.get("range");
+  if (res.status !== 200 || !rango) return new Response(res.body, { status: res.status, headers: h });
+  const m = /^bytes=(\d*)-(\d*)$/.exec(rango.trim());
+  const datos = new Uint8Array(await res.arrayBuffer()); const total = datos.length;
+  let ini, fin;
+  if (!m || (m[1] === "" && m[2] === "")) ini = NaN;
+  else if (m[1] === "") { ini = Math.max(0, total - Number(m[2])); fin = total - 1; }
+  else { ini = Number(m[1]); fin = m[2] === "" ? total - 1 : Math.min(Number(m[2]), total - 1); }
+  if (!(ini >= 0 && ini <= fin && ini < total)) { h.set("content-range", `bytes */${total}`); h.delete("content-length"); return new Response(null, { status: 416, headers: h }); }
+  h.set("content-range", `bytes ${ini}-${fin}/${total}`); h.set("content-length", String(fin - ini + 1)); h.delete("etag");
+  return new Response(request.method === "HEAD" ? null : datos.subarray(ini, fin + 1), { status: 206, headers: h });
+}

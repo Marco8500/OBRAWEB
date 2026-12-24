@@ -200,6 +200,7 @@
   const API = "/api/equipo/";
   const D = window.DATOS || {}, WA = D.whatsapp || "34641409181";
   const $ = (s) => document.querySelector(s);
+  const $$ = (s) => Array.from(document.querySelectorAll(s));
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
   const store = { get(k){ try { return localStorage.getItem(k); } catch { return null; } }, set(k,v){ try { localStorage.setItem(k,v); } catch {} }, del(k){ try { localStorage.removeItem(k); } catch {} } };
   const wa = (texto, tel) => "https://wa.me/" + (tel || "") + "?text=" + encodeURIComponent(texto);
@@ -259,7 +260,29 @@
       if (h === "youtube.com" || h === "youtube-nocookie.com") return u.searchParams.get("v") || (u.pathname.match(/\/(?:embed|shorts|live)\/([\w-]+)/) || [])[1] || null;
     } catch {} return null;
   }
+  function tarjetaCurso(r){
+    const caps = (r.capitulos || []).map((c, i) => `<button type="button" data-cap="${i}" class="cap text-left text-sm rounded-xl px-3 py-2 bg-white/5 hover:bg-white/10 transition flex items-center gap-2"><span class="text-brand-orange font-extrabold w-6 shrink-0">${String(i + 1).padStart(2, "0")}</span><span class="flex-1">${esc(c[2])}</span></button>`).join("");
+    return `<article class="card rounded-2xl overflow-hidden" data-curso>
+      <video class="w-full block bg-black" style="aspect-ratio:16/9" controls preload="none" playsinline poster="${esc(r.portada || "")}" src="${esc(r.partes[0])}"></video>
+      <div class="p-4 flex flex-col gap-3"><h3 class="font-bold flex items-center gap-2"><span class="ms text-brand-orange">school</span>${esc(r.titulo)}</h3>
+      ${r.texto ? `<p class="text-sm leading-relaxed text-white/60">${esc(r.texto)}</p>` : ""}
+      <div class="grid sm:grid-cols-2 gap-2">${caps}</div></div></article>`;
+  }
+  function activarCursos(lista){
+    $$("[data-curso]").forEach((art) => {
+      const r = lista.find((x) => x.tipo === "curso"); if (!r) return;
+      const v = art.querySelector("video"); let parte = 0;
+      v.addEventListener("ended", () => { if (parte < r.partes.length - 1) { parte++; v.src = r.partes[parte]; v.play().catch(() => {}); } });
+      art.querySelectorAll("[data-cap]").forEach((b) => b.addEventListener("click", () => {
+        const [p, t] = r.capitulos[+b.dataset.cap];
+        const ir = () => { v.currentTime = t; v.play().catch(() => {}); };
+        if (p !== parte || !v.currentSrc) { parte = p; v.src = r.partes[p]; v.addEventListener("loadedmetadata", ir, { once: true }); v.load(); } else ir();
+        v.scrollIntoView({ behavior: "smooth", block: "center" });
+      }));
+    });
+  }
   function tarjeta(r){
+    if (r.tipo === "curso" && r.partes && r.partes.length) return tarjetaCurso(r);
     const yt = r.tipo === "video" && r.url ? idYoutube(r.url) : null;
     const texto = r.texto ? `<div class="text-sm leading-relaxed whitespace-pre-line text-white/60">${esc(r.texto)}</div>` : "";
     if (yt && /^[\w-]{6,20}$/.test(yt)) return `<article class="card rounded-2xl overflow-hidden">
@@ -321,7 +344,7 @@
       if (yt && /^[\w-]{6,20}$/.test(yt)) box.innerHTML = `<div class="relative w-full rounded-2xl overflow-hidden border border-white/10" style="padding-top:56.25%"><iframe class="absolute inset-0 w-full h-full" src="https://www.youtube-nocookie.com/embed/${yt}?rel=0" title="Cómo se usa la placa NFC" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>`;
       else if (nfc.video) { box.hidden = true; $("#b-nfc-video").href = nfc.video; $("#b-nfc-video").target = "_blank"; }
     }
-    $("#recursos").innerHTML = d.recursos.length ? d.recursos.map(tarjeta).join("") : `<p class="text-sm text-white/50">Pronto tendrás aquí vídeos y guías.</p>`;
+    $("#recursos").innerHTML = d.recursos.length ? d.recursos.map(tarjeta).join("") : `<p class="text-sm text-white/50">Pronto tendrás aquí vídeos y guías.</p>`; activarCursos(d.recursos);
     $("#v-login").hidden = true; $("#v-app").hidden = false;
   }
   async function cargar(){ try { pintar(await api("cliente")); miWeb(); } catch (x) { if (token) toast(x.message); } }

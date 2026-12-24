@@ -19,3 +19,5 @@ Marco graba cara (y pantalla si puede); la edición la hace `formacion/editar.py
 - Falta: montar el plano de cara cuando llegue la grabación.
 
 Relacionado: [[editor-de-webs]], [[linea-editorial-instagram]], [[sin-promesas-de-resultados]]
+- **Dónde se ve (24/12)**: el curso está en `web/cursos/editor-1..4.mp4` (4 trozos por capítulos, porque Cloudflare no deja archivos de más de 25 MB y la subida va en base64 por KV). Sale el primero en el área de clientes como recurso de serie (`base-curso-editor` en `web/netlify/lib/clientes.mjs`), con la lista de capítulos que salta al minuto. El worker responde por trozos (Range) a `/cursos/*.mp4`; sin eso no se puede saltar a un capítulo. En la portada, la sección "Incluido" enseña el primer trozo.
+- Sin R2 en la cuenta de Cloudflare (habría que activarlo en el panel) y sin acceso a YouTube desde aquí.

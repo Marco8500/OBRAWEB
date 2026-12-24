@@ -22,6 +22,13 @@ function enlaceResenas(v) {
 
 // Recursos incluidos de serie (se pueden completar con los que añada el fundador)
 export const RECURSOS_BASE = [
+  { id: "base-curso-editor", tipo: "curso", titulo: "Curso: cambia tu web tú solo, paso a paso", planes: [],
+    texto: "12 minutos, sin prisa: cómo entrar en el editor, cambiar textos, fotos y botones, añadir cosas nuevas, verla en el móvil y guardar. Pulsa un capítulo para ir directo.",
+    portada: "/cursos/editor-portada.jpg",
+    partes: ["/cursos/editor-1.mp4", "/cursos/editor-2.mp4", "/cursos/editor-3.mp4", "/cursos/editor-4.mp4"],
+    capitulos: [[0, 8, "Entrar en el editor"], [0, 26, "La barra de arriba"], [0, 98, "Las tres zonas"], [0, 122, "Elegir algo"], [0, 160, "Escribir textos"],
+      [1, 0, "El estilo"], [1, 58, "Ocultar cosas"], [1, 86, "Los botones"], [1, 134, "Las fotos"], [2, 0, "Añadir cosas nuevas"],
+      [3, 0, "Mover, duplicar y borrar"], [3, 44, "Las secciones y sus fondos"], [3, 64, "Ver cómo queda en el móvil"], [3, 81, "Guardar y publicar"], [3, 95, "Más opciones"]] },
   { id: "base-resenas", tipo: "guia", titulo: "Cómo conseguir más reseñas en Google", planes: ["web", "chatbot"],
     texto: "Las reseñas son lo que más te hace subir en Google Maps y lo primero que miran tus clientes.\n\n1. Pide la reseña justo al terminar un buen trabajo, cuando el cliente está contento.\n2. Usa tu enlace o tu QR de reseñas (los tienes arriba): en un clic llegan a escribirla.\n3. Imprime el QR y ponlo en el mostrador, en la factura o en el coche de trabajo.\n4. Responde a todas las reseñas, también a las malas, con educación y en pocas palabras.\n5. Nunca pagues ni regales nada a cambio de reseñas: Google lo penaliza." },
   { id: "base-contactos", tipo: "guia", titulo: "Cómo atender a quien te escribe desde la web", planes: ["web", "chatbot"],
@@ -123,7 +130,8 @@ export async function vistaCliente(store, clienteId) {
   const c = await store.get("clientes/" + clienteId, { type: "json" });
   if (!c || c.activo === false) return json({ error: "Tu acceso no está activo. Escríbenos por WhatsApp." }, 401);
   const propios = await listar(store, "recursos/");
-  const recursos = [...recursosDe(propios, c.plan).sort((a, b) => (b.creado || "").localeCompare(a.creado || "")), ...recursosDe(RECURSOS_BASE, c.plan)];
+  const base = recursosDe(RECURSOS_BASE, c.plan);
+  const recursos = [...base.filter((r) => r.tipo === "curso"), ...recursosDe(propios, c.plan).sort((a, b) => (b.creado || "").localeCompare(a.creado || "")), ...base.filter((r) => r.tipo !== "curso")];
   const hoy = new Date().toISOString().slice(0, 10);
   if ((c.ultimoAcceso || "").slice(0, 10) !== hoy) { c.ultimoAcceso = new Date().toISOString(); await store.setJSON("clientes/" + c.id, c); }
   const tienda = await leerTienda(store);
