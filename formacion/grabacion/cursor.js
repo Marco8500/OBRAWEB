@@ -1,0 +1,6 @@
+(()=>{const c=document.createElement('div');c.id='cursor-falso';c.innerHTML='<svg width="28" height="28" viewBox="0 0 24 24"><path d="M4 2l16 10-7 2-3 7z" fill="#0B192C" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>';
+Object.assign(c.style,{position:'fixed',left:'0',top:'0',zIndex:2147483647,pointerEvents:'none',transition:'transform .05s linear',filter:'drop-shadow(0 4px 6px rgba(0,0,0,.35))'});
+const r=document.createElement('div');Object.assign(r.style,{position:'fixed',width:'44px',height:'44px',borderRadius:'50%',border:'3px solid #F97316',zIndex:2147483646,pointerEvents:'none',opacity:0,transform:'translate(-50%,-50%) scale(.4)',transition:'all .35s ease-out'});
+const pon=()=>{document.body.appendChild(c);document.body.appendChild(r)};if(document.body)pon();else addEventListener('DOMContentLoaded',pon);
+addEventListener('mousemove',e=>{c.style.transform='translate('+(e.clientX-4)+'px,'+(e.clientY-2)+'px)'},true);
+addEventListener('mousedown',e=>{r.style.transition='none';r.style.left=e.clientX+'px';r.style.top=e.clientY+'px';r.style.opacity=1;r.style.transform='translate(-50%,-50%) scale(.4)';requestAnimationFrame(()=>{r.style.transition='all .45s ease-out';r.style.opacity=0;r.style.transform='translate(-50%,-50%) scale(1.4)'})},true);})()

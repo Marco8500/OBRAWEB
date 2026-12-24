@@ -14,6 +14,8 @@ Marco graba cara (y pantalla si puede); la edición la hace `formacion/editar.py
 - Se publican en el área de cliente con la sección Recursos (YouTube oculto, filtro por plan). El 3 solo para plan con asistente.
 - Demo larga del editor: `guiones/1-editor-largo.json` + `guiones/marcas-1-editor.json` (marcas y cajas que salen de la grabación automática, `foco` y resaltado se calculan solos). Saca también los capítulos para la descripción de YouTube.
 - La grabación automática usa Playwright sobre `obraweb-demo`; ojo: `elementHandle.boundingBox()` de un iframe ya da coordenadas de la página, no sumarle el desplazamiento del lienzo (si no, falla con botones pequeños).
+- **Curso del editor de 15 min (24/12)**: Marco pidió más lento, que todo lo que se dice se vea hecho (cada botón de la barra, cada bloque de la columna izquierda, cada opción del panel). Método en `formacion/grabacion/`: `editor-curso.js` (93 pasos: texto + acción) → `voz-pasos.py` (voz de cada paso) → la grabación espera a que acabe la voz de cada paso → `hacer-guion.py` → `editar.py` en modo `sincro` (zooms suaves, sin empujes, whoosh solo entre capítulos).
+- La grabación de Playwright empieza antes que las marcas: se sincroniza con un destello rojo al principio (`hacer-guion.py` lo busca en el vídeo).
 - Falta: montar el plano de cara cuando llegue la grabación.
 
 Relacionado: [[editor-de-webs]], [[linea-editorial-instagram]], [[sin-promesas-de-resultados]]

@@ -1,0 +1,1409 @@
+{
+ "formato": "horizontal",
+ "sincro": true,
+ "titulo": [
+  "CURSO DEL EDITOR",
+  "PASO A PASO"
+ ],
+ "subtitulo": "Todo lo que puedes cambiar en tu web, explicado con calma",
+ "serie": "MINI FORMACIÓN · 1/3",
+ "escenas": [
+  {
+   "tipo": "intro",
+   "texto": "En este curso te enseñamos a usar el editor de tu web, paso a paso y sin prisa. Al acabar, podrás cambiar textos, fotos y botones, y añadir cosas nuevas, tú solo.",
+   "clave": [
+    "paso",
+    "tú"
+   ]
+  },
+  {
+   "tipo": "capitulo",
+   "titulo": "Entrar en el editor",
+   "texto": ""
+  },
+  {
+   "tipo": "pantalla",
+   "marca": "entrar1",
+   "pantalla": [
+    5.75,
+    12.7
+   ],
+   "texto": "Para entrar en el editor, ve a tu área de cliente y pulsa el botón Editar mi web. Se abre esta pantalla.",
+   "clave": [
+    "editar"
+   ],
+   "voz": "/tmp/claude-0/s/062080432372/scratchpad/curso/voz/entrar1.wav",
+   "tapar": [
+    [
+     819,
+     541,
+     201,
+     43
+    ]
+   ],
+   "foco": [
+    0.5,
+    0.5,
+    1.0
+   ]
+  },
+  {
+   "tipo": "pantalla",
+   "marca": "entrar2",
+   "pantalla": [
+    12.7,
+    21.73
+   ],
+   "texto": "Si te pide un código, escribe el mismo con el que entras a tu área de cliente, y pulsa Entrar.",
+   "clave": [
+    "código",
+    "entrar"
+   ],
+   "voz": "/tmp/claude-0/s/062080432372/scratchpad/curso/voz/entrar2.wav",
+   "tapar": [
+    [
+     819,
+     541,
+     201,
+     43
+    ]
+   ],
+   "foco": [
+    0.5,
+    0.5,
+    1.0
+   ]
+  },
+  {
+   "tipo": "capitulo",
+   "titulo": "La barra de arriba",
+   "texto": ""
+  },
+  {
+   "tipo": "pantalla",
+   "marca": "barra",
+   "pantalla": [
+    21.73,
+    28.19
+   ],
+   "texto": "Esta es la pantalla del editor. Vamos a ver primero la barra de arriba, botón por botón, sin prisa.",
+   "clave": [
+    "barra"
+   ],
+   "voz": "/tmp/claude-0/s/062080432372/scratchpad/curso/voz/barra.wav"
+  },
+  {
+   "tipo": "pantalla",
+   "marca": "nombre",
+   "pantalla": [
+    28.19,
+    33.36
+   ],
+   "texto": "A la izquierda ves el nombre de tu web. Así sabes siempre qué web estás cambiando.",
+   "clave": [
+    "nombre"
+   ],
+   "voz": "/tmp/claude-0/s/062080432372/scratchpad/curso/voz/nombre.wav"
+  },
+  {
+   "tipo": "pantalla",
+   "marca": "anadir",
+   "pantalla": [
+    33.36,
+    39.99
+   ],
+   "texto": "El botón Añadir abre la lista de cosas que puedes poner en tu web. Lo veremos con calma más adelante.",
+   "clave": [
+    "añadir"
+   ],
+   "voz": "/tmp/claude-0/s/062080432372/scratchpad/curso/voz/anadir.wav"
+  },
+  {
+   "tipo": "pantalla",
+   "marca": "pagina",
+   "pantalla": [
+    39.99,
+    46.65
+   ],
+   "texto": "Este desplegable sirve para cambiar de página, si tu web tiene más de una. Ahora estamos en la página de inicio.",
+   "clave": [
+    "página",
+    "inicio"
+   ],
+   "voz": "/tmp/claude-0/s/062080432372/scratchpad/curso/voz/pagina.wav"
+  },
+  {
+   "tipo": "pantalla",
+   "marca": "deshacer",
+   "pantalla": [
+    46.65,
+    55.66
+   ],
+   "texto": "Estas dos flechas son deshacer y rehacer. Si te equivocas, la de la izquierda lo deja como estaba. La de la derecha lo vuelve a poner.",
+   "clave": [
+    "deshacer",
+    "rehacer"
+   ],
+   "voz": "/tmp/claude-0/s/062080432372/scratchpad/curso/voz/deshacer.wav"
+  },
+  {
+   "tipo": "pantalla",
+   "marca": "vistas",
+   "pantalla": [
+    55.66,
+    61.34
+   ],
+   "texto": "Con estos dos botones ves tu web como en un ordenador, o como en un móvil.",
+   "clave": [
+    "ordenador",
+    "móvil"
+   ],
+   "voz": "/tmp/claude-0/s/062080432372/scratchpad/curso/voz/vistas.wav"
+  },
+  {
+   "tipo": "pantalla",
+   "marca": "estado",
+   "pantalla": [
+    61.34,
+    66.22
+   ],
+   "texto": "Aquí te avisa de si tienes cambios sin guardar. Ahora pone: todo guardado.",
+   "clave": [
+    "guardado"
+   ],
+   "voz": "/tmp/claude-0/s/062080432372/scratchpad/curso/voz/estado.wav"
+  },
+  {
+   "tipo": "pantalla",
+   "marca": "guardar",
+   "pantalla": [
+    66.22,
+    72.63
+   ],
+   "texto": "Y el botón naranja, Guardar, publica tus cambios. Hasta que no lo pulses, nadie ve lo que has cambiado.",
+   "clave": [
+    "guardar",
+    "publica"
+   ],
+   "voz": "/tmp/claude-0/s/062080432372/scratchpad/curso/voz/guardar.wav"
+  },
+  {
+   "tipo": "pantalla",
+   "marca": "mas",
+   "pantalla": [
+    72.63,
+    75.98
+   ],
+   "texto": "Por último, los tres puntos abren más opciones.",
+   "clave": [
+    "tres",
+    "puntos"
+   ],
+   "voz": "/tmp/claude-0/s/062080432372/scratchpad/curso/voz/mas.wav"
+  },
+  {
+   "tipo": "pantalla",
+   "marca": "mas2",
+   "pantalla": [
+    75.98,
+    92.11
+   ],
+   "texto": "Título y Google. Colores y tipo de letra. Páginas. Fotos y archivos. El historial de versiones. Y una ayuda rápida. Las veremos una a una al final del vídeo.",
+   "clave": [
+    "google",
+    "colores",
+    "historial"
+   ],
+   "voz": "/tmp/claude-0/s/062080432372/scratchpad/curso/voz/mas2.wav"
+  },
+  {
+   "tipo": "capitulo",
+   "titulo": "Las tres zonas",
+   "texto": ""
+  },
+  {
+   "tipo": "pantalla",
+   "marca": "lienzo",
+   "pantalla": [
+    92.11,
+    96.5
+   ],
+   "texto": "Debajo de la barra, en el centro, está tu web, tal y como la ve la gente.",
+   "clave": [
+    "web"
+   ],
+   "voz": "/tmp/claude-0/s/062080432372/scratchpad/curso/voz/lienzo.wav"
+  },
+  {
+   "tipo": "pantalla",
+   "marca": "panel",
+   "pantalla": [
+    96.5,
+    103.85
+   ],
+   "texto": "Y a la derecha está el panel. Ahora te dice: pincha en lo que quieras cambiar. Aquí saldrán siempre las opciones.",
+   "clave": [
+    "panel",
+    "opciones"
+   ],
+   "voz": "/tmp/claude-0/s/062080432372/scratchpad/curso/voz/panel.wav"
+  },
+  {
+   "tipo": "pantalla",
+   "marca": "hover",
+   "pantalla": [
+    103.85,
+    114.18
+   ],
+   "texto": "Cuando pasas el ratón por encima de algo, se marca con una línea y te dice qué es: un título, un texto, un botón. Así sabes qué vas a tocar.",
+   "clave": [
+    "línea",
+    "título",
+    "botón"
+   ],
+   "voz": "/tmp/claude-0/s/062080432372/scratchpad/curso/voz/hover.wav"
+  },
+  {
+   "tipo": "capitulo",
+   "titulo": "Elegir algo",
+   "texto": ""
+  },
+  {
+   "tipo": "pantalla",
+   "marca": "clic",
+   "pantalla": [
+    114.18,
+    118.87
+   ],
+   "texto": "Para elegir algo, haz un clic. Por ejemplo, en el título grande.",
+   "clave": [
+    "clic"
+   ],
+   "voz": "/tmp/claude-0/s/062080432372/scratchpad/curso/voz/clic.wav"
+  },
+  {
+   "tipo": "pantalla",
+   "marca": "herr0",
+   "pantalla": [
+    118.87,
+    126.13
+   ],
+   "texto": "Fíjate: encima sale su nombre, título, y una barrita con herramientas. Vamos a ver qué hace cada una.",
+   "clave": [
+    "barrita",
+    "herramientas"
+   ],
+   "voz": "/tmp/claude-0/s/062080432372/scratchpad/curso/voz/herr0.wav"
+  },
+  {
+   "tipo": "pantalla",
+   "marca": "herr1",
+   "pantalla": [
+    126.13,
+    134.76
+   ],
+   "texto": "El primer icono, los puntitos, sirve para arrastrarlo a otro sitio. La flecha que sube en esquina elige lo que lo contiene, la caja de fuera.",
+   "clave": [
+    "arrastrarlo",
+    "contiene"
+   ],
+   "voz": "/tmp/claude-0/s/062080432372/scratchpad/curso/voz/herr1.wav"
+  },
+  {
+   "tipo": "pantalla",
+   "marca": "herr2",
+   "pantalla": [
+    134.76,
+    144.44
+   ],
+   "texto": "Las dos flechas lo suben o lo bajan. Este icono lo duplica, y la papelera lo borra.",
+   "clave": [
+    "suben",
+    "bajan",
+    "duplica",
+    "borra"
+   ],
+   "voz": "/tmp/claude-0/s/062080432372/scratchpad/curso/voz/herr2.wav"
+  },
+  {
+   "tipo": "pantalla",
+   "marca": "pestanas",
+   "pantalla": [
+    144.44,
+    151.14
+   ],
+   "texto": "Y en el panel de la derecha salen sus opciones, en tres pestañas: contenido, estilo y avanzado.",
+   "clave": [
+    "contenido",
+    "estilo",
+    "avanzado"
+   ],
+   "voz": "/tmp/claude-0/s/062080432372/scratchpad/curso/voz/pestanas.wav"
+  },
+  {
+   "tipo": "capitulo",
+   "titulo": "Escribir textos",
+   "texto": ""
+  },
+  {
+   "tipo": "pantalla",
+   "marca": "dbl",
+   "pantalla": [
+    151.14,
+    157.56
+   ],
+   "texto": "Para cambiar lo que pone, haz doble clic encima del texto. Sale un borde azul: ya puedes escribir.",
+   "clave": [
+    "doble",
+    "azul"
+   ],
+   "voz": "/tmp/claude-0/s/062080432372/scratchpad/curso/voz/dbl.wav"
+  },
+  {
+   "tipo": "pantalla",
+   "marca": "escribe",
+   "pantalla": [
+    157.56,
+    162.11
+   ],
+   "texto": "Borra lo que quieras y escribe lo tuyo, como en un documento de texto.",
+   "clave": [
+    "escribe"
+   ],
+   "voz": "/tmp/claude-0/s/062080432372/scratchpad/curso/voz/escribe.wav"
+  },
+  {
+   "tipo": "pantalla",
+   "marca": "formato",
+   "pantalla": [
+    162.11,
+    171.59
+   ],
+   "texto": "Mientras escribes, en el panel tienes negrita, cursiva, subrayado, y un botón para poner un enlace.",
+   "clave": [
+    "negrita",
+    "cursiva",
+    "enlace"
+   ],
+   "voz": "/tmp/claude-0/s/062080432372/scratchpad/curso/voz/formato.wav"
+  },
+  {
+   "tipo": "pantalla",
+   "marca": "esc",
+   "pantalla": [
+    171.59,
+    177.21
+   ],
+   "texto": "Cuando termines, pulsa la tecla escape, o haz clic fuera. Listo, ya está cambiado.",
+   "clave": [
+    "escape",
+    "listo"
+   ],
+   "voz": "/tmp/claude-0/s/062080432372/scratchpad/curso/voz/esc.wav"
+  },
+  {
+   "tipo": "pantalla",
+   "marca": "tam",
+   "pantalla": [
+    177.21,
+    187.31
+   ],
+   "texto": "En el panel también eliges el tamaño del título. H1 es el más grande. Usa un solo H1 por página, para el título principal. Ayuda a Google.",
+   "clave": [
+    "h1",
+    "google"
+   ],
+   "voz": "/tmp/claude-0/s/062080432372/scratchpad/curso/voz/tam.wav"
+  },
+  {
+   "tipo": "pantalla",
+   "marca": "parrafo",
+   "pantalla": [
+    187.31,
+    200.13
+   ],
+   "texto": "Los textos normales también se pueden cambiar desde el panel, en este cuadro. Haz clic en el texto, y escribe aquí.",
+   "clave": [
+    "panel",
+    "cuadro"
+   ],
+   "voz": "/tmp/claude-0/s/062080432372/scratchpad/curso/voz/parrafo.wav"
+  },
+  {
+   "tipo": "capitulo",
+   "titulo": "El estilo",
+   "texto": ""
+  },
+  {
+   "tipo": "pantalla",
+   "marca": "estilo",
+   "pantalla": [
+    200.13,
+    206.73
+   ],
+   "texto": "Ahora la pestaña estilo. Aquí cambias cómo se ve, sin tocar lo que pone. Volvemos al título.",
+   "clave": [
+    "estilo"
+   ],
+   "voz": "/tmp/claude-0/s/062080432372/scratchpad/curso/voz/estilo.wav"
+  },
+  {
+   "tipo": "pantalla",
+   "marca": "color",
+   "pantalla": [
+    206.73,
+    212.73
+   ],
+   "texto": "Color: pulsa el cuadrito y elige el color que quieras. Lo ves cambiar al momento.",
+   "clave": [
+    "color"
+   ],
+   "voz": "/tmp/claude-0/s/062080432372/scratchpad/curso/voz/color.wav"
+  },
+  {
+   "tipo": "pantalla",
+   "marca": "tamano",
+   "pantalla": [
+    212.73,
+    222.06
+   ],
+   "texto": "Tamaño: arrastra la barrita a un lado o a otro, y la letra se hace más grande o más pequeña.",
+   "clave": [
+    "tamaño",
+    "grande",
+    "pequeña"
+   ],
+   "voz": "/tmp/claude-0/s/062080432372/scratchpad/curso/voz/tamano.wav"
+  },
+  {
+   "tipo": "pantalla",
+   "marca": "grosor",
+   "pantalla": [
+    222.06,
+    228.64
+   ],
+   "texto": "Grosor: normal, media o negrita.",
+   "clave": [
+    "grosor",
+    "negrita"
+   ],
+   "voz": "/tmp/claude-0/s/062080432372/scratchpad/curso/voz/grosor.wav"
+  },
+  {
+   "tipo": "pantalla",
+   "marca": "alinear",
+   "pantalla": [
+    228.64,
+    235.85
+   ],
+   "texto": "Alineación: a la izquierda, al centro o a la derecha.",
+   "clave": [
+    "alineación",
+    "centro"
+   ],
+   "voz": "/tmp/claude-0/s/062080432372/scratchpad/curso/voz/alinear.wav"
+  },
+  {
+   "tipo": "pantalla",
+   "marca": "mayus",
+   "pantalla": [
+    235.85,
+    242.42
+   ],
+   "texto": "Con estos interruptores lo pones en cursiva o todo en mayúsculas. Se encienden y se apagan con un clic.",
+   "clave": [
+    "cursiva",
+    "mayúsculas"
+   ],
+   "voz": "/tmp/claude-0/s/062080432372/scratchpad/curso/voz/mayus.wav"
+  },
+  {
+   "tipo": "pantalla",
+   "marca": "huecos",
+   "pantalla": [
+    242.42,
+    251.64
+   ],
+   "texto": "Hueco encima y hueco debajo dejan más o menos aire alrededor.",
+   "clave": [
+    "hueco",
+    "aire"
+   ],
+   "voz": "/tmp/claude-0/s/062080432372/scratchpad/curso/voz/huecos.wav"
+  },
+  {
+   "tipo": "pantalla",
+   "marca": "quitar",
+   "pantalla": [
+    251.64,
+    256.6
+   ],
+   "texto": "Y si no te gusta cómo ha quedado, quitar los cambios de estilo lo deja como venía.",
+   "clave": [
+    "quitar"
+   ],
+   "voz": "/tmp/claude-0/s/062080432372/scratchpad/curso/voz/quitar.wav"
+  },
+  {
+   "tipo": "capitulo",
+   "titulo": "Avanzado: ocultar",
+   "texto": ""
+  },
+  {
+   "tipo": "pantalla",
+   "marca": "avanzado",
+   "pantalla": [
+    256.6,
+    260.55
+   ],
+   "texto": "La pestaña avanzado sirve sobre todo para ocultar cosas.",
+   "clave": [
+    "avanzado",
+    "ocultar"
+   ],
+   "voz": "/tmp/claude-0/s/062080432372/scratchpad/curso/voz/avanzado.wav"
+  },
+  {
+   "tipo": "pantalla",
+   "marca": "ocultar",
+   "pantalla": [
+    260.55,
+    269.22
+   ],
+   "texto": "Puedes ocultarlo a todos, solo en el móvil, o solo en el ordenador. Por ejemplo, si una parte se ve muy cargada en pantalla pequeña.",
+   "clave": [
+    "móvil",
+    "ordenador"
+   ],
+   "voz": "/tmp/claude-0/s/062080432372/scratchpad/curso/voz/ocultar.wav"
+  },
+  {
+   "tipo": "pantalla",
+   "marca": "ocultar2",
+   "pantalla": [
+    269.22,
+    275.32
+   ],
+   "texto": "Lo oculto se ve transparente aquí en el editor, para que lo puedas recuperar. Lo volvemos a mostrar.",
+   "clave": [
+    "transparente",
+    "recuperar"
+   ],
+   "voz": "/tmp/claude-0/s/062080432372/scratchpad/curso/voz/ocultar2.wav"
+  },
+  {
+   "tipo": "pantalla",
+   "marca": "ancla",
+   "pantalla": [
+    275.32,
+    282.64
+   ],
+   "texto": "Lo de abajo, el nombre para enlazar, sirve para que un botón te lleve justo hasta aquí. Si no lo necesitas, déjalo vacío.",
+   "clave": [
+    "enlazar"
+   ],
+   "voz": "/tmp/claude-0/s/062080432372/scratchpad/curso/voz/ancla.wav"
+  },
+  {
+   "tipo": "capitulo",
+   "titulo": "Los botones",
+   "texto": ""
+  },
+  {
+   "tipo": "pantalla",
+   "marca": "boton",
+   "pantalla": [
+    282.64,
+    287.37
+   ],
+   "texto": "Ahora un botón. Haz clic en él.",
+   "clave": [
+    "botón"
+   ],
+   "voz": "/tmp/claude-0/s/062080432372/scratchpad/curso/voz/boton.wav"
+  },
+  {
+   "tipo": "pantalla",
+   "marca": "btxt",
+   "pantalla": [
+    287.37,
+    294.04
+   ],
+   "texto": "Para cambiar lo que pone el botón, haz doble clic encima, y escribe.",
+   "clave": [
+    "doble",
+    "escribe"
+   ],
+   "voz": "/tmp/claude-0/s/062080432372/scratchpad/curso/voz/btxt.wav"
+  },
+  {
+   "tipo": "pantalla",
+   "marca": "accion",
+   "pantalla": [
+    294.04,
+    304.15
+   ],
+   "texto": "Y aquí abajo eliges qué pasa al pulsarlo: abrir WhatsApp, llamar por teléfono, enviar un email, ir a otra parte de la página, a otra página, o a otra web.",
+   "clave": [
+    "whatsapp",
+    "llamar",
+    "email"
+   ],
+   "voz": "/tmp/claude-0/s/062080432372/scratchpad/curso/voz/accion.wav"
+  },
+  {
+   "tipo": "pantalla",
+   "marca": "wanum",
+   "pantalla": [
+    304.15,
+    309.05
+   ],
+   "texto": "Si eliges WhatsApp, pon tu número con el treinta y cuatro delante, todo junto.",
+   "clave": [
+    "número",
+    "treinta"
+   ],
+   "voz": "/tmp/claude-0/s/062080432372/scratchpad/curso/voz/wanum.wav"
+  },
+  {
+   "tipo": "pantalla",
+   "marca": "wamsg",
+   "pantalla": [
+    309.05,
+    316.2
+   ],
+   "texto": "Y aquí, el mensaje que te llegará ya escrito. Así sabes que ese cliente viene de tu web.",
+   "clave": [
+    "mensaje"
+   ],
+   "voz": "/tmp/claude-0/s/062080432372/scratchpad/curso/voz/wamsg.wav"
+  },
+  {
+   "tipo": "pantalla",
+   "marca": "bestilo",
+   "pantalla": [
+    316.2,
+    329.23
+   ],
+   "texto": "En la pestaña estilo del botón cambias su fondo, el color de la letra y lo redondas que son las esquinas.",
+   "clave": [
+    "fondo",
+    "esquinas"
+   ],
+   "voz": "/tmp/claude-0/s/062080432372/scratchpad/curso/voz/bestilo.wav"
+  },
+  {
+   "tipo": "capitulo",
+   "titulo": "Las fotos",
+   "texto": ""
+  },
+  {
+   "tipo": "pantalla",
+   "marca": "foto",
+   "pantalla": [
+    329.23,
+    336.8
+   ],
+   "texto": "Para cambiar una foto, haz clic en ella.",
+   "clave": [
+    "foto"
+   ],
+   "voz": "/tmp/claude-0/s/062080432372/scratchpad/curso/voz/foto.wav"
+  },
+  {
+   "tipo": "pantalla",
+   "marca": "subir",
+   "pantalla": [
+    336.8,
+    344.29
+   ],
+   "texto": "Pulsa cambiar foto y elige una de tu ordenador o de tu móvil. Se sube sola, ya preparada para que tu web no vaya lenta.",
+   "clave": [
+    "cambiar",
+    "sube"
+   ],
+   "voz": "/tmp/claude-0/s/062080432372/scratchpad/curso/voz/subir.wav"
+  },
+  {
+   "tipo": "pantalla",
+   "marca": "alt",
+   "pantalla": [
+    344.29,
+    351.23
+   ],
+   "texto": "En qué se ve en la foto, escribe lo que sale. Lo lee Google, y las personas que usan un lector de pantalla.",
+   "clave": [
+    "google"
+   ],
+   "voz": "/tmp/claude-0/s/062080432372/scratchpad/curso/voz/alt.wav"
+  },
+  {
+   "tipo": "pantalla",
+   "marca": "festilo",
+   "pantalla": [
+    351.23,
+    362.48
+   ],
+   "texto": "Y en estilo eliges el ancho, las esquinas, la sombra, y cómo encaja la foto en su hueco.",
+   "clave": [
+    "ancho",
+    "sombra"
+   ],
+   "voz": "/tmp/claude-0/s/062080432372/scratchpad/curso/voz/festilo.wav"
+  },
+  {
+   "tipo": "capitulo",
+   "titulo": "Añadir cosas nuevas",
+   "texto": ""
+  },
+  {
+   "tipo": "pantalla",
+   "marca": "lib1",
+   "pantalla": [
+    362.48,
+    370.43
+   ],
+   "texto": "Vamos con lo más útil: añadir cosas. Primero eliges dónde, haciendo clic en algo. Por ejemplo, en este texto.",
+   "clave": [
+    "dónde"
+   ],
+   "voz": "/tmp/claude-0/s/062080432372/scratchpad/curso/voz/lib1.wav"
+  },
+  {
+   "tipo": "pantalla",
+   "marca": "lib2",
+   "pantalla": [
+    370.43,
+    376.17
+   ],
+   "texto": "Ahora pulsa añadir. A la izquierda se abre una columna con todo lo que puedes poner.",
+   "clave": [
+    "añadir",
+    "columna"
+   ],
+   "voz": "/tmp/claude-0/s/062080432372/scratchpad/curso/voz/lib2.wav"
+  },
+  {
+   "tipo": "pantalla",
+   "marca": "lib3",
+   "pantalla": [
+    376.17,
+    388.7
+   ],
+   "texto": "Está ordenada en grupos: básicos, multimedia, secciones y avanzado. Hay dos formas de usarla: con un clic, se pone debajo de lo que tengas elegido. O arrastrándolo, al sitio exacto que quieras.",
+   "clave": [
+    "clic",
+    "arrastrándolo"
+   ],
+   "voz": "/tmp/claude-0/s/062080432372/scratchpad/curso/voz/lib3.wav"
+  },
+  {
+   "tipo": "pantalla",
+   "marca": "b-titulo",
+   "pantalla": [
+    388.7,
+    396.09
+   ],
+   "texto": "Título: pone un título nuevo. Le haces doble clic, y escribes el tuyo.",
+   "clave": [
+    "título"
+   ],
+   "voz": "/tmp/claude-0/s/062080432372/scratchpad/curso/voz/b-titulo.wav"
+  },
+  {
+   "tipo": "pantalla",
+   "marca": "b-texto",
+   "pantalla": [
+    396.09,
+    400.71
+   ],
+   "texto": "Texto: un párrafo para explicar lo que quieras.",
+   "clave": [
+    "texto"
+   ],
+   "voz": "/tmp/claude-0/s/062080432372/scratchpad/curso/voz/b-texto.wav"
+  },
+  {
+   "tipo": "pantalla",
+   "marca": "b-boton",
+   "pantalla": [
+    400.71,
+    406.29
+   ],
+   "texto": "Botón: un botón normal. En el panel eliges a dónde lleva, como hemos visto antes.",
+   "clave": [
+    "botón"
+   ],
+   "voz": "/tmp/claude-0/s/062080432372/scratchpad/curso/voz/b-boton.wav"
+  },
+  {
+   "tipo": "pantalla",
+   "marca": "b-wa",
+   "pantalla": [
+    406.29,
+    414.69
+   ],
+   "texto": "WhatsApp: un botón de WhatsApp ya preparado. Solo tienes que poner tu número.",
+   "clave": [
+    "whatsapp",
+    "número"
+   ],
+   "voz": "/tmp/claude-0/s/062080432372/scratchpad/curso/voz/b-wa.wav"
+  },
+  {
+   "tipo": "pantalla",
+   "marca": "b-imagen",
+   "pantalla": [
+    414.69,
+    420.19
+   ],
+   "texto": "Imagen: deja un hueco para una foto. Pulsa cambiar foto y pones la tuya.",
+   "clave": [
+    "imagen",
+    "foto"
+   ],
+   "voz": "/tmp/claude-0/s/062080432372/scratchpad/curso/voz/b-imagen.wav"
+  },
+  {
+   "tipo": "pantalla",
+   "marca": "b-icono",
+   "pantalla": [
+    420.19,
+    428.2
+   ],
+   "texto": "Icono: un dibujito. En el panel eliges entre muchos, y les cambias el color y el tamaño.",
+   "clave": [
+    "icono",
+    "color"
+   ],
+   "voz": "/tmp/claude-0/s/062080432372/scratchpad/curso/voz/b-icono.wav"
+  },
+  {
+   "tipo": "pantalla",
+   "marca": "b-lista",
+   "pantalla": [
+    428.2,
+    435.22
+   ],
+   "texto": "Lista: una lista de puntos. Con añadir un punto pones uno más.",
+   "clave": [
+    "lista",
+    "punto"
+   ],
+   "voz": "/tmp/claude-0/s/062080432372/scratchpad/curso/voz/b-lista.wav"
+  },
+  {
+   "tipo": "pantalla",
+   "marca": "b-sep",
+   "pantalla": [
+    435.22,
+    440.09
+   ],
+   "texto": "Separador: una línea fina para separar partes.",
+   "clave": [
+    "separador",
+    "línea"
+   ],
+   "voz": "/tmp/claude-0/s/062080432372/scratchpad/curso/voz/b-sep.wav"
+  },
+  {
+   "tipo": "pantalla",
+   "marca": "b-esp",
+   "pantalla": [
+    440.09,
+    449.65
+   ],
+   "texto": "Espacio: deja aire entre dos cosas. Con altura lo haces más grande o más pequeño.",
+   "clave": [
+    "espacio",
+    "altura"
+   ],
+   "voz": "/tmp/claude-0/s/062080432372/scratchpad/curso/voz/b-esp.wav"
+  },
+  {
+   "tipo": "pantalla",
+   "marca": "b-video",
+   "pantalla": [
+    449.65,
+    455.74
+   ],
+   "texto": "Vídeo: pegas aquí el enlace de tu vídeo de YouTube, y se ve dentro de tu web.",
+   "clave": [
+    "vídeo",
+    "youtube"
+   ],
+   "voz": "/tmp/claude-0/s/062080432372/scratchpad/curso/voz/b-video.wav"
+  },
+  {
+   "tipo": "pantalla",
+   "marca": "b-mapa",
+   "pantalla": [
+    455.74,
+    461.47
+   ],
+   "texto": "Mapa: escribe tu dirección, y sale el mapa para que te encuentren.",
+   "clave": [
+    "mapa",
+    "dirección"
+   ],
+   "voz": "/tmp/claude-0/s/062080432372/scratchpad/curso/voz/b-mapa.wav"
+  },
+  {
+   "tipo": "pantalla",
+   "marca": "b-galeria",
+   "pantalla": [
+    461.47,
+    466.87
+   ],
+   "texto": "Galería: varias fotos juntas. Haces clic en cada una, y la cambias.",
+   "clave": [
+    "galería"
+   ],
+   "voz": "/tmp/claude-0/s/062080432372/scratchpad/curso/voz/b-galeria.wav"
+  },
+  {
+   "tipo": "pantalla",
+   "marca": "b-seccion",
+   "pantalla": [
+    466.87,
+    473.96
+   ],
+   "texto": "Ahora las secciones. Una sección es una parte nueva de la página, de lado a lado, con su propio fondo.",
+   "clave": [
+    "sección",
+    "fondo"
+   ],
+   "voz": "/tmp/claude-0/s/062080432372/scratchpad/curso/voz/b-seccion.wav"
+  },
+  {
+   "tipo": "pantalla",
+   "marca": "b-columnas",
+   "pantalla": [
+    473.96,
+    480.33
+   ],
+   "texto": "Foto y texto: una foto a un lado y el texto al otro. Va muy bien para presentar un servicio.",
+   "clave": [
+    "foto",
+    "texto"
+   ],
+   "voz": "/tmp/claude-0/s/062080432372/scratchpad/curso/voz/b-columnas.wav"
+  },
+  {
+   "tipo": "pantalla",
+   "marca": "b-tarjetas",
+   "pantalla": [
+    480.33,
+    492.43
+   ],
+   "texto": "Tres tarjetas: tres cajitas iguales, por ejemplo para tres servicios. Esta la vamos a arrastrar: mantén pulsado, y muévela. La línea te marca dónde va a caer.",
+   "clave": [
+    "arrastrar",
+    "línea"
+   ],
+   "voz": "/tmp/claude-0/s/062080432372/scratchpad/curso/voz/b-tarjetas.wav"
+  },
+  {
+   "tipo": "pantalla",
+   "marca": "b-preg",
+   "pantalla": [
+    492.43,
+    501.73
+   ],
+   "texto": "Preguntas: las preguntas frecuentes. El cliente pulsa una, y se abre la respuesta. En el panel escribes la pregunta y la respuesta.",
+   "clave": [
+    "preguntas",
+    "respuesta"
+   ],
+   "voz": "/tmp/claude-0/s/062080432372/scratchpad/curso/voz/b-preg.wav"
+  },
+  {
+   "tipo": "pantalla",
+   "marca": "b-opinion",
+   "pantalla": [
+    501.73,
+    508.05
+   ],
+   "texto": "Opinión: para poner lo que dice un cliente. Pon solo opiniones reales, y con su permiso.",
+   "clave": [
+    "opinión",
+    "reales"
+   ],
+   "voz": "/tmp/claude-0/s/062080432372/scratchpad/curso/voz/b-opinion.wav"
+  },
+  {
+   "tipo": "pantalla",
+   "marca": "b-horario",
+   "pantalla": [
+    508.05,
+    512.9
+   ],
+   "texto": "Horario: tu horario en una tabla. Cambias cada día con doble clic.",
+   "clave": [
+    "horario"
+   ],
+   "voz": "/tmp/claude-0/s/062080432372/scratchpad/curso/voz/b-horario.wav"
+  },
+  {
+   "tipo": "pantalla",
+   "marca": "b-html",
+   "pantalla": [
+    512.9,
+    521.39
+   ],
+   "texto": "Y código HTML es para cosas especiales, como un calendario de reservas que te den hecho. Si no sabes lo que es, no lo necesitas.",
+   "clave": [
+    "especiales"
+   ],
+   "voz": "/tmp/claude-0/s/062080432372/scratchpad/curso/voz/b-html.wav"
+  },
+  {
+   "tipo": "pantalla",
+   "marca": "corchetes",
+   "pantalla": [
+    521.39,
+    529.03
+   ],
+   "texto": "Un detalle importante: lo que no sabemos de tu negocio sale como ejemplo, para que lo cambies por lo tuyo. No lo dejes así.",
+   "clave": [
+    "ejemplo",
+    "tuyo"
+   ],
+   "voz": "/tmp/claude-0/s/062080432372/scratchpad/curso/voz/corchetes.wav"
+  },
+  {
+   "tipo": "capitulo",
+   "titulo": "Mover, duplicar y borrar",
+   "texto": ""
+  },
+  {
+   "tipo": "pantalla",
+   "marca": "mov1",
+   "pantalla": [
+    529.03,
+    540.42
+   ],
+   "texto": "Para mover algo, elígelo, y arrastra los puntitos de su barrita hasta donde quieras. Por ejemplo, este botón de WhatsApp.",
+   "clave": [
+    "mover",
+    "puntitos"
+   ],
+   "voz": "/tmp/claude-0/s/062080432372/scratchpad/curso/voz/mov1.wav"
+  },
+  {
+   "tipo": "pantalla",
+   "marca": "mov2",
+   "pantalla": [
+    540.42,
+    547.61
+   ],
+   "texto": "O con las flechas, más fácil: una sube, y la otra baja.",
+   "clave": [
+    "sube",
+    "baja"
+   ],
+   "voz": "/tmp/claude-0/s/062080432372/scratchpad/curso/voz/mov2.wav"
+  },
+  {
+   "tipo": "pantalla",
+   "marca": "dup",
+   "pantalla": [
+    547.61,
+    553.68
+   ],
+   "texto": "Duplicar hace una copia justo debajo. Muy útil para tener dos tarjetas o dos botones iguales.",
+   "clave": [
+    "duplicar",
+    "copia"
+   ],
+   "voz": "/tmp/claude-0/s/062080432372/scratchpad/curso/voz/dup.wav"
+  },
+  {
+   "tipo": "pantalla",
+   "marca": "borrar",
+   "pantalla": [
+    553.68,
+    557.7
+   ],
+   "texto": "Y la papelera lo borra. También vale la tecla suprimir.",
+   "clave": [
+    "papelera",
+    "suprimir"
+   ],
+   "voz": "/tmp/claude-0/s/062080432372/scratchpad/curso/voz/borrar.wav"
+  },
+  {
+   "tipo": "pantalla",
+   "marca": "desh",
+   "pantalla": [
+    557.7,
+    562.3
+   ],
+   "texto": "Si borras algo sin querer, pulsa deshacer, arriba. Vuelve a estar.",
+   "clave": [
+    "deshacer"
+   ],
+   "voz": "/tmp/claude-0/s/062080432372/scratchpad/curso/voz/desh.wav"
+  },
+  {
+   "tipo": "pantalla",
+   "marca": "padre",
+   "pantalla": [
+    562.3,
+    571.21
+   ],
+   "texto": "Y si quieres elegir la caja entera y no solo un trozo, usa la flecha que sube en esquina. Cada clic elige la caja de fuera.",
+   "clave": [
+    "caja",
+    "fuera"
+   ],
+   "voz": "/tmp/claude-0/s/062080432372/scratchpad/curso/voz/padre.wav"
+  },
+  {
+   "tipo": "capitulo",
+   "titulo": "Las secciones y sus fondos",
+   "texto": ""
+  },
+  {
+   "tipo": "pantalla",
+   "marca": "secfondo",
+   "pantalla": [
+    571.21,
+    578.53
+   ],
+   "texto": "Cuando eliges una sección, en el panel puedes ponerle una foto de fondo, con poner foto. Y quitarla con quitar.",
+   "clave": [
+    "foto",
+    "fondo"
+   ],
+   "voz": "/tmp/claude-0/s/062080432372/scratchpad/curso/voz/secfondo.wav"
+  },
+  {
+   "tipo": "pantalla",
+   "marca": "secdentro",
+   "pantalla": [
+    578.53,
+    583.76
+   ],
+   "texto": "Con añadir algo aquí dentro, lo que elijas de la columna se mete dentro de esa sección.",
+   "clave": [
+    "dentro"
+   ],
+   "voz": "/tmp/claude-0/s/062080432372/scratchpad/curso/voz/secdentro.wav"
+  },
+  {
+   "tipo": "pantalla",
+   "marca": "seclista",
+   "pantalla": [
+    583.76,
+    589.13
+   ],
+   "texto": "Y aquí abajo ves todo lo que tiene dentro. Si haces clic en uno, lo eliges.",
+   "clave": [
+    "dentro"
+   ],
+   "voz": "/tmp/claude-0/s/062080432372/scratchpad/curso/voz/seclista.wav"
+  },
+  {
+   "tipo": "capitulo",
+   "titulo": "Ver cómo queda en el móvil",
+   "texto": ""
+  },
+  {
+   "tipo": "pantalla",
+   "marca": "movil",
+   "pantalla": [
+    589.13,
+    594.16
+   ],
+   "texto": "Antes de guardar, mira siempre cómo queda en el móvil. Pulsa este botón.",
+   "clave": [
+    "móvil"
+   ],
+   "voz": "/tmp/claude-0/s/062080432372/scratchpad/curso/voz/movil.wav"
+  },
+  {
+   "tipo": "pantalla",
+   "marca": "movil2",
+   "pantalla": [
+    594.16,
+    601.63
+   ],
+   "texto": "Así te ven la mayoría de tus clientes. Baja con la rueda del ratón, y revisa que todo se lee bien y no se sale nada.",
+   "clave": [
+    "mayoría",
+    "revisa"
+   ],
+   "voz": "/tmp/claude-0/s/062080432372/scratchpad/curso/voz/movil2.wav"
+  },
+  {
+   "tipo": "pantalla",
+   "marca": "pc",
+   "pantalla": [
+    601.63,
+    605.08
+   ],
+   "texto": "Y con este otro vuelves a verlo como en el ordenador.",
+   "clave": [
+    "ordenador"
+   ],
+   "voz": "/tmp/claude-0/s/062080432372/scratchpad/curso/voz/pc.wav"
+  },
+  {
+   "tipo": "capitulo",
+   "titulo": "Guardar y publicar",
+   "texto": ""
+  },
+  {
+   "tipo": "pantalla",
+   "marca": "cambios",
+   "pantalla": [
+    605.08,
+    610.48
+   ],
+   "texto": "Fíjate que arriba ahora pone: cambios sin guardar. Nadie los ve todavía.",
+   "clave": [
+    "sin",
+    "guardar"
+   ],
+   "voz": "/tmp/claude-0/s/062080432372/scratchpad/curso/voz/cambios.wav"
+  },
+  {
+   "tipo": "pantalla",
+   "marca": "guarda",
+   "pantalla": [
+    610.48,
+    616.76
+   ],
+   "texto": "Pulsa guardar. En unos segundos pone: todo guardado. Y ya está publicado en tu web.",
+   "clave": [
+    "guardar",
+    "publicado"
+   ],
+   "voz": "/tmp/claude-0/s/062080432372/scratchpad/curso/voz/guarda.wav"
+  },
+  {
+   "tipo": "capitulo",
+   "titulo": "Más opciones",
+   "texto": ""
+  },
+  {
+   "tipo": "pantalla",
+   "marca": "m-pagina",
+   "pantalla": [
+    616.76,
+    624.98
+   ],
+   "texto": "Ahora sí, los tres puntos. Título y Google: aquí pones cómo sale tu web en Google, el título y una frase que la describe.",
+   "clave": [
+    "google"
+   ],
+   "voz": "/tmp/claude-0/s/062080432372/scratchpad/curso/voz/m-pagina.wav"
+  },
+  {
+   "tipo": "pantalla",
+   "marca": "m-colores",
+   "pantalla": [
+    624.98,
+    634.38
+   ],
+   "texto": "Colores y tipo de letra: cambias los colores de tu marca y la letra de toda la web de una vez.",
+   "clave": [
+    "colores",
+    "letra"
+   ],
+   "voz": "/tmp/claude-0/s/062080432372/scratchpad/curso/voz/m-colores.wav"
+  },
+  {
+   "tipo": "pantalla",
+   "marca": "m-paginas",
+   "pantalla": [
+    634.38,
+    644.78
+   ],
+   "texto": "Páginas: ves las páginas de tu web, y saltas a la que quieras.",
+   "clave": [
+    "páginas"
+   ],
+   "voz": "/tmp/claude-0/s/062080432372/scratchpad/curso/voz/m-paginas.wav"
+  },
+  {
+   "tipo": "pantalla",
+   "marca": "m-archivos",
+   "pantalla": [
+    644.78,
+    654.75
+   ],
+   "texto": "Fotos y archivos: todas las fotos que hay en tu web, juntas.",
+   "clave": [
+    "fotos"
+   ],
+   "voz": "/tmp/claude-0/s/062080432372/scratchpad/curso/voz/m-archivos.wav"
+  },
+  {
+   "tipo": "pantalla",
+   "marca": "m-versiones",
+   "pantalla": [
+    654.75,
+    664.35
+   ],
+   "texto": "Historial de versiones: cada vez que guardas se queda una copia. Si algo sale mal, vuelves a una anterior con un clic.",
+   "clave": [
+    "historial",
+    "copia"
+   ],
+   "voz": "/tmp/claude-0/s/062080432372/scratchpad/curso/voz/m-versiones.wav"
+  },
+  {
+   "tipo": "pantalla",
+   "marca": "m-ayuda",
+   "pantalla": [
+    664.35,
+    674.19
+   ],
+   "texto": "Y cómo se usa: un resumen de todo esto, con los atajos de teclado, por si lo olvidas.",
+   "clave": [
+    "resumen",
+    "atajos"
+   ],
+   "voz": "/tmp/claude-0/s/062080432372/scratchpad/curso/voz/m-ayuda.wav"
+  },
+  {
+   "tipo": "pantalla",
+   "marca": "atajos",
+   "pantalla": [
+    674.19,
+    680.61
+   ],
+   "texto": "Los más útiles: control zeta para deshacer, control ese para guardar, y suprimir para borrar.",
+   "clave": [
+    "deshacer",
+    "guardar",
+    "borrar"
+   ],
+   "voz": "/tmp/claude-0/s/062080432372/scratchpad/curso/voz/atajos.wav"
+  },
+  {
+   "tipo": "pantalla",
+   "marca": "fin",
+   "pantalla": [
+    680.61,
+    684.95
+   ],
+   "texto": "Y ya está. Con esto puedes cambiar todo lo de tu web tú mismo.",
+   "clave": [
+    "tú",
+    "mismo"
+   ],
+   "voz": "/tmp/claude-0/s/062080432372/scratchpad/curso/voz/fin.wav"
+  },
+  {
+   "tipo": "outro",
+   "texto": "Y si algo no te sale, o prefieres que lo hagamos nosotros, escríbenos por WhatsApp desde tu área de cliente, y lo cambiamos.",
+   "clave": [
+    "whatsapp",
+    "nosotros"
+   ]
+  }
+ ]
+}

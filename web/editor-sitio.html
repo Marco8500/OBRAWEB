@@ -362,6 +362,10 @@ html [hidden][data-oculto]{display:block!important;opacity:.35!important;backgro
 [data-obw-oculto-movil],[data-obw-oculto-escritorio]{display:revert!important;opacity:.4!important}
 html{scroll-behavior:auto!important}
 iframe{pointer-events:none!important}
+:has(>iframe[src*="youtube"]),:has(>iframe[src*="vimeo"]),:has(>iframe[src*="google.com/maps"]),:has(>iframe[src*="maps.google"]){position:relative}
+iframe[src*="youtube"],iframe[src*="vimeo"],iframe[src*="google.com/maps"],iframe[src*="maps.google"]{visibility:hidden!important}
+:has(>iframe[src*="youtube"])::after,:has(>iframe[src*="vimeo"])::after{content:"▶  Aquí va tu vídeo · se ve en la web publicada";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:16px;background:#0B192C;color:#fff;font:600 16px/1.4 system-ui,sans-serif}
+:has(>iframe[src*="google.com/maps"])::after,:has(>iframe[src*="maps.google"])::after{content:"📍  Aquí va tu mapa · se ve en la web publicada";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:16px;background:#E2E8F0;color:#0B192C;font:600 16px/1.4 system-ui,sans-serif}
 *{user-select:none;-webkit-user-select:none;-webkit-user-drag:none}
 [contenteditable="true"],[contenteditable="true"] *{user-select:text;-webkit-user-select:text}
 [data-aos],.reveal,.revela,.wow{opacity:1!important;transform:none!important;filter:none!important}`;

@@ -50,3 +50,6 @@ Marco pidió que fuera "como GemPages, muy sencillo". Así está ahora `web/edit
 - **Arrastrar y soltar** dentro de la web (con línea azul que marca dónde cae) y desde el panel **+ Añadir** (18 bloques: básicos, multimedia y secciones). Los textos de ejemplo van como `[...]`, sin datos inventados.
 - Lección técnica: en la página del sitio hay que cancelar `dragstart` (si no, el arrastre nativo de fotos/enlaces cuelga el editor) y capturar el puntero (`setPointerCapture`) en los bloques de la biblioteca para que el arrastre siga al pasar por encima del iframe.
 - Pruebas en local: `t-gem.js` (tipos, barra, subir/deshacer, añadir por clic y arrastrando, guardar sin restos, móvil 390 px sin desbordes).
+
+## Vídeos y mapas dentro del editor (24/12)
+El lienzo del editor no deja ejecutar scripts (sandbox), así que YouTube y Google Maps salían como un recuadro negro con "An error occurred". Ahora el CSS del editor los tapa con un aviso ("Aquí va tu vídeo · se ve en la web publicada"); ese CSS lleva `data-obw` y no se guarda en la web.

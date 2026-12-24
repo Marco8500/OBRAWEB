@@ -18,6 +18,7 @@ B = os.path.join(os.environ.get("TMPDIR", "/tmp"), "obw-edicion", os.path.splite
 os.makedirs(B, exist_ok=True)
 G = json.load(open(GUION)); E = G["escenas"]
 HORIZ = G.get("formato") == "horizontal"
+CALMA = bool(G.get("sincro"))                         # curso largo: la grabación ya va al ritmo de la voz
 W, H, FPS, SR = (1920, 1080, 30, 24000) if HORIZ else (1080, 1920, 30, 24000)
 PIPER = os.path.join(D, "..", "instagram", "scripts", "modelos", "vits-piper-es_ES-davefx-medium", "es_ES-davefx-medium.onnx")
 FNT = lambda peso, t: ImageFont.truetype(os.path.join(D, "fuentes", f"PlusJakartaSans-{peso}.ttf"), t)
@@ -40,7 +41,7 @@ for e in E:
         e["pantalla"] = e.get("pantalla") or [m["t"], sig["t"] if sig else m["t"] + 4]
         if "foco" not in e and m.get("r"):
             r = m["r"]; sw, shh = 1920, 1080
-            z = min(sw / max(r["width"] * 1.35, 1), shh / max(r["height"] * 1.35, 1), 2.1)
+            z = min(sw / max(r["width"] * (2.0 if CALMA else 1.35), 1), shh / max(r["height"] * (2.0 if CALMA else 1.35), 1), 1.6 if CALMA else 2.1)
             e["foco"] = [(r["x"] + r["width"] / 2) / sw, (r["y"] + r["height"] / 2) / shh, max(1.0, z)]
             e["caja"] = r
         e.setdefault("foco", [0.5, 0.5, 1.0])
@@ -54,6 +55,8 @@ for i, e in enumerate(E):
     v = os.path.join(B, f"v{i}.wav")
     if not e.get("texto"):
         voces.append(np.zeros(int(SR * 1.5), np.float32)); continue
+    if e.get("voz") and not os.path.exists(v):
+        sh("ffmpeg", "-y", "-i", e["voz"], "-ar", str(SR), "-ac", "1", v)
     if not os.path.exists(v):
         raw = os.path.join(B, f"raw{i}.wav")
         subprocess.run(["piper", "-m", PIPER, "-c", PIPER + ".json", "--length_scale", "0.86", "--sentence_silence", "0.08", "-f", raw],
@@ -65,7 +68,7 @@ HUECO = 0.18
 ini, t = [], 0.25                                   # el golpe de la intro va antes de la voz
 for e, v in zip(E, voces):
     ini.append(t); dv = len(v) / SR + HUECO
-    if "pantalla" in e: dv = max(dv, min(e["pantalla"][1] - e["pantalla"][0], dv * 1.8))
+    if "pantalla" in e: dv = (e["pantalla"][1] - e["pantalla"][0]) if CALMA else max(dv, min(e["pantalla"][1] - e["pantalla"][0], dv * 1.8))
     t += dv
 FIN_VOZ = t; TOTAL = FIN_VOZ + 1.2
 voz = np.zeros(int(TOTAL * SR) + SR, np.float32)
@@ -172,9 +175,9 @@ def tarjeta_pantalla(i, lt):
     e = E[i]; a, b = e["pantalla"]; dur = (ini[i + 1] if i + 1 < len(E) else FIN_VOZ) - ini[i]
     src_t = a + min(lt * max(1.0, (b - a) / dur), b - a)
     prev = E[i - 1]["foco"] if i > 0 and "foco" in E[i - 1] else [0.5, 0.5, 1.0]
-    k = inout(lt / 0.5)
+    k = inout(lt / (1.1 if CALMA else 0.5))
     cx, cy, z = (p + (q - p) * k for p, q in zip(prev, e["foco"]))
-    z *= 1 + 0.05 * min(lt / dur, 1)                  # empuje lento
+    if not CALMA: z *= 1 + 0.05 * min(lt / dur, 1)    # empuje lento
     ch = SH / z; cw = ch * CW / CH
     if cw > SW: cw = SW; ch = cw * CH / CW
     x = min(max(cx * SW - cw / 2, 0), SW - cw); y = min(max(cy * SH - ch / 2, 0), SH - ch)
@@ -183,8 +186,8 @@ def tarjeta_pantalla(i, lt):
         src = src.copy(); zona = (int(tx), int(ty), int(tx + tw_), int(ty + th))
         src.paste(src.crop(zona).filter(ImageFilter.GaussianBlur(18)).filter(ImageFilter.GaussianBlur(18)), zona[:2])
     im = src.resize((CW, CH), Image.BICUBIC, box=(x, y, x + cw, y + ch)).convert("RGBA")
-    if e.get("caja") and 0.35 < lt < 3.2:             # resalta lo que se toca
-        r = e["caja"]; k = CW / cw; al = min(1, (lt - 0.35) / 0.2) * min(1, (3.2 - lt) / 0.3); g = 6 + 4 * math.sin(lt * 7)
+    if e.get("caja") and 0.6 < lt < (4.5 if CALMA else 3.2):             # resalta lo que se toca
+        r = e["caja"]; k = CW / cw; fin_ = 4.5 if CALMA else 3.2; al = min(1, (lt - 0.6) / 0.25) * min(1, (fin_ - lt) / 0.4); g = 6 + 4 * math.sin(lt * 7)
         x0, y0 = (r["x"] - x) * k - g, (r["y"] - y) * k - g; x1, y1 = x0 + r["width"] * k + 2 * g, y0 + r["height"] * k + 2 * g
         capa = Image.new("RGBA", im.size, (0, 0, 0, 0)); dd = ImageDraw.Draw(capa)
         dd.rounded_rectangle((x0, y0, x1, y1), 16, outline=NARANJA + (int(255 * al),), width=6)
@@ -251,6 +254,7 @@ for n in range(N):
     if not HORIZ: fr.alpha_composite(cab)
     card = {"intro": lambda: tarjeta_intro(lt), "outro": lambda: tarjeta_outro(lt), "capitulo": lambda: tarjeta_capitulo(e, lt)}.get(e["tipo"], lambda: tarjeta_pantalla(i, lt))().convert("RGBA")
     k = ease(lt / 0.22); esc = 0.93 + 0.07 * k             # entrada de cada plano
+    if CALMA and e["tipo"] == "pantalla" and i > 0 and E[i - 1]["tipo"] == "pantalla": esc = 1.0
     card.putalpha(mascara); card.alpha_composite(borde)
     if esc < 0.999:
         card = card.resize((int(CW * esc), int(CH * esc)), Image.BILINEAR)
@@ -303,7 +307,8 @@ sfx = np.zeros_like(voz)
 def pon(s, t):
     a = int(max(t, 0) * SR); sfx[a:a + len(s)] += s[: len(sfx) - a]
 for g in golpes: pon(golpe(), g)
-for i in range(1, len(E)): pon(whoosh(), ini[i] - 0.3)
+for i in range(1, len(E)):
+    if not CALMA or E[i]["tipo"] != "pantalla" or E[i - 1]["tipo"] != "pantalla": pon(whoosh(), ini[i] - 0.3)
 for tz in trozos:
     if tz["clave"]: pon(pop(), tz["a"])
 mezcla = np.clip(voz + sfx * 0.55, -1, 1)
