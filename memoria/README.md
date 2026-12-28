@@ -5,6 +5,7 @@ Se puede abrir esta carpeta como bóveda de **Obsidian** para ver el gráfico, o
 
 **Cómo se usa**: ver la sección *Memoria* de [`CLAUDE.md`](../CLAUDE.md). Plantilla para notas nuevas: [[_plantilla]].
 
+
 ## Decisiones (por qué está hecho así)
 - [[calendario-reservas-por-barbero]] — Problema: el primer calendario bloqueaba solo 30 min aunque el servicio durase más, y solo admitía un clien…
 - [[captacion-sectores-que-pagan]] — Buscar leads solo en sectores que pagan (reformas, oficios, fisios, autoescuelas…), sin web o solo redes, móvil, 20+ reseñas y nota 4+; nada de barberías.
@@ -69,4 +70,5 @@ Se puede abrir esta carpeta como bóveda de **Obsidian** para ver el gráfico, o
 - [[pendientes-ventas]] — Decidir precios y reparto con el productor de ventas; compartirle el dossier.
 - [[prospectos-noviembre]] — 119 negocios sin web de Google Maps (19 de València + 100 de toda España en 5 tandas) para contactar.
 - [[mini-formacion-en-video]] — 3 vídeos de formación para clientes: guiones, grabación y edición automática
+- [[setup-diseno-con-skills]] — skills de diseño (design-taste, impeccable, Emil Kowalski), Figma y `dev/probar-web.js` para probar las webs de verdad
 - [[revision-obraweb-es-diciembre]] — revisión completa de obraweb.es: HTTPS, CSP, teléfono, sitemap

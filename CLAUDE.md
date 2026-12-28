@@ -62,6 +62,16 @@ ventas/dossier-ventas.html  dossier visual para el productor de ventas (sin prec
 instagram/                normas de estilo, guiones y scripts de vídeo e imagen (de la sesión "Instagram OBRAWEB")
 ```
 
+## Herramientas de diseño y pruebas
+
+Instaladas en `.claude/skills/` (se cargan solas en cada sesión). Ver `memoria/decisiones/setup-diseno-con-skills.md`.
+- **design-taste**: buscar referencias de webs reales antes de diseñar o rediseñar (respeta los colores de la marca).
+- **impeccable**: diseñar, revisar y pulir (`/impeccable audit`, `polish`…). Su detector: `.claude/skills/impeccable/scripts/impeccable detect web/index.html` (telemetría apagada).
+- **emil-design-eng** y **apple-design**: espaciados, tipografía, jerarquía y animaciones.
+- **Probar de verdad** antes de entregar (móvil 390 y escritorio 1440, botones, WhatsApp, teléfonos, formularios, enlaces, scroll horizontal y capturas):
+  `NODE_PATH=$(npm root -g) node dev/probar-web.js https://la-web.es [carpeta-capturas]`
+- Las skills proponen; las reglas de abajo mandan (identidad visual, no inventar, móvil).
+
 ## Reglas
 
 - Todo en español: textos, mensajes, commits y notas.
