@@ -8,7 +8,7 @@ Marco vio un reel con un "setup" para que Claude haga webs que no parezcan hecha
 
 1. **Referencias reales** — skill `design-taste` (DesignTaste, MIT). Su MCP de referencias (designtaste.wtf) pide cuenta: sin ella, la skill trabaja con las webs que le pasemos y con su extractor de estilos.
 2. **Espaciados, tipografía y jerarquía** — `impeccable` (Paul Bakaus, Apache 2.0) y `emil-design-eng` + `apple-design` (Emil Kowalski, MIT). Copiadas en `.claude/skills/` para que estén en todas las sesiones en la nube.
-3. **Figma** — conector de claude.ai; lo tiene que conectar Marco con su cuenta (no se puede desde una sesión).
+3. **Figma** — conectado el 28/12 (conector de claude.ai, plan Starter con asiento "View"). Ojo: con ese plan Figma da muy pocas llamadas al mes por MCP; para usarlo a diario hace falta un asiento Dev o Full de pago.
 4. **Playwright** — `dev/probar-web.js`: prueba móvil y escritorio, botones, WhatsApp, teléfonos, formularios, enlaces, imágenes y scroll horizontal, y saca capturas.
 
 Notas:
