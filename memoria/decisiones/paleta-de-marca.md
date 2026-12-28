@@ -10,7 +10,7 @@ origen: rediseño de obraweb.es (sesión del 21/12/2026); antes, sesión "Automa
 - Azul oscuro `#0B192C` para el texto y los bloques oscuros.
 - Naranja `#F97316` (hover `#EA580C`) solo como acento: botones, palabra destacada y detalles.
 - Blanco `#FFFFFF` de fondo, con `#F6F8FB` en las secciones alternas.
-- Gris `#64748B` para el texto secundario. El WhatsApp mantiene su verde `#25D366`.
+- Gris `#64748B` para el texto secundario; en obraweb.es (28/12, con permiso de Marco) se usa `#5F6F86`, el mismo gris un poco más oscuro, porque el otro no llegaba al contraste mínimo sobre los fondos claros. En redes e imágenes sigue valiendo `#64748B`. El WhatsApp mantiene su verde `#25D366`.
 - Tipografía: **Plus Jakarta Sans**, con titulares grandes y apretados (800, letter-spacing −0,04 em).
 **Regla**:
 - No cambiar la identidad visual (colores, logo, tipografía) sin que Marco lo autorice. No sustituir el naranja por verde.

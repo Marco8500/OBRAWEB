@@ -13,7 +13,8 @@ Marco vio un reel con un "setup" para que Claude haga webs que no parezcan hecha
 
 Notas:
 - La telemetría de impeccable se apaga con `impeccable telemetry off` (se guarda fuera del repo: hay que repetirlo en cada sesión nueva si pregunta).
-- Su detector marcó 28 cosas en obraweb.es (etiquetas pequeñas encima de los títulos, fondo de cuadrícula, punto que parpadea, gris #64748B justo por debajo del contraste mínimo…). **No se tocó nada**: cambia la identidad visual y Marco tiene que dar el visto bueno.
+- Su detector marcó cosas en obraweb.es y el 28/12 Marco dio el visto bueno a los **arreglos seguros**: fuera las etiquetas pequeñas encima de los títulos que solo repetían el menú (se quedan las 3 que dicen algo: la de la portada, "Incluido en tu web…" y "Mantenimiento…"), fuera el fondo de cuadrícula de la portada, y el gris de texto pasa a #5F6F86 (ver [[paleta-de-marca]]). Se dejaron a propósito: los puntitos de "escribiendo" del chat de ejemplo (tienen sentido ahí), la línea punteada del proceso (une los pasos) y la sombra azul marino (es una sombra normal; el detector la confunde con un brillo). Naranja, azul y letra, sin tocar.
+- Tras publicar en Cloudflare, la portada puede seguir saliendo vieja por la caché: purgar `https://obraweb.es/` y el CSS (zona obraweb.es, purge_cache) y subir el `?v=` del CSS.
 - Las skills proponen; las reglas de CLAUDE.md mandan.
 
 Relacionado: [[sin-promesas-de-resultados]] [[web-obraweb]]

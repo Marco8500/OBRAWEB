@@ -1,13 +1,13 @@
 /* =========================================================
    OBRAWEB · estilos de la web pública (rediseño dic. 2026)
-   Identidad: azul oscuro #0B192C, naranja #F97316, blanco, gris #64748B.
+   Identidad: azul oscuro #0B192C, naranja #F97316, blanco, gris #5F6F86 (el #64748B oscurecido un poco para que se lea bien sobre los fondos claros).
    Tipografía: Plus Jakarta Sans. Base blanca, titulares grandes y apretados,
    el naranja solo para lo importante. Cada animación explica algo.
    ========================================================= */
 :root{
   --marino:#0B192C; --marino-3:#1E293B;
   --naranja:#F97316; --naranja-h:#EA580C; --naranja-osc:#C2410C; --naranja-claro:#FFF4EC; --naranja-borde:#FED7B5;
-  --gris:#64748B; --gris-2:#94A3B8; --gris-3:#CBD5E1;
+  --gris:#5F6F86; --gris-2:#94A3B8; --gris-3:#CBD5E1;
   --fondo-2:#F6F8FB; --linea:#E6EAF0; --linea-2:#D5DCE5;
   --verde:#16A34A; --wa:#25D366; --wa-h:#1FB457;
   --letra:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
@@ -72,7 +72,6 @@ h3{font-size:21px;line-height:1.3;letter-spacing:-.02em;font-weight:700}
 
 /* ---------- portada ---------- */
 .hero{position:relative;padding:168px 0 0;overflow:hidden;background:radial-gradient(900px 480px at 85% 18%,rgba(249,115,22,.07),transparent 70%)}
-.hero::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(var(--linea) 1px,transparent 1px),linear-gradient(90deg,var(--linea) 1px,transparent 1px);background-size:64px 64px;-webkit-mask-image:radial-gradient(ellipse 70% 55% at 72% 28%,#000 10%,transparent 75%);mask-image:radial-gradient(ellipse 70% 55% at 72% 28%,#000 10%,transparent 75%);opacity:.6}
 .hero-fila{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
 .hero .entrada{margin-top:26px}
 .hero .botones{margin-top:36px}
