@@ -49,7 +49,9 @@ const texto = (v, max = 500) => (v === undefined || v === null) ? "" : String(v)
 
 export function usuarios(env = process.env) {
   try {
-    const lista = JSON.parse(env.EQUIPO_USUARIOS || "[]");
+    // EQUIPO_USUARIOS_2: altas nuevas sin tocar la lista principal (los secretos no se pueden leer para añadir a mano)
+    const leer = (v) => { try { const x = JSON.parse(v || "[]"); return Array.isArray(x) ? x : []; } catch { return []; } };
+    const lista = [...leer(env.EQUIPO_USUARIOS), ...leer(env.EQUIPO_USUARIOS_2)];
     return lista.filter((u) => u && u.id && u.codigo && String(u.codigo).length >= 8)
       .map((u) => ({ id: String(u.id), nombre: String(u.nombre || u.id), rol: u.rol === "admin" ? "admin" : "closer", codigo: String(u.codigo) }));
   } catch { return []; }

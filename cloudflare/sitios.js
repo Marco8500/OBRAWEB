@@ -34,7 +34,7 @@ function verificar(token, secret) {
   try { const p = JSON.parse(Buffer.from(body, "base64url").toString()); return p.exp > Date.now() ? p : null; } catch { return null; }
 }
 const bearer = (req) => (req.headers.get("authorization") || "").replace(/^Bearer\s+/i, "");
-function equipo(env) { try { return JSON.parse(env.EQUIPO_USUARIOS || "[]"); } catch { return []; } }
+function equipo(env) { const leer = (v) => { try { const x = JSON.parse(v || "[]"); return Array.isArray(x) ? x : []; } catch { return []; } }; return [...leer(env.EQUIPO_USUARIOS), ...leer(env.EQUIPO_USUARIOS_2)]; }
 function esAdmin(env, u) { return equipo(env).some((x) => x && x.id === u && x.rol === "admin"); }
 
 // ---------- rutas de archivo ----------
