@@ -55,7 +55,7 @@ section { padding-top: 56px; display: grid; gap: 22px; scroll-margin-top: 64px; 
 .ficha { background: var(--papel); border: 1px solid var(--linea); border-radius: 14px; padding: 20px; display: grid; gap: 10px; align-content: start; min-width: 0; }
 .ficha ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; }
 
-/* el día de una peluquería */
+/* el día de un negocio */
 .dia { background: var(--papel); border: 1px solid var(--linea); border-radius: 14px; overflow: hidden; }
 .hora { display: grid; grid-template-columns: 112px 1fr; gap: 16px; padding: 16px 20px; border-top: 1px solid var(--linea); }
 .hora:first-child { border-top: 0; }
@@ -130,8 +130,8 @@ html { scroll-behavior: smooth; }
 <header class="portada">
   <div class="envoltura">
     <span class="etiqueta">Dossier para el equipo de ventas</span>
-    <h1>Obra<span>Web</span>: webs que trabajan mientras tú cortas el pelo</h1>
-    <p class="lead">Todo lo que hace falta saber para vender OBRAWEB a negocios de barrio: qué vendemos, a quién, qué problema les quitamos y cómo responder cuando dicen que no.</p>
+    <h1>Obra<span>Web</span>: webs que contestan mientras tú trabajas</h1>
+    <p class="lead">Todo lo que hace falta saber para vender OBRAWEB a negocios locales: qué vendemos, a quién, qué problema les quitamos y cómo responder cuando dicen que no.</p>
     <div class="datos">
       <span><b>Responsable</b> Marco Moreno</span>
       <span><b>Zona</b> toda España (desde València)</span>
@@ -140,7 +140,7 @@ html { scroll-behavior: smooth; }
       <span><b>Web</b> obraweb.es</span>
       <span><b>Instagram</b> @obratuweb</span>
     </div>
-    <p class="aviso"><strong>Precios fijos, siempre + IVA:</strong> web 450 € · web + asistente 550 €. No hay presupuestos a medida.</p>
+    <p class="aviso"><strong>Precios fijos, con IVA incluido:</strong> web 540 € · web + asistente 660 € (+18 €/mes desde el 2.º mes). No hay presupuestos a medida.</p>
   </div>
 </header>
 
@@ -177,25 +177,24 @@ html { scroll-behavior: smooth; }
   <section id="cliente">
     <div class="cabecera">
       <span class="etiqueta">A quién vendemos</span>
-      <h2>Negocios de barrio que viven del teléfono y del WhatsApp</h2>
-      <p>No son marcas de lujo. Quieren más clientes y menos tiempo perdido, explicado sin tecnicismos. Hay que hablarles de citas, llamadas y clientas, nunca de "dominios" o "hosting".</p>
+      <h2>Negocios locales que viven del teléfono y del WhatsApp</h2>
+      <p>No son marcas de lujo. Quieren verse profesionales, contestar a tiempo y perder menos tiempo, explicado sin tecnicismos. Hay que hablarles de citas, llamadas y clientes, nunca de "dominios" o "hosting".</p>
     </div>
     <div class="rejilla">
       <div class="ficha">
         <h3>Negocios que encajan</h3>
         <ul>
-          <li>Peluquerías, barberías y centros de estética.</li>
-          <li>Clínicas y fisios.</li>
-          <li>Restaurantes y bares.</li>
-          <li>Reformas y oficios.</li>
-          <li>Tiendas y artesanos.</li>
+          <li><strong>Negocios que empiezan o quieren crecer:</strong> entrenadores personales, pilates y yoga, estética de apertura reciente, academias, escuelas de baile y música.</li>
+          <li><strong>Salud:</strong> fisios, podólogos, psicólogos, nutricionistas y clínicas estéticas.</li>
+          <li><strong>Oficios y reformas:</strong> reformas, fontaneros, electricistas, aire acondicionado, placas solares, pintores, carpinterías.</li>
+          <li><strong>Otros que encajan:</strong> talleres mecánicos (mejor en ciudades grandes), autoescuelas y casas rurales.</li>
         </ul>
-        <p class="suave">Cada uno elige en qué sector se siente más cómodo.</p>
+        <p class="suave"><strong>Ya no vamos a</strong> barberías ni peluquerías (ticket bajo, viven de Instagram y Booksy: ahí se perdieron todas las ventas), ni a restaurantes y bares. La pista buena en Google Maps: sin web propia y con pocas reseñas (1–60), que suele ser un negocio reciente.</p>
       </div>
       <div class="ficha">
         <h3>Lo que tienen en común</h3>
         <ul>
-          <li>Atienden con las manos ocupadas y no pueden estar pendientes del teléfono.</li>
+          <li>Trabajan con las manos ocupadas (en una obra, con un paciente, dando clase) y no pueden estar pendientes del teléfono.</li>
           <li>Reciben las mismas preguntas una y otra vez por WhatsApp.</li>
           <li>Muchos solo tienen Instagram y la ficha de Google Maps.</li>
         </ul>
@@ -209,14 +208,14 @@ html { scroll-behavior: smooth; }
 
   <section id="dia">
     <div class="cabecera">
-      <span class="etiqueta">Un día en un negocio de barrio</span>
+      <span class="etiqueta">Un día en un negocio local</span>
       <h2>Dónde se le escapan clientes a un negocio sin web</h2>
-      <p>Ejemplo con una peluquería, pero vale igual para una clínica, un bar o un taller. Úsalo para que el dueño se vea reflejado.</p>
+      <p>Ejemplo con una fisio, pero vale igual para una academia, un estudio de pilates o una empresa de reformas. Úsalo para que el dueño se vea reflejado.</p>
     </div>
     <div class="dia">
-      <div class="hora"><time>10:15</time><div><p class="pasa">Tinte en marcha y suena el teléfono.</p><p class="suave">No lo puede coger. La clienta llama a la peluquería de al lado.</p><span class="solucion">La web deja pedir cita sin llamar.</span></div></div>
-      <div class="hora"><time>12:40</time><div><p class="pasa">Tres WhatsApp seguidos: "¿cuánto cuestan las mechas?", "¿abrís el sábado?", "¿dónde estáis?".</p><p class="suave">Contesta a la hora de comer, o no contesta.</p><span class="solucion">El chatbot responde al momento con sus precios y su horario.</span></div></div>
-      <div class="hora"><time>22:47</time><div><p class="pasa">Alguien busca "peluquería cerca" en Google desde el sofá.</p><p class="suave">Sin web, solo ve una ficha con fotos viejas. Con Instagram no basta: no está pensado para pedir cita.</p><span class="solucion">Web con servicios, precios y botón de cita, abierta a cualquier hora.</span></div></div>
+      <div class="hora"><time>10:15</time><div><p class="pasa">En plena sesión con un paciente y suena el teléfono.</p><p class="suave">No lo puede coger. La persona llama a la siguiente fisio de Google.</p><span class="solucion">La web deja pedir cita sin llamar.</span></div></div>
+      <div class="hora"><time>12:40</time><div><p class="pasa">Tres WhatsApp seguidos: "¿cuánto cuesta la sesión?", "¿abrís el sábado?", "¿dónde estáis?".</p><p class="suave">Contesta a la hora de comer, o no contesta.</p><span class="solucion">El chatbot responde al momento con sus precios y su horario.</span></div></div>
+      <div class="hora"><time>22:47</time><div><p class="pasa">Alguien busca "fisio cerca" en Google desde el sofá.</p><p class="suave">Sin web, solo ve una ficha con fotos viejas. Con Instagram no basta: no está pensado para pedir cita.</p><span class="solucion">Web con servicios, precios y botón de cita, abierta a cualquier hora.</span></div></div>
     </div>
   </section>
 
@@ -224,7 +223,7 @@ html { scroll-behavior: smooth; }
     <div class="cabecera">
       <span class="etiqueta">Lo que vendemos</span>
       <h2>Dos paquetes con precio fijo</h2>
-      <p>Solo vendemos esto. Los precios son siempre + IVA y no hay presupuestos ni precios a medida.</p>
+      <p>Solo vendemos esto. Los precios llevan el IVA incluido y no hay presupuestos ni precios a medida.</p>
     </div>
     <div class="combo dos">
       <div class="ficha producto base">
@@ -234,10 +233,12 @@ html { scroll-behavior: smooth; }
           <li>Una página adaptada al móvil con sus colores, logo y fotos.</li>
           <li>Carta de servicios, horario, mapa, teléfono e Instagram.</li>
           <li>Botón de WhatsApp siempre visible.</li>
-          <li>Preparada para salir en Google.</li>
+          <li>SEO local: preparada para Google y enlazada con su ficha de Maps.</li>
+          <li>Editor propio para cambiar textos y fotos él solo, con cursos en vídeo.</li>
+          <li>Área de cliente con su QR para pedir reseñas en Google.</li>
           <li>Primer año de dominio y 30 días de soporte incluidos.</li>
         </ul>
-        <div class="precio"><b>450 € + IVA</b> (544,50 € con IVA) · pago único, <b>sin cuota mensual</b></div>
+        <div class="precio"><b>540 €</b> IVA incluido · pago único, <b>sin cuota mensual</b></div>
       </div>
       <span class="mas" aria-hidden="true">o</span>
       <div class="ficha producto base">
@@ -249,7 +250,7 @@ html { scroll-behavior: smooth; }
           <li>Si no sabe algo, no se lo inventa: pasa la pregunta al WhatsApp del negocio.</li>
           <li>Sin permanencia: se puede quitar el asistente cuando quieran y la web sigue funcionando.</li>
         </ul>
-        <div class="precio"><b>550 € + IVA</b> (665,50 € con IVA) · primer mes del asistente incluido; después <b>15 € + IVA/mes</b> (18,15 €)</div>
+        <div class="precio"><b>660 €</b> IVA incluido · primer mes del asistente incluido; después <b>18 €/mes</b> IVA incluido</div>
       </div>
     </div>
     <div class="oferta">
@@ -257,6 +258,7 @@ html { scroll-behavior: smooth; }
       <h3>Lo que ayuda a cerrar</h3>
       <div class="regalos">
         <div class="regalo"><b>1.º año de dominio gratis</b><p>Su propia dirección (nombredelnegocio.es) sin coste el primer año.</p></div>
+        <div class="regalo"><b>Editor y cursos incluidos</b><p>Puede cambiar su web él solo, y tiene tres cursos en vídeo paso a paso en su área de cliente. Sin pagar nada aparte.</p></div>
         <div class="regalo"><b>Muestra gratis antes de pagar</b><p>Preparamos una muestra de su web y se la enseñamos en una llamada de 15 minutos. Nunca se envía por escrito.</p></div>
       </div>
       <p class="suave">El cliente ve su web antes de pagar nada, y el dominio del primer año va incluido.</p>
@@ -265,9 +267,11 @@ html { scroll-behavior: smooth; }
       <div class="ficha">
         <span class="tipo etiqueta">Otros extras ya hechos alguna vez</span>
         <ul>
-          <li><strong>Reservas por profesional</strong>: la clienta elige barbero o peluquera y solo ve sus horas libres. El negocio tiene una agenda privada con quién viene y cuándo.</li>
+          <li><strong>Reservas por profesional</strong>: el cliente elige profesional (fisio, monitor, esteticista) y solo ve sus horas libres. El negocio tiene una agenda privada con quién viene y cuándo.</li>
           <li><strong>Test o diagnóstico</strong>: 5 o 6 preguntas y la web recomienda el servicio adecuado.</li>
           <li><strong>Tarjeta regalo</strong> diseñada en la web y pedida por WhatsApp.</li>
+          <li><strong>Placa NFC para reseñas</strong>: el cliente acerca el móvil y le abre la página de reseñas de Google. Se pide desde el área de cliente por 25 €.</li>
+          <li><strong>Mantenimiento opcional</strong>, desde 30 €/mes IVA incluido, para quien no quiere tocar su web: nos pide los cambios por WhatsApp y los hacemos nosotros.</li>
         </ul>
       </div>
       <div class="ficha">
@@ -287,10 +291,11 @@ html { scroll-behavior: smooth; }
       <table>
         <thead><tr><th>Lo que hacemos</th><th>Lo que gana el negocio</th><th>Cómo decirlo</th></tr></thead>
         <tbody>
-          <tr><td>Cita por WhatsApp desde la web</td><td>Menos llamadas en mitad de un servicio. Las citas llegan con servicio, día y nombre ya escritos.</td><td>"Te llegan las citas ordenadas al WhatsApp, sin coger el teléfono con las manos llenas de tinte."</td></tr>
+          <tr><td>Cita por WhatsApp desde la web</td><td>Menos llamadas en mitad de un servicio. Las citas llegan con servicio, día y nombre ya escritos.</td><td>"Te llegan las citas ordenadas al WhatsApp, sin coger el teléfono en mitad de una sesión."</td></tr>
           <tr><td>Chatbot 24/7</td><td>Las dudas de siempre se contestan solas, también a las once de la noche.</td><td>"Es como tener a alguien en recepción que nunca se va a casa."</td></tr>
           <tr><td>Web propia (además de Instagram)</td><td>Un sitio suyo que sale en Google, que no depende del algoritmo y donde se puede reservar.</td><td>"Instagram es alquiler. Tu web es tu casa."</td></tr>
-          <tr><td>Carta con precios y horario</td><td>Menos preguntas repetidas y clientas que llegan sabiendo lo que quieren.</td><td>"La gente quiere saber cuánto cuesta antes de escribir."</td></tr>
+          <tr><td>Carta con precios y horario</td><td>Menos preguntas repetidas y clientes que llegan sabiendo lo que quieren.</td><td>"La gente quiere saber cuánto cuesta antes de escribir."</td></tr>
+          <tr><td>Editor propio y cursos</td><td>Cambia horarios, precios y fotos él solo, sin depender de nadie.</td><td>"Si cambias el horario, lo cambias tú en dos minutos desde el móvil."</td></tr>
           <tr><td>30 días de soporte</td><td>Ajustes tras el lanzamiento sin coste.</td><td>"El primer mes, cualquier cambio nos lo pides por WhatsApp."</td></tr>
         </tbody>
       </table>
@@ -301,10 +306,10 @@ html { scroll-behavior: smooth; }
     <div class="cabecera">
       <span class="etiqueta">Trabajos y demos</span>
       <h2>Lo que ya tenemos hecho para enseñar</h2>
-      <p>Las demos hechas para un negocio concreto llevan su marca. Se enseñan solo con su permiso; si no, se usa la plantilla genérica.</p>
+      <p>Las demos hechas para un negocio concreto llevan su marca. Se enseñan solo con su permiso; si no, se usa una plantilla o nuestra propia web.</p>
     </div>
     <div class="rejilla">
-      <div class="ficha"><span class="etiqueta">Plantilla</span><h3>Barbería genérica "Tu Barbería"</h3><p>Web oscura y elegante con reservas por barbero, agenda privada, galería y chatbot. Se adapta a un cliente nuevo en unos 15 minutos con su nombre, logo y fotos. <strong>Se puede enseñar a cualquiera.</strong></p></div>
+      <div class="ficha"><span class="etiqueta">Plantilla</span><h3>Plantilla con reservas por profesional</h3><p>Hecha como barbería, pero sirve para enseñar cómo funcionan las reservas por profesional (fisios, estética, academias): agenda privada, galería y chatbot. Se adapta a un cliente nuevo en unos 15 minutos con su nombre, logo y fotos. <strong>Se puede enseñar a cualquiera.</strong></p></div>
       <div class="ficha"><span class="etiqueta">Demo · salón de belleza</span><h3>ROIG 44 (Benicalap)</h3><p>Estilo revista de moda en rojo. Diagnóstico de belleza, carta con "Mi cita", tarjeta regalo, antes/después y chatbot. Pendiente de respuesta de la clienta: no enseñar sin su permiso.</p></div>
       <div class="ficha"><span class="etiqueta">Web publicada</span><h3>Distintivo</h3><p>Estudio creativo de marca. <a href="https://somosdistintivo.netlify.app" target="_blank" rel="noopener">somosdistintivo.netlify.app</a></p></div>
       <div class="ficha"><span class="etiqueta">Web publicada</span><h3>Entra</h3><p>Plataforma con IA que crea exámenes de práctica a partir de los apuntes. Demuestra que sabemos hacer cosas con IA. <a href="https://entra.entraia.workers.dev" target="_blank" rel="noopener">entra.entraia.workers.dev</a></p></div>
@@ -334,11 +339,12 @@ html { scroll-behavior: smooth; }
       <p>Las dos primeras han pasado de verdad.</p>
     </div>
     <div class="rejilla">
-      <div class="ficha objecion"><p class="dice">No estoy interesado en una web</p><p class="responde">Pasó con una barbería, después de hacerle una demo completa. No era el precio. Ofrécele una pieza suelta: "¿Y algo que conteste solo los WhatsApp, o que te ordene las citas?". Si sigue en no, despídete bien y deja la puerta abierta.</p></div>
-      <div class="ficha objecion"><p class="dice">Es mucho dinero</p><p class="responde">Son 450 € + IVA en dos pagos (50 % al empezar, 50 % al terminar), sin cuota mensual. Con 2 o 3 clientes nuevos se paga. Y antes de pagar nada le enseñamos la muestra.</p></div>
-      <div class="ficha objecion"><p class="dice">Ya tengo Instagram</p><p class="responde">Instagram es alquiler y tu web es tu casa. Si mañana te cierran la cuenta o cambia el algoritmo, pierdes a tus clientas. Y desde Instagram no se reserva cita.</p></div>
+      <div class="ficha objecion"><p class="dice">No estoy interesado en una web</p><p class="responde">Pasó de verdad después de hacer una demo completa. No era el precio. Ofrécele una pieza suelta: "¿Y algo que conteste solo los WhatsApp, o que te ordene las citas?". Si sigue en no, despídete bien y deja la puerta abierta.</p></div>
+      <div class="ficha objecion"><p class="dice">Es mucho dinero</p><p class="responde">Son 540 € con IVA incluido, en dos pagos de 270 € (al empezar y al terminar), sin cuota mensual. Incluye el dominio del primer año, el editor y los cursos. Y antes de pagar nada le enseñamos la muestra.</p></div>
+      <div class="ficha objecion"><p class="dice">Ya tengo Instagram</p><p class="responde">Instagram es alquiler y tu web es tu casa. Si mañana te cierran la cuenta o cambia el algoritmo, pierdes a tus clientes. Y desde Instagram no se reserva cita.</p></div>
       <div class="ficha objecion"><p class="dice">No tengo tiempo para esto</p><p class="responde">Justo por eso. Nos lo pasas por WhatsApp (fotos, precios, horario) y lo hacemos nosotros. Tú solo miras la demo desde el móvil.</p></div>
       <div class="ficha objecion"><p class="dice">¿Y si el chat dice algo que no es?</p><p class="responde">Solo contesta con los datos del negocio. Lo que no sabe lo pasa a tu WhatsApp con la pregunta ya escrita. No se inventa precios ni promesas.</p></div>
+      <div class="ficha objecion"><p class="dice">Ya tenemos trabajo, vamos llenos</p><p class="responde">Pregúntalo pronto: "¿ahora mismo queréis más clientes o vais llenos?". Si van llenos, no insistas. Como mucho: "una web también sirve para que dejen de llamarte para preguntar lo mismo".</p></div>
       <div class="ficha objecion"><p class="dice">¿Me quedo atado?</p><p class="responde">No. La web es suya (dominio y contenidos incluidos). El asistente no tiene permanencia: se quita cuando quiera y la web sigue funcionando.</p></div>
     </div>
   </section>
@@ -347,11 +353,11 @@ html { scroll-behavior: smooth; }
     <div class="cabecera">
       <span class="etiqueta">Frases que funcionan</span>
       <h2>Para el guion</h2>
-      <p>Estilo: cortas, cercanas, como un WhatsApp entre personas. Los mensajes largos con muchos emojis "suenan a IA" y la clienta lo nota.</p>
+      <p>Estilo: cortas, cercanas, como un WhatsApp entre personas. Los mensajes largos con muchos emojis "suenan a IA" y el cliente lo nota.</p>
     </div>
     <div class="rejilla">
-      <div class="frase"><q>Tu competencia te está quitando clientas ahora mismo.</q><button class="copiar" type="button">Copiar</button></div>
-      <div class="frase"><q>Esto es lo que ve una clienta cuando te busca y no tienes web.</q><button class="copiar" type="button">Copiar</button></div>
+      <div class="frase"><q>Cuando alguien te busca en Google, ¿qué encuentra ahora mismo?</q><button class="copiar" type="button">Copiar</button></div>
+      <div class="frase"><q>Esto es lo que ve un cliente cuando te busca y no tienes web.</q><button class="copiar" type="button">Copiar</button></div>
       <div class="frase"><q>Instagram es alquiler. Tu web es tu casa.</q><button class="copiar" type="button">Copiar</button></div>
       <div class="frase"><q>Antes de pagar nada te preparamos una muestra de tu web y te la enseñamos en 15 minutos.</q><button class="copiar" type="button">Copiar</button></div>
       <div class="frase"><q>Si os interesa, os preparo una demo gratis de cómo quedaría vuestra web, sin compromiso.</q><button class="copiar" type="button">Copiar</button></div>
@@ -371,9 +377,9 @@ html { scroll-behavior: smooth; }
       <div class="regla si"><span class="ico">✓</span><p><strong>Personaliza</strong> con el nombre de la persona y del negocio. Pide su logo y sus fotos para la demo.</p></div>
       <div class="regla si"><span class="ico">✓</span><p><strong>Pide algo que no cuesta dinero</strong>: una reseña en Google y permiso para enseñar su web a otros.</p></div>
       <div class="regla no"><span class="ico">✕</span><p><strong>No insistas más de una vez</strong> a quien ya ha dicho que no. Se quema el contacto.</p></div>
-      <div class="regla no"><span class="ico">✕</span><p><strong>No prometas cifras</strong> ("te traerá 50 clientas"), ni testimonios inventados, ni "la más barata".</p></div>
+      <div class="regla no"><span class="ico">✕</span><p><strong>No prometas resultados</strong>: ni más clientes, ni más ventas, ni "salir el primero en Google". Cuenta lo que hace: contestar, avisar, verse profesional. Tampoco testimonios inventados ni "la más barata".</p></div>
       <div class="regla no"><span class="ico">✕</span><p><strong>No inventes datos del cliente</strong> en la demo: lo que no sepamos va marcado y se le pregunta.</p></div>
-      <div class="regla no"><span class="ico">✕</span><p><strong>No pongas precios en redes ni en nuestra web.</strong> En Instagram la llamada a la acción es "escríbenos WEB por mensaje".</p></div>
+      <div class="regla no"><span class="ico">✕</span><p><strong>No pongas precios en redes.</strong> En Instagram la llamada a la acción es "escríbenos WEB por mensaje". (En nuestra web sí están.)</p></div>
     </div>
   </section>
 
@@ -382,10 +388,10 @@ html { scroll-behavior: smooth; }
       <span class="etiqueta">Condiciones</span>
       <h2>Lo que hay que saber de memoria</h2>
       <ul>
-        <li><strong>Precios:</strong> web 450 € + IVA · web + asistente 550 € + IVA, y 15 € + IVA/mes desde el segundo mes. Fijos, sin presupuestos.</li>
-        <li><strong>Pago:</strong> 50 % al empezar y 50 % al terminar, por transferencia y con factura.</li>
+        <li><strong>Precios (IVA incluido):</strong> web 540 € · web + asistente 660 €, y 18 €/mes desde el segundo mes. Mantenimiento opcional desde 30 €/mes. Fijos, sin presupuestos.</li>
+        <li><strong>Pago:</strong> 50 % al empezar y 50 % al terminar (270 + 270 € o 330 + 330 €), por transferencia y con factura.</li>
         <li><strong>Plazo:</strong> 10-15 días laborables desde que tenemos la información del negocio.</li>
-        <li><strong>Incluye:</strong> web adaptada al móvil y preparada para Google, primer año de dominio y 30 días de soporte. Todo es del cliente.</li>
+        <li><strong>Incluye:</strong> web adaptada al móvil, SEO local, editor propio, tres cursos en vídeo, área de cliente con QR de reseñas, primer año de dominio y 30 días de soporte. Todo es del cliente.</li>
         <li><strong>Muestra gratis:</strong> la cita se pide por WhatsApp y se enseña en una llamada de 15 minutos.</li>
         <li><strong>No hacemos</strong> automatizaciones ni otros servicios: solo esos dos paquetes.</li>
         <li><strong>Contacto:</strong> WhatsApp +34 641 409 181 · obraweb.es</li>
@@ -395,7 +401,7 @@ html { scroll-behavior: smooth; }
 
   <footer>
     <p>OBRAWEB · Marco Moreno · WhatsApp +34 641 409 181 · infoobraweb@gmail.com</p>
-    <p>Documento interno para el equipo de ventas. Actualizado el 9 de diciembre de 2026.</p>
+    <p>Documento interno para el equipo de ventas. Actualizado el 31 de diciembre de 2026.</p>
   </footer>
 </main>
 

@@ -6,7 +6,7 @@ origen: sesión principal de OBRAWEB
 # productor de ventas
 
 A Marco le cuesta cerrar ventas, así que busca un productor de ventas (comercial) que capte y cierre. Primera llamada con él el 10/11/2026.
-**Qué se le dio**: el dossier visual `ventas/dossier-ventas.html` (publicado como artifact privado "Dossier de ventas OBRAWEB"; hay que compartirlo desde el menú Share). Lleva qué es OBRAWEB, cliente ideal, "un día en una peluquería", productos, beneficios, demos, proceso, objeciones, frases y lo que hay que decidir en la llamada. Sin precios.
+**Qué se le dio**: el dossier visual `ventas/dossier-ventas.html` (publicado como artifact privado "Dossier de ventas OBRAWEB"; hay que compartirlo desde el menú Share). Lleva qué es OBRAWEB, cliente ideal, un día en un negocio, productos, beneficios, demos, proceso, objeciones, frases y condiciones. **Actualizado el 31/12**: precios con IVA incluido (540/660 €, 18 €/mes, mantenimiento desde 30 €/mes), editor, cursos, SEO local, área de cliente y placa NFC; público nuevo (oficios, salud, negocios que empiezan; ya no barberías, peluquerías ni restaurantes, ver [[captacion-sectores-que-pagan]] y [[negocios-nuevos-antes-que-veteranos]]); sin frases que prometan clientes ([[sin-promesas-de-resultados]]). El PDF (`ventas/dossier-ventas.pdf`) se saca del HTML con Playwright a escala 0,72 y sin cortar tarjetas.
 **Alcance del dossier (decisión de Marco, 09/11)**: solo páginas web y chatbots; nada de automatizaciones ni captación de leads, para que no se busque problemas. Sectores en general, sin prioridades: él elige con cuáles se siente cómodo.
 **Reparto propuesto**: él capta y cierra; Marco construye y mantiene. Falta acordar cómo cobra.
 
