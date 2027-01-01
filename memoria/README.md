@@ -24,6 +24,7 @@ Se puede abrir esta carpeta como bóveda de **Obsidian** para ver el gráfico, o
 - [[plantilla-barberia]] — La web de INVICTO se convirtió en una plantilla genérica "TU BARBERÍA" (monograma TB) sin rastro de INVICTO…
 - [[precio-pago-unico-sin-cuota]] — Contexto: último intento de venderle la web a [[invicto-barber-shop]].
 - [[prospectos-en-toda-espana]] — Las búsquedas de negocios sin web se hacen en toda España, no solo en València.
+- [[leads-sin-activar-escenario]] — Buscar leads con el módulo de SerpApi suelto (scenario_module_run) y el json_endpoint, sin activar Captación ni pausar chatbots.
 - [[publicar-en-netlify]] — Las webs son HTML + CSS + JS sin compilación y se publican arrastrando a Netlify Drop (Deploys → Drag and d…
 - [[web-en-cloudflare]] — Desde el 22/12 obraweb.es se publica en un Worker de Cloudflare (Netlify dejó de publicar). Panel y área de clientes en D1; el formulario guarda leads en el panel (antes se perdían). DNS cambiados en IONOS el 22/12.
 - [[editor-de-webs]] — editor propio: cada cliente edita su web entera en <slug>.obraweb.es (panel «Webs» + «Editar mi web»)
